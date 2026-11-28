@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>myEnglish — план запуску</title>
+<style>
+@font-face{font-family:Onest;font-weight:400;src:url(../fonts/onest-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:Onest;font-weight:400;src:url(../fonts/onest-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Onest;font-weight:600;src:url(../fonts/onest-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:Onest;font-weight:600;src:url(../fonts/onest-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Head;src:url(../fonts/days-one-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-04FF}
+@font-face{font-family:Head;src:url(../fonts/days-one-latin-400-normal.woff2) format('woff2')}
+@page{size:A4;margin:16mm 15mm 16mm 15mm}
+:root{--ink:#0F1A2E;--dim:#55617A;--acc:#1E40AF;--line:#DCE1EA;--tile:#F1F4F9;--red:#B42318;--redbg:#FDECEA;--amb:#8A5A00;--ambbg:#FFF4DB;--grn:#11683A;--grnbg:#E6F5EC}
+*{box-sizing:border-box}
+body{font-family:Onest,sans-serif;color:var(--ink);font-size:10pt;line-height:1.45;margin:0}
+h1,h2,h3{font-family:Head,Onest,sans-serif;font-weight:400;letter-spacing:.01em}
+h1{font-size:22pt;margin:0 0 4mm;color:var(--acc)}
+h2{font-size:14pt;margin:8mm 0 3mm;padding-bottom:1.5mm;border-bottom:2px solid var(--acc);break-after:avoid}
+h3{font-size:11pt;margin:5mm 0 2mm;break-after:avoid}
+p{margin:0 0 2mm}
+.sub{color:var(--dim);font-size:10.5pt;margin-bottom:6mm}
+.box{border-radius:3mm;padding:3mm 4mm;margin:2mm 0 3mm;break-inside:avoid}
+.red{background:var(--redbg);border-left:3px solid var(--red)}
+.amb{background:var(--ambbg);border-left:3px solid var(--amb)}
+.grn{background:var(--grnbg);border-left:3px solid var(--grn)}
+.tile{background:var(--tile)}
+.box b.t{display:block;margin-bottom:1mm}
+table{width:100%;border-collapse:collapse;margin:2mm 0 4mm;font-size:9pt;break-inside:auto}
+tr{break-inside:avoid}
+th{text-align:left;background:var(--tile);font-weight:600;padding:1.6mm 2mm;border-bottom:1px solid var(--line)}
+td{padding:1.6mm 2mm;border-bottom:1px solid var(--line);vertical-align:top}
+.pill{display:inline-block;font-size:7.5pt;font-weight:600;padding:.3mm 1.8mm;border-radius:2mm;white-space:nowrap}
+.p-no{background:var(--redbg);color:var(--red)}
+.p-part{background:var(--ambbg);color:var(--amb)}
+.p-ok{background:var(--grnbg);color:var(--grn)}
+.p-me{background:#E3E9FB;color:var(--acc)}
+.p-you{background:#F3E8FF;color:#6B21A8}
+ul{margin:0 0 2mm;padding-left:5mm}
+li{margin:.6mm 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.small{font-size:8.5pt;color:var(--dim)}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm;margin:3mm 0 5mm}
+.kpi div{background:var(--tile);border-radius:3mm;padding:3mm}
+.kpi b{font-family:Head,Onest;font-weight:400;font-size:15pt;color:var(--acc);display:block}
+.kpi span{font-size:8.5pt;color:var(--dim)}
+.pb{break-before:page}
+code{font-family:Onest;background:var(--tile);padding:0 1mm;border-radius:1mm;font-size:9pt}
+</style>
+<style>
+.step{display:grid;grid-template-columns:8mm 1fr;gap:2mm;margin:2.5mm 0;break-inside:avoid}
+.step .n{font-family:Head,Onest;background:var(--acc);color:#fff;border-radius:50%;width:7mm;height:7mm;display:flex;align-items:center;justify-content:center;font-size:9.5pt}
+.path{font-weight:600}
+.copy{background:#E3E9FB;color:var(--acc);font-weight:600;padding:0 1.2mm;border-radius:1mm}
+.q{background:var(--tile);border-radius:3mm;padding:2.5mm 4mm;margin:2mm 0;break-inside:avoid}
+.q b.t{display:block;font-size:10.5pt;margin-bottom:1mm}
+.q .ask{color:var(--acc);font-weight:600;margin-top:1.5mm}
+</style>
+</head>
+<body>
+<style>
+.stage{border-radius:3mm;background:var(--tile);padding:3mm 4mm;margin:3mm 0;break-inside:avoid}
+.stage h3{margin:0 0 1.5mm;font-size:11.5pt;color:var(--acc)}
+.stage .who{float:right;font-size:8pt}
+.cb{display:grid;grid-template-columns:5mm 1fr;gap:1.5mm;margin:1mm 0}
+.cb span:first-child{font-size:11pt;line-height:1.1}
+.done{margin-top:1.5mm;font-size:9pt;color:var(--grn)}
+.flow{display:flex;flex-wrap:wrap;gap:1.5mm;align-items:center;margin:2mm 0 4mm;font-size:9pt}
+.flow b{background:var(--acc);color:#fff;border-radius:2mm;padding:1mm 2.2mm;font-weight:600}
+.flow i{color:var(--dim);font-style:normal}
+</style>
+<h1>План запуску</h1>
+<div class="sub">Від особистого застосунку до App Store. Порядок задаєте ви: спершу <b>розробник і його пошта</b>, потім <b>назва</b>, потім <b>домен</b>, далі все інше йде від цього. Позначки: <span class="pill p-you">ви</span> — дія ваша, <span class="pill p-me">Claude</span> — зробить Claude. Деталі — <code>SPEC.md</code>, розділ 10.</div>
+
+<div class="flow"><b>1 Розробник</b><i>→</i><b>2 Назва</b><i>→</i><b>3 Домен</b><i>→</i><b>4 Переїзд і бренд</b><i>+</i><b>5 Пошта</b><i>→</i><b>6 Юридичне</b><i>→</i><b>7 Гроші</b><i>→</i><b>8 App Store</b><i>→</i><b>9 Після запуску</b></div>
+<div class="box tile">Можна раніше, паралельно: після етапу 1 — увімкнути оплату Gemini й вирішити ціну (етап 7) і зареєструватись в Apple Developer (етап 8). Компанії Apple потрібен номер D-U-N-S, а його видають 1–2 тижні.</div>
+
+<div class="stage"><span class="who pill p-you">ви</span><h3>1. Розробник — від цього залежить усе юридичне</h3>
+<div class="cb"><span>☐</span><span>Вирішити, хто розробник і адміністратор даних: фізична особа, JDG чи компанія. Розібрати з Claude в чаті питання 1–5 з <code>legal-questions.pdf</code>.</span></div>
+<div class="cb"><span>☐</span><span>Ім'я чи назва розробника, країна, адреса для документів. Apple для ЄС публікує адресу, телефон і email «трейдера», тож подумайте про адресу компанії чи віртуального офісу.</span></div>
+<div class="cb"><span>☐</span><span>Окрема пошта розробника (тимчасова, до пошти на домені).</span></div>
+<div class="done">Готово, коли: ім'я/назва, адреса й пошта розробника відомі.</div></div>
+
+<div class="stage"><span class="who"><span class="pill p-me">Claude</span> <span class="pill p-you">ви</span></span><h3>2. Назва застосунку й сайту</h3>
+<div class="cb"><span>☐</span><span><b>Claude:</b> шорт-лист 8–10 назв, перевірених в App Store, доменах .com/.app/.pl і на схожість з конкурентами. Уже вільні всюди: <b>Speakavo</b>, <b>Englavo</b>.</span></div>
+<div class="cb"><span>☐</span><span><b>Ви:</b> вибрати назву й перевірити її в базі торгових марок ЄС — EUIPO eSearch plus, класи 9 і 41 (Claude дасть PDF-інструкцію).</span></div>
+<div class="cb"><span>☐</span><span>За бажанням, пізніше: зареєструвати марку ЄС (≈ €850).</span></div></div>
+
+<div class="stage"><span class="who pill p-you">ви</span><h3>3. Домен і акаунти (≈ 30 хв, Claude дасть PDF)</h3>
+<div class="cb"><span>☐</span><span>Акаунт Cloudflare на розробника → купити <code>назва.com</code> (+ <code>.app</code> за бажанням), ≈ $10–25/рік.</span></div>
+<div class="cb"><span>☐</span><span>Безкоштовна організація GitHub з назвою бренду, щоб в адресі коду не було вашого ніка.</span></div></div>
+
+<div class="stage"><span class="who"><span class="pill p-me">Claude</span> <span class="pill p-you">ви</span></span><h3>4. Переїзд на домен і новий бренд</h3>
+<div class="cb"><span>☐</span><span><b>Claude:</b> перенести репозиторій в організацію, сайт — на домен (стара адреса перенаправлятиме), оновити адреси входу й пароля.</span></div>
+<div class="cb"><span>☐</span><span><b>Claude:</b> нова назва всюди — інтерфейс 7 мовами, іконка й логотип, PDF-звіт, сповіщення, сторінка підтримки, тексти й скріншоти App Store; ідентифікатор iPhone <code>com.назва.app</code>.</span></div>
+<div class="cb"><span>☐</span><span><b>Ви:</b> кілька записів DNS у Cloudflare за інструкцією.</span></div>
+<div class="done">Готово, коли: сайт на домені, у застосунку нова назва, старі посилання працюють.</div></div>
+
+<div class="stage"><span class="who"><span class="pill p-me">Claude</span> <span class="pill p-you">ви</span></span><h3>5. Пошта на домені</h3>
+<div class="cb"><span>☐</span><span><code>support@</code> і <code>privacy@</code> → пересилання на пошту розробника (безкоштовно в Cloudflare).</span></div>
+<div class="cb"><span>☐</span><span>Сервіс відправки листів (Resend або Brevo, безкоштовно до ~3000 на місяць), налаштування SMTP у Supabase — листи пароля доходять усім.</span></div>
+<div class="cb"><span>☐</span><span><b>Claude:</b> шаблони службових листів 7 мовами.</span></div></div>
+
+<div class="stage"><span class="who"><span class="pill p-me">Claude</span> <span class="pill p-you">ви</span></span><h3>6. Юридичне завершення</h3>
+<div class="cb"><span>☐</span><span><b>Claude:</b> дані розробника в Політиці, Умовах, підтримці, App Store (7 мов).</span></div>
+<div class="cb"><span>☐</span><span><b>Ви:</b> прийняти договори обробки даних (DPA) у Supabase, Google, Cloudflare — кнопкою в панелях.</span></div>
+<div class="cb"><span>☐</span><span><b>Ви:</b> резервні копії поза Supabase — <code>backup-setup.pdf</code> (≈ 20 хв).</span></div>
+<div class="cb"><span>☐</span><span><b>Ви + Claude в чаті:</b> решта <code>legal-questions.pdf</code> (податки, підписка, чати).</span></div></div>
+
+<div class="stage"><span class="who"><span class="pill p-you">ви</span> <span class="pill p-me">Claude</span></span><h3>7. Гроші: платний AI і Premium</h3>
+<div class="cb"><span>☐</span><span><b>Ви:</b> оплата Gemini на розробника, бюджет $30–50/міс з тривогою. Розрахунок — <code>gemini-cost.md</code>.</span></div>
+<div class="cb"><span>☐</span><span><b>Ви:</b> плани й ціни (рекомендація: безкоштовно + Premium ≈ €12,99/міс або €99/рік).</span></div>
+<div class="cb"><span>☐</span><span><b>Claude:</b> Premium у застосунку — покупка через App Store, перевірка на сервері, ліміти за планом, екран з ціною й скасуванням (7 мов).</span></div></div>
+
+<div class="stage"><span class="who"><span class="pill p-you">ви</span> <span class="pill p-me">Claude</span></span><h3>8. App Store</h3>
+<div class="cb"><span>☐</span><span><b>Ви:</b> Apple Developer Program ($99/рік) на розробника; угода Paid Apps, банк, податкова форма.</span></div>
+<div class="cb"><span>☐</span><span><b>Ви:</b> ключ API → 4 секрети в GitHub; ключ сповіщень APNs. <b>Claude:</b> підключає.</span></div>
+<div class="cb"><span>☐</span><span><b>Ви:</b> створити застосунок в App Store Connect. <b>Claude:</b> тексти, скріншоти, анкети (вік 18+).</span></div>
+<div class="cb"><span>☐</span><span>TestFlight: перевірити на своєму iPhone і в знайомих (голос, чати, покупка, видалення акаунта).</span></div>
+<div class="cb"><span>☐</span><span><b>Ви:</b> «Submit for Review». <b>Claude:</b> відповіді Apple, якщо відхилять.</span></div></div>
+
+<div class="stage"><span class="who pill p-me">Claude</span><h3>9. Після запуску</h3>
+<div class="cb"><span>☐</span><span>Розсилки за планом (<code>email-plan.md</code>), моніторинг витрат і відгуків, щотижневий огляд; Android — за потреби.</span></div></div>
+
+<h2>Витрати</h2>
+<table>
+<tr><th>Що</th><th>Скільки</th><th>Коли</th></tr>
+<tr><td>Домен .com (+ .app)</td><td>≈ $10–25/рік</td><td>етап 3</td></tr>
+<tr><td>Apple Developer Program</td><td>$99/рік</td><td>етап 8</td></tr>
+<tr><td>Gemini (платний)</td><td>≈ $1–5 на активного учня на місяць; бюджет-тривога $30–50</td><td>етап 7</td></tr>
+<tr><td>Supabase Pro (за потреби, при рості)</td><td>$25/міс</td><td>після запуску</td></tr>
+<tr><td>Cloudflare R2, пошта, Resend, GitHub</td><td>0 (безкоштовні межі)</td><td>—</td></tr>
+<tr><td>Торгова марка ЄС</td><td>≈ €850 (за бажанням)</td><td>будь-коли</td></tr>
+</table>
+
+<div class="box amb"><b class="t">Вік — лише 18+</b>Умови Google для Gemini API й Vertex AI забороняють сервіси, якими ймовірно користуються люди до 18. Тому застосунок для дорослих: підтвердження віку, захисні пункти в Умовах, категорія 18+ в App Store, без дитячої реклами.</div>
+</body></html>
