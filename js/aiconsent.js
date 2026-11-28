@@ -4,11 +4,14 @@
 import { h, ic } from './ui/dom.js';
 import * as store from './store.js';
 
-export const AI_CONSENT_V = 1;
+// v2 (2026-11-28): + підтвердження 18+ — умови Gemini API забороняють сервіси для людей до 18; хто погодився раніше (v1), підтверджує ще раз
+export const AI_CONSENT_V = 2;
 export const hasAiConsent = () => (store.prof().aiConsent?.v || 0) >= AI_CONSENT_V && !store.prof().aiConsent?.off;
-export function setAiConsent(on) { store.setProf({ aiConsent: on ? { v: AI_CONSENT_V, at: new Date().toISOString() } : { v: 0, off: true, at: new Date().toISOString() } }); }
+export function setAiConsent(on) { store.setProf({ aiConsent: on ? { v: AI_CONSENT_V, at: new Date().toISOString(), age18: true } : { v: 0, off: true, at: new Date().toISOString() } }); }
 
 let pending = null, declined = false;
+/** Явний запит (перемикач у «Налаштуваннях»): шторка з підтвердженням 18+ навіть після «Не зараз» */
+export function askAiConsent() { declined = false; return ensureAiConsent(); }
 /** true — можна; false — людина відмовилась («Не зараз» — до кінця сеансу шторка більше не з'являється) */
 export function ensureAiConsent() {
   if (hasAiConsent()) return Promise.resolve(true);
@@ -25,8 +28,9 @@ export function ensureAiConsent() {
       li('chat-circle-dots', 'Що: ваші повідомлення й мовлення в розмовах, тексти на перевірку, а також рівень, цілі, «Про вас», пам\'ять вчителя й ваші помилки — для персональних занять.'),
       li('seal-check', 'Лише для відповіді вчителя. Без реклами й продажу даних.'),
       li('gear-six', 'Відкликати згоду можна будь-коли в «Налаштуваннях». Без згоди картки, граматика, читання й ігри працюють як завжди.'),
+      li('warning-circle', 'AI-вчитель — лише для повнолітніх: так вимагають умови Google. Погоджуючись, ви підтверджуєте, що вам виповнилось 18 років.'),
       h('a.small', { href: '#/about/privacy' }, 'Політика приватності'),
-      h('button.btn.primary.block', { type: 'button', onclick: () => finish(true) }, 'Погоджуюсь'),
+      h('button.btn.primary.block', { type: 'button', onclick: () => finish(true) }, 'Мені є 18 — погоджуюсь'),
       h('button.btn.ghost.block', { type: 'button', onclick: () => finish(false) }, 'Не зараз')),
     { onClose: () => finish(false) });
   })).finally(() => { pending = null; });

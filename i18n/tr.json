@@ -3638,7 +3638,6 @@
  "AI-вчитель: ваша згода": "AI öğretmen: onayınız",
  "AI-вчителя увімкнено": "AI öğretmen açıldı",
  "CC0 — суспільне надбання": "CC0 — kamu malı",
- "myEnglish — застосунок для вивчення англійської з AI-вчителем. Користуючись ним, ви погоджуєтеся з цими умовами. Користуватися можна з 16 років.": "myEnglish, AI öğretmenle İngilizce öğrenme uygulamasıdır. Uygulamayı kullanarak bu koşulları kabul etmiş olursunuz. Uygulama 16 yaş ve üzeri içindir.",
  "ts-fsrs (інтервальне повторення)": "ts-fsrs (aralıklı tekrar)",
  "Акаунт видалено": "Hesap silindi",
  "Буде видалено назавжди й без відновлення: профіль, картки й прогрес, розмови з вчителем, помилки, повідомлення в чатах, голосові записи й звернення. Друзі більше не бачитимуть вас.": "Kalıcı olarak ve geri getirilemez biçimde silinecek: profil, kartlar ve ilerleme, öğretmenle konuşmalar, hatalar, sohbet mesajları, ses kayıtları ve geliştiriciye mesajlar. Arkadaşlarınız sizi artık görmeyecek.",
@@ -3662,7 +3661,6 @@
  "Документи": "Belgeler",
  "Документи, ліцензії, AI": "Belgeler, lisanslar, AI",
  "Завантажити мої дані": "Verilerimi indir",
- "Застосунок призначений для людей від 16 років.": "Uygulama 16 yaş ve üzeri kişiler içindir.",
  "Зв'язок": "İletişim",
  "Згоду відкликано: AI-функції вимкнено": "Onay geri alındı: AI özellikleri kapatıldı",
  "Зміни": "Değişiklikler",
@@ -3672,7 +3670,6 @@
  "Коментар:": "Yorum:",
  "Лише для відповіді вчителя. Без реклами й продажу даних.": "Yalnızca öğretmenin yanıtı için. Reklam ve veri satışı yok.",
  "Ліцензії": "Lisanslar",
- "Мені виповнилось 16 років, я приймаю": "16 yaşından büyüğüm ve şunları kabul ediyorum:",
  "На повідомлення чи людину можна поскаржитися (дотик по повідомленню або по учаснику → «Поскаржитися») і заблокувати її. Скарги розглядаємо протягом доби: прибираємо вміст і, за потреби, блокуємо акаунт. Про причину повідомимо, якщо прибрано ваш вміст.": "Bir mesajı veya kişiyi şikâyet edebilir (mesaja ya da katılımcıya dokunun → “Şikâyet et”) ve engelleyebilirsiniz. Şikâyetleri 24 saat içinde inceleriz: içeriği kaldırır, gerekirse hesabı engelleriz. İçeriğiniz kaldırılırsa nedenini size bildiririz.",
  "Навіщо": "Neden",
  "Надіслати скаргу": "Şikâyet gönder",
@@ -3786,5 +3783,12 @@
  "Скарги на роботу застосунку": "Uygulamayla ilgili şikâyetler",
  "Якщо щось працює не так, як обіцяно, напишіть через «Написати розробнику» або сторінку підтримки: що сталося й коли. Відповімо протягом 14 днів.": "Bir şey söz verildiği gibi çalışmıyorsa «Geliştiriciye yaz» veya destek sayfası üzerinden ne olduğunu ve ne zaman olduğunu yazın. 14 gün içinde yanıt veririz.",
  "Дані на пристрої": "Cihazınızdaki veriler",
- "Застосунок зберігає дані навчання й налаштування в пам'яті браузера чи телефону (IndexedDB, localStorage), щоб працювати й без мережі. Це потрібно для роботи застосунку; файлів cookie для реклами чи аналітики ми не використовуємо.": "Uygulama, çevrimdışı da çalışabilmek için öğrenme verilerinizi ve ayarlarınızı tarayıcı veya telefon belleğinde (IndexedDB, localStorage) tutar. Bu, uygulamanın çalışması için gereklidir; reklam veya analiz amaçlı çerez kullanmıyoruz."
+ "Застосунок зберігає дані навчання й налаштування в пам'яті браузера чи телефону (IndexedDB, localStorage), щоб працювати й без мережі. Це потрібно для роботи застосунку; файлів cookie для реклами чи аналітики ми не використовуємо.": "Uygulama, çevrimdışı da çalışabilmek için öğrenme verilerinizi ve ayarlarınızı tarayıcı veya telefon belleğinde (IndexedDB, localStorage) tutar. Bu, uygulamanın çalışması için gereklidir; reklam veya analiz amaçlı çerez kullanmıyoruz.",
+ "Мені виповнилось 18 років, я приймаю": "18 yaşından büyüğüm ve şunları kabul ediyorum:",
+ "AI-вчитель — лише для повнолітніх: так вимагають умови Google. Погоджуючись, ви підтверджуєте, що вам виповнилось 18 років.": "Yapay zekâ öğretmeni yalnızca yetişkinler içindir: Google'ın koşulları bunu gerektirir. Kabul ederek 18 yaşında veya daha büyük olduğunuzu onaylarsınız.",
+ "Мені є 18 — погоджуюсь": "18 yaşından büyüğüm — kabul ediyorum",
+ "Застосунок призначений лише для повнолітніх — від 18 років (цього вимагають умови сервісу Google Gemini, на якому працює AI-вчитель). Ми свідомо не збираємо дані дітей. Якщо стане відомо, що акаунтом користується особа до 18 років, ми видалимо акаунт разом з даними.": "Uygulama yalnızca yetişkinler içindir, 18 yaş ve üzeri (yapay zekâ öğretmeninin çalıştığı Google Gemini'nin koşulları bunu gerektirir). Çocukların verilerini bilerek toplamıyoruz. Bir hesabın 18 yaşından küçük biri tarafından kullanıldığını öğrenirsek hesabı verileriyle birlikte sileriz.",
+ "myEnglish — застосунок для вивчення англійської з AI-вчителем. Користуючись ним, ви погоджуєтеся з цими умовами. Користуватися можна лише з 18 років.": "myEnglish, AI öğretmenle İngilizce öğrenme uygulamasıdır. Uygulamayı kullanarak bu koşulları kabul etmiş olursunuz. Uygulama yalnızca 18 yaş ve üzeri içindir.",
+ "Вік і відповідальність": "Yaş ve sorumluluk",
+ "Реєструючись, ви підтверджуєте, що вам виповнилось 18 років; відповідальність за неправдиві відомості про вік несе користувач. Застосунок не призначений для дітей і не рекламується для них; батьки й опікуни відповідають за те, якими застосунками користуються діти на їхніх пристроях. Якщо стане відомо, що акаунтом користується особа до 18 років, ми заблокуємо й видалимо його. Повідомити про це можна через «Поскаржитися» або «Написати розробнику».": "Kayıt olarak 18 yaşında veya daha büyük olduğunuzu onaylarsınız; yaşla ilgili yanlış bilgiden kullanıcı sorumludur. Uygulama çocuklar için tasarlanmamıştır ve onlara yönelik reklamı yapılmaz; çocukların cihazlarında hangi uygulamaları kullandığından ebeveynler ve vasiler sorumludur. Bir hesabın 18 yaşından küçük biri tarafından kullanıldığını öğrenirsek hesabı engeller ve sileriz. Bunu «Şikâyet et» veya «Geliştiriciye yaz» ile bize bildirebilirsiniz."
 }

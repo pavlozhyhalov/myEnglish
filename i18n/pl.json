@@ -3639,7 +3639,6 @@
  "AI-вчитель: ваша згода": "Nauczyciel AI: twoja zgoda",
  "AI-вчителя увімкнено": "Nauczyciel AI włączony",
  "CC0 — суспільне надбання": "CC0 — domena publiczna",
- "myEnglish — застосунок для вивчення англійської з AI-вчителем. Користуючись ним, ви погоджуєтеся з цими умовами. Користуватися можна з 16 років.": "myEnglish to aplikacja do nauki angielskiego z nauczycielem AI. Korzystając z niej, akceptujesz niniejszy regulamin. Z aplikacji mogą korzystać osoby, które ukończyły 16 lat.",
  "ts-fsrs (інтервальне повторення)": "ts-fsrs (powtórki w odstępach)",
  "Акаунт видалено": "Konto usunięte",
  "Буде видалено назавжди й без відновлення: профіль, картки й прогрес, розмови з вчителем, помилки, повідомлення в чатах, голосові записи й звернення. Друзі більше не бачитимуть вас.": "Zostanie usunięte na zawsze, bez możliwości przywrócenia: profil, fiszki i postępy, rozmowy z nauczycielem, błędy, wiadomości na czatach, nagrania głosowe i zgłoszenia. Znajomi nie będą cię już widzieć.",
@@ -3663,7 +3662,6 @@
  "Документи": "Dokumenty",
  "Документи, ліцензії, AI": "Dokumenty, licencje, AI",
  "Завантажити мої дані": "Pobierz moje dane",
- "Застосунок призначений для людей від 16 років.": "Aplikacja jest przeznaczona dla osób, które ukończyły 16 lat.",
  "Зв'язок": "Kontakt",
  "Згоду відкликано: AI-функції вимкнено": "Zgoda wycofana: funkcje AI wyłączone",
  "Зміни": "Zmiany",
@@ -3673,7 +3671,6 @@
  "Коментар:": "Komentarz:",
  "Лише для відповіді вчителя. Без реклами й продажу даних.": "Tylko do odpowiedzi nauczyciela. Bez reklam i sprzedaży danych.",
  "Ліцензії": "Licencje",
- "Мені виповнилось 16 років, я приймаю": "Mam ukończone 16 lat i akceptuję",
  "На повідомлення чи людину можна поскаржитися (дотик по повідомленню або по учаснику → «Поскаржитися») і заблокувати її. Скарги розглядаємо протягом доби: прибираємо вміст і, за потреби, блокуємо акаунт. Про причину повідомимо, якщо прибрано ваш вміст.": "Możesz zgłosić wiadomość lub osobę (dotknij wiadomości lub uczestnika → „Zgłoś”) i ją zablokować. Zgłoszenia rozpatrujemy w ciągu doby: usuwamy treść i w razie potrzeby blokujemy konto. Jeśli usuniemy twoją treść, poinformujemy cię o powodzie.",
  "Навіщо": "Po co",
  "Надіслати скаргу": "Wyślij zgłoszenie",
@@ -3787,5 +3784,12 @@
  "Скарги на роботу застосунку": "Reklamacje dotyczące aplikacji",
  "Якщо щось працює не так, як обіцяно, напишіть через «Написати розробнику» або сторінку підтримки: що сталося й коли. Відповімо протягом 14 днів.": "Jeśli coś nie działa tak, jak obiecaliśmy, napisz przez „Napisz do dewelopera” lub stronę pomocy: co się stało i kiedy. Odpowiemy w ciągu 14 dni.",
  "Дані на пристрої": "Dane na twoim urządzeniu",
- "Застосунок зберігає дані навчання й налаштування в пам'яті браузера чи телефону (IndexedDB, localStorage), щоб працювати й без мережі. Це потрібно для роботи застосунку; файлів cookie для реклами чи аналітики ми не використовуємо.": "Aplikacja przechowuje dane nauki i ustawienia w pamięci przeglądarki lub telefonu (IndexedDB, localStorage), aby działać także bez sieci. Jest to niezbędne do działania aplikacji; nie używamy plików cookie do reklamy ani analityki."
+ "Застосунок зберігає дані навчання й налаштування в пам'яті браузера чи телефону (IndexedDB, localStorage), щоб працювати й без мережі. Це потрібно для роботи застосунку; файлів cookie для реклами чи аналітики ми не використовуємо.": "Aplikacja przechowuje dane nauki i ustawienia w pamięci przeglądarki lub telefonu (IndexedDB, localStorage), aby działać także bez sieci. Jest to niezbędne do działania aplikacji; nie używamy plików cookie do reklamy ani analityki.",
+ "Мені виповнилось 18 років, я приймаю": "Mam ukończone 18 lat i akceptuję",
+ "AI-вчитель — лише для повнолітніх: так вимагають умови Google. Погоджуючись, ви підтверджуєте, що вам виповнилось 18 років.": "Nauczyciel AI jest tylko dla dorosłych: wymagają tego warunki Google. Wyrażając zgodę, potwierdzasz, że masz ukończone 18 lat.",
+ "Мені є 18 — погоджуюсь": "Mam 18+ — zgadzam się",
+ "Застосунок призначений лише для повнолітніх — від 18 років (цього вимагають умови сервісу Google Gemini, на якому працює AI-вчитель). Ми свідомо не збираємо дані дітей. Якщо стане відомо, що акаунтом користується особа до 18 років, ми видалимо акаунт разом з даними.": "Aplikacja jest przeznaczona wyłącznie dla osób pełnoletnich — od 18 lat (wymagają tego warunki usługi Google Gemini, na której działa nauczyciel AI). Nie zbieramy świadomie danych dzieci. Jeśli dowiemy się, że z konta korzysta osoba poniżej 18 lat, usuniemy konto wraz z danymi.",
+ "myEnglish — застосунок для вивчення англійської з AI-вчителем. Користуючись ним, ви погоджуєтеся з цими умовами. Користуватися можна лише з 18 років.": "myEnglish to aplikacja do nauki angielskiego z nauczycielem AI. Korzystając z niej, akceptujesz niniejszy regulamin. Z aplikacji mogą korzystać wyłącznie osoby, które ukończyły 18 lat.",
+ "Вік і відповідальність": "Wiek i odpowiedzialność",
+ "Реєструючись, ви підтверджуєте, що вам виповнилось 18 років; відповідальність за неправдиві відомості про вік несе користувач. Застосунок не призначений для дітей і не рекламується для них; батьки й опікуни відповідають за те, якими застосунками користуються діти на їхніх пристроях. Якщо стане відомо, що акаунтом користується особа до 18 років, ми заблокуємо й видалимо його. Повідомити про це можна через «Поскаржитися» або «Написати розробнику».": "Rejestrując się, potwierdzasz, że masz ukończone 18 lat; za podanie nieprawdziwych informacji o wieku odpowiada użytkownik. Aplikacja nie jest przeznaczona dla dzieci ani do nich reklamowana; rodzice i opiekunowie odpowiadają za to, z jakich aplikacji dzieci korzystają na ich urządzeniach. Jeśli dowiemy się, że z konta korzysta osoba poniżej 18 lat, zablokujemy je i usuniemy. Możesz nas o tym powiadomić przez „Zgłoś” lub „Napisz do dewelopera”."
 }
