@@ -149,3 +149,19 @@ body .sel-pop-more::after{inset:-2px}
 .auth-card .input,.adm-card .input{border-radius:var(--r-row)}
 .adm-card{border-radius:var(--r-tile)}
 .set-admin:empty{display:none}
+/* Реєстрація (2026-11-28): переваги, вимоги до пароля, згоди, підказка email */
+.auth-perks{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px}
+.auth-perks li{display:flex;align-items:center;gap:6px;font-size:.84rem;color:var(--ink-dim)}
+.auth-perks li svg{color:var(--accent)}
+.auth-rules{list-style:none;margin:-4px 0 0;padding:0;display:grid;gap:3px}
+.auth-rules li{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--ink-dim)}
+.auth-ok{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--line-strong);flex:none;position:relative}
+.auth-rules li.ok{color:var(--good)}
+.auth-rules li.ok .auth-ok{background:var(--good);border-color:var(--good)}
+.auth-rules li.ok .auth-ok::after{content:'';position:absolute;left:4px;top:1px;width:3px;height:7px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.auth-consents{border:0;margin:0;padding:0;display:grid;gap:10px}
+.auth-consents legend{padding:0;margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em}
+.auth-agree input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--accent)}
+.auth-tip{margin-top:4px;color:var(--ink-dim)}
+.auth-tip .linkbtn{background:none;border:0;padding:0;color:var(--accent);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
+.auth-card input[type="date"]{min-height:44px}

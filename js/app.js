@@ -72,6 +72,10 @@ function header() {
   };
   setTimeout(autoSum, 12_000);
   store.on(t => { if (t === 'synced') setTimeout(autoSum, 4000); });
+  // згоди, записані без мережі, — у журнал на сервері (js/consent.js)
+  store.on(t => { if (t === 'synced') import('./consent.js').then(m => m.flushConsents()).catch(() => {}); });
+  // оновлені Умови й Політика (18+) — один раз шторка тим, хто ще не прийняв поточну редакцію (js/terms.js)
+  store.on(t => { if (t === 'synced') setTimeout(() => import('./terms.js').then(m => m.checkTerms(!!authUser())).catch(() => {}), 2500); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(autoSum, 5000); });
   // «у мережі» для друзів: серцебиття, поки застосунок на екрані (не частіше раз на хвилину)
   const beat = () => { if (authUser() && !document.hidden) import('./chat.js').then(c => c.heartbeat()).catch(() => {}); };

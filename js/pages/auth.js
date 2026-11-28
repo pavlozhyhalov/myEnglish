@@ -12,11 +12,44 @@ import { setTitle } from '../ui/shell.js';
 import { txGroup, txRow, txRows, txPrimary, txResult } from '../ui/tiles.js';
 import { DOCS_VERSION } from './about.js';
 import { exportMyData, deleteAccount } from '../account.js';
+import { setAiConsent, AI_CONSENT_V } from '../aiconsent.js';
+import { logConsent } from '../consent.js';
 
 const MIN_LEN = 8;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const RESEND_SEC = 60;
 const LAST_EMAIL = 'me:last-email';
+const MIN_AGE = 18;                      // умови Gemini API й Vertex AI (2026-11-28) — лише 18+
+const AGE_BLOCK = 'me:age-block';        // невдала перевірка віку — повтор на цьому пристрої через добу
+const ageBlocked = () => { try { return Date.now() - Number(localStorage.getItem(AGE_BLOCK) || 0) < 864e5; } catch { return false; } };
+/** Повних років на сьогодні за датою 'YYYY-MM-DD' (null — некоректна дата) */
+export function ageFrom(iso, now = new Date()) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+  if (!m) return null;
+  const [y, mo, d] = [+m[1], +m[2], +m[3]];
+  const dt = new Date(Date.UTC(y, mo - 1, d));
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+  let age = now.getFullYear() - y;
+  if (now.getMonth() + 1 < mo || (now.getMonth() + 1 === mo && now.getDate() < d)) age--;
+  return age;
+}
+// Поширені поштові домени — підказка, якщо в адресі опечатка (gmial.com → gmail.com)
+const MAIL_DOMAINS = ['gmail.com', 'googlemail.com', 'outlook.com', 'hotmail.com', 'live.com', 'icloud.com', 'me.com', 'yahoo.com', 'proton.me', 'protonmail.com',
+  'ukr.net', 'i.ua', 'meta.ua', 'wp.pl', 'o2.pl', 'onet.pl', 'interia.pl', 'gmx.de', 'gmx.com', 'web.de', 'yandex.com', 'mail.com', 'aol.com', 'hotmail.es', 'yahoo.es', 'uol.com.br', 'bol.com.br', 'terra.com.br'];
+function lev(a, b) {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[a.length][b.length];
+}
+/** Запропонувати виправлену адресу, якщо домен схожий на поширений (не збігається, відстань ≤ 2) */
+export function emailSuggest(email) {
+  const m = /^([^@\s]+)@([^@\s]+)$/.exec(String(email || '').trim().toLowerCase());
+  if (!m || MAIL_DOMAINS.includes(m[2])) return '';
+  let best = '', bd = 3;
+  for (const d of MAIL_DOMAINS) { const x = lev(m[2], d); if (x < bd) { bd = x; best = d; } }
+  return best && bd <= 2 ? `${m[1]}@${best}` : '';
+}
 
 /** Зрозумілий текст помилки Supabase Auth */
 function errText(err) {
@@ -156,10 +189,54 @@ function loginView(view, initial) {
   const terms = h('p.xs.dim', { style: { margin: 0 } }, `Пароль — щонайменше ${MIN_LEN} символів. Краще — фраза з кількох слів або літери, цифри й знаки.`);
   // App Store / GDPR (2026-11-26): вік і згода з Умовами й Політикою — обов'язково при реєстрації (profiles.data.terms).
   // 2026-11-28 — лише 18+: умови Gemini API й Vertex AI забороняють сервіси, якими ймовірно користуються люди до 18 (власник: «ставимо необхідний вік»)
-  const agreeInp = h('input', { type: 'checkbox', id: 'auth-agree' });
-  const agree = h('label.row.auth-agree', { for: 'auth-agree', style: { gap: '10px', alignItems: 'flex-start' } }, agreeInp,
-    h('span.small', 'Мені виповнилось 18 років, я приймаю ', h('a', { href: '#/about/terms', target: '_blank' }, 'Умови користування'), ' і ',
-      h('a', { href: '#/about/privacy', target: '_blank' }, 'Політику приватності')));
+  // Реєстрація «максимально правильно» (2026-11-28, власник): ім'я, дата народження (нейтральна перевірка віку — поріг не підказується біля поля),
+  // перелік вимог пароля наживо, підказка опечатки в email, обов'язкова згода окремо від необов'язкових (AI-вчитель, листи) — GDPR ст. 7
+  const nameInp = h('input.input', { type: 'text', id: 'reg-name', autocomplete: 'given-name', maxlength: 40, placeholder: 'Наприклад, Олена' });
+  const nameF = h('div.field', h('label', { for: 'reg-name' }, 'Як до вас звертатися ', h('span.dim', '(необов\'язково)')), nameInp);
+  const today = new Date(); const iso = (d) => d.toISOString().slice(0, 10);
+  const dobInp = h('input.input', { type: 'date', id: 'reg-dob', autocomplete: 'bday', required: true, min: '1900-01-01', max: iso(today), 'aria-describedby': 'reg-dob-hint' });
+  const dobF = h('div.field', h('label', { for: 'reg-dob' }, 'Дата народження'), dobInp,
+    h('div.xs.dim', { id: 'reg-dob-hint' }, 'Лише для перевірки віку: не зберігається й нікому не показується.'));
+  const emailTip = h('div.xs.auth-tip', { hidden: true, 'aria-live': 'polite' });
+  const showTip = () => {
+    const sug = tab === 'up' ? emailSuggest(em.input.value) : '';
+    emailTip.hidden = !sug;
+    if (sug) emailTip.replaceChildren('Можливо, ви мали на увазі ', h('button.linkbtn', { type: 'button', onclick: () => { em.input.value = sug; emailTip.hidden = true; pass.input.focus(); } }, sug), '?');
+  };
+  em.input.addEventListener('blur', showTip);
+  em.input.addEventListener('input', () => { if (!emailTip.hidden) showTip(); });
+  em.field.append(emailTip);
+  // вимоги до пароля — відмічаються наживо
+  const rule = (t) => { const el = h('li', h('span.auth-ok', { 'aria-hidden': 'true' }), h('span', t)); return el; };
+  const rLen = rule(`Щонайменше ${MIN_LEN} символів`), rMail = rule('Не схожий на email'), rSame = rule('Обидва паролі однакові');
+  const rules = h('ul.auth-rules', { 'aria-label': 'Вимоги до пароля' }, rLen, rMail, rSame);
+  const paintRules = () => {
+    const p = pass.input.value, local = em.input.value.trim().toLowerCase().split('@')[0];
+    const set = (li, ok) => li.classList.toggle('ok', !!ok);
+    set(rLen, p.length >= MIN_LEN);
+    set(rMail, p && !(local.length >= 3 && p.toLowerCase().includes(local)) && p.toLowerCase() !== em.input.value.trim().toLowerCase());
+    set(rSame, p && p === pass2.input.value);
+  };
+  [pass.input, pass2.input, em.input].forEach(i => i.addEventListener('input', paintRules));
+  const box = (id, req, ...txt) => {
+    const inp = h('input', { type: 'checkbox', id, ...(req ? { required: true } : {}) });
+    return { inp, el: h('label.row.auth-agree', { for: id, style: { gap: '10px', alignItems: 'flex-start' } }, inp, h('span.small', ...txt)) };
+  };
+  // обов'язкові — три окремі позначки (кожна записується в журнал згод, js/consent.js); «Позначити все» — для зручності
+  const termsB = box('auth-agree', true, 'Приймаю ', h('a', { href: '#/about/terms', target: '_blank' }, 'Умови користування'));
+  const privB = box('auth-priv', true, 'Ознайомився(-лась) з ', h('a', { href: '#/about/privacy', target: '_blank' }, 'Політикою приватності'), ' і згоден(-на) з обробкою даних, потрібних для роботи застосунку');
+  const ageB = box('auth-age', true, `Мені виповнилось ${MIN_AGE} років, і дата народження вказана правдиво`);
+  const agreeB = termsB;
+  const aiB = box('auth-ai', false, 'Увімкнути AI-вчителя: мої повідомлення й мовлення в розмовах передаються Google Gemini (можна змінити в «Налаштуваннях»)');
+  const mailB = box('auth-mail', false, 'Надсилати на пошту поради й нагадування про заняття (можна відписатися будь-коли)');
+  const agreeInp = agreeB.inp;
+  const req = [termsB, privB, ageB];
+  const all = h('button.linkbtn.xs', { type: 'button', onclick: () => { const on = !req.every(b => b.inp.checked); req.forEach(b => { b.inp.checked = on; }); } }, 'Позначити все');
+  const agree = h('div.stack.auth-consents',
+    h('fieldset.auth-consents', h('legend.xs.dim', h('span', 'Обов\'язково'), ' ', all), termsB.el, privB.el, ageB.el),
+    h('fieldset.auth-consents', h('legend.xs.dim', 'За бажанням'), aiB.el, mailB.el));
+  const perks = h('ul.auth-perks', ...[['seal-check', 'Безкоштовно'], ['chalkboard-teacher', 'AI-вчитель текстом і голосом'], ['arrow-clockwise', 'Прогрес на всіх пристроях']]
+    .map(([i, t]) => h('li', ic(i, { size: 16 }), h('span', t))));
 
   const checkMatch = () => {
     if (tab !== 'up' || !pass2.input.value) { match.textContent = ''; match.className = 'xs auth-match'; pass2.input.removeAttribute('aria-invalid'); return true; }
@@ -190,10 +267,12 @@ function loginView(view, initial) {
     meter.dataset.off = up ? '' : '1';
     meter.hidden = !up || !pass.input.value;
     terms.hidden = !up; match.hidden = !up; agree.hidden = !up;
+    nameF.hidden = !up; dobF.hidden = !up; rules.hidden = !up; perks.hidden = !up; dobInp.required = up;
+    if (!up) emailTip.hidden = true;
     forgot.hidden = up;
     btn.el.replaceChildren(up ? 'Створити акаунт' : 'Увійти');
     feedback(msg, '', '');
-    pass2.input.value = ''; checkMatch();
+    pass2.input.value = ''; checkMatch(); paintRules();
     history.replaceState(null, '', `${location.pathname}${location.search}#/auth${up ? '?tab=up' : ''}`);
   }
   // стрілки вліво/вправо між вкладками (як у ARIA tabs)
@@ -213,7 +292,18 @@ function loginView(view, initial) {
     if (tab === 'up') {
       if (p1.length < MIN_LEN) { feedback(msg, 'no', `Пароль має містити щонайменше ${MIN_LEN} символів.`); pass.input.focus(); return; }
       if (!checkMatch() || !pass2.input.value) { feedback(msg, 'no', 'Паролі не збігаються — введіть однаковий пароль двічі.'); pass2.input.focus(); return; }
-      if (!agreeInp.checked) { feedback(msg, 'no', 'Підтвердьте вік і згоду з Умовами й Політикою приватності.'); agreeInp.focus(); return; }
+      if (ageBlocked()) { feedback(msg, 'no', `Застосунок лише для повнолітніх (${MIN_AGE}+). Спробувати знову з цього пристрою можна через добу.`); return; }
+      const age = ageFrom(dobInp.value);
+      if (age == null || age > 120) { feedback(msg, 'no', 'Вкажіть дату народження.'); dobInp.focus(); return; }
+      if (age < MIN_AGE) {
+        try { localStorage.setItem(AGE_BLOCK, String(Date.now())); } catch { /* */ }
+        feedback(msg, 'no', `На жаль, застосунок лише для повнолітніх (${MIN_AGE}+): цього вимагають умови AI-сервісу Google, на якому працює вчитель.`);
+        return;
+      }
+      const local = email.split('@')[0];
+      if ((local.length >= 3 && p1.toLowerCase().includes(local)) || p1.toLowerCase() === email) { feedback(msg, 'no', 'Пароль схожий на email — оберіть інший.'); pass.input.focus(); return; }
+      const miss = req.find(b => !b.inp.checked);
+      if (miss) { feedback(msg, 'no', miss === ageB ? `Підтвердьте, що вам виповнилось ${MIN_AGE} років.` : miss === privB ? 'Підтвердьте, що ознайомились з Політикою приватності.' : 'Прийміть Умови користування.'); miss.inp.focus(); return; }
     }
     feedback(msg, '', '');
     btn.run(async () => {
@@ -227,7 +317,15 @@ function loginView(view, initial) {
           // email підтверджується автоматично (тригер у БД) — одразу входимо
           if (!res.session) await signIn(email, p1);
           saveEmail(email);
-          store.setProf({ terms: { v: DOCS_VERSION, at: new Date().toISOString(), age18: true } });
+          // дата народження не зберігається — лише факт перевірки віку (мінімізація даних, GDPR ст. 5)
+          const now = new Date().toISOString();
+          const name = nameInp.value.trim().slice(0, 40);
+          store.setProf({ terms: { v: DOCS_VERSION, at: now, age18: true, ageCheck: 'dob' },
+            emailConsent: { v: 1, at: now, on: mailB.inp.checked },
+            ...(name ? { about: { ...(store.prof().about || {}), name } } : {}) });
+          if (aiB.inp.checked) setAiConsent(true, 'signup');
+          logConsent(['terms', 'privacy', 'age18'], true, DOCS_VERSION, 'signup');
+          logConsent(['email'], mailB.inp.checked, '1', 'signup');
           await afterLogin('Акаунт створено. Ласкаво просимо!');
         }
       } catch (err) {
@@ -236,7 +334,7 @@ function loginView(view, initial) {
       }
     }, tab === 'in' ? 'Входимо…' : 'Створюємо акаунт…');
   } },
-  em.field, pass.field, meter, pass2.field, match,
+  perks, nameF, em.field, dobF, pass.field, meter, pass2.field, match, rules,
   h('div.row.between.auth-row', h('span'), forgot),
   terms, agree, btn.el, msg);
 
