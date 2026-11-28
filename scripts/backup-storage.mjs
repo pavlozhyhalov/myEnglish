@@ -2,14 +2,14 @@
 // Бакети з даними учнів: chat-voice (голосові в чатах), voice-clips («тоді й зараз»), feedback (скріншоти звернень).
 // Нові файли докачуються, файли, яких у Supabase вже немає (видалено акаунт чи повідомлення), видаляються й з R2 — так виконується Політика.
 // Не друкує шляхів і вмісту (логи репозиторію публічні) — лише кількості; підсумок — storage-summary.json для звіту.
-// Потрібні: SUPABASE_URL, SERVICE_KEY, R2_ACCOUNT_ID, R2_BUCKET_NAME, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY; утиліта aws (є на ubuntu-latest).
+// Потрібні: SUPABASE_URL, SERVICE_KEY, R2_ENDPOINT, R2_BUCKET_NAME, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY; утиліта aws (є на ubuntu-latest).
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
 const BUCKETS = ['chat-voice', 'voice-clips', 'feedback'];
-const { SUPABASE_URL, SERVICE_KEY, R2_ACCOUNT_ID, R2_BUCKET_NAME } = process.env;
-const ENDPOINT = `https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com`;
+const { SUPABASE_URL, SERVICE_KEY, R2_ENDPOINT, R2_BUCKET_NAME } = process.env;
+const ENDPOINT = String(R2_ENDPOINT || '').replace(/\/+$/, '');
 const H = { apikey: SERVICE_KEY, Authorization: `Bearer ${SERVICE_KEY}` };
 const TMP = 'storage-tmp';
 

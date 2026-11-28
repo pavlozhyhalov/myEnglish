@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>myEnglish — налаштування резервних копій</title>
+<style>
+@font-face{font-family:Onest;font-weight:400;src:url(../fonts/onest-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:Onest;font-weight:400;src:url(../fonts/onest-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Onest;font-weight:600;src:url(../fonts/onest-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:Onest;font-weight:600;src:url(../fonts/onest-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Head;src:url(../fonts/days-one-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-04FF}
+@font-face{font-family:Head;src:url(../fonts/days-one-latin-400-normal.woff2) format('woff2')}
+@page{size:A4;margin:16mm 15mm 16mm 15mm}
+:root{--ink:#0F1A2E;--dim:#55617A;--acc:#1E40AF;--line:#DCE1EA;--tile:#F1F4F9;--red:#B42318;--redbg:#FDECEA;--amb:#8A5A00;--ambbg:#FFF4DB;--grn:#11683A;--grnbg:#E6F5EC}
+*{box-sizing:border-box}
+body{font-family:Onest,sans-serif;color:var(--ink);font-size:10pt;line-height:1.45;margin:0}
+h1,h2,h3{font-family:Head,Onest,sans-serif;font-weight:400;letter-spacing:.01em}
+h1{font-size:22pt;margin:0 0 4mm;color:var(--acc)}
+h2{font-size:14pt;margin:8mm 0 3mm;padding-bottom:1.5mm;border-bottom:2px solid var(--acc);break-after:avoid}
+h3{font-size:11pt;margin:5mm 0 2mm;break-after:avoid}
+p{margin:0 0 2mm}
+.sub{color:var(--dim);font-size:10.5pt;margin-bottom:6mm}
+.box{border-radius:3mm;padding:3mm 4mm;margin:2mm 0 3mm;break-inside:avoid}
+.red{background:var(--redbg);border-left:3px solid var(--red)}
+.amb{background:var(--ambbg);border-left:3px solid var(--amb)}
+.grn{background:var(--grnbg);border-left:3px solid var(--grn)}
+.tile{background:var(--tile)}
+.box b.t{display:block;margin-bottom:1mm}
+table{width:100%;border-collapse:collapse;margin:2mm 0 4mm;font-size:9pt;break-inside:auto}
+tr{break-inside:avoid}
+th{text-align:left;background:var(--tile);font-weight:600;padding:1.6mm 2mm;border-bottom:1px solid var(--line)}
+td{padding:1.6mm 2mm;border-bottom:1px solid var(--line);vertical-align:top}
+.pill{display:inline-block;font-size:7.5pt;font-weight:600;padding:.3mm 1.8mm;border-radius:2mm;white-space:nowrap}
+.p-no{background:var(--redbg);color:var(--red)}
+.p-part{background:var(--ambbg);color:var(--amb)}
+.p-ok{background:var(--grnbg);color:var(--grn)}
+.p-me{background:#E3E9FB;color:var(--acc)}
+.p-you{background:#F3E8FF;color:#6B21A8}
+ul{margin:0 0 2mm;padding-left:5mm}
+li{margin:.6mm 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.small{font-size:8.5pt;color:var(--dim)}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm;margin:3mm 0 5mm}
+.kpi div{background:var(--tile);border-radius:3mm;padding:3mm}
+.kpi b{font-family:Head,Onest;font-weight:400;font-size:15pt;color:var(--acc);display:block}
+.kpi span{font-size:8.5pt;color:var(--dim)}
+.pb{break-before:page}
+code{font-family:Onest;background:var(--tile);padding:0 1mm;border-radius:1mm;font-size:9pt}
+</style>
+<style>
+.step{display:grid;grid-template-columns:8mm 1fr;gap:2mm;margin:2.5mm 0;break-inside:avoid}
+.step .n{font-family:Head,Onest;background:var(--acc);color:#fff;border-radius:50%;width:7mm;height:7mm;display:flex;align-items:center;justify-content:center;font-size:9.5pt}
+.path{font-weight:600}
+.copy{background:#E3E9FB;color:var(--acc);font-weight:600;padding:0 1.2mm;border-radius:1mm}
+.q{background:var(--tile);border-radius:3mm;padding:2.5mm 4mm;margin:2mm 0;break-inside:avoid}
+.q b.t{display:block;font-size:10.5pt;margin-bottom:1mm}
+.q .ask{color:var(--acc);font-weight:600;margin-top:1.5mm}
+</style>
+</head>
+<body>
+<h1>Резервні копії: що зробити вам</h1>
+<div class="sub">Одноразове налаштування, ≈ 20 хвилин. Після цього нічого робити вручну не треба: копії робляться щоночі, щотижня перевіряються, а про будь-яку проблему вам прийде push.</div>
+
+<div class="box grn"><b class="t">Що вже працює без вас</b>
+Щоночі робиться зашифрована копія бази всередині Supabase (зберігається 28 днів). Вона рятує, якщо зіпсувались дані однієї людини чи таблиця. Але якщо зламається чи зникне <b>сам проєкт Supabase</b>, ця копія зникне разом із ним.</div>
+
+<div class="box amb"><b class="t">Навіщо це налаштування</b>
+Друга копія — <b>поза Supabase</b>, у сховищі Cloudflare R2 (як у Resonance). Туди щоночі йде повна копія бази, голосові повідомлення й скріншоти, усе зашифроване. Щонеділі копія автоматично відновлюється в тимчасову базу — так ми знаємо, що з неї справді можна відновитись.<br>
+<b>Коли робити:</b> після того, як купите домен у Cloudflare: акаунт буде той самий. <b>Ціна:</b> 0 — безкоштовно до 10 ГБ, у нас ≈ 0,1 ГБ.</div>
+
+<h2>Крок 1. Cloudflare: створити сховище</h2>
+<div class="step"><div class="n">1</div><div>Зайдіть на <span class="path">dash.cloudflare.com</span> (той самий акаунт, де домен).</div></div>
+<div class="step"><div class="n">2</div><div>У меню зліва — <span class="path">R2 Object Storage</span>. Якщо R2 ще не ввімкнено, Cloudflare попросить додати картку: це вимога для ввімкнення, гроші не списуються, поки обсяг менший за 10 ГБ.</div></div>
+<div class="step"><div class="n">3</div><div><span class="path">Create bucket</span> → Bucket name: <span class="copy">myenglish-backups</span> → Location: <span class="path">Specify jurisdiction → European Union (EU)</span> → <span class="path">Create bucket</span>.</div></div>
+<div class="step"><div class="n">4</div><div>Відкрийте створене сховище → вкладка <span class="path">Settings</span> → рядок <span class="path">S3 API</span>. Там адреса виду <code>https://abc123….eu.r2.cloudflarestorage.com/myenglish-backups</code>. Скопіюйте її <b>без</b> «/myenglish-backups» у кінці — це значення <span class="copy">R2_ENDPOINT</span>.</div></div>
+<div class="step"><div class="n">5</div><div>Поверніться на головну R2 → праворуч <span class="path">Manage API tokens</span> (або «API» → «Manage API tokens») → <span class="path">Create API token</span> (тип «User API token» / «Account API token» — будь-який):
+<ul><li>Permissions: <span class="path">Object Read &amp; Write</span></li><li>Specify bucket(s): <span class="path">Apply to specific buckets only → myenglish-backups</span></li><li>TTL: Forever → <span class="path">Create API token</span></li></ul>
+На наступному екрані скопіюйте <span class="copy">Access Key ID</span> і <span class="copy">Secret Access Key</span>. Їх покажуть лише раз — збережіть, поки не вставите в GitHub.</div></div>
+
+<h2>Крок 2. Supabase: два значення</h2>
+<div class="step"><div class="n">6</div><div><span class="path">supabase.com/dashboard</span> → проєкт <b>myEnglish</b> → кнопка <span class="path">Connect</span> угорі → вкладка <span class="path">Connection String</span> → Method: <span class="path">Session pooler</span>. Скопіюйте рядок виду<br><code>postgresql://postgres.uxqdklwnxdtyifksphoz:[YOUR-PASSWORD]@aws-…pooler.supabase.com:5432/postgres</code></div></div>
+<div class="step"><div class="n">7</div><div>Замініть <code>[YOUR-PASSWORD]</code> (разом з дужками) на пароль бази. Не пам'ятаєте — <span class="path">Project Settings → Database → Reset database password</span> → <span class="path">Generate a password</span> → скопіюйте → <span class="path">Reset</span>. На роботу застосунку це не впливає. Готовий рядок — значення <span class="copy">SUPABASE_DB_URL</span>.</div></div>
+<div class="step"><div class="n">8</div><div><span class="path">Project Settings → API Keys</span> → вкладка <span class="path">Legacy API keys</span> → рядок <b>service_role</b> → <span class="path">Reveal</span> → скопіюйте. Це <span class="copy">SUPABASE_SERVICE_ROLE_KEY</span> (потрібен для копії голосових і скріншотів). <b>Нікому не показуйте цей ключ.</b></div></div>
+
+<h2>Крок 3. Два значення з адмінки застосунку</h2>
+<div class="step"><div class="n">9</div><div>У застосунку відкрийте <span class="path">#/admin → «Резервні копії» → «Показати копії»</span>.
+<ul><li>«Ключ розшифрування» → це <span class="copy">BACKUP_PASSPHRASE</span>. <b>Збережіть його ще й у себе</b> (менеджер паролів або на папері): без нього копію не відкрити.</li>
+<li>«Поза Supabase: не налаштовано — як увімкнути» → довгий рядок унизу → це <span class="copy">OFFSITE_SECRET</span>.</li></ul></div></div>
+
+<h2>Крок 4. GitHub: вставити 8 значень</h2>
+<div class="step"><div class="n">10</div><div><span class="path">github.com/pavlozhyhalov/myEnglish</span> → <span class="path">Settings</span> (вкладка репозиторію) → зліва <span class="path">Secrets and variables → Actions</span> → <span class="path">New repository secret</span>. Для кожного рядка таблиці: Name — ліва колонка (точно так, великими літерами), Secret — значення → <span class="path">Add secret</span>.</div></div>
+<table>
+<tr><th>Name</th><th>Звідки значення</th><th>✓</th></tr>
+<tr><td><code>SUPABASE_DB_URL</code></td><td>крок 7 — рядок з вашим паролем</td><td>☐</td></tr>
+<tr><td><code>R2_ENDPOINT</code></td><td>крок 4 — адреса S3 API без назви сховища</td><td>☐</td></tr>
+<tr><td><code>R2_ACCESS_KEY_ID</code></td><td>крок 5 — Access Key ID</td><td>☐</td></tr>
+<tr><td><code>R2_SECRET_ACCESS_KEY</code></td><td>крок 5 — Secret Access Key</td><td>☐</td></tr>
+<tr><td><code>R2_BUCKET_NAME</code></td><td><code>myenglish-backups</code></td><td>☐</td></tr>
+<tr><td><code>BACKUP_PASSPHRASE</code></td><td>крок 9 — ключ розшифрування</td><td>☐</td></tr>
+<tr><td><code>OFFSITE_SECRET</code></td><td>крок 9 — секрет звітів</td><td>☐</td></tr>
+<tr><td><code>SUPABASE_SERVICE_ROLE_KEY</code></td><td>крок 8 — ключ service_role</td><td>☐</td></tr>
+</table>
+
+<h2>Крок 5. Перевірити</h2>
+<div class="step"><div class="n">11</div><div>У репозиторії вкладка <span class="path">Actions</span> → зліва <span class="path">DB backup to R2</span> → праворуч <span class="path">Run workflow → Run workflow</span>. Через 2–4 хвилини має з'явитись зелена галочка.</div></div>
+<div class="step"><div class="n">12</div><div>Так само запустіть <span class="path">DB restore test</span>. Зелена галочка = копію справді можна відновити.</div></div>
+<div class="step"><div class="n">13</div><div>У застосунку <span class="path">#/admin → «Резервні копії»</span>: три рядки «так» — повна копія бази, файли, перевірка відновлення. Готово.</div></div>
+
+<div class="box red"><b class="t">Червоний хрестик чи щось не так?</b>
+Напишіть Claude в сесії: «резервна копія не пройшла» — він подивиться журнал і скаже, яке значення виправити. Найчастіше: пароль у SUPABASE_DB_URL зі спецсимволами (згенеруйте новий у кроці 7) або в R2_ENDPOINT лишилась назва сховища в кінці.</div>
+
+<h2>Що далі (нічого не робити)</h2>
+<ul>
+<li>Щоночі ~04:41 за Варшавою — копія бази й файлів у R2; копії старші за 14 днів (тижневі — 35) видаляються самі.</li>
+<li>Щонеділі — автоматична перевірка відновлення.</li>
+<li>Якщо копія не вдалась або давно не було свіжої — push вам на телефон і запис в адмінці.</li>
+<li>Відновлення у разі біди Claude зробить за інструкцією <code>docs/backup.md</code>.</li>
+</ul>
+</body></html>
