@@ -95,7 +95,6 @@
  "myEnglish · збірка": "myEnglish · build",
  "myEnglish · звіт вчителя": "myEnglish · tutor's report",
  "myEnglish · звіт вчителя за": "myEnglish · tutor's report for",
- "myEnglish — застосунок для вивчення англійської з AI-вчителем. Користуючись ним, ви погоджуєтеся з цими умовами. Користуватися можна з 16 років.": "myEnglish is an app for learning English with an AI tutor. By using it, you agree to these terms. You must be 16 or older to use it.",
  "myEnglish — звіт вчителя за": "myEnglish — tutor's report for",
  "myEnglish → «Дозволити сповіщення»": "myEnglish → “Allow notifications”",
  "ts-fsrs (інтервальне повторення)": "ts-fsrs (spaced repetition)",
@@ -921,7 +920,6 @@
  "Засвоєння:": "Mastery:",
  "Засвоєно ·": "Mastered ·",
  "Застосунки на щодень": "Everyday apps",
- "Застосунок призначений для людей від 16 років.": "The app is for people aged 16 and over.",
  "Застосунок ще завантажується. Спробуйте за кілька секунд.": "The app is still loading. Try again in a few seconds.",
  "Зачекайте…": "Please wait…",
  "Зберегти": "Save",
@@ -1121,7 +1119,6 @@
  "Мене можна знайти в пошуку": "People can find me in search",
  "Менше хвилини практики": "Less than a minute of practice",
  "Меню": "Menu",
- "Мені виповнилось 16 років, я приймаю": "I'm 16 or older and I accept the",
  "Мережу відновлено": "Back online",
  "Месенджер": "Messenger",
  "Мета": "Goal",
@@ -3785,5 +3782,12 @@
  "Скарги на роботу застосунку": "Complaints about the app",
  "Якщо щось працює не так, як обіцяно, напишіть через «Написати розробнику» або сторінку підтримки: що сталося й коли. Відповімо протягом 14 днів.": "If something does not work as promised, write via “Write to the developer” or the support page: what happened and when. We will reply within 14 days.",
  "Дані на пристрої": "Data on your device",
- "Застосунок зберігає дані навчання й налаштування в пам'яті браузера чи телефону (IndexedDB, localStorage), щоб працювати й без мережі. Це потрібно для роботи застосунку; файлів cookie для реклами чи аналітики ми не використовуємо.": "The app keeps your learning data and settings in the browser or phone storage (IndexedDB, localStorage) so it can also work offline. This is necessary for the app to work; we do not use cookies for advertising or analytics."
+ "Застосунок зберігає дані навчання й налаштування в пам'яті браузера чи телефону (IndexedDB, localStorage), щоб працювати й без мережі. Це потрібно для роботи застосунку; файлів cookie для реклами чи аналітики ми не використовуємо.": "The app keeps your learning data and settings in the browser or phone storage (IndexedDB, localStorage) so it can also work offline. This is necessary for the app to work; we do not use cookies for advertising or analytics.",
+ "Мені виповнилось 18 років, я приймаю": "I'm 18 or older and I accept the",
+ "AI-вчитель — лише для повнолітніх: так вимагають умови Google. Погоджуючись, ви підтверджуєте, що вам виповнилось 18 років.": "The AI tutor is for adults only: Google's terms require this. By agreeing, you confirm that you are 18 or older.",
+ "Мені є 18 — погоджуюсь": "I'm 18+ — I agree",
+ "Застосунок призначений лише для повнолітніх — від 18 років (цього вимагають умови сервісу Google Gemini, на якому працює AI-вчитель). Ми свідомо не збираємо дані дітей. Якщо стане відомо, що акаунтом користується особа до 18 років, ми видалимо акаунт разом з даними.": "The app is for adults only — 18 and over (this is required by the terms of Google Gemini, which powers the AI tutor). We do not knowingly collect children's data. If we learn that an account is used by someone under 18, we will delete the account and its data.",
+ "myEnglish — застосунок для вивчення англійської з AI-вчителем. Користуючись ним, ви погоджуєтеся з цими умовами. Користуватися можна лише з 18 років.": "myEnglish is an app for learning English with an AI tutor. By using it, you agree to these terms. You must be 18 or older to use it.",
+ "Вік і відповідальність": "Age and responsibility",
+ "Реєструючись, ви підтверджуєте, що вам виповнилось 18 років; відповідальність за неправдиві відомості про вік несе користувач. Застосунок не призначений для дітей і не рекламується для них; батьки й опікуни відповідають за те, якими застосунками користуються діти на їхніх пристроях. Якщо стане відомо, що акаунтом користується особа до 18 років, ми заблокуємо й видалимо його. Повідомити про це можна через «Поскаржитися» або «Написати розробнику».": "By registering, you confirm that you are 18 or older; the user is responsible for any false information about their age. The app is not intended for children and is not advertised to them; parents and guardians are responsible for which apps children use on their devices. If we learn that an account is used by someone under 18, we will block and delete it. You can tell us about this via “Report” or “Write to the developer”."
 }

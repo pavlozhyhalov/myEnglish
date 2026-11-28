@@ -58,8 +58,8 @@ Do you or your third-party partners collect data from this app? → **Yes**.
 | Messaging and Chat | **Yes** |
 | Unrestricted Web Access | No |
 | Advertising | No |
-| Age assurance / parental controls | у застосунку: вік 16+ підтверджується при реєстрації |
-Очікувана категорія — **13+**; Умови застосунку вимагають 16+ (це дозволено: застосунок може мати суворіший вік).
+| Age assurance / parental controls | у застосунку: вік 18+ підтверджується при реєстрації й у згоді на AI |
+Категорія — **18+** (вибрати в анкеті вручну): умови Gemini API і Vertex AI забороняють сервіси, якими ймовірно користуються люди до 18 (рішення власника 2026-11-28). Не обирати категорію «Діти» (Kids), тексти магазину й скріншоти — без дітей і дитячих тем.
 
 ## 6. App Review Information
 - Sign-in required: **Yes** → демо-акаунт (email і пароль — у повідомленні від Claude, не в репозиторії).

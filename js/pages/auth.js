@@ -154,10 +154,11 @@ function loginView(view, initial) {
   const forgot = h('a.small.auth-forgot', { href: '#/auth/forgot' }, 'Забули пароль?');
   forgot.addEventListener('click', (e) => { e.preventDefault(); go(`/auth/forgot${em.input.value.trim() ? `?email=${encodeURIComponent(em.input.value.trim())}` : ''}`); });
   const terms = h('p.xs.dim', { style: { margin: 0 } }, `Пароль — щонайменше ${MIN_LEN} символів. Краще — фраза з кількох слів або літери, цифри й знаки.`);
-  // App Store / GDPR (2026-11-26): вік 16+ і згода з Умовами й Політикою — обов'язково при реєстрації (profiles.data.terms)
+  // App Store / GDPR (2026-11-26): вік і згода з Умовами й Політикою — обов'язково при реєстрації (profiles.data.terms).
+  // 2026-11-28 — лише 18+: умови Gemini API й Vertex AI забороняють сервіси, якими ймовірно користуються люди до 18 (власник: «ставимо необхідний вік»)
   const agreeInp = h('input', { type: 'checkbox', id: 'auth-agree' });
   const agree = h('label.row.auth-agree', { for: 'auth-agree', style: { gap: '10px', alignItems: 'flex-start' } }, agreeInp,
-    h('span.small', 'Мені виповнилось 16 років, я приймаю ', h('a', { href: '#/about/terms', target: '_blank' }, 'Умови користування'), ' і ',
+    h('span.small', 'Мені виповнилось 18 років, я приймаю ', h('a', { href: '#/about/terms', target: '_blank' }, 'Умови користування'), ' і ',
       h('a', { href: '#/about/privacy', target: '_blank' }, 'Політику приватності')));
 
   const checkMatch = () => {
@@ -226,7 +227,7 @@ function loginView(view, initial) {
           // email підтверджується автоматично (тригер у БД) — одразу входимо
           if (!res.session) await signIn(email, p1);
           saveEmail(email);
-          store.setProf({ terms: { v: DOCS_VERSION, at: new Date().toISOString(), age16: true } });
+          store.setProf({ terms: { v: DOCS_VERSION, at: new Date().toISOString(), age18: true } });
           await afterLogin('Акаунт створено. Ласкаво просимо!');
         }
       } catch (err) {

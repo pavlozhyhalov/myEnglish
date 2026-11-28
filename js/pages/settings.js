@@ -66,7 +66,7 @@ export default function settings(view) {
     ]),
     txGroup('Нижня панель', quickbarEditor()),
     group('Дані', [
-      user() ? row('sparkle', 'Дозволити AI-вчителя', toggle(aiOn(), (v) => setAi(v), 'Дозволити AI-вчителя'), 'Дані розмов ідуть у Google Gemini — політика в «Про застосунок»') : null,
+      user() ? row('sparkle', 'Дозволити AI-вчителя', aiToggle(), 'Дані розмов ідуть у Google Gemini — політика в «Про застосунок»') : null,
       row('user', 'Акаунт', h('a.btn.sm.soft', { href: '#/auth' }, user() ? 'Керувати' : 'Увійти'), user() ? user().email : 'Локальний режим'),
       row('download-simple', 'Експорт',
         h('button.btn.sm.soft', { type: 'button', onclick: exportData }, ic('download-simple', { size: 16 }), 'Експорт'), 'JSON: картки, прогрес, розмови'),
@@ -299,8 +299,18 @@ function quickbarEditor() {
 }
 
 // ---------- Згода на AI (js/aiconsent.js) ----------
-const aiOn = () => (store.prof().aiConsent?.v || 0) >= 1 && !store.prof().aiConsent?.off;
-const setAi = (v) => import('../aiconsent.js').then(m => { m.setAiConsent(v); toast(v ? 'AI-вчителя увімкнено' : 'Згоду відкликано: AI-функції вимкнено'); });
+// увімкнення — лише через шторку згоди з підтвердженням 18+ (2026-11-28)
+const aiOn = () => (store.prof().aiConsent?.v || 0) >= 2 && !store.prof().aiConsent?.off;
+const setAi = (v) => import('../aiconsent.js').then(async m => {
+  if (!v) { m.setAiConsent(false); toast('Згоду відкликано: AI-функції вимкнено'); return; }
+  if (await m.askAiConsent()) toast('AI-вчителя увімкнено');
+  return aiOn();
+});
+/** Перемикач: відмова в шторці повертає його у «вимкнено» */
+function aiToggle() {
+  const sw = toggle(aiOn(), (v) => setAi(v).then(on => { const i = sw.querySelector('input'); if (i && typeof on === 'boolean') i.checked = on; }), 'Дозволити AI-вчителя');
+  return sw;
+}
 
 // ---------- Експорт / імпорт ----------
 function exportData() {
