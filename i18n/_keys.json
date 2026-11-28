@@ -83,7 +83,7 @@
  "Gemini · природний",
  "Gemini сьогодні, усі разом",
  "Gemini тимчасово обмежив кількість запитів (безкоштовний тариф). Спробуйте за хвилину.",
- "GitHub → Settings → Secrets and variables → Actions → додати секрети (docs/backup.md, крок за кроком): SUPABASE_DB_URL, R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET_NAME, BACKUP_PASSPHRASE (= ключ нижче), OFFSITE_SECRET:",
+ "GitHub → Settings → Secrets and variables → Actions → додати секрети (docs/backup.md, крок за кроком): SUPABASE_DB_URL, R2_ENDPOINT, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET_NAME, BACKUP_PASSPHRASE (= ключ нижче), OFFSITE_SECRET:",
  "JSON: картки, прогрес, розмови",
  "Live недоступний",
  "PDF збережено",

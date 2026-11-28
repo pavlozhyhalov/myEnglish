@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>myEnglish — юридичні питання</title>
+<style>
+@font-face{font-family:Onest;font-weight:400;src:url(../fonts/onest-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:Onest;font-weight:400;src:url(../fonts/onest-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Onest;font-weight:600;src:url(../fonts/onest-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:Onest;font-weight:600;src:url(../fonts/onest-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Head;src:url(../fonts/days-one-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-04FF}
+@font-face{font-family:Head;src:url(../fonts/days-one-latin-400-normal.woff2) format('woff2')}
+@page{size:A4;margin:16mm 15mm 16mm 15mm}
+:root{--ink:#0F1A2E;--dim:#55617A;--acc:#1E40AF;--line:#DCE1EA;--tile:#F1F4F9;--red:#B42318;--redbg:#FDECEA;--amb:#8A5A00;--ambbg:#FFF4DB;--grn:#11683A;--grnbg:#E6F5EC}
+*{box-sizing:border-box}
+body{font-family:Onest,sans-serif;color:var(--ink);font-size:10pt;line-height:1.45;margin:0}
+h1,h2,h3{font-family:Head,Onest,sans-serif;font-weight:400;letter-spacing:.01em}
+h1{font-size:22pt;margin:0 0 4mm;color:var(--acc)}
+h2{font-size:14pt;margin:8mm 0 3mm;padding-bottom:1.5mm;border-bottom:2px solid var(--acc);break-after:avoid}
+h3{font-size:11pt;margin:5mm 0 2mm;break-after:avoid}
+p{margin:0 0 2mm}
+.sub{color:var(--dim);font-size:10.5pt;margin-bottom:6mm}
+.box{border-radius:3mm;padding:3mm 4mm;margin:2mm 0 3mm;break-inside:avoid}
+.red{background:var(--redbg);border-left:3px solid var(--red)}
+.amb{background:var(--ambbg);border-left:3px solid var(--amb)}
+.grn{background:var(--grnbg);border-left:3px solid var(--grn)}
+.tile{background:var(--tile)}
+.box b.t{display:block;margin-bottom:1mm}
+table{width:100%;border-collapse:collapse;margin:2mm 0 4mm;font-size:9pt;break-inside:auto}
+tr{break-inside:avoid}
+th{text-align:left;background:var(--tile);font-weight:600;padding:1.6mm 2mm;border-bottom:1px solid var(--line)}
+td{padding:1.6mm 2mm;border-bottom:1px solid var(--line);vertical-align:top}
+.pill{display:inline-block;font-size:7.5pt;font-weight:600;padding:.3mm 1.8mm;border-radius:2mm;white-space:nowrap}
+.p-no{background:var(--redbg);color:var(--red)}
+.p-part{background:var(--ambbg);color:var(--amb)}
+.p-ok{background:var(--grnbg);color:var(--grn)}
+.p-me{background:#E3E9FB;color:var(--acc)}
+.p-you{background:#F3E8FF;color:#6B21A8}
+ul{margin:0 0 2mm;padding-left:5mm}
+li{margin:.6mm 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.small{font-size:8.5pt;color:var(--dim)}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm;margin:3mm 0 5mm}
+.kpi div{background:var(--tile);border-radius:3mm;padding:3mm}
+.kpi b{font-family:Head,Onest;font-weight:400;font-size:15pt;color:var(--acc);display:block}
+.kpi span{font-size:8.5pt;color:var(--dim)}
+.pb{break-before:page}
+code{font-family:Onest;background:var(--tile);padding:0 1mm;border-radius:1mm;font-size:9pt}
+</style>
+<style>
+.step{display:grid;grid-template-columns:8mm 1fr;gap:2mm;margin:2.5mm 0;break-inside:avoid}
+.step .n{font-family:Head,Onest;background:var(--acc);color:#fff;border-radius:50%;width:7mm;height:7mm;display:flex;align-items:center;justify-content:center;font-size:9.5pt}
+.path{font-weight:600}
+.copy{background:#E3E9FB;color:var(--acc);font-weight:600;padding:0 1.2mm;border-radius:1mm}
+.q{background:var(--tile);border-radius:3mm;padding:2.5mm 4mm;margin:2mm 0;break-inside:avoid}
+.q b.t{display:block;font-size:10.5pt;margin-bottom:1mm}
+.q .ask{color:var(--acc);font-weight:600;margin-top:1.5mm}
+</style>
+</head>
+<body>
+<h1>Юридичні питання myEnglish</h1>
+<div class="sub">Документ для обговорення з Claude в чаті замість юриста. Складено 28.11.2026. Як користуватись: завантажте цей PDF у чат з Claude і напишіть, наприклад: «Розбери питання 3. Я живу в Польщі, планую…». Кожне питання має факти, що вже зроблено, і що саме уточнити.</div>
+
+<div class="box amb"><b class="t">Важливо</b>Claude — не юрист і може помилятися; для рішень з грошима чи ризиком просіть посилання на статтю закону й офіційне джерело (uodo.gov.pl, podatki.gov.pl, biznes.gov.pl, eur-lex.europa.eu, developer.apple.com) і перевіряйте там. Безкоштовні офіційні консультації: <b>Krajowa Informacja Skarbowa</b> (податки, тел. 22 330 03 30), <b>Punkty Informacyjne dla Przedsiębiorcy</b> (biznes.gov.pl), <b>UODO</b> (дані, infolinia).</div>
+
+<h2>Факти про застосунок (дайте їх Claude разом з питанням)</h2>
+<table>
+<tr><th style="width:30%">Що</th><th>Як зараз</th></tr>
+<tr><td>Продукт</td><td>Застосунок для вивчення англійської з AI-вчителем (текст і голос), картками, граматикою, читанням, іграми; чати й групи між учнями. Сайт (PWA) і застосунок для iPhone (готується до App Store).</td></tr>
+<tr><td>Хто користується</td><td>Зараз ~10 знайомих, безкоштовно. План — App Store, учні з ЄС (Польща), України та інших країн; 7 мов інтерфейсу. Вік — від 16.</td></tr>
+<tr><td>Хто «розробник»</td><td><b>Не вирішено.</b> Власник ідеї не хоче публічно світити свої дані; розробником може стати інша людина чи компанія.</td></tr>
+<tr><td>Гроші</td><td>Зараз безкоштовно. План — підписка через App Store (Apple продає, бере 15 %).</td></tr>
+<tr><td>Дані</td><td>Email, пароль (хеш), ім'я та «Про вас» (за бажанням), прогрес навчання, тексти розмов з AI (повні — 30 днів), голос (потоком у Google; найдовша репліка зберігається), «пам'ять вчителя» про учня, переписка й голосові в чатах, скарги, журнал помилок (30 днів), облік використання AI.</td></tr>
+<tr><td>Сервіси</td><td>Supabase (база, ЄС — Франкфурт), Google Gemini API (AI, розпізнавання, озвучення; зараз <b>безкоштовний</b> тариф), Cloudflare R2 (зашифровані копії, ЄС), GitHub (хостинг сайту, копії), Apple (App Store, сповіщення).</td></tr>
+<tr><td>Документи</td><td>Політика приватності й Умови користування в застосунку 7 мовами (<code>#/about/privacy</code>, <code>#/about/terms</code>); внутрішні — реєстр обробки, процесори, процедура витоку, запити людей, оцінка ризиків (<code>docs/legal/</code> у репозиторії).</td></tr>
+<tr><td>Що вже вміє застосунок</td><td>Видалити акаунт, завантажити свої дані, окрема згода на AI, позначка «мені 16+», скарги на повідомлення й людей, блокування, фільтр образ, модерація адміністратором.</td></tr>
+</table>
+
+<h2>A. Хто офіційно відповідає (найважливіше)</h2>
+<div class="q"><b class="t">1. Хто має бути «розробником» і адміністратором даних?</b>
+Від цього залежить, чиє ім'я й адреса будуть у Політиці, Умовах і в App Store, хто підписує договори з сервісами, хто платить податки й відповідає перед UODO.<br>
+<div class="ask">Спитати: «Які варіанти: я як фізична особа, JDG, spółka z o.o., інша людина за договором? Що з цього кожен варіант означає для відповідальності, податків і того, чиї дані стають публічними?»</div></div>
+<div class="q"><b class="t">2. Чи можна не світити особисті дані?</b>
+Закони вимагають назвати адміністратора даних (GDPR ст. 13) і надавача послуги (польський UŚUDE ст. 5). А Apple для ЄС за DSA вимагає статус «trader»: <b>trader мусить публікувати в App Store адресу, телефон і email</b>.<br>
+<div class="ask">Спитати: «Чи вважаюсь я trader за DSA, якщо застосунок платний / безкоштовний? Чи можна вказати адресу віртуального офісу чи компанії? Чи спółka z o.o. приховує мої особисті дані?»</div></div>
+<div class="q"><b class="t">3. Якщо розробник живе поза ЄС</b>
+Тоді за GDPR ст. 27 і DSA ст. 13 потрібен представник у ЄС.<br>
+<div class="ask">Спитати: «Коли потрібен представник, скільки це коштує, чи можна обійтись?»</div></div>
+
+<h2>B. Форма діяльності й податки (Польща)</h2>
+<div class="q"><b class="t">4. Чи треба реєструвати діяльність, поки застосунок безкоштовний?</b>
+Доходу немає, витрати є (Apple $99/рік, Gemini, домен).<br>
+<div class="ask">Спитати: «Чи треба щось реєструвати для безкоштовного застосунку? Чи можна витрати потім врахувати?»</div></div>
+<div class="q"><b class="t">5. Коли з'явиться підписка в App Store</b>
+Apple — продавець для покупців (сама платить ПДВ з продажів у ЄС), розробник отримує виплати від Apple Distribution International (Ірландія).<br>
+<div class="ask">Спитати: «działalność nierejestrowana чи JDG? Ліміт незареєстрованої діяльності на 2026 рік? Як оподаткувати виплати від Apple (ryczałt / skala / liniowy), чи потрібен VAT-UE і reverse charge, ZUS (ulga na start, mały ZUS)?»</div></div>
+
+<h2>C. Захист даних (GDPR / RODO)</h2>
+<div class="q"><b class="t">6. Договори обробки даних (DPA): хто підписує й коли</b>
+DPA — договір між <b>адміністратором даних</b> (хто вирішує, навіщо й як обробляти дані учнів) і сервісом, що обробляє їх за дорученням (Supabase, Google, Cloudflare). У цих сервісів це не паперовий підпис, а прийняття умов у панелі (Supabase — документ у Dashboard → Organization → Legal; Google — Data Processing Addendum у Cloud Console; Cloudflare — входить в умови автоматично). <b>Приймає той, на кого зареєстровані акаунти</b>, і робить це від імені адміністратора. Якщо адміністратором стане інша людина чи компанія — акаунти мають бути її або DPA приймається від її імені.<br>
+<div class="ask">Спитати: «Хто має прийняти DPA, якщо акаунти на мені, а розробником буде інша особа? Чи треба переносити акаунти?»</div></div>
+<div class="q"><b class="t">7. Безкоштовний Gemini для учнів з ЄС</b>
+Умови Google: для людей з ЄЕЗ, Швейцарії, Великої Британії — лише платний тариф. На безкоштовному Google сам використовує дані (тоді він не процесор, а окремий адміністратор). Політика застосунку чесно про це каже.<br>
+<div class="ask">Спитати: «Наскільки ризиковано тримати безкоштовний тариф, поки учнів 10 знайомих? Що мінімально зробити, щоб це було законно?»</div></div>
+<div class="q"><b class="t">8. Законні підстави й згоди</b>
+Договір (ст. 6(1)(b)) — для роботи застосунку; згода (ст. 6(1)(a)) — для передачі в AI і голосу; законний інтерес — безпека, копії, журнал помилок.<br>
+<div class="ask">Спитати: «Чи правильна згода, а не договір, для AI-вчителя, якщо AI — суть продукту? Чи можна зробити AI підставою "договір"?»</div></div>
+<div class="q"><b class="t">9. Голос і «пам'ять вчителя»</b>
+Голос не використовується для впізнавання людини (тому, ймовірно, не біометрія за ст. 9). AI запам'ятовує факти про учня, які той розповів (родина, хобі); учень може розповісти й про здоров'я.<br>
+<div class="ask">Спитати: «Чи голосові записи й "пам'ять вчителя" — спеціальні категорії даних? Що робити, якщо учень сам розповідає про здоров'я?»</div></div>
+<div class="q"><b class="t">10. Вік 16+</b>
+Реєстрація з позначкою «мені виповнилось 16». У Польщі вік цифрової згоди — 16; в інших країнах ЄС — 13–16.<br>
+<div class="ask">Спитати: «Чи достатньо позначки? Що, якщо реєструється 14-річний з іншої країни?»</div></div>
+<div class="q"><b class="t">11. Передача даних поза ЄС</b>
+Google, GitHub, Apple — США; Supabase і Cloudflare — дані в ЄС, але компанії зі США. Підстава — EU-US Data Privacy Framework і стандартні договірні умови.<br>
+<div class="ask">Спитати: «Чи достатньо цього в Політиці? Що робити, якщо DPF скасують у суді?»</div></div>
+<div class="q"><b class="t">12. Реєстр обробки, оцінка ризиків, витік</b>
+Реєстр обробки й процедура витоку (72 години до UODO) складені; повна оцінка впливу (DPIA) визнана необов'язковою.<br>
+<div class="ask">Спитати: «Чи потрібен реєстр обробки для мікро-розробника (ст. 30(5))? Чи правильний висновок, що DPIA не потрібна для AI-вчителя?»</div></div>
+<div class="q"><b class="t">13. Резервні копії й право на видалення</b>
+Видалений акаунт стирається одразу, але лишається в зашифрованих копіях до 35 днів (так написано в Політиці).<br>
+<div class="ask">Спитати: «Чи законно так, чи треба видаляти людину і з копій?»</div></div>
+
+<h2>D. Умови користування й права споживачів</h2>
+<div class="q"><b class="t">14. Польський regulamin (UŚUDE ст. 8)</b>
+В Умовах є: опис послуг, технічні вимоги, заборона незаконного вмісту, скарги (відповідь за 14 днів), укладення й припинення договору. Немає: даних надавача послуги (чекають рішення з питання 1).<br>
+<div class="ask">Спитати: «Перевір Умови на відповідність ст. 8 UŚUDE і prawo konsumenckie: чого бракує?» (текст Умов — у застосунку, <code>#/about/terms</code>, можна скопіювати в чат).</div></div>
+<div class="q"><b class="t">15. Підписка: право відмови 14 днів</b>
+Покупки через Apple (In-App Purchase): Apple — продавець, повернення за правилами Apple.<br>
+<div class="ask">Спитати: «Що мушу написати в застосунку перед покупкою підписки (автопродовження, ціна, відмова від права на відмову для цифрового вмісту)? Чи відповідаю я, чи Apple?»</div></div>
+<div class="q"><b class="t">16. Відповідальність за помилки AI</b>
+Умови: «навчальна допомога, а не професійна порада», «як є в межах закону», права споживача не обмежуються.<br>
+<div class="ask">Спитати: «Чи достатньо цього? Чи може учень щось вимагати, якщо AI неправильно оцінив рівень?»</div></div>
+
+<h2>E. Чати між учнями (DSA)</h2>
+<div class="q"><b class="t">17. Обов'язки платформи з чатами</b>
+Є: контакт для людей і органів, скарги на повідомлення й людей, блокування, модерація протягом доби, пояснення причини блокування.<br>
+<div class="ask">Спитати: «Що ще DSA вимагає від мікро-платформи? Чи звільнений я від звітів прозорості (ст. 15, 19)? Що робити з незаконним вмістом (повідомити поліцію?)»</div></div>
+
+<h2>F. Штучний інтелект (AI Act)</h2>
+<div class="q"><b class="t">18. Обов'язки щодо AI</b>
+Учень бачить, що говорить з AI; голоси позначено як синтетичні; оцінка рівня — лише підказка, без наслідків для доступу до освіти.<br>
+<div class="ask">Спитати: «Чи не є мій застосунок "високоризиковою" системою за додатком III (освіта)? Які обов'язки deployer/provider у мене з 2026 року?»</div></div>
+
+<h2>G. Розсилки</h2>
+<div class="q"><b class="t">19. Листи учням</b>
+План: службові (пароль, безпека) — без згоди; нагадування, звіти, «поверніться» — лише за окремою позначкою, з відпискою в кожному листі.<br>
+<div class="ask">Спитати: «Чи "поверніться до навчання" й тижневий звіт — це маркетинг за ст. 398 PKE? Чи потрібен double opt-in?»</div></div>
+
+<h2>H. Авторські права й назва</h2>
+<div class="q"><b class="t">20. Книги й оповідання</b>
+30 оповідань і 15 книг: Езоп, Кіплінг, Вайлд, О. Генрі, Сакі, Лондон, Дойл, Баум, Сьюел, Бернетт, Керролл, Баррі, Ґрем, Джером, Стівенсон — тексти з Standard Ebooks (CC0). Усі автори померли понад 70 років тому.<br>
+<div class="ask">Спитати: «Чи всі ці тексти вільні в ЄС і Україні? Особливо "Пітер Пен": у Великій Британії лікарня Great Ormond Street має безстрокове право на роялті — чи це зачіпає застосунок, доступний у UK?»</div></div>
+<div class="q"><b class="t">21. Голос, шрифти, бібліотеки, тексти AI</b>
+Голос Kokoro — Apache 2.0, шрифти — OFL, бібліотеки — MIT; ліцензії перелічені в застосунку. Вправи й уроки — власні.<br>
+<div class="ask">Спитати: «Чи достатньо переліку ліцензій? Кому належать тексти, які генерує Gemini?»</div></div>
+<div class="q"><b class="t">22. Назва застосунку</b>
+«MyEnglish» зайнята в App Store. Кандидати: Speakavo, Englavo (вільні в App Store і доменах).<br>
+<div class="ask">Спитати: «Як перевірити назву в EUIPO / TMview (класи 9 і 41)? Чи варто реєструвати марку ЄС (≈ €850) і коли?»</div></div>
+
+<h2>I. Інше</h2>
+<div class="q"><b class="t">23. Доступність</b>
+Європейський акт про доступність (з 28.06.2025) звільняє мікропідприємства, що надають послуги.<br>
+<div class="ask">Спитати: «Чи стосується мене EAA, якщо продаю підписку через App Store?»</div></div>
+<div class="q"><b class="t">24. Україна</b>
+Частина учнів з України.<br>
+<div class="ask">Спитати: «Чи діють для мене українські закони про захист даних і споживачів, якщо я в Польщі, а учень в Україні?»</div></div>
+
+<h2>Порядок, у якому раджу розбирати</h2>
+<ol>
+<li>Питання 1–3 (хто розробник і що буде публічним) — від них залежить усе інше.</li>
+<li>4–5 (форма діяльності й податки) — до першої платної підписки.</li>
+<li>6–7 (DPA, платний Gemini) — до публічного запуску.</li>
+<li>14–15 (Умови й підписка) — до App Store.</li>
+<li>Решта — у будь-який час.</li>
+</ol>
+<p class="small">Після рішень скажіть Claude в сесії розробки, що вирішили: він внесе дані в Політику, Умови, сторінку підтримки й App Store Connect.</p>
+</body></html>

@@ -29,7 +29,7 @@ GitHub Actions, `.github/workflows/db-backup.yml`:
 1. **Cloudflare** (безкоштовно; той самий акаунт, де купуватимете домен):
    - R2 → Create bucket → назва, наприклад, `myenglish-backups`, регіон EU (Location hint: Eastern Europe або «EU jurisdiction»);
    - R2 → Manage API tokens → Create API token → права **Object Read & Write**, лише цей бакет → скопіювати Access Key ID і Secret Access Key;
-   - Account ID — на головній сторінці R2 праворуч.
+   - адреса сховища: бакет → Settings → «S3 API» — частина до `.com` (для бакета з юрисдикцією ЄС вона закінчується на `.eu.r2.cloudflarestorage.com`).
    Безкоштовно до 10 ГБ; у нас зараз ~1 МБ бази + ~50 МБ файлів.
 2. **Supabase** → Project Settings → Database → Connection string → **Session pooler** (порт 5432), підставити пароль бази (якщо не пам'ятаєте — там же «Reset database password»; на роботу застосунку не впливає).
 3. **GitHub** → репозиторій → Settings → Secrets and variables → Actions → New repository secret:
@@ -37,11 +37,12 @@ GitHub Actions, `.github/workflows/db-backup.yml`:
 | Секрет | Звідки |
 |---|---|
 | `SUPABASE_DB_URL` | крок 2 (спецсимволи в паролі — `@`→`%40`, `#`→`%23`) |
-| `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` | крок 1 |
+| `R2_ENDPOINT` | крок 1 — адреса S3 API, напр. `https://<id>.eu.r2.cloudflarestorage.com` |
+| `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` | крок 1 |
 | `R2_BUCKET_NAME` | `myenglish-backups` |
 | `BACKUP_PASSPHRASE` | `#/admin` → «Резервні копії» → «Ключ розшифрування» |
 | `OFFSITE_SECRET` | `#/admin` → «Резервні копії» → «Поза Supabase: як увімкнути» |
-| `SUPABASE_SERVICE_ROLE_KEY` | Supabase → Project Settings → API Keys → service_role (лише для копії файлів) |
+| `SUPABASE_SERVICE_ROLE_KEY` | Supabase → Project Settings → API Keys → вкладка «Legacy API keys» → service_role → Reveal (лише для копії файлів) |
 
 4. GitHub → Actions → **DB backup to R2** → Run workflow, потім **DB restore test** → Run workflow. За кілька хвилин у `#/admin` три зелені рядки.
 
@@ -59,7 +60,7 @@ GitHub Actions, `.github/workflows/db-backup.yml`:
 2. Завантажити з R2 `db/backup-<дата>.sql.gz.gpg`, розшифрувати:
    `gpg --decrypt backup-<дата>.sql.gz.gpg | gunzip > dump.sql` (пароль — `BACKUP_PASSPHRASE`).
 3. `psql "<рядок Session pooler нового проєкту>" -f dump.sql` (клієнт PostgreSQL 17). Помилки про вже наявні ролі й розширення Supabase — нормально.
-4. Файли: `aws s3 sync s3://myenglish-backups/files/<бакет> ./<бакет> --endpoint-url https://<account_id>.r2.cloudflarestorage.com` → завантажити в однойменні бакети.
+4. Файли: `aws s3 sync s3://myenglish-backups/files/<бакет> ./<бакет> --endpoint-url <R2_ENDPOINT>` → завантажити в однойменні бакети.
 5. Задеплоїти функції, повернути секрети функцій, вписати новий URL і ключ у `js/config.js`. Паролі учнів працюють — хеші є в копії.
 
 ## 5. Що не входить у копії

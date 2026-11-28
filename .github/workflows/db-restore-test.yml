@@ -30,7 +30,7 @@ jobs:
           --health-interval=5s --health-timeout=5s --health-retries=15
     env:
       SUPABASE_URL: https://uxqdklwnxdtyifksphoz.supabase.co
-      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
       R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
       AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
       AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
@@ -42,11 +42,11 @@ jobs:
       - name: Check configuration
         id: cfg
         run: |
-          for v in R2_ACCOUNT_ID R2_BUCKET_NAME AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY BACKUP_PASSPHRASE; do
+          for v in R2_ENDPOINT R2_BUCKET_NAME AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY BACKUP_PASSPHRASE; do
             if [ -z "${!v:-}" ]; then echo "configured=false" >> "$GITHUB_OUTPUT"; echo "::notice::Секрети не додано — пропускаю."; exit 0; fi
           done
           echo "configured=true" >> "$GITHUB_OUTPUT"
-          echo "ENDPOINT=https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com" >> "$GITHUB_ENV"
+          echo "ENDPOINT=${R2_ENDPOINT%/}" >> "$GITHUB_ENV"
 
       - name: Install PostgreSQL 17 client
         if: steps.cfg.outputs.configured == 'true'

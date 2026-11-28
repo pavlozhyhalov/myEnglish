@@ -9,7 +9,7 @@ name: DB backup to R2
 #
 # Секрети (Settings → Secrets and variables → Actions) — docs/backup.md:
 #   SUPABASE_DB_URL          рядок підключення Session pooler, порт 5432
-#   R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET_NAME
+#   R2_ENDPOINT (адреса S3 API сховища, напр. https://<id>.eu.r2.cloudflarestorage.com), R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET_NAME
 #   BACKUP_PASSPHRASE        ключ шифрування (#/admin → «Резервні копії» → ключ)
 #   OFFSITE_SECRET           секрет звітів (#/admin → «Резервні копії»)
 #   SUPABASE_SERVICE_ROLE_KEY  (необов'язково) — для копії файлів
@@ -35,7 +35,7 @@ jobs:
       DAILY_DAYS: "14"
       WEEKLY_DAYS: "35"
       SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
-      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
       R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
       AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
       AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
@@ -49,7 +49,7 @@ jobs:
       - name: Check configuration
         id: cfg
         run: |
-          for v in SUPABASE_DB_URL R2_ACCOUNT_ID R2_BUCKET_NAME AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY BACKUP_PASSPHRASE; do
+          for v in SUPABASE_DB_URL R2_ENDPOINT R2_BUCKET_NAME AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY BACKUP_PASSPHRASE; do
             if [ -z "${!v:-}" ]; then
               echo "configured=false" >> "$GITHUB_OUTPUT"
               echo "::notice::Секрети резервної копії ще не додано ($v) — пропускаю. Див. docs/backup.md."
@@ -57,7 +57,7 @@ jobs:
             fi
           done
           echo "configured=true" >> "$GITHUB_OUTPUT"
-          echo "ENDPOINT=https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com" >> "$GITHUB_ENV"
+          echo "ENDPOINT=${R2_ENDPOINT%/}" >> "$GITHUB_ENV"
 
       - name: Install PostgreSQL 17 client
         if: steps.cfg.outputs.configured == 'true'
@@ -124,7 +124,7 @@ jobs:
     timeout-minutes: 30
     env:
       SUPABASE_URL: https://uxqdklwnxdtyifksphoz.supabase.co
-      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
       R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
       AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
       AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
@@ -136,7 +136,7 @@ jobs:
       - name: Check configuration
         id: cfg
         run: |
-          if [ -z "${SERVICE_KEY:-}" ] || [ -z "${R2_ACCOUNT_ID:-}" ] || [ -z "${R2_BUCKET_NAME:-}" ] || [ -z "${AWS_ACCESS_KEY_ID:-}" ]; then
+          if [ -z "${SERVICE_KEY:-}" ] || [ -z "${R2_ENDPOINT:-}" ] || [ -z "${R2_BUCKET_NAME:-}" ] || [ -z "${AWS_ACCESS_KEY_ID:-}" ]; then
             echo "configured=false" >> "$GITHUB_OUTPUT"; echo "::notice::Копія файлів не налаштована — пропускаю."
           else echo "configured=true" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-node@v4

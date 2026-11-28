@@ -338,7 +338,7 @@ export default async function adminPage(view) {
       return txRow({ icon, label, sub, pill: e ? { text: e.ok ? 'так' : 'збій', tone: e.ok ? 'good' : 'bad' } : undefined });
     };
     if (!o.db) return h('details.adm-note', h('summary.xs', 'Поза Supabase: не налаштовано — як увімкнути'),
-      h('div.xs.dim', { style: { ...wrap } }, 'GitHub → Settings → Secrets and variables → Actions → додати секрети (docs/backup.md, крок за кроком): SUPABASE_DB_URL, R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET_NAME, BACKUP_PASSPHRASE (= ключ нижче), OFFSITE_SECRET:'),
+      h('div.xs.dim', { style: { ...wrap } }, 'GitHub → Settings → Secrets and variables → Actions → додати секрети (docs/backup.md, крок за кроком): SUPABASE_DB_URL, R2_ENDPOINT, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET_NAME, BACKUP_PASSPHRASE (= ключ нижче), OFFSITE_SECRET:'),
       bk.offsiteSecret ? h('pre.xs', { style: { whiteSpace: 'pre-wrap', ...wrap, margin: '4px 0 0' } }, bk.offsiteSecret) : null);
     return txRows([row('db', 'Повна копія бази (R2)', 'download-simple'), row('files', 'Файли: голосові, скріншоти (R2)', 'microphone'), row('restore', 'Перевірка відновлення', 'check-circle')]);
   }
