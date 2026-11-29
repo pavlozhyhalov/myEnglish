@@ -73,7 +73,7 @@ code{font-family:Onest;background:var(--tile);padding:0 1mm;border-radius:1mm;fo
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
 </style>
 <h1>План запуску</h1>
-<div class="sub">Від особистого застосунку до App Store · стан на 29.11.2026, вечір. Порядок задаєте ви: спершу <b>розробник і пошта</b>, потім <b>назва</b>, потім <b>домен</b>, далі все йде від цього. <span class="pill p-you">ви</span> — дія ваша, <span class="pill p-me">Claude</span> — зробить Claude; ☑ — зроблено. Деталі — <code>SPEC.md</code> (розділ 10) і <code>docs/legal/plan.md</code>.</div>
+<div class="sub">Від особистого застосунку до App Store · стан на 29.11.2026, після переїзду на speakavo.com. Порядок задаєте ви: спершу <b>розробник і пошта</b>, потім <b>назва</b>, потім <b>домен</b>, далі все йде від цього. <span class="pill p-you">ви</span> — дія ваша, <span class="pill p-me">Claude</span> — зробить Claude; ☑ — зроблено. Деталі — <code>SPEC.md</code> (розділ 10) і <code>docs/legal/plan.md</code>.</div>
 
 <div class="flow"><b>0 Зараз</b><i>→</i><b>1 Розробник</b><i>→</i><b>2 Назва</b><i>→</i><b>3 Домен</b><i>→</i><b>4 Переїзд</b><i>+</i><b>5 Пошта</b><i>→</i><b>6 Юридичне</b><i>→</i><b>7 Гроші</b><i>→</i><b>8 App Store</b><i>→</i><b>9 Після</b></div>
 
@@ -84,6 +84,7 @@ code{font-family:Onest;background:var(--tile);padding:0 1mm;border-radius:1mm;fo
 <div class="box grn"><b class="t">Підготовка до запуску</b>
 Застосунок iPhone збирається автоматично; тексти й скріншоти App Store; резервні копії (в Supabase працюють, поза Supabase — чекають ваших секретів); місячний бюджет AI на учня; вільні назви перевірено; інструкції PDF.</div>
 </div>
+<div class="box grn"><b class="t">Speakavo на speakavo.com (29.11)</b>Назва Speakavo (марка вільна), нова іконка й логотип, домен speakavo.com з HTTPS, сайт публікується автоматично; учні переходять зі старої адреси через шторку «Переїхали» без втрати даних.</div>
 <div class="box tile"><b class="t">Перевірка якості (29.11)</b>
 Обхід усього сайту під справжнім входом: 66 сторінок × 7 мов, світла й темна тема, вузький екран 320 px — без помилок; 137 серверних тестів; реєстрація, згоди, чати, вправи, вчитель, PDF-звіт, вивантаження даних — працюють. Виправлено: огляд і «Активність» в адмінці, стрілки «назад», черга журналу згод; додано «захист серії» (1 слабкий день на тиждень не рве серію) і 14 індексів бази. Журнал помилок учнів за тиждень — лише перевантаження безкоштовного Gemini (зникне з платним тарифом, етап 0).</div>
 
@@ -91,6 +92,7 @@ code{font-family:Onest;background:var(--tile);padding:0 1mm;border-radius:1mm;fo
 <div class="cb"><span>☐</span><span><b>Платний Gemini або закрити реєстрацію (R4).</b> Умови Google дозволяють учнів з ЄС лише на платному тарифі — це головна діра зараз. Рекомендовано: увімкнути оплату з бюджетом-тривогою. Інакше — <code>#/admin</code> → «Модерація» → закрити реєстрацію нових людей (наявні вчаться далі).</span></div>
 <div class="cb"><span>☐</span><span>Двофакторний вхід і менеджер паролів на GitHub, Supabase, Google, Cloudflare, Apple.</span></div>
 <div class="cb"><span>☐</span><span>Резервні копії поза Supabase — <code>backup-setup.pdf</code> (≈ 20 хв).</span></div></div>
+<div class="cb"><span>☐</span><span>Замінити токен Cloudflare «Claude speakavo» (був видний на скріншоті) — Claude проведе по кроках, ≈ 3 хв.</span></div>
 
 <div class="stage"><span class="who pill p-you">ви</span><h3>1. Розробник — від цього залежить усе юридичне (R1)</h3>
 <div class="cb"><span>☐</span><span>Вирішити, хто розробник і адміністратор даних. Рекомендація плану захисту — <b>spółka z o.o.</b>: відповідальність переходить з особи на компанію, особисті дані не публічні. До App Store нічого не реєструвати, тестувати через TestFlight. Розібрати з Claude питання 1–5 з <code>legal-questions.pdf</code>.</span></div>
@@ -106,16 +108,19 @@ code{font-family:Onest;background:var(--tile);padding:0 1mm;border-radius:1mm;fo
 
 <div class="stage"><span class="who pill p-you">ви</span><h3>3. Домен і акаунти (≈ 30 хв, <code>name-domain.pdf</code>)</h3>
 <div class="cb ok"><span>☑</span><span>Домен <b>speakavo.com</b> куплено в Cloudflare; сайт уже працює на ньому (Cloudflare Pages).</span></div>
-<div class="cb"><span>☐</span><span>Організація GitHub з назвою бренду (без вашого ніка в адресах).</span></div></div>
+<div class="cb ok"><span>☑</span><span>Supabase: адреса входу — speakavo.com (Site URL і дозволені адреси, 29.11).</span></div>
+<div class="cb"><span>☐</span><span>Організація GitHub з назвою бренду (без вашого ніка в адресах) — разом із R8.</span></div></div>
 
 <div class="stage"><span class="who"><span class="pill p-me">Claude</span> <span class="pill p-you">ви</span></span><h3>4. Переїзд на домен і новий бренд</h3>
-<div class="cb"><span>☐</span><span><b>Claude:</b> репозиторій в організацію й <b>приватний</b> (R8), сайт — на домен (Cloudflare Pages, стара адреса перенаправлятиме), адреси входу й пароля.</span></div>
-<div class="cb"><span>☐</span><span><b>Claude:</b> нова назва всюди — інтерфейс 7 мовами, іконка й логотип, PDF-звіт, сповіщення, підтримка, App Store; ідентифікатор iPhone.</span></div>
-<div class="cb"><span>☐</span><span><b>Ви:</b> кілька записів DNS за інструкцією.</span></div>
-<div class="done">Готово, коли: сайт на домені, у застосунку нова назва, старі посилання працюють.</div></div>
+<div class="cb ok"><span>☑</span><span><b>Claude:</b> сайт — на <b>speakavo.com</b> (Cloudflare Pages, 29.11); стара адреса працює на час переїзду зі шторкою «Speakavo переїхав».</span></div>
+<div class="cb"><span>☐</span><span><b>Claude + ви:</b> репозиторій в організацію GitHub, <b>приватний</b> і з назвою Speakavo (R8); проєкт Supabase — перейменувати на Speakavo.</span></div>
+<div class="cb ok"><span>☑</span><span><b>Claude (29.11):</b> нова назва всюди — інтерфейс 7 мовами, іконка й логотип, PDF-звіт, сповіщення, підтримка, App Store; ідентифікатор iPhone.</span></div>
+<div class="cb ok"><span>☑</span><span>Записи DNS — налаштовано через токен (вам нічого не треба).</span></div>
+<div class="done">✔ Сайт на домені, нова назва, стара адреса веде на нову (29.11).</div></div>
 
 <div class="stage"><span class="who"><span class="pill p-me">Claude</span> <span class="pill p-you">ви</span></span><h3>5. Пошта на домені</h3>
-<div class="cb"><span>☐</span><span><code>support@</code> і <code>privacy@</code> → пересилання на пошту розробника (безкоштовно в Cloudflare).</span></div>
+<div class="cb ok"><span>☑</span><span>Email Routing для speakavo.com увімкнено (29.11).</span></div>
+<div class="cb"><span>☐</span><span><b>Відкрите питання:</b> ви створите нову пошту → додати її в Cloudflare (Destination addresses) → Claude: <code>support@</code> і <code>privacy@</code> → пересилання на пошту розробника (безкоштовно в Cloudflare).</span></div>
 <div class="cb"><span>☐</span><span>Сервіс листів (Resend або Brevo) і SMTP у Supabase — листи пароля доходять усім; підтвердження підписки на листи (double opt-in).</span></div>
 <div class="cb"><span>☐</span><span><b>Claude:</b> шаблони листів 7 мовами, розсилки за <code>email-plan.md</code>.</span></div></div>
 
