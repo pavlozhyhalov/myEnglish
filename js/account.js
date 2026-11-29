@@ -11,7 +11,7 @@ export async function exportMyData() {
   try { server = await ai('account', 'export', {}, { noConsent: true }); } catch { /* офлайн — лише локальне */ }
   const out = { ...local, server };
   const blob = new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' });
-  const name = `myenglish-data-${new Date().toISOString().slice(0, 10)}.json`;
+  const name = `speakavo-data-${new Date().toISOString().slice(0, 10)}.json`;
   const file = new File([blob], name, { type: 'application/json' });
   if (navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file], title: name }); return; } catch (e) { if (e?.name === 'AbortError') return; } }
   const a = document.createElement('a');
