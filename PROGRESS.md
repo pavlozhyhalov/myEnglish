@@ -40,4 +40,4 @@
 - [x] G3 · Вимова A0: фрази для повтору (нові теми) + пари слів з `level: "A0"` (`data/pronunciation.json`)
 - [x] G4 · Переклади змісту es, pt, tr, pl, ru, en (`data/l10n/*/…`), `check-i18n` «зміст» ✓
 - [x] G5 · Озвучка Kokoro нових фраз і слів (`audio/*`)
-- [ ] G6 · Playwright (390/320, світла/темна, uk/pl)
+- [x] G6 · Playwright (390/320, світла/темна, uk/pl)
