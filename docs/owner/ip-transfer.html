@@ -1,0 +1,71 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><title>Speakavo — договір передачі прав</title><style>
+@font-face{font-family:Onest;font-weight:400;src:url(../../fonts/onest-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:Onest;font-weight:400;src:url(../../fonts/onest-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Onest;font-weight:600;src:url(../../fonts/onest-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:Onest;font-weight:600;src:url(../../fonts/onest-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Head;src:url(../../fonts/days-one-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-04FF}
+@font-face{font-family:Head;src:url(../../fonts/days-one-latin-400-normal.woff2) format('woff2')}
+@page{size:A4;margin:16mm 15mm 16mm 15mm}
+:root{--ink:#0F1A2E;--dim:#55617A;--acc:#1E40AF;--line:#DCE1EA;--tile:#F1F4F9;--red:#B42318;--redbg:#FDECEA;--amb:#8A5A00;--ambbg:#FFF4DB;--grn:#11683A;--grnbg:#E6F5EC}
+*{box-sizing:border-box}
+body{font-family:Onest,sans-serif;color:var(--ink);font-size:10pt;line-height:1.45;margin:0}
+h1,h2,h3{font-family:Head,Onest,sans-serif;font-weight:400;letter-spacing:.01em}
+h1{font-size:22pt;margin:0 0 4mm;color:var(--acc)}
+h2{font-size:14pt;margin:8mm 0 3mm;padding-bottom:1.5mm;border-bottom:2px solid var(--acc);break-after:avoid}
+h3{font-size:11pt;margin:5mm 0 2mm;break-after:avoid}
+p{margin:0 0 2mm}
+.sub{color:var(--dim);font-size:10.5pt;margin-bottom:6mm}
+.box{border-radius:3mm;padding:3mm 4mm;margin:2mm 0 3mm;break-inside:avoid}
+.red{background:var(--redbg);border-left:3px solid var(--red)}
+.amb{background:var(--ambbg);border-left:3px solid var(--amb)}
+.grn{background:var(--grnbg);border-left:3px solid var(--grn)}
+.tile{background:var(--tile)}
+.box b.t{display:block;margin-bottom:1mm}
+table{width:100%;border-collapse:collapse;margin:2mm 0 4mm;font-size:9pt;break-inside:auto}
+tr{break-inside:avoid}
+th{text-align:left;background:var(--tile);font-weight:600;padding:1.6mm 2mm;border-bottom:1px solid var(--line)}
+td{padding:1.6mm 2mm;border-bottom:1px solid var(--line);vertical-align:top}
+.pill{display:inline-block;font-size:7.5pt;font-weight:600;padding:.3mm 1.8mm;border-radius:2mm;white-space:nowrap}
+.p-no{background:var(--redbg);color:var(--red)}
+.p-part{background:var(--ambbg);color:var(--amb)}
+.p-ok{background:var(--grnbg);color:var(--grn)}
+.p-me{background:#E3E9FB;color:var(--acc)}
+.p-you{background:#F3E8FF;color:#6B21A8}
+ul{margin:0 0 2mm;padding-left:5mm}
+li{margin:.6mm 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.small{font-size:8.5pt;color:var(--dim)}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm;margin:3mm 0 5mm}
+.kpi div{background:var(--tile);border-radius:3mm;padding:3mm}
+.kpi b{font-family:Head,Onest;font-weight:400;font-size:15pt;color:var(--acc);display:block}
+.kpi span{font-size:8.5pt;color:var(--dim)}
+.pb{break-before:page}
+code{font-family:Onest;background:var(--tile);padding:0 1mm;border-radius:1mm;font-size:9pt}
+.step{display:grid;grid-template-columns:8mm 1fr;gap:2mm;margin:2.5mm 0;break-inside:avoid}
+.step .n{font-family:Head,Onest;background:var(--acc);color:#fff;border-radius:50%;width:7mm;height:7mm;display:flex;align-items:center;justify-content:center;font-size:9.5pt}
+.path{font-weight:600}
+.copy{background:#E3E9FB;color:var(--acc);font-weight:600;padding:0 1.2mm;border-radius:1mm}
+
+.doc h2{font-size:12pt;margin:6mm 0 2mm}
+.doc p,.doc li{font-size:9.6pt;text-align:justify}
+.doc ol{padding-left:5mm;margin:0 0 2mm}
+.party{display:grid;grid-template-columns:30mm 1fr;gap:1mm 3mm;margin:2mm 0 3mm;font-size:9.6pt}
+.blank{display:inline-block;min-width:55mm;border-bottom:1px solid var(--ink);height:4.5mm}
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:10mm;margin-top:8mm;break-inside:avoid}
+.sign div{font-size:9.4pt}
+.sign .line{border-bottom:1px solid var(--ink);height:12mm;margin:2mm 0 1mm}
+.hl{break-inside:avoid;background:var(--grnbg);border-left:3px solid var(--grn);padding:2mm 3mm;border-radius:2mm}
+</style></head><body><section><h1>Договір передачі прав на Speakavo</h1><p class="sub">Що це й як підписати — 1 сторінка. Далі — текст договору.</p>
+<div class="box grn"><b class="t">Що це</b>Автор (той, хто створив код і зміст) передає розробнику всі майнові права на Speakavo: код, зміст, дизайн, назву. Тоді розробник законно публікує застосунок від свого імені. Пункт 5: застосунок використовується <b>без зазначення імені автора</b>.</div>
+<h2>Що вирішити перед підписанням</h2>
+<ul><li><b>П. 6 — винагорода.</b> Безоплатно або за суму. Безоплатна передача між родичами зазвичай не оподатковується; за винагороду — це дохід автора в Польщі. Уточніть у KIS (тел. 22 330 03 30) і в податковій України.</li>
+<li><b>П. 7 — строк передачі доступів</b> (GitHub, Supabase, Cloudflare), наприклад 30 днів або «до публікації в App Store».</li>
+<li>Паспортні дані / РНОКПП — вписати від руки.</li></ul>
+<h2>Як підписати</h2>
+<div class="step"><div class="n">1</div><div>Роздрукуйте сторінки з договором у двох примірниках.</div></div>
+<div class="step"><div class="n">2</div><div>Обидва підписуєте внизу кожної сторінки й повністю наприкінці, з місцем і датою.</div></div>
+<div class="step"><div class="n">3</div><div>На відстані — скан чи фото має таку саму силу (п. 10). Оригінали тримає кожна сторона в себе; нікуди подавати не треба.</div></div>
+<div class="step"><div class="n">4</div><div><b>Не надсилайте підписаний договір Claude й не кладіть у репозиторій</b> — там ваші дані й зв'язок з проєктом.</div></div>
+<div class="box amb"><b class="t">Важливо</b>Claude — не юрист. Текст складено за ЦК України (ст. 1107, 1113) і Законом «Про авторське право і суміжні права» № 2811-IX. Перед підписанням варто показати юристу (наприклад, безоплатна правова допомога в Україні — 0 800 213 103).</div></section><div class="pb"></div><section class="doc"><h1 style="font-size:15pt;text-align:center">ДОГОВІР<br>про передачу виключних майнових прав інтелектуальної власності</h1><p class="sub" style="text-align:center">на комп'ютерну програму, навчальний зміст і назву «Speakavo»</p><div class="party"><b>Автор</b><div><span class="blank"></span>, фізична особа; адреса: <span class="blank"></span>; паспорт / ідентифікаційний номер: <span class="blank"></span><br>(далі — «Автор»)</div>
+<b>Набувач</b><div><span class="blank"></span>, фізична особа; адреса: <span class="blank"></span>; РНОКПП: <span class="blank"></span><br>(далі — «Набувач»)</div></div><h2>1. Предмет договору</h2><p>Автор передає Набувачеві, а Набувач приймає <b>виключні майнові права інтелектуальної власності</b> на об'єкти, перелічені в п. 2 (далі — «Об'єкти»), у повному обсязі, на весь строк їх чинності, на території всього світу. Після передачі Автор не може використовувати Об'єкти й дозволяти їх використання іншим особам (ст. 1113 Цивільного кодексу України; Закон України «Про авторське право і суміжні права» № 2811-IX).</p><h2>2. Об'єкти</h2><ol type="a"><li>комп'ютерна програма Speakavo: вихідний і об'єктний код вебзастосунку (speakavo.com), застосунку для iPhone, серверних функцій, міграцій бази даних і службових скриптів у репозиторії GitHub проєкту станом на дату підписання та всі їхні попередні версії;</li><li>навчальний зміст: уроки граматики, вправи, колоди слів, діалоги, тексти для читання, сценарії, тести, переклади інтерфейсу й змісту сімома мовами, аудіозаписи, підготовлені для Speakavo;</li><li>дизайн інтерфейсу, назва «Speakavo», логотип та інші елементи оформлення;</li><li>документація, тексти Політики приватності, Умов та інших документів Speakavo;</li><li>права на неоригінальні об'єкти, згенеровані комп'ютерною програмою (ст. 33 Закону № 2811-IX), що входять до Об'єктів, — у тому обсязі, в якому вони належать Автору.</li></ol><h2>3. Способи використання</h2><p>Набувач має право будь-якими способами: відтворювати Об'єкти в будь-якій формі; поширювати їх, зокрема через App Store, Google Play, вебсайти; робити їх доступними публічно; змінювати, переробляти, перекладати, створювати похідні твори; ліцензувати й відчужувати права третім особам; реєструвати торговельні марки й доменні імена з назвою «Speakavo».</p><h2>4. Сторонні компоненти</h2><p>Сторонні бібліотеки, шрифти, іконки й моделі (перелік — сторінка «Ліцензії» застосунку) не передаються: вони використовуються на умовах їхніх власних ліцензій, які Набувач зобов'язується виконувати.</p><h2>5. Немайнові права</h2><p>Особисті немайнові права Автора не відчужуються. Автор погоджується, що Об'єкти використовуються <b>без зазначення його імені</b>, і не вимагатиме зазначення авторства; Набувач має право вносити до Об'єктів зміни без додаткової згоди Автора.</p><h2>6. Винагорода</h2><p>Права передаються <b>безоплатно</b> / за винагороду <span class="blank"></span> (непотрібне закреслити; узгодити перед підписанням з урахуванням податків обох сторін).</p><h2>7. Передача доступів</h2><p>Протягом <span class="blank"></span> днів після підписання Автор передає Набувачеві або налаштовує на нього адміністративний доступ до: репозиторію GitHub проєкту, проєкту Supabase, облікових записів Cloudflare (домен speakavo.com, сайт, пошта, резервні копії), а також інших сервісів, потрібних для роботи Speakavo. До передачі Автор зберігає ці доступи в інтересах Набувача й не використовує їх на шкоду йому.</p><h2>8. Гарантії Автора</h2><p>Автор гарантує, що Об'єкти створено ним (зокрема з використанням інструментів штучного інтелекту під його керуванням), права на них не передано іншим особам і не обтяжено, а використання Об'єктів Набувачем не порушує прав третіх осіб, відомих Автору.</p><h2>9. Право й спори</h2><p>До договору застосовується право України. Спори вирішуються шляхом переговорів, а в разі недосягнення згоди — судом України за місцем проживання Набувача.</p><h2>10. Інші умови</h2><p>Договір набирає чинності з дня підписання обома сторонами. Складено українською мовою в двох примірниках, по одному для кожної сторони, кожен на окремих аркушах з підписами сторін унизу кожної сторінки. Підписання скан-копіями або кваліфікованим електронним підписом має таку саму силу.</p><div class="sign"><div><b>Автор</b><br><div class="line"></div>підпис<br><br>Місце й дата: <span class="blank"></span></div>
+<div><b>Набувач</b><br><div class="line"></div>підпис<br><br>Місце й дата: <span class="blank"></span></div></div></section></body></html>
