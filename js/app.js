@@ -7,7 +7,8 @@ import { h, ic, emo } from './ui/dom.js';
 import { initDrawer, toggle as toggleDrawer, setActive as drawerActive, renderProfile } from './ui/drawer.js';
 import { initQuickbar, setActive as qbActive } from './ui/quickbar.js';
 import { toast } from './ui/toast.js';
-import { route, fallback, onRoute, start, go, parse } from './router.js';
+import { route, fallback, onRoute, start, go, parse, setGuard, render as renderRoute } from './router.js';
+import { guestBlocked, guestRule, guestGate } from './guest.js';
 import { sectionFor, menuItemOf, tabsetOf } from './nav.js';
 import { initAuth, onAuth, onClient, recoveryPending, user as authUser } from './supa.js';
 import { initErrlog } from './errlog.js';
@@ -245,6 +246,8 @@ async function boot() {
   applyTheme();
 
   for (const [name, loader] of Object.entries(pages)) route(name, loader);
+  // гість лише переглядає (2026-11-29): заняття — екран «Зареєструйтеся» (js/guest.js)
+  setGuard(guestBlocked, guestGate);
   fallback((view) => { view.replaceChildren(h('div.empty', emo('magnifier', 'xl'), h('p', 'Сторінку не знайдено'), h('a.btn.soft', { href: '#/' }, S.nav.home))); });
   onRoute((r) => {
     const sec = sectionFor(r.path);
@@ -270,6 +273,8 @@ async function boot() {
     renderProfile();
     if (s) { store.sync().then(ok => ok && toast(S.synced)).catch(e => console.warn(e)); }
     else if ('serviceWorker' in navigator) import('./push.js').then(m => m.forgetDevice()).catch(() => {});   // нагадування — лише для акаунта, що увійшов
+    // вийшов посеред заняття — сторінка стає екраном «Зареєструйтеся»; увійшов на ньому — відкривається сам розділ
+    if (guestRule(parse())) renderRoute();
   });
   window.addEventListener('online', () => { toast(S.online); store.queueSync(300); });
   window.addEventListener('offline', () => toast(S.offline, { ms: 4500 }));

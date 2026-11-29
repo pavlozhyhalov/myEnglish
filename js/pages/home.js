@@ -1,5 +1,6 @@
 // Головна в мові плиток: синя картка «Сьогодні» (кільце «Мого дня», кроки-плитки, одна головна кнопка),
 // рівень, правила тижня, чотири завдання дня — лише головне (розвантажено за проханням власника 2026-11-07)
+import { guestHomeCard } from '../guest.js';
 import { h, ic } from '../ui/dom.js';
 import { S, plural } from '../strings.js';
 import * as store from '../store.js';
@@ -34,11 +35,15 @@ export default async function home(view) {
 
   const sec = todaySeconds();
   const blocks = [greeting()];
+  // гість лише переглядає (2026-11-29): запрошення зареєструватися — першим
+  const invite = guestHomeCard();
+  if (invite) blocks.push(invite);
 
   // ---- «Старт» (перші 7 днів після знайомства, js/start.js): одна дія на день замість «Сьогодні» ----
   const sDay = startDay();
   const hero = h('section.plan-hero.hm-hero' + (sDay ? '.st-hero' : ''), { 'aria-label': sDay ? `Старт, день ${sDay} з 7` : 'Сьогодні' }, heroSkeleton());
-  blocks.push(hero);
+  // гість: план дня — після входу (одна головна дія — «Зареєструватися»); hero будується, але не показується
+  if (!invite) blocks.push(hero);
   if (sDay) {
     startPlan().then(sp => {
       if (view.__tok !== tok) return;

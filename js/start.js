@@ -91,10 +91,9 @@ export function welcomeRedirect(isLoggedIn) {
   if (store.prof().onboarded) return;
   // після входу — лише після першої синхронізації: профіль на сервері може вже мати onboarded, а запис профілю до синхронізації
   // (markOnboarded у welcomeMode) перезаписав би серверний профіль застарілою локальною копією (профіль синхронізується цілим)
-  if (isLoggedIn && !store.syncedOnce()) { decideLater(); return; }
+  // гість лише переглядає (2026-11-29): знайомство — після входу й першої синхронізації
+  if (!isLoggedIn || !store.syncedOnce()) { decideLater(); return; }
   go();
-  // гість увійшов пізніше — на іншому пристрої знайомство могло вже бути; рішення після синхронізації
-  if (!isLoggedIn) decideLater();
 }
 
 // ---------- «Нове» в меню ----------

@@ -28,6 +28,9 @@ function staleReload() {
   return true;
 }
 export function route(name, loader) { routes.set(name, loader); }
+// Сторож маршрутів (js/guest.js): (r) → чи закрито; закритий маршрут рендерить gate замість сторінки
+let guard = null;
+export function setGuard(blocked, gate) { guard = { blocked, gate }; }
 export function fallback(fn) { notFound = fn; }
 export function onRoute(fn) { listeners.add(fn); return () => listeners.delete(fn); }
 
@@ -96,6 +99,7 @@ export async function render() {
   const host = document.createElement('div');
   host.dataset.page = r.name;
   if (!loader) { view.replaceChildren(host); current = { name: r.name, cleanup: null, host }; listeners.forEach(fn => fn(r)); notFound?.(host, r); return; }
+  if (guard?.blocked(r)) { view.replaceChildren(host); current = { name: r.name, cleanup: null, host }; window.scrollTo(0, 0); listeners.forEach(fn => fn(r)); guard.gate(host, r); return; }
   // перше відкриття розділу (модуль іще не завантажено) або повільні дані сторінки — легка заглушка через 150 мс
   // нова збірка вже керує сторінкою (controllerchange), а в пам'яті — модулі старої: нову сторінку не вантажимо поверх них, а перезавантажуємо застосунок
   if (window.__meStale && staleReload()) return;

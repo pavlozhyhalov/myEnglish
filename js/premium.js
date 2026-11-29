@@ -52,7 +52,7 @@ export async function myPlan({ force = false } = {}) {
   if (!user()) return 'free';
   if (planCache && !force) return planCache;
   try {
-    const { data, error } = await getSupa().rpc('my_plan');
+    const { data, error } = await (await getSupa()).rpc('my_plan');
     if (error) throw error;
     planCache = data === 'premium' ? 'premium' : 'free';
   } catch { planCache = planCache || 'free'; }
@@ -62,6 +62,6 @@ export async function myPlan({ force = false } = {}) {
 /** Дата закінчення поточного періоду (для «Premium активний до …») */
 export async function mySubscription() {
   if (!user()) return null;
-  const { data } = await getSupa().from('subscriptions').select('product_id,status,expires_at').maybeSingle();
+  const { data } = await (await getSupa()).from('subscriptions').select('product_id,status,expires_at').maybeSingle();
   return data || null;
 }
