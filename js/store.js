@@ -327,6 +327,9 @@ function reportSync(table, error) {
   import('./errlog.js').then(m => m.report(new Error(`${error.code || ''} ${error.message || error}`.trim()), `sync ${table}`)).catch(() => {});
 }
 
+/** JSON з відсортованими ключами — порівняння профілю незалежно від порядку ключів у jsonb */
+const stable = (v) => JSON.stringify(v, (k, x) => (x && typeof x === 'object' && !Array.isArray(x)) ? Object.fromEntries(Object.keys(x).sort().map(n => [n, x[n]])) : x);
+
 async function pull() {
   const changed = [];
   // профіль
@@ -335,7 +338,11 @@ async function pull() {
     if (error) throw error;
     const r = rows?.[0];
     if (r) delete r.synced_at;
-    if (r && !dirty.has('profile') && T(r.updated_at) > T(profile.updated_at)) {
+    // Сервер ЗЛИВАЄ профіль (тригер profiles_zmerge, 0021), а updated_at лишає той, що надіслав пристрій. Тому однаковий час
+    // ще не означає однакові дані: після push пристрій має забрати злиту хмарну версію (2026-11-29: на новій адресі телефон
+    // власника тримав «новачковий» профіль — «Старт · день 1», рівень не той, — хоча в хмарі все було ціле).
+    const newer = r && (T(r.updated_at) > T(profile.updated_at) || (T(r.updated_at) === T(profile.updated_at) && stable(r.data || {}) !== stable(profile.data)));
+    if (r && !dirty.has('profile') && newer) {
       profile = { data: r.data || {}, updated_at: r.updated_at };
       scheduleSave('profile'); changed.push('profile');
     }
