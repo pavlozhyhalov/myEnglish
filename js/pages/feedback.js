@@ -25,10 +25,11 @@ async function shrink(file) {
   return new Promise(res => c.toBlob(b => res(b), 'image/jpeg', 0.82));
 }
 
-export default function feedback(view) {
+export default function feedback(view, r) {
   if (!user()) { view.replaceChildren(h('div.stack-lg', txLogin('Написати в підтримку — після входу'))); return; }
-  let kind = 'bug', file = null, busy = false, alive = true;
-  const ta = h('textarea.input.fb-text', { rows: 6, maxlength: 2000, placeholder: PH.bug, 'aria-label': 'Текст звернення' });
+  // ?kind=other — зі «Скарги на вміст» на сторінці «Підтримка»
+  let kind = KINDS.some(k => k[0] === r?.query?.kind) ? r.query.kind : 'bug', file = null, busy = false, alive = true;
+  const ta = h('textarea.input.fb-text', { rows: 6, maxlength: 2000, placeholder: PH[kind], 'aria-label': 'Текст звернення' });
   const shotInp = h('input', { type: 'file', accept: 'image/*', hidden: true });
   const shotBox = h('div.fb-shot');
   const paintShot = () => shotBox.replaceChildren(file

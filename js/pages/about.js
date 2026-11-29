@@ -83,7 +83,7 @@ function contactsView() {
     txGroup('Розробник', txRows([
       txRow({ icon: 'buildings', label: hasDeveloper() ? D.name : 'Розробник застосунку Speakavo', sub: 'Мови: українська, англійська', chevron: false })])),
     txGroup('Скарга на вміст', txRows([
-      txRow({ icon: 'warning-circle', label: 'Дотик по повідомленню чи людині → «Поскаржитися»', chevron: false })])));
+      txRow({ icon: 'warning-circle', label: 'Поскаржитися', sub: 'У чаті швидше: дотик по повідомленню чи людині → «Поскаржитися»', href: logged ? '#/feedback?kind=other' : '#/auth' })])));
 }
 
 /** Полиці документів: група → назви розділів (порядок читання). Розділ без полиці — в останню групу «Інше» */
