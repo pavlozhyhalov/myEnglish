@@ -158,6 +158,7 @@ const PAGE_FILES = {
   support: 'about',
   abc: 'abc',
   welcome: 'welcome',
+  premium: 'premium',
 };
 const pageUrl = (name) => `./pages/${PAGE_FILES[name]}.js`;
 const pages = Object.fromEntries(Object.keys(PAGE_FILES).map(n => [n, () => import(pageUrl(n))]));

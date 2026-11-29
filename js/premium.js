@@ -1,0 +1,67 @@
+// Premium (етап 7, T10) — КАРКАС (власник 2026-11-29: «ціни й усе, що треба, додамо потім»).
+// Ціни не зашиваються: їх віддає App Store (StoreKit) мовою й валютою учня. Покупка — лише через App Store (In-App Purchase).
+// Що лишилось до запуску (docs/decisions/launch-legal.md, «Premium — каркас»):
+//   1) власник: ціни й періоди, продукти в App Store Connect з цими id; 2) нативний модуль покупок (StoreKit 2) у native/ios;
+//   3) функція перевірки покупок (App Store Server API) → таблиця subscriptions (міграція 0056); 4) ліміти AI за планом (_shared/config.ts);
+//   5) Умови: розділ про підписку; 6) PREMIUM.enabled = true.
+import { getSupa, user } from './supa.js';
+
+export const PREMIUM = {
+  enabled: false,           // доки false — сторінку бачать лише адміністратори (перевірка вигляду)
+  products: [
+    { id: 'com.speakavo.app.premium.monthly', period: 'month' },
+    { id: 'com.speakavo.app.premium.yearly', period: 'year' },
+  ],
+  manageUrl: 'https://apps.apple.com/account/subscriptions',
+};
+
+export const isNative = () => !!window.Capacitor?.isNativePlatform?.();
+/** Нативний модуль покупок (StoreKit). Ще не підключено — до того покупка недоступна, сторінка показує «Скоро». */
+const iap = () => window.Capacitor?.Plugins?.SpeakavoPurchases || null;
+export const canBuy = () => PREMIUM.enabled && isNative() && !!iap();
+
+/** Ціни з App Store: { [productId]: { price: '€9,99', trial: '7 днів' | null } }; порожньо, якщо модуля немає */
+export async function storePrices() {
+  const p = iap();
+  if (!p) return {};
+  try {
+    const r = await p.getProducts({ ids: PREMIUM.products.map(x => x.id) });
+    return Object.fromEntries((r?.products || []).map(x => [x.id, { price: x.displayPrice, trial: x.trial || null }]));
+  } catch { return {}; }
+}
+
+/** Купити: StoreKit → підписана транзакція → сервер перевіряє й записує subscriptions. Повертає true, якщо Premium активний */
+export async function buy(productId) {
+  const p = iap();
+  if (!p) throw new Error('unavailable');
+  await p.purchase({ id: productId, appAccountToken: user()?.id });
+  return (await myPlan({ force: true })) === 'premium';
+}
+
+/** Відновити покупки (Apple 3.1.1 — обов'язкова кнопка) */
+export async function restore() {
+  const p = iap();
+  if (!p) throw new Error('unavailable');
+  await p.restore();
+  return (await myPlan({ force: true })) === 'premium';
+}
+
+let planCache = null;
+/** План учня з сервера: 'premium' | 'free' (без входу — 'free') */
+export async function myPlan({ force = false } = {}) {
+  if (!user()) return 'free';
+  if (planCache && !force) return planCache;
+  try {
+    const { data, error } = await getSupa().rpc('my_plan');
+    if (error) throw error;
+    planCache = data === 'premium' ? 'premium' : 'free';
+  } catch { planCache = planCache || 'free'; }
+  return planCache;
+}
+
+/** Дата закінчення поточного періоду (для «Premium активний до …») */
+export async function mySubscription() {
+  if (!user()) return null;
+  const { data } = await getSupa().from('subscriptions').select('product_id,status,expires_at').maybeSingle();
+  return data || null;
+}

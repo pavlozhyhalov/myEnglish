@@ -51,7 +51,9 @@ export async function checkAdmin({ force = false } = {}) {
 
 /** Посилання «Адмін» — лише для адміністратора (вставляється в слот на сторінці налаштувань) */
 export function adminLink(slot) {
-  const show = (ok) => slot.replaceChildren(...(ok ? [txRow({ icon: 'key', label: 'Адміністрування', sub: 'Користувачі, AI, помилки', href: '#/admin' })] : []));
+  // «Premium» — лише адміністраторам, доки підписку не запущено (PREMIUM.enabled у js/premium.js)
+  const show = (ok) => slot.replaceChildren(...(ok ? [txRow({ icon: 'key', label: 'Адміністрування', sub: 'Користувачі, AI, помилки', href: '#/admin' }),
+    txRow({ icon: 'star', label: 'Premium', sub: 'Екран підписки — перевірка вигляду', href: '#/premium' })] : []));
   show(!!cached()?.ok);
   checkAdmin().then(show).catch(() => {});
 }
