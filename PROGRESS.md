@@ -32,3 +32,12 @@
 - [x] B3 · Переклади змісту es, pt, tr, pl, ru, en (`data/l10n/*/reading.json`, `listening.json`), `check-i18n` ✓
 - [x] B4 · Озвучка Kokoro (`audio/us`, `audio/uk`, `audio/index.json`)
 - [x] B5 · Перевірка Playwright (390/320, світла/темна, uk/pl) + аудит шляху Pre-A1 у звіті
+
+### G · Pre-A1: сценарії, письмо, вимова (агент «pre-a1-g»)
+Файли: `data/scenarios.json`, `data/writing.json`, `data/pronunciation.json`, `data/l10n/**`, `audio/**`.
+- [ ] G1 · 6 сценаріїв A0 (`data/scenarios.json`, у кінці)
+- [ ] G2 · 6 завдань письма A0 (`data/writing.json`, у кінці)
+- [ ] G3 · Вимова A0: фрази для повтору (нові теми) + пари слів з `level: "A0"` (`data/pronunciation.json`)
+- [ ] G4 · Переклади змісту es, pt, tr, pl, ru, en (`data/l10n/*/…`), `check-i18n` «зміст» ✓
+- [ ] G5 · Озвучка Kokoro нових фраз і слів (`audio/*`)
+- [ ] G6 · Playwright (390/320, світла/темна, uk/pl)
