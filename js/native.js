@@ -4,7 +4,7 @@
 export const isNative = () => !!(globalThis.Capacitor?.isNativePlatform?.());
 export const platform = () => globalThis.Capacitor?.getPlatform?.() || 'web';
 // звідки брати великі файли, яких немає в пакеті застосунку
-export const SITE = 'https://pavlozhyhalov.github.io/myEnglish/';
+export const SITE = 'https://speakavo.com/';
 export const remote = (path) => (isNative() ? SITE + path : path);
 
 // Плагіни Capacitor — через глобальний міст (без окремих JS-пакетів у сайті): у браузері їх немає, виклики тихо нічого не роблять

@@ -1,8 +1,8 @@
 // Версія збірки: той самий рядок у sw.js (назва кешу) і в ?v= у index.html.
 // Піднімати скриптом scripts/bump.sh після будь-якої зміни фронтенду.
-export const BUILD = '20261129091359';
+export const BUILD = '20261129110001';
 
-// Supabase (окремий проєкт myEnglish). Publishable-ключ публічний за задумом:
+// Supabase (окремий проєкт myEnglish — внутрішня назва). Publishable-ключ публічний за задумом:
 // доступ до даних обмежує RLS (кожен бачить лише свої рядки); AI — будь-якому користувачу, що увійшов, з денними лімітами на кожного.
 export const SUPABASE_URL = 'https://uxqdklwnxdtyifksphoz.supabase.co';
 export const SUPABASE_KEY = 'sb_publishable_whFEQwtTif6542v-nDGEdg_nPPEqbpc';

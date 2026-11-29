@@ -360,7 +360,7 @@ function loginView(view, initial) {
   terms, agree, btn.el, msg);
 
   view.replaceChildren(h('div.stack-lg.auth',
-    headTile('key', 'myEnglish', heading, lead),
+    headTile('key', 'Speakavo', heading, lead),
     h('section.card.stack.auth-card', tabs, form),
     txRow({ icon: 'cards', cls: 'auth-note', label: 'Можна й без акаунта', sub: 'Картки, уроки й ігри — на цьому пристрої' })));
   setTab(tab);

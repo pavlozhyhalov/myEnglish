@@ -1,10 +1,10 @@
 {
-  "appId": "app.myenglish.tutor",
-  "appName": "myEnglish",
+  "appId": "com.speakavo.app",
+  "appName": "Speakavo",
   "webDir": "www",
   "ios": {
     "contentInset": "never",
-    "scheme": "myEnglish",
+    "scheme": "Speakavo",
     "backgroundColor": "#070B15",
     "limitsNavigationsToAppBoundDomains": false
   }

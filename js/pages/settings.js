@@ -79,7 +79,7 @@ export default function settings(view) {
     txGroup('Службове', [
       txRows([txRow({ icon: 'info', label: 'Про застосунок', sub: 'Приватність, умови, ліцензії', href: '#/about' }),
         globalThis.Capacitor?.isNativePlatform?.() ? null : txRow({ icon: 'flask', label: 'Лабораторія Live', sub: 'Діагностика голосу', href: '#/lab/live' })]),
-      h('p.xs.dim.center.set-build', `myEnglish · збірка ${BUILD}`)]));
+      h('p.xs.dim.center.set-build', `Speakavo · збірка ${BUILD}`)]));
   const moreRow = txRow({ icon: 'gear-six', label: 'Ще', sub: 'Автоматика, панель, озвучення, дані', chevron: false, cls: 'set-more-row',
     end: ic('caret-down', { size: 16 }), attrs: { 'aria-expanded': 'false', 'aria-controls': 'set-more' },
     onclick: () => { more.hidden = !more.hidden; moreRow.setAttribute('aria-expanded', String(!more.hidden)); } });
@@ -166,10 +166,10 @@ function remindersGroup() {
     if (st === 'ios-install') {
       notes.push(h('div.notice', h('b', 'Як увімкнути нагадування на iPhone чи iPad'),
         h('ol', { style: { margin: '6px 0 0', paddingLeft: '20px' } },
-          h('li', 'Відкрийте myEnglish у Safari.'),
+          h('li', 'Відкрийте Speakavo у Safari.'),
           h('li', 'Натисніть «Поділитися» (квадрат зі стрілкою вгору).'),
           h('li', 'Оберіть «На початковий екран» і натисніть «Додати».'),
-          h('li', 'Запустіть myEnglish з іконки на екрані «Додому» й увімкніть нагадування тут.')),
+          h('li', 'Запустіть Speakavo з іконки на екрані «Додому» й увімкніть нагадування тут.')),
         h('div.xs.dim', { style: { marginTop: '6px' } }, 'Потрібна iOS 16.4 або новіша. У звичайній вкладці Safari push-сповіщення недоступні.')));
     }
     list.replaceChildren(...rows);

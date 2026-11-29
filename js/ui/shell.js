@@ -4,16 +4,16 @@ import { h, ic } from './dom.js';
 
 export function setTitle(t) {
   const el = document.getElementById('page-title');
-  // на головній — логотип «myEnglish» з акцентом на «my»
+  // на головній — логотип «Speakavo» з акцентом на «Speak» (до 2026-11-29 — «myEnglish»)
   if (el) {
-    if (t === 'myEnglish') el.replaceChildren(h('span.wordmark', h('b', 'my'), 'English'));
+    if (t === 'Speakavo') el.replaceChildren(h('span.wordmark', h('b', 'Speak'), 'avo'));
     else el.textContent = t;
-    el.classList.toggle('long', t !== 'myEnglish' && String(t).length > 14);
+    el.classList.toggle('long', t !== 'Speakavo' && String(t).length > 14);
     // заголовок сторінки для читачів екрана (на головній свій h1 — привітання)
-    if (t === 'myEnglish') { el.removeAttribute('role'); el.removeAttribute('aria-level'); }
+    if (t === 'Speakavo') { el.removeAttribute('role'); el.removeAttribute('aria-level'); }
     else { el.setAttribute('role', 'heading'); el.setAttribute('aria-level', '1'); }
   }
-  document.title = t && t !== 'myEnglish' ? `${t} · myEnglish` : 'myEnglish';
+  document.title = t && t !== 'Speakavo' ? `${t} · Speakavo` : 'Speakavo';
 }
 
 /** Режим фокусу: ховає нижню панель (повтор карток, голосова сесія) */

@@ -1,4 +1,4 @@
-Library translation (myEnglish). Read /home/user/myEnglish/scripts/i18n-guide.md («Файли», «Мови й тон», «Правила») and i18n/<lang>.glossary.md.
+Library translation (Speakavo). Read /home/user/myEnglish/scripts/i18n-guide.md («Файли», «Мови й тон», «Правила») and i18n/<lang>.glossary.md.
 Files (keys = exact Ukrainian strings, write { "<key>": "<translation>" } covering 100%):
 - data/l10n/_keys/books/index.json → data/l10n/<lang>/books/index.json — authors and titles of classic English books (use the established published title in your language, e.g. es «Alicia en el país de las maravillas», ru «Алиса в Стране чудес»; authors as conventionally spelled in your language) + notes.
 - data/l10n/_keys/stories/*.json → data/l10n/<lang>/stories/*.json — per story: title/author/notes, glossary meanings, comprehension questions, options and `why` explanations. Source: data/stories/<id>.json (English text + glossary {w, uk} + questions).

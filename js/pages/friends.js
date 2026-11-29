@@ -85,7 +85,7 @@ function friendsPage(view, r) {
   let allFriends = false;
 
   const shareUrl = () => friendLink(myCode);
-  const shareText = () => `Вчимо англійську разом у myEnglish! Додай мене в друзі — одним дотиком:`;
+  const shareText = () => `Вчимо англійську разом у Speakavo! Додай мене в друзі — одним дотиком:`;
 
   async function copy() {
     if (!myCode) return;
@@ -125,7 +125,7 @@ function friendsPage(view, r) {
     } catch { toast('Не вдалося', { kind: 'bad' }); row.querySelectorAll('button').forEach(b => { b.disabled = false; }); }
   }
   function personRow(p) {
-    const sub = p.hint || (p.streak > 0 ? `Серія ${days(p.streak)}` : 'Вчить англійську в myEnglish');
+    const sub = p.hint || (p.streak > 0 ? `Серія ${days(p.streak)}` : 'Вчить англійську в Speakavo');
     let end;
     if (p.status === 'friend') end = h('button.icon-btn', { type: 'button', 'aria-label': `Написати ${p.name}`, onclick: () => openDmAndGo(p.user_id) }, ic('chat-circle-dots', { size: 18 }));
     else if (p.status === 'sent') {

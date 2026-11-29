@@ -18,15 +18,15 @@ export function iosInstallSheet() {
       txRow({ no: 1, label: 'Відкрийте сайт у Safari', sub: 'Якщо ви зараз у Chrome чи з месенджера — скопіюйте адресу в Safari', chevron: false }),
       txRow({ no: 2, label: 'Натисніть «Поділитися»', sub: 'Квадрат зі стрілкою вгору внизу екрана', chevron: false }),
       txRow({ no: 3, label: '«На екран "Додому"» → «Додати»', sub: 'Прокрутіть список дій, якщо пункту не видно', chevron: false }),
-      txRow({ no: 4, label: 'Відкрийте myEnglish з іконки', sub: 'І натисніть «Увімкнути сповіщення» — iPhone спитає дозвіл', chevron: false }),
+      txRow({ no: 4, label: 'Відкрийте Speakavo з іконки', sub: 'І натисніть «Увімкнути сповіщення» — iPhone спитає дозвіл', chevron: false }),
     ])));
 }
 function deniedSheet() {
   sheet('Сповіщення заборонено', h('div.stack.np-sheet', h('p.tx-s', 'Колись ви натиснули «Не дозволяти». Увімкнути знову можна так:'),
     txRows(/iPad|iPhone|iPod/.test(navigator.userAgent)
-      ? [txRow({ no: 1, label: 'Налаштування iPhone → Сповіщення', chevron: false }), txRow({ no: 2, label: 'myEnglish → «Дозволити сповіщення»', chevron: false })]
+      ? [txRow({ no: 1, label: 'Налаштування iPhone → Сповіщення', chevron: false }), txRow({ no: 2, label: 'Speakavo → «Дозволити сповіщення»', chevron: false })]
       : isAndroid()
-        ? [txRow({ no: 1, label: 'Chrome: ⋮ → Налаштування → Налаштування сайтів', chevron: false }), txRow({ no: 2, label: 'Сповіщення → myEnglish → Дозволити', sub: 'Або: Налаштування телефона → Застосунки → myEnglish (чи Chrome) → Сповіщення', chevron: false })]
+        ? [txRow({ no: 1, label: 'Chrome: ⋮ → Налаштування → Налаштування сайтів', chevron: false }), txRow({ no: 2, label: 'Сповіщення → Speakavo → Дозволити', sub: 'Або: Налаштування телефона → Застосунки → Speakavo (чи Chrome) → Сповіщення', chevron: false })]
         : [txRow({ no: 1, label: 'Значок замка біля адреси сайту', chevron: false }), txRow({ no: 2, label: 'Сповіщення → Дозволити', chevron: false })])));
 }
 
@@ -47,12 +47,12 @@ export function notifyPrompt({ label = 'Увімкніть сповіщення'
         catch (e) { toast(P.pushErrorText(e), { kind: 'bad', ms: 6000 }); if (P.pushSupport() === 'denied') deniedSheet(); }
       } }));
       // Android: встановлений застосунок — окрема іконка й сповіщення з його іменем
-      if (window.__meInstall) tiles.push(tx({ wide: true, icon: 'download-simple', label: 'Встановити застосунок', sub: 'Іконка myEnglish на головному екрані телефона', onclick: async () => {
+      if (window.__meInstall) tiles.push(tx({ wide: true, icon: 'download-simple', label: 'Встановити застосунок', sub: 'Іконка Speakavo на головному екрані телефона', onclick: async () => {
         const ev = window.__meInstall; window.__meInstall = null;
         try { await ev.prompt(); } catch { /* */ }
       } }));
     } else if (st === 'ios-install') {
-      tiles.push(tx({ wide: true, on: true, icon: 'bell', label: 'Сповіщення на iPhone', sub: 'Додайте myEnglish на екран «Додому» — інакше iPhone їх не показує', end: h('span.tx-pill.accent', 'Як'), onclick: iosInstallSheet }));
+      tiles.push(tx({ wide: true, on: true, icon: 'bell', label: 'Сповіщення на iPhone', sub: 'Додайте Speakavo на екран «Додому» — інакше iPhone їх не показує', end: h('span.tx-pill.accent', 'Як'), onclick: iosInstallSheet }));
     } else if (st === 'denied') {
       tiles.push(tx({ wide: true, icon: 'bell', label: 'Сповіщення заборонено', sub: 'Друзі пишуть, а ви не бачите — як дозволити', onclick: deniedSheet }));
     } else return;

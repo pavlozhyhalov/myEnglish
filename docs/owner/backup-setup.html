@@ -2,7 +2,7 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
-<title>myEnglish — налаштування резервних копій</title>
+<title>Speakavo — налаштування резервних копій</title>
 <style>
 @font-face{font-family:Onest;font-weight:400;src:url(../../fonts/onest-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-04FF,U+2116}
 @font-face{font-family:Onest;font-weight:400;src:url(../../fonts/onest-latin-400-normal.woff2) format('woff2')}
@@ -78,7 +78,7 @@ code{font-family:Onest;background:var(--tile);padding:0 1mm;border-radius:1mm;fo
 На наступному екрані скопіюйте <span class="copy">Access Key ID</span> і <span class="copy">Secret Access Key</span>. Їх покажуть лише раз — збережіть, поки не вставите в GitHub.</div></div>
 
 <h2>Крок 2. Supabase: два значення</h2>
-<div class="step"><div class="n">6</div><div><span class="path">supabase.com/dashboard</span> → проєкт <b>myEnglish</b> → кнопка <span class="path">Connect</span> угорі → вкладка <span class="path">Connection String</span> → Method: <span class="path">Session pooler</span>. Скопіюйте рядок виду<br><code>postgresql://postgres.uxqdklwnxdtyifksphoz:[YOUR-PASSWORD]@aws-…pooler.supabase.com:5432/postgres</code></div></div>
+<div class="step"><div class="n">6</div><div><span class="path">supabase.com/dashboard</span> → проєкт <b>Speakavo</b> → кнопка <span class="path">Connect</span> угорі → вкладка <span class="path">Connection String</span> → Method: <span class="path">Session pooler</span>. Скопіюйте рядок виду<br><code>postgresql://postgres.uxqdklwnxdtyifksphoz:[YOUR-PASSWORD]@aws-…pooler.supabase.com:5432/postgres</code></div></div>
 <div class="step"><div class="n">7</div><div>Замініть <code>[YOUR-PASSWORD]</code> (разом з дужками) на пароль бази. Не пам'ятаєте — <span class="path">Project Settings → Database → Reset database password</span> → <span class="path">Generate a password</span> → скопіюйте → <span class="path">Reset</span>. На роботу застосунку це не впливає. Готовий рядок — значення <span class="copy">SUPABASE_DB_URL</span>.</div></div>
 <div class="step"><div class="n">8</div><div><span class="path">Project Settings → API Keys</span> → вкладка <span class="path">Legacy API keys</span> → рядок <b>service_role</b> → <span class="path">Reveal</span> → скопіюйте. Це <span class="copy">SUPABASE_SERVICE_ROLE_KEY</span> (потрібен для копії голосових і скріншотів). <b>Нікому не показуйте цей ключ.</b></div></div>
 

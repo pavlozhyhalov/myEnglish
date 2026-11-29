@@ -241,7 +241,7 @@ function clipBox(c, label) {
 // ---------- Поділитися: короткий текст підсумку ----------
 async function share(M) {
   const min = Math.round(M.seconds / 60);
-  const parts = [`Мій ${MONTH_ACC[M.monthIdx]} в англійській (myEnglish):`,
+  const parts = [`Мій ${MONTH_ACC[M.monthIdx]} в англійській (Speakavo):`,
     `• ${min} хв практики, ${M.activeDays} ${plural(M.activeDays, 'активний день', 'активні дні', 'активних днів')}, найдовша серія — ${M.bestRun} ${plural(M.bestRun, 'день', 'дні', 'днів')}`];
   if (M.voice || M.text) parts.push(`• Розмов із вчителем: ${M.voice + M.text}${M.voice ? ` (голосом — ${M.voice})` : ''}`);
   if (M.level.n) parts.push(`• Рівень у розмовах: ${M.level.last ? `${lvTxt(M.level.first)} → ${lvTxt(M.level.last)}` : lvTxt(M.level.first)}`);

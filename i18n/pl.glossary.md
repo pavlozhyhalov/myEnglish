@@ -1,8 +1,8 @@
-# Glosariusz pl (polski) — myEnglish
+# Glosariusz pl (polski) — Speakavo
 
 Zwracamy się do ucznia na **ty** (jak w aplikacjach do nauki). Krótko i naturalnie; nazwy kafelków — 1–2 słowa.
 Czas przeszły w 2. os. — unikać rodzaju (formy bezosobowe: «Zapisano», «Opuszczono grupę»); gdy się nie da — «-łeś/-łaś» tylko w dłuższych tekstach lub «Utworzył(a)».
-Nie tłumaczymy: angielskich przykładów, nazw poziomów (Pre-A1, A1…C1), CEFR, FSRS, myEnglish, nazw czasów (Present Perfect, Past Simple), nazw gier po angielsku.
+Nie tłumaczymy: angielskich przykładów, nazw poziomów (Pre-A1, A1…C1), CEFR, FSRS, Speakavo, nazw czasów (Present Perfect, Past Simple), nazw gier po angielsku.
 «українською / рідною мовою» (o języku ucznia) → «w twoim języku», «w swoim języku».
 
 | UA | PL | Uwagi |

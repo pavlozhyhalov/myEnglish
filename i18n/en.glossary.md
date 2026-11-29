@@ -10,7 +10,7 @@ For translators of the interface (`i18n/en*.json`) and content (`data/l10n/en/*`
 - Mentions of “Ukrainian” as the learner's language (“українською”, “для українців”, “з української”) → “in your language” / “for learners” / omit. “Ukrainian” as a language name in the language list stays “Ukrainian”.
 - Typical mistakes “of Ukrainians” → “typical learner mistake” (keep the explanation).
 - Do not adapt Ukrainian cultural examples (Kyiv, borscht, Oksana): keep them as they are.
-- Keep English examples, level names (A1, B2, Pre-A1), «myEnglish», tense names (Present Perfect), Markdown (`**bold**`, `*italic*`, `\n`), symbols (✓ · → ×) unchanged. Quotes: use “…”.
+- Keep English examples, level names (A1, B2, Pre-A1), «Speakavo», tense names (Present Perfect), Markdown (`**bold**`, `*italic*`, `\n`), symbols (✓ · → ×) unchanged. Quotes: use “…”.
 
 ## Sections and navigation
 | Ukrainian | English |

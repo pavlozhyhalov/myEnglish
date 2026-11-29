@@ -1,10 +1,10 @@
-# myEnglish
+# Speakavo
 
 Персональний застосунок (PWA) для вивчення англійської: AI-вчитель на Gemini (текст і голос),
 інтервальне повторення карток (FSRS), граматика від Pre-A1 до C1, аудіювання, читання й книги, вимова,
 письмо, рольові сценарії, ігри, чати з друзями й групи, тести й прогрес. Сім мов інтерфейсу.
 
-- Фронтенд: статичний HTML/CSS/JS без збірки, GitHub Pages.
+- Фронтенд: статичний HTML/CSS/JS без збірки, Cloudflare Pages — https://speakavo.com.
 - Бекенд: Supabase (Auth, Postgres + RLS, Edge Functions), Gemini API.
 - ТЗ — [`SPEC.md`](SPEC.md), правила для розробника — [`CLAUDE.md`](CLAUDE.md), опис для нового діалогу — [`CONTEXT.md`](CONTEXT.md), уся документація — [`docs/`](docs/README.md).
 
@@ -35,9 +35,9 @@ python3 -m http.server 8080
 
 1. **GitHub Pages:** Settings → Pages → Source: *Deploy from a branch* → `main` / `(root)`.
 2. **Gemini API key:** отримати на https://aistudio.google.com/apikey і додати в Supabase →
-   Project `myEnglish` → Edge Functions → Secrets → `GEMINI_API_KEY`.
+   Project `uxqdklwnxdtyifksphoz` (у панелі — «myEnglish») → Edge Functions → Secrets → `GEMINI_API_KEY`.
 3. **Акаунт:** реєстрація відкрита (≤ 10 нових акаунтів на добу); `ALLOWED_USERS` — адміністратори.
-   Supabase → Authentication → URL Configuration: Site URL — адреса GitHub Pages.
+   Supabase → Authentication → URL Configuration: Site URL — https://speakavo.com.
 4. Листи відновлення пароля для всіх — власний SMTP у Supabase (вбудована пошта шле лише команді проєкту).
 
 ## Версія збірки

@@ -1,7 +1,7 @@
-# Glossário pt-BR (myEnglish)
+# Glossário pt-BR (Speakavo)
 
 Termos fixos da interface. Tradutores de conteúdo: use exatamente estas formas.
-Tratamento: «você». Aspas: “…”. Nomes de níveis (A1, B2, Pre-A1), «myEnglish», exemplos em inglês e nomes de tempos verbais (Present Perfect, Past Simple) — sem tradução.
+Tratamento: «você». Aspas: “…”. Nomes de níveis (A1, B2, Pre-A1), «Speakavo», exemplos em inglês e nomes de tempos verbais (Present Perfect, Past Simple) — sem tradução.
 
 ## Seções e menu
 | Ucraniano | Português (BR) | Nota |

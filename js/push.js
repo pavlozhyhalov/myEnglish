@@ -45,7 +45,7 @@ async function localSchedule() {
   const { t } = await import('./i18n.js');
   await L.cancel({ notifications: [{ id: LOCAL_ID }] }).catch(() => {});
   apnsRegister({ ask: true }).catch(() => {});   // той самий дотик — і сповіщення від друзів і вчителя (APNs)
-  await L.schedule({ notifications: [{ id: LOCAL_ID, title: 'myEnglish', body: t('Кілька хвилин англійської сьогодні — і серія днів триває'),
+  await L.schedule({ notifications: [{ id: LOCAL_ID, title: 'Speakavo', body: t('Кілька хвилин англійської сьогодні — і серія днів триває'),
     schedule: { on: { hour, minute }, allowWhileIdle: true }, extra: { url: '#/today' } }] });
   return true;
 }
@@ -223,7 +223,7 @@ export async function syncPrefs() {
 /** Зрозумілий текст помилки */
 export function pushErrorText(e) {
   const code = e?.code || e?.message;
-  if (nativeApp() && (code === 'denied' || code === 'dismissed')) return 'Сповіщення вимкнено. Налаштування iPhone → myEnglish → Сповіщення → «Дозволити сповіщення».';
+  if (nativeApp() && (code === 'denied' || code === 'dismissed')) return 'Сповіщення вимкнено. Налаштування iPhone → Speakavo → Сповіщення → «Дозволити сповіщення».';
   return ({
     need_login: 'Нагадування надсилає сервер — спершу увійдіть в акаунт.',
     denied: 'Сповіщення заборонено в налаштуваннях браузера. Дозвольте їх для цього сайту й спробуйте ще раз.',

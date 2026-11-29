@@ -1,21 +1,21 @@
-# myEnglish — тексти сторінки в App Store
+# Speakavo — тексти сторінки в App Store
 
 Ліміти App Store Connect: назва ≤ 30, підзаголовок ≤ 30, ключові слова ≤ 100 (через кому, без пробілів, не повторювати слів з назви),
 рекламний текст ≤ 170, опис ≤ 4000. Не згадувати ціни, інші платформи, конкурентів (Duolingo тощо), «найкращий/№1».
 Категорія: Освіта (основна), Довідники (додаткова). Вік: **18+** (умови Gemini API; тексти й скріншоти — для дорослих, без дитячої тематики).
-Назву «myEnglish» перевірити на зайнятість під час створення застосунку; запасні: «myEnglish: AI English Tutor», «myEnglish – Speak with AI».
+Назву «Speakavo» перевірити на зайнятість під час створення застосунку; запасні: «Speakavo: AI English Tutor», «Speakavo – Speak with AI».
 
 ---
 
 ## en-US (основна мова сторінки)
 
-**Name:** myEnglish: AI English Tutor
+**Name:** Speakavo: AI English Tutor
 **Subtitle:** Speak, learn and remember
 **Keywords:** speaking,conversation,grammar,vocabulary,flashcards,pronunciation,listening,ielts,cefr,practice
 **Promotional text:** Talk to an AI tutor by voice, get gentle corrections, and turn every mistake into practice. Cards, grammar A1–C1, reading and listening — all in one place.
 
 **Description:**
-myEnglish is a complete English course built around real conversation. Speak with an AI tutor by voice or in chat, and it adapts to your level, your goals and your interests.
+Speakavo is a complete English course built around real conversation. Speak with an AI tutor by voice or in chat, and it adapts to your level, your goals and your interests.
 
 SPEAK FROM DAY ONE
 • Voice conversations with an AI tutor in real time — with instant, gentle corrections
@@ -51,13 +51,13 @@ The tutor, corrections and voices are powered by AI (Google Gemini) and may make
 
 ## uk
 
-**Назва:** myEnglish: AI-вчитель
+**Назва:** Speakavo: AI-вчитель
 **Підзаголовок:** Говоріть, вчіть і пам'ятайте
 **Ключові слова:** англійська,розмова,вчитель,граматика,слова,картки,вимова,аудіювання,тест,рівень,практика
 **Рекламний текст:** Говоріть з AI-вчителем голосом, отримуйте м'які виправлення й перетворюйте кожну помилку на вправу. Картки, граматика A1–C1, читання й аудіювання — в одному місці.
 
 **Опис:**
-myEnglish — повний курс англійської, побудований навколо живої розмови. Говоріть з AI-вчителем голосом чи в чаті — він підлаштовується під ваш рівень, цілі й інтереси.
+Speakavo — повний курс англійської, побудований навколо живої розмови. Говоріть з AI-вчителем голосом чи в чаті — він підлаштовується під ваш рівень, цілі й інтереси.
 
 ГОВОРІТЬ З ПЕРШОГО ДНЯ
 • Розмови з AI-вчителем голосом у реальному часі — з миттєвими м'якими виправленнями
@@ -93,7 +93,7 @@ myEnglish — повний курс англійської, побудовани
 
 ## Нотатки для перевірки Apple (App Review Information → Notes)
 
-myEnglish is an English-learning app. Demo account: <email> / <password> (sample progress, lessons, mistakes and a chat with another demo learner, Oliver).
+Speakavo is an English-learning app. Demo account: <email> / <password> (sample progress, lessons, mistakes and a chat with another demo learner, Oliver).
 • Interface language: the app follows the device language (English, Ukrainian, Spanish, Portuguese, Turkish, Polish, Russian); on an English device it opens in English. To switch, tap the language code at the top-left of the header (e.g. “EN”).
 • Chat to test reporting/blocking: menu → Me → Friends → Chats → Oliver.
 • AI features (tutor chat, voice tutor, corrections) use Google Gemini; the app asks for consent before the first AI request (Settings → More → Data → “Allow the AI tutor” to revoke).
@@ -109,13 +109,13 @@ myEnglish is an English-learning app. Demo account: <email> / <password> (sample
 
 ## es-ES (español neutro, también para México)
 
-**Name:** myEnglish: Profesor con IA
+**Name:** Speakavo: Profesor con IA
 **Subtitle:** Habla, aprende y recuerda
 **Keywords:** inglés,hablar,conversación,gramática,vocabulario,tarjetas,pronunciación,escuchar,ielts,cefr
 **Promotional text:** Habla por voz con un profesor con IA, recibe correcciones amables y convierte cada error en práctica. Tarjetas, gramática A1–C1, lectura y audio en un solo lugar.
 
 **Description:**
-myEnglish es un curso completo de inglés construido en torno a la conversación real. Habla con un profesor con IA por voz o por chat: se adapta a tu nivel, a tus objetivos y a lo que te interesa.
+Speakavo es un curso completo de inglés construido en torno a la conversación real. Habla con un profesor con IA por voz o por chat: se adapta a tu nivel, a tus objetivos y a lo que te interesa.
 
 HABLA DESDE EL PRIMER DÍA
 • Conversaciones por voz en tiempo real con un profesor con IA, con correcciones al instante y sin presión
@@ -151,13 +151,13 @@ El profesor, las correcciones y las voces funcionan con inteligencia artificial 
 
 ## pt-BR
 
-**Name:** myEnglish: Professor IA
+**Name:** Speakavo: Professor IA
 **Subtitle:** Fale, aprenda e lembre
 **Keywords:** inglês,falar,conversação,gramática,vocabulário,flashcards,pronúncia,ouvir,ielts,cefr,prática
 **Promotional text:** Converse por voz com um professor IA, receba correções gentis e transforme cada erro em prática. Cartões, gramática A1–C1, leitura e escuta — tudo em um só lugar.
 
 **Description:**
-O myEnglish é um curso completo de inglês construído em torno da conversa de verdade. Fale com um professor IA por voz ou pelo chat — ele se adapta ao seu nível, aos seus objetivos e aos seus interesses.
+O Speakavo é um curso completo de inglês construído em torno da conversa de verdade. Fale com um professor IA por voz ou pelo chat — ele se adapta ao seu nível, aos seus objetivos e aos seus interesses.
 
 FALE DESDE O PRIMEIRO DIA
 • Conversas por voz com um professor IA em tempo real, com correções gentis na hora
@@ -193,13 +193,13 @@ O professor, as correções e as vozes funcionam com inteligência artificial (G
 
 ## tr
 
-**Name:** myEnglish: AI Öğretmen
+**Name:** Speakavo: AI Öğretmen
 **Subtitle:** Konuşun, öğrenin, hatırlayın
 **Keywords:** ingilizce,konuşma,sohbet,dilbilgisi,kelime,kartlar,telaffuz,dinleme,ielts,cefr,pratik,gramer
 **Promotional text:** AI öğretmenle sesli konuşun, nazik düzeltmeler alın ve her hatayı alıştırmaya dönüştürün. Kartlar, A1–C1 dilbilgisi, okuma ve dinleme tek bir yerde.
 
 **Description:**
-myEnglish, gerçek konuşma üzerine kurulmuş eksiksiz bir İngilizce kursudur. AI öğretmenle sesli ya da yazılı sohbet edin; öğretmen seviyenize, hedeflerinize ve ilgi alanlarınıza uyum sağlar.
+Speakavo, gerçek konuşma üzerine kurulmuş eksiksiz bir İngilizce kursudur. AI öğretmenle sesli ya da yazılı sohbet edin; öğretmen seviyenize, hedeflerinize ve ilgi alanlarınıza uyum sağlar.
 
 İLK GÜNDEN KONUŞUN
 • AI öğretmenle gerçek zamanlı sesli konuşmalar — anında ve nazik düzeltmelerle
@@ -235,13 +235,13 @@ Arayüz dilleri: İngilizce, Ukraynaca, İspanyolca, Portekizce, Türkçe, Lehç
 
 ## pl
 
-**Name:** myEnglish: Nauczyciel AI
+**Name:** Speakavo: Nauczyciel AI
 **Subtitle:** Mów, ucz się i zapamiętuj
 **Keywords:** angielski,rozmowa,mówienie,gramatyka,słówka,fiszki,wymowa,słuchanie,ielts,cefr,ćwiczenia,nauka
 **Promotional text:** Rozmawiaj głosowo z nauczycielem AI, otrzymuj życzliwe poprawki i zamieniaj każdy błąd w ćwiczenie. Fiszki, gramatyka A1–C1, czytanie i słuchanie w jednym miejscu.
 
 **Description:**
-myEnglish to pełny kurs angielskiego zbudowany wokół prawdziwej rozmowy. Rozmawiaj z nauczycielem AI głosowo lub na czacie — dopasowuje się do Twojego poziomu, celów i zainteresowań.
+Speakavo to pełny kurs angielskiego zbudowany wokół prawdziwej rozmowy. Rozmawiaj z nauczycielem AI głosowo lub na czacie — dopasowuje się do Twojego poziomu, celów i zainteresowań.
 
 MÓW OD PIERWSZEGO DNIA
 • Rozmowy głosowe z nauczycielem AI w czasie rzeczywistym — z natychmiastowymi, życzliwymi poprawkami
@@ -277,13 +277,13 @@ Nauczyciel, poprawki i głosy działają dzięki sztucznej inteligencji (Google 
 
 ## ru
 
-**Name:** myEnglish: AI-учитель
+**Name:** Speakavo: AI-учитель
 **Subtitle:** Говорите, учите, запоминайте
 **Keywords:** английский,язык,разговор,грамматика,слова,карточки,произношение,аудирование,ielts,cefr,практика
 **Promotional text:** Говорите с AI-учителем голосом, получайте мягкие исправления и превращайте каждую ошибку в упражнение. Карточки, грамматика A1–C1, чтение и аудирование — в одном месте.
 
 **Description:**
-myEnglish — полный курс английского, построенный вокруг живого разговора. Говорите с AI-учителем голосом или в чате — он подстраивается под ваш уровень, цели и интересы.
+Speakavo — полный курс английского, построенный вокруг живого разговора. Говорите с AI-учителем голосом или в чате — он подстраивается под ваш уровень, цели и интересы.
 
 ГОВОРИТЕ С ПЕРВОГО ДНЯ
 • Разговоры с AI-учителем голосом в реальном времени — с мгновенными мягкими исправлениями

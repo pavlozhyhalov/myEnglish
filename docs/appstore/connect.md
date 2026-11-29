@@ -1,4 +1,4 @@
-# App Store Connect — що й куди вписати (myEnglish)
+# App Store Connect — що й куди вписати (Speakavo)
 
 Покроково для власника. Тексти сторінки — `docs/appstore/listing.md`, скріншоти — `docs/appstore/screens/`.
 
@@ -6,9 +6,9 @@
 | Поле | Значення |
 |---|---|
 | Platforms | iOS |
-| Name | `myEnglish: AI English Tutor` (якщо зайнято — `myEnglish – Speak with AI`) |
+| Name | `Speakavo: AI English Tutor` (якщо зайнято — `Speakavo – Speak with AI`) |
 | Primary Language | English (U.S.) |
-| Bundle ID | `app.myenglish.tutor` (зареєструвати в Certificates, Identifiers & Profiles → Identifiers, або Xcode-збірка з ключем API зробить сама) |
+| Bundle ID | `com.speakavo.app` (зареєструвати в Certificates, Identifiers & Profiles → Identifiers, або Xcode-збірка з ключем API зробить сама) |
 | SKU | `myenglish-ios` |
 | User Access | Full Access |
 
@@ -18,9 +18,9 @@
 | Category | Education; Secondary: Reference |
 | Content Rights | «Contains, shows, or accesses third-party content» → **Yes**, «I have the necessary rights» (книги й оповідання — суспільне надбання, Standard Ebooks CC0; шрифти OFL; голоси Kokoro Apache-2.0; AI — умови Gemini API) |
 | Age Rating | див. розділ 5 |
-| Privacy Policy URL | `https://pavlozhyhalov.github.io/myEnglish/#/about/privacy` |
-| Support URL | `https://pavlozhyhalov.github.io/myEnglish/support.html` |
-| Marketing URL | (порожньо або `https://pavlozhyhalov.github.io/myEnglish/`) |
+| Privacy Policy URL | `https://speakavo.com/#/about/privacy` |
+| Support URL | `https://speakavo.com/support.html` |
+| Marketing URL | (порожньо або `https://speakavo.com/`) |
 | Copyright | `2026 <ім'я розробника або компанії, на яку зареєстровано акаунт Apple Developer>` |
 | Localizations | English (U.S.), Ukrainian, Spanish (Spain) + Spanish (Mexico) — той самий текст, Portuguese (Brazil), Turkish, Polish, Russian |
 
@@ -33,7 +33,7 @@
 Do you or your third-party partners collect data from this app? → **Yes**.
 Для КОЖНОГО типу нижче: Linked to the user’s identity — **Yes**; Used for tracking — **No**; Purpose — **App Functionality** (і ніщо інше).
 
-| Категорія Apple | Тип | Що це в myEnglish |
+| Категорія Apple | Тип | Що це в Speakavo |
 |---|---|---|
 | Contact Info | Email Address | вхід в акаунт |
 | Contact Info | Name | ім'я/звертання в профілі (необов'язково) |
@@ -72,7 +72,7 @@ Do you or your third-party partners collect data from this app? → **Yes**.
 - `APPLE_TEAM_ID` — developer.apple.com → Account → Membership details → Team ID.
 
 ## 7a. Сповіщення про чати в застосунку (APNs)
-developer.apple.com → Certificates, Identifiers & Profiles → **Keys** → «+» → назва «myEnglish push», галочка **Apple Push Notifications service (APNs)** → Continue → Register → **Download** `.p8` (один раз!). Запишіть Key ID.
+developer.apple.com → Certificates, Identifiers & Profiles → **Keys** → «+» → назва «Speakavo push», галочка **Apple Push Notifications service (APNs)** → Continue → Register → **Download** `.p8` (один раз!). Запишіть Key ID.
 Потім скажіть Claude «ключ APNs готовий» і передайте файл — Claude додасть секрети функції `push`: `APNS_KEY_P8` (вміст файлу), `APNS_KEY_ID`, `APNS_TEAM_ID` (той самий Team ID). Без них у застосунку працюють лише локальні щоденні нагадування.
 
 ## 8. Перед натисканням «Submit for Review»

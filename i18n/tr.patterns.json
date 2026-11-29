@@ -96,8 +96,8 @@
   "Replikler uzuyor: ortalama $1 → $2 kelime — daha ayrıntılı konuşuyorsunuz."
  ],
  [
-  "^Приєднуйся до нашої групи «(.+?)» у myEnglish — вчимо англійську разом:$",
-  "myEnglish'teki “$1” grubumuza katıl — birlikte İngilizce öğreniyoruz:"
+  "^Приєднуйся до нашої групи «(.+?)» у Speakavo — вчимо англійську разом:$",
+  "Speakavo'teki “$1” grubumuza katıl — birlikte İngilizce öğreniyoruz:"
  ],
  [
   "^Закрити чергу повторень \\(зараз (.+?) (?:слово|слова|слів) чекають\\) до того, як брати нові\\.$",
@@ -492,8 +492,8 @@
   "her gün $1 — konuşmanızdan bir konu"
  ],
  [
-  "^Мій (.+?) в англійській \\(myEnglish\\):$",
-  "İngilizcede geçen ayım: $1 (myEnglish):"
+  "^Мій (.+?) в англійській \\(Speakavo\\):$",
+  "İngilizcede geçen ayım: $1 (Speakavo):"
  ],
  [
   "^Запитати вчителя про розділ «(.+?)»$",
@@ -612,12 +612,12 @@
   "%$1 · dilbilgisi %$2 · kelimeler %$3 · $4"
  ],
  [
-  "^myEnglish · звіт вчителя за (.+?)(.+?)$",
-  "myEnglish · öğretmen raporu: $1$2"
+  "^Speakavo · звіт вчителя за (.+?)(.+?)$",
+  "Speakavo · öğretmen raporu: $1$2"
  ],
  [
-  "^myEnglish — звіт вчителя за (.+?)$",
-  "myEnglish — öğretmen raporu: $1"
+  "^Speakavo — звіт вчителя за (.+?)$",
+  "Speakavo — öğretmen raporu: $1"
  ],
  [
   "^Нові повідомлення в групі «(.+?)»$",
@@ -732,8 +732,8 @@
   "Oyun bitti. Puan: $1 / $2."
  ],
  [
-  "^myEnglish · Слово дня (.+?) · (.+?)$",
-  "myEnglish · Günün kelimesi $1 · $2"
+  "^Speakavo · Слово дня (.+?) · (.+?)$",
+  "Speakavo · Günün kelimesi $1 · $2"
  ],
  [
   "^(.+?) відкритих · (.+?)% виправлено$",
@@ -1200,8 +1200,8 @@
   "• Kapanan hata: $1"
  ],
  [
-  "^myEnglish · збірка (.+?)$",
-  "myEnglish · sürüm $1"
+  "^Speakavo · збірка (.+?)$",
+  "Speakavo · sürüm $1"
  ],
  [
   "^(.+?) (?:частина|частини|частин), письмо й розмова$",

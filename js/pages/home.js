@@ -375,7 +375,7 @@ function notifyCard({ afterTalk = false } = {}) {
     const st = P.pushSupport();
     if (st === 'unsupported' || st === 'ios-old') return;
     if (await P.remindersOn()) return;
-    const deniedTile = () => tx({ wide: true, icon: 'bell', label: 'Сповіщення заборонено', sub: 'Налаштування iPhone → Сповіщення → myEnglish → Дозволити', cls: 'hm-static' });
+    const deniedTile = () => tx({ wide: true, icon: 'bell', label: 'Сповіщення заборонено', sub: 'Налаштування iPhone → Сповіщення → Speakavo → Дозволити', cls: 'hm-static' });
     const later = h('button.tx-more.hm-lvsug-x', { type: 'button', onclick: () => { try { localStorage.setItem(OFF, new Date().toISOString()); } catch {} slot.hidden = true; } }, 'Не зараз');
     const time = P.reminderPrefs().time;
     let tile;
@@ -387,7 +387,7 @@ function notifyCard({ afterTalk = false } = {}) {
           catch (e) { toast(P.pushErrorText(e), { kind: 'bad', ms: 6000 }); if (P.pushSupport() === 'denied') slot.replaceChildren(deniedTile(), later); }
         } });
     } else if (st === 'ios-install') {
-      tile = tx({ wide: true, icon: 'bell', label: 'Нагадування на iPhone', sub: 'Працюють, коли myEnglish відкрито з іконки на екрані «Додому»', href: '#/settings' });
+      tile = tx({ wide: true, icon: 'bell', label: 'Нагадування на iPhone', sub: 'Працюють, коли Speakavo відкрито з іконки на екрані «Додому»', href: '#/settings' });
     } else if (st === 'denied') {
       tile = deniedTile();
     } else return;
