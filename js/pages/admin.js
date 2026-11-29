@@ -110,7 +110,8 @@ const openUsers = new Set();   // розгорнуті рядки пережив
 /** Розділ «Користувачі»: зведення + рядок на кожного (дотик — подробиці). Вміст розмов не показується. */
 // демо-акаунти для перевірки Apple (appreview.demo / appreview.oliver, 2026-11-26) — не справжні учні: ні в списку, ні в цифрах
 const DEMO = new Set(['19da8a4e-952f-4c6c-892e-54e4ae011c89', 'e17898d3-8d63-46aa-8baa-99a84cfd0651']);
-const isDemo = (u) => DEMO.has(u?.id) || /^appreview\./i.test(String(u?.name || ''));
+// + тестові акаунти автотестів (tutor-eval*, приховані з пошуку міграцією 0033)
+const isDemo = (u) => DEMO.has(u?.id) || /^(appreview\.|tutor-eval)/i.test(String(u?.name || ''));
 function usersSection(ud, limits = {}, budget = {}) {
   const demo = (ud.users || []).filter(isDemo);
   const sm0 = ud.summary || {};
@@ -277,7 +278,7 @@ export default async function adminPage(view, r = {}) {
       const inp = h('textarea.input', { rows: 5, maxlength: 2000, placeholder: 'Відповідь — прийде людині push-ем і в дзвіночок', 'aria-label': 'Відповідь' });
       inp.value = f.reply || '';
       let s = null;
-      s = sheet(`Відповісти: ${f.name}`, h('div.stack', h('p.small', { style: wrap }, f.body), inp,
+      s = sheet(`Відповісти: ${f.name || 'Учень'}`, h('div.stack', h('p.small', { style: wrap }, f.body), inp,
         h('button.btn.primary', { type: 'button', onclick: async () => { const t = inp.value.trim(); if (!t) return inp.focus(); s.close(); await fbSet(f, { reply: t }); } }, 'Надіслати відповідь')));
       setTimeout(() => inp.focus(), 300);
     });
@@ -289,7 +290,7 @@ export default async function adminPage(view, r = {}) {
     const shown = fbAll ? list : list.slice(0, 6);
     const row = (f) => h('div.tx-row.adm-fb' + (fresh.includes(f) ? '.on' : ''),
       h('span.tx-body', { style: wrap },
-        h('span.tx-l', `${f.name} · ${KIND[f.kind] || ''}`),
+        h('span.tx-l', `${f.name || 'Учень'} · ${KIND[f.kind] || ''}`),
         h('span.tx-s', `${dtShort(f.created_at)}${f.route ? ` · ${f.route}` : ''} · ${f.build || ''}`),
         h('span.small', { style: { whiteSpace: 'pre-wrap', ...wrap } }, f.body),
         f.image ? h('a', { href: f.image, target: '_blank', rel: 'noopener' }, h('img.adm-fb-img', { src: f.image, alt: 'Скріншот', loading: 'lazy' })) : null,
@@ -477,7 +478,7 @@ export default async function adminPage(view, r = {}) {
       txKpis([stat(u.active_today, 'активні сьогодні'), stat(u.active7, 'за 7 днів'), stat(u.signups7, 'нових за тиждень')]),
       txGrid([
         tile('feedback', 'envelope-simple', fbNew || reports ? [fbNew ? `${fbNew} нових` : '', reports ? `скарг ${reports}` : ''].filter(Boolean).join(' · ') : 'нових немає', fbNew || reports ? 'alert' : ''),
-        tile('users', 'users-three', `акаунтів: ${(udata?.users || []).filter(x => !isDemo(x)).length || u.total || 0}`),
+        tile('users', 'users-three', `акаунтів: ${(udata?.users?.users || []).filter(x => !isDemo(x)).length || u.total || 0}`),
         tile('moderation', 'warning-circle', 'реєстрація, журнал'),
         tile('errors', 'warning', err7 ? `${err7} за 7 днів` : 'немає', err7 ? 'alert' : ''),
         tile('ai', 'chart-line-up', `сьогодні ${t.text_today ?? 0} викл. · ${mins(t.voice_sec_today)}`),
