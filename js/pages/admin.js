@@ -404,7 +404,7 @@ export default async function adminPage(view, r = {}) {
   const PAGES = {
     feedback: 'Звернення', users: 'Користувачі', moderation: 'Модерація', errors: 'Помилки', ai: 'AI й собівартість', backups: 'Резервні копії', activity: 'Активність',
   };
-  const back = () => txRows([txRow({ icon: 'arrow-left', label: 'Адміністрування', href: '#/admin' })]);
+  const back = () => txRows([txRow({ icon: 'arrow-left', label: 'Адміністрування', href: '#/admin', chevron: false })]);
   function render() {
     const s = data.stats || {}, u = s.users || {}, t = s.ai_totals || {}, lim = data.limits || {};
     const today = s.today;
@@ -456,16 +456,42 @@ export default async function adminPage(view, r = {}) {
             : h('div.xs.dim.adm-note', 'За цей період викликів AI не було.')));
     }
     if (sub === 'activity') {
+      // «Активність» (власник 2026-11-29: «де вся інфа?»): цифри, графіки, чим займаються, хто займався, усі акаунти
+      const people = (udata?.users?.users || []).filter(x => !isDemo(x));
+      const sum = udata?.users?.summary || {};
+      const byType = {};
+      for (const x of people) for (const t of x.by_type || []) byType[t.type] = (byType[t.type] || 0) + (t.sec7 || 0);
+      const types = Object.entries(byType).filter(([, v]) => v >= 60).sort((x, y) => y[1] - x[1]);
+      const tmax = Math.max(1, ...types.map(([, v]) => v));
+      const active = people.filter(x => (x.sec7 || 0) > 0).sort((x, y) => y.sec7 - x.sec7);
+      const idle = people.filter(x => !(x.sec7 > 0));
+      const acc = (s.user_list || []).filter(x => !/@myenglish\.(test|app)$/i.test(x.email || ''));
       return page(
-        txGroup('Користувачі', [
-          txKpis([stat(u.total, 'усього акаунтів'), stat(u.signups7, 'нових за 7 днів'), stat(u.active30, 'активних за 30 днів')])]),
+        txGroup('Зараз', txKpis([
+          stat(u.active_today, 'активні сьогодні'), stat(u.active7, 'за 7 днів'), stat(u.active30, 'за 30 днів'),
+          stat(u.total, 'усього акаунтів'), stat(u.signups7, 'нових за 7 днів'), stat(Math.round((sum.sec7 || 0) / 3600), 'год занять за 7 днів')])),
         txGroup('Реєстрації й активність за 14 днів', h('section.card.stack.adm-card',
           h('div.xs.dim', 'Реєстрації'), ...bars(s.signups_by_day || [], 'Реєстрації по днях'),
           h('div.xs.dim', 'Активні користувачі'), ...bars(s.active_by_day || [], 'Активні по днях'))),
-        udata?.users ? null : txGroup('Акаунти (за останньою активністю)',
-          h('div.list', (s.user_list || []).map(x => h('div.list-row', h('div.grow', { style: wrap },
+        types.length ? txGroup('Чим займаються · 7 днів', h('section.card.stack.adm-card', types.map(([k, v]) =>
+          h('div.stack', { style: { gap: '4px' } },
+            h('div.row', { style: { justifyContent: 'space-between' } }, h('span.small', typeName(k)), h('span.xs.dim', dur(v))),
+            h('div.adm-meter', h('i', { style: { width: `${Math.max(3, v / tmax * 100)}%` } })))))) : null,
+        txGroup(`Хто займався · 7 днів · ${active.length}`, active.length
+          ? h('div.list', active.map(x => h('a.list-row', { href: '#/admin/users' },
+            h('div.grow', { style: wrap },
+              h('div.small', h('b', x.name || 'Учень'), x.level ? ` · ${x.level}` : ''),
+              h('div.sub', [`${dur(x.sec7)} за 7 дн.`, `останнє ${dShort(x.last_active)}`,
+                (x.by_type || []).filter(t => (t.sec7 || 0) >= 60).sort((m, n) => n.sec7 - m.sec7).slice(0, 2).map(t => typeName(t.type)).join(', ')].filter(Boolean).join(' · '))),
+            spark(x.days7))))
+          : h('p.xs.dim.adm-note', 'За тиждень ніхто не займався.')),
+        idle.length ? txGroup(`Не займались 7 днів · ${idle.length}`, h('div.list', idle.map(x => h('div.list-row', h('div.grow', { style: wrap },
+          h('div.small', x.name || 'Учень'), h('div.sub', `востаннє ${dShort(x.last_active)} · усього ${dur(x.sec_total)} · з ${dShort(x.created_at)}`)))))) : null,
+        txGroup(`Акаунти · ${acc.length}`, [
+          h('div.list', acc.map(x => h('div.list-row', h('div.grow', { style: wrap },
             h('div.small', email(x.email)),
-            h('div.sub', `реєстрація ${dShort(x.created_at)} · вхід ${dShort(x.last_sign_in_at)} · активність ${dShort(x.last_active)} · ${mins(x.sec7)} за 7 дн.`)))))));
+            h('div.sub', `реєстрація ${dShort(x.created_at)} · вхід ${dShort(x.last_sign_in_at)} · активність ${dShort(x.last_active)} · ${mins(x.sec7)} за 7 дн.`))))),
+          txGrid([tx({ icon: showEmails ? 'eye-slash' : 'eye', label: showEmails ? 'Сховати email' : 'Показати email', attrs: { 'aria-pressed': String(showEmails) }, onclick: () => { showEmails = !showEmails; render(); } })], 1)]));
     }
 
     // ---------- Огляд: три цифри й плитки розділів ----------
@@ -483,7 +509,7 @@ export default async function adminPage(view, r = {}) {
         tile('errors', 'warning', err7 ? `${err7} за 7 днів` : 'немає', err7 ? 'alert' : ''),
         tile('ai', 'chart-line-up', `сьогодні ${t.text_today ?? 0} викл. · ${mins(t.voice_sec_today)}`),
         tile('backups', 'download-simple', 'копії й ключ'),
-        tile('activity', 'chart-pie-slice', 'реєстрації, графіки'),
+        tile('activity', 'chart-pie-slice', 'хто й чим займається'),
         tx({ icon: 'arrow-clockwise', label: 'Оновити', sub: `дані ${dtShort(s.generated_at)}`, onclick: () => load(true) })], 2));
   }
 

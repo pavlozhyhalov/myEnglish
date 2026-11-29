@@ -966,7 +966,7 @@
  },
  {
   "re": "^Відповісти: (.+?)$",
-  "src": "Відповісти: ${f.name}",
+  "src": "Відповісти: ${f.name || 'Учень'}",
   "file": "js/pages/admin.js"
  },
  {
@@ -1045,6 +1045,36 @@
   "file": "js/pages/admin.js"
  },
  {
+  "re": "^Хто займався · 7 днів · (.+?)$",
+  "src": "Хто займався · 7 днів · ${active.length}",
+  "file": "js/pages/admin.js"
+ },
+ {
+  "re": "^(.+?) за 7 дн\\.$",
+  "src": "${dur(x.sec7)} за 7 дн.",
+  "file": "js/pages/admin.js"
+ },
+ {
+  "re": "^останнє (.+?)$",
+  "src": "останнє ${dShort(x.last_active)}",
+  "file": "js/pages/admin.js"
+ },
+ {
+  "re": "^Не займались 7 днів · (.+?)$",
+  "src": "Не займались 7 днів · ${idle.length}",
+  "file": "js/pages/admin.js"
+ },
+ {
+  "re": "^востаннє (.+?) · усього (.+?) · з (.+?)$",
+  "src": "востаннє ${dShort(x.last_active)} · усього ${dur(x.sec_total)} · з ${dShort(x.created_at)}",
+  "file": "js/pages/admin.js"
+ },
+ {
+  "re": "^Акаунти · (.+?)$",
+  "src": "Акаунти · ${acc.length}",
+  "file": "js/pages/admin.js"
+ },
+ {
   "re": "^реєстрація (.+?) · вхід (.+?) · активність (.+?) · (.+?) за 7 дн\\.$",
   "src": "реєстрація ${dShort(x.created_at)} · вхід ${dShort(x.last_sign_in_at)} · активність ${dShort(x.last_active)} · ${mins(x.sec7)} за 7 дн.",
   "file": "js/pages/admin.js"
@@ -1061,7 +1091,7 @@
  },
  {
   "re": "^акаунтів: (.+?)$",
-  "src": "акаунтів: ${(udata?.users || []).filter(x => !isDemo(x)).length || u.total || 0}",
+  "src": "акаунтів: ${(udata?.users?.users || []).filter(x => !isDemo(x)).length || u.total || 0}",
   "file": "js/pages/admin.js"
  },
  {
@@ -1510,13 +1540,8 @@
   "file": "js/pages/chats.js"
  },
  {
-  "re": "^(.+?) (.+?)(.+?)$",
-  "src": "${members.size} ${members.size < 5 ? 'учасники' : 'учасників'}${online.length ? ` · ${online.length} у мережі` : ` · ${others.slice(0, 3).map(m => m.name).join(', ')}${others.length > 3 ? '…' : ''}`}",
-  "file": "js/pages/chats.js"
- },
- {
-  "re": "^· (.+?) у мережі$",
-  "src": "· ${online.length} у мережі",
+  "re": "^(.+?) у мережі$",
+  "src": "${online.length} у мережі",
   "file": "js/pages/chats.js"
  },
  {

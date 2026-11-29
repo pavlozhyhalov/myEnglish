@@ -3913,5 +3913,15 @@
  "Розгорнути все": "Expandir tudo",
  "Сервіс": "O serviço",
  "Хто й які дані": "Quem e quais dados",
- "Чати й спільнота": "Chats e comunidade"
+ "Чати й спільнота": "Chats e comunidade",
+ "Акаунти ·": "Contas ·",
+ "За тиждень ніхто не займався.": "Ninguém estudou esta semana.",
+ "Не займались 7 днів ·": "Sem atividade há 7 dias ·",
+ "Хто займався · 7 днів ·": "Quem estudou · 7 dias ·",
+ "Чим займаються · 7 днів": "O que fazem · 7 dias",
+ "востаннє": "última vez",
+ "год занять за 7 днів": "horas de estudo em 7 dias",
+ "за 30 днів": "em 30 dias",
+ "останнє": "último",
+ "хто й чим займається": "quem faz o quê"
 }
