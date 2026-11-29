@@ -5,7 +5,7 @@ import { h } from '../ui/dom.js';
 import { setTitle } from '../ui/shell.js';
 import { txGroup, txRow, txRows } from '../ui/tiles.js';
 import { BUILD } from '../config.js';
-import { DEVELOPER, hasDeveloper } from '../legal.js';
+import { DEVELOPER, hasDeveloper, developerLine } from '../legal.js';
 import { loc, t } from '../i18n.js';
 
 export const DOCS_VERSION = '2026-11-29';
@@ -99,6 +99,8 @@ const TERMS_SHELVES = [
   ['Право й зміни', ['Скарги на роботу застосунку', 'Відповідальність', 'Мовні версії', 'Контакт і право', 'Зміни умов']],
 ];
 
+const DEV_SECTIONS = new Set(['Хто відповідає за ваші дані', 'Контакт і право']);
+
 /** Документ «по полочках»: дата редакції й «Розгорнути все», групи з підписом, розділи — згорнуті плитки */
 const docView = (items, shelves = null) => {
   const by = new Map(items);
@@ -109,7 +111,9 @@ const docView = (items, shelves = null) => {
   });
   const rest = items.map(([t]) => t).filter(t => !used.has(t));
   if (rest.length) groups.push(['Інше', rest]);
-  const sec = (t) => h('details.pg-fold.about-sec', shelves ? null : { open: true }, h('summary', h('span.tx-body', h('span.tx-l', t))), h('div.pg-fold-b', h('p.small', by.get(t))));
+  // дані розробника (js/legal.js) — у розділах про відповідального й контакт (GDPR ст. 13(1)(a), DSA ст. 11–12)
+  const devP = (s) => (hasDeveloper() && DEV_SECTIONS.has(s)) ? h('p.small', `${t('Розробник')}: ${[developerLine(), DEVELOPER.email, DEVELOPER.phone].filter(Boolean).join(' · ')}`) : null;
+  const sec = (s) => h('details.pg-fold.about-sec', shelves ? null : { open: true }, h('summary', h('span.tx-body', h('span.tx-l', s))), h('div.pg-fold-b', h('p.small', by.get(s)), devP(s)));
   const all = h('button.btn.ghost.sm', { type: 'button' }, 'Розгорнути все');
   const wrap = h('div.stack-lg.about-doc',
     h('div.about-head', h('p.small.dim', `Редакція від ${new Date(DOCS_VERSION).toLocaleDateString(loc(), { day: 'numeric', month: 'long', year: 'numeric' })}`), all),
