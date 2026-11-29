@@ -6,12 +6,38 @@ import { handler, json, HttpError } from '../_shared/http.ts';
 import { authenticate, isAdmin } from '../_shared/auth.ts';
 import { runBackup, names, readOffsite } from '../_shared/backup.ts';
 import { LIMITS } from '../_shared/config.ts';
+import { deleteAccountCompletely } from '../_shared/accountdelete.ts';
 
 Deno.serve(handler(async (req) => {
   const ctx = await authenticate(req);
   if (!isAdmin(ctx.user)) throw new HttpError(403, 'not_admin');
-  const p = await req.json().catch(() => ({})) as { action?: string; days?: number };
+  const p = await req.json().catch(() => ({})) as { action?: string; days?: number; id?: string; reason?: string; open?: boolean };
   if (p.action === 'ping') return json({ admin: true });
+  // Модерація (план юридичного захисту T1/T15, 2026-11-29): кожна дія — у журнал moderation_log (міграція 0046)
+  const modlog = (action: string, target: string | null, reason: string | null) =>
+    ctx.admin.from('moderation_log').insert({ admin_id: ctx.user.id, action, target: target?.slice(0, 200) || null, reason: reason?.slice(0, 1000) || null }).then(({ error }) => { if (error) console.error('modlog', error.message); });
+  if (p.action === 'delete_user') {
+    const id = String(p.id || '');
+    if (!/^[0-9a-f-]{36}$/.test(id) || id === ctx.user.id) throw new HttpError(400, 'bad_request');
+    const reason = String(p.reason || '').trim();
+    if (reason.length < 3) throw new HttpError(400, 'bad_request', 'Reason required');
+    await modlog('delete_account', `user:${id}`, reason);
+    try { await deleteAccountCompletely(ctx.admin, id); } catch (e) { console.error('admin delete', (e as Error).message); throw new HttpError(503, 'server', 'Delete failed'); }
+    return json({ ok: true });
+  }
+  if (p.action === 'signup') {
+    if (typeof p.open === 'boolean') {
+      await ctx.admin.from('app_keys').upsert({ id: 'signup', value: { open: p.open, at: new Date().toISOString() } });
+      await modlog(p.open ? 'signup_open' : 'signup_closed', null, p.reason || null);
+    }
+    const { data } = await ctx.admin.from('app_keys').select('value').eq('id', 'signup').maybeSingle();
+    return json({ open: (data?.value as { open?: boolean })?.open !== false }, 200, { 'Cache-Control': 'no-store' });
+  }
+  if (p.action === 'modlog') {
+    if (p.reason && p.id) await modlog(String(p.id).slice(0, 40) === 'police' ? 'report_police' : 'note', null, p.reason);
+    const { data } = await ctx.admin.from('moderation_log').select('action, target, reason, created_at').order('created_at', { ascending: false }).limit(30);
+    return json({ log: data || [] }, 200, { 'Cache-Control': 'no-store' });
+  }
   if (p.action === 'users') {
     const [{ data, error }, chats] = await Promise.all([ctx.admin.rpc('admin_users'), ctx.admin.rpc('admin_chat_stats')]);
     if (error) { console.error('admin_users', error.message); throw new HttpError(503, 'server', 'Users unavailable'); }

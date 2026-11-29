@@ -1,6 +1,6 @@
 // «Друзі» → «Чати»: список чатів (#/friends/chats) і чат (#/friends/chat/<id>). Дані й логіка — js/chat.js; стилі — css/chats.css.
 // Переписка вчить англійської: вчитель тихо підкреслює помилки в моїх повідомленнях (бачу лише я) і кладе їх у «Мої помилки».
-import { h, ic } from '../ui/dom.js';
+import { h, ic, aiBadge } from '../ui/dom.js';
 import { user } from '../supa.js';
 import { go, onLeave } from '../router.js';
 import { setFocus } from '../ui/shell.js';
@@ -382,8 +382,8 @@ export function chatRoom(view, roomId) {
   function tutorBubble(m) {
     const text = String(m.meta?.text || '');
     const textEl = tappable(h('div.ch-text', { lang: 'en' }, text));
-    const el = h('div.msg.ai.ch-msg.ch-tutor', { tabindex: 0, role: 'article' },
-      h('div.ch-name.ch-tutor-name', ic('chalkboard-teacher', { size: 14 }), 'Вчитель'),
+    const el = h('div.msg.ai.ch-msg.ch-tutor', { tabindex: 0, role: 'article', 'data-ai': 'generated' },
+      h('div.ch-name.ch-tutor-name', ic('chalkboard-teacher', { size: 14 }), 'Вчитель', aiBadge()),
       m.meta?.reply_to ? quote(m.meta.reply_to) : null,
       textEl,
       h('span.ch-ts', hhmm(m.created_at)));

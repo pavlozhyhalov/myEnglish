@@ -727,7 +727,9 @@ export async function buildMonthPdf(ym) {
     doc.text(`myEnglish · звіт вчителя за ${tt(R.title).toLowerCase()}${name ? ` · ${name}` : ''}`, M, A4.h - 8);
     doc.text(`${p} / ${pages}`, A4.w - M, A4.h - 8, { align: 'right' });
   }
-  doc.setProperties({ title: `myEnglish — звіт вчителя за ${R.title}`, subject: 'Прогрес в англійській', creator: 'myEnglish' });
+  doc.setProperties({ title: `myEnglish — звіт вчителя за ${R.title}`, subject: 'Прогрес в англійській', creator: 'myEnglish',
+    // AI Act ст. 50(2): частина текстів (висновки, порада, аналіз) може бути згенерована AI — позначка в метаданих
+    keywords: 'AI-generated content, EU AI Act Art. 50' });
   return { blob: doc.output('blob'), name: `myEnglish-${ym}.pdf`, title: tt(`Звіт за ${R.title}`) };
 }
 

@@ -67,6 +67,7 @@ export default function settings(view) {
     txGroup('Нижня панель', quickbarEditor()),
     group('Дані', [
       user() ? row('sparkle', 'Дозволити AI-вчителя', aiToggle(), 'Дані розмов ідуть у Google Gemini — політика в «Про застосунок»') : null,
+      user() ? row('microphone', 'Зберігати мій голос для звіту', toggle(store.prof().clipConsent?.on === true, (v) => setClip(v), 'Зберігати мій голос для звіту'), 'Одна найдовша репліка розмови — щоб почути «тоді й зараз» у місячному звіті') : null,
       user() ? row('envelope-simple', 'Листи на пошту', toggle(!!store.prof().emailConsent?.on, (v) => setMail(v), 'Листи на пошту'), 'Поради й нагадування про заняття; службові листи (пароль, безпека) приходять завжди') : null,
       row('user', 'Акаунт', h('a.btn.sm.soft', { href: '#/auth' }, user() ? 'Керувати' : 'Увійти'), user() ? user().email : 'Локальний режим'),
       row('download-simple', 'Експорт',
@@ -307,6 +308,12 @@ const setAi = (v) => import('../aiconsent.js').then(async m => {
   if (await m.askAiConsent()) toast('AI-вчителя увімкнено');
   return aiOn();
 });
+/** Згода на збереження голосу для звіту «тоді й зараз» (окрема, необов'язкова) */
+function setClip(on) {
+  store.setProf({ clipConsent: { v: 1, at: new Date().toISOString(), on } });
+  import('../consent.js').then(m => m.logConsent(['clip'], on, '1', 'settings')).catch(() => {});
+  toast(on ? 'Голос для звіту зберігатиметься' : 'Голос для звіту більше не зберігається');
+}
 /** Згода на листи з порадами й нагадуваннями (PKE ст. 398) — у профілі й журналі згод */
 function setMail(on) {
   store.setProf({ emailConsent: { v: 1, at: new Date().toISOString(), on } });

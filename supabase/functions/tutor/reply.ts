@@ -1,5 +1,6 @@
 // Чисті функції для відповіді вчителя: відокремлення блоку ---FIX--- під час стрімінгу,
 // перевірка виправлень, очищення meta (підказки, слова, пам'ять). Без залежностей — покриті reply_test.ts.
+import { SENSITIVE_FACT } from '../_shared/prompts.ts';
 import { isDisputed, ruleOf, typeOfRule, type Dispute } from '../_shared/rules.ts';
 import { TOPIC_TAGS, isUiText } from '../_shared/prompts.ts';
 const TOPIC_TAG_SET = new Set(TOPIC_TAGS);
@@ -129,7 +130,8 @@ export function formatFixes(fixes: Fix[]) {
 export type Meta = { suggestions?: string[]; words?: Array<{ en: string; uk: string }>; memory?: string[]; plan?: string[] };
 
 /** Чутливі категорії не запам'ятовуємо (здоров'я, релігія, політика, гроші, документи, контакти) */
-const SENSITIVE = /\b(diagnos|illness|disease|cancer|depress|anxiety disorder|medication|pregnan|hiv|therapy|therapist|disabilit|religio|church|mosque|pray|atheis|politic|vote[ds]?\b|party member|salary|debt|loan|income|passport|password|phone number|address is|\d{5,}|\+\d{2,}|\d{3}[ -]\d{2,3}[ -]\d{2,}|@\w+\.|sexual|gay|lesbian|bisexual|transgender)/i;
+// спецкатегорії (GDPR ст. 9) — спільний фільтр з _shared/prompts.ts (план юридичного захисту T4)
+const SENSITIVE = SENSITIVE_FACT;
 
 /** Відносний час у факті пам'яті швидко застаріває — такі факти не зберігаємо (модель має писати абсолютні дати) */
 const RELATIVE_TIME = /\b(yesterday|today|tonight|tomorrow|recently|soon|lately|ago|(?:next|last|this|coming) (?:week(?:end)?|month|year|summer|winter|spring|autumn|fall|monday|tuesday|wednesday|thursday|friday|saturday|sunday))\b/i;

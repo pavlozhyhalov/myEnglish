@@ -97,7 +97,8 @@ export default function feedback(view) {
       h('div.tx-s', 'Помилка, незручність чи ідея — напишіть, я прочитаю й відповім.'),
       kinds, ta, shotBox, shotInp, send),
     mine,
-    txRows([txRow({ icon: 'info', label: 'Що надсилається', sub: 'Текст, скріншот, сторінка й версія застосунку · лише розробнику', chevron: false })])));
+    txRows([txRow({ icon: 'info', label: 'Що надсилається', sub: 'Текст, скріншот, сторінка й версія застосунку · лише розробнику', chevron: false }),
+      txRow({ icon: 'warning-circle', label: 'Скріншот', sub: 'Не додавайте чужих повідомлень, імен чи фото без потреби. Скріншоти видаляються через 90 днів', chevron: false })])));
   loadMine();
   setTimeout(() => ta.focus(), 300);
   return () => { alive = false; };

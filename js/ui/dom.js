@@ -110,6 +110,9 @@ export function seg(options, value, onChange) {
   return wrap;
 }
 
+/** Позначка «AI» біля згенерованого (AI Act ст. 50, 2026-11-29): видима людині + data-ai="generated" для машин */
+export function aiBadge() { return h('span.ai-badge', { title: 'Згенеровано штучним інтелектом', 'aria-label': 'Згенеровано штучним інтелектом' }, 'AI'); }
+
 export function toggle(checked, onChange, label) {
   return h('label.switch', h('input', { type: 'checkbox', role: 'switch', checked, 'aria-label': label, onchange: (e) => onChange(e.target.checked) }));
 }

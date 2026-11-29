@@ -4,7 +4,8 @@
 // Звіти копій поза Supabase (міграція 0043): GitHub Actions шле { kind: db|restore|files, ok, file, bytes, counts } із заголовком x-offsite-secret →
 // app_keys 'offsite_backup' (видно на #/admin); збій — у журнал і push адміністраторам (push, дія admin_alert).
 import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2.118.0';
-import { runBackup, cleanReport, mergeStatus, readOffsite, saveOffsite } from '../_shared/backup.ts';
+import { runBackup, cleanReport, mergeStatus, readOffsite, saveOffsite, purgeOldScreenshots } from '../_shared/backup.ts';
+import { purgeDeleted } from '../_shared/accountdelete.ts';
 
 const json = (b: unknown, status = 200) => new Response(JSON.stringify(b), { status, headers: { 'Content-Type': 'application/json' } });
 
@@ -44,7 +45,11 @@ Deno.serve(async (req) => {
   try {
     const r = await runBackup(db);
     console.log('backup', r.paths.join(','), r.bytes);
-    return json({ ok: true, ...r });
+    // щоночі заодно: видалені акаунти, що «воскресли» після відновлення копії (T5), і скріншоти звернень старші за 90 днів
+    const [revived, shots] = await Promise.all([purgeDeleted(db).catch(e => { console.error('purge deleted', (e as Error).message); return -1; }),
+      purgeOldScreenshots(db).catch(e => { console.error('purge screenshots', (e as Error).message); return -1; })]);
+    if (revived > 0) await alertAdmins(db, `Після відновлення повторно видалено акаунтів: ${revived}`);
+    return json({ ok: true, ...r, revived, shots });
   } catch (e) {
     const msg = (e as Error).message.slice(0, 300);
     console.error('backup failed', msg);

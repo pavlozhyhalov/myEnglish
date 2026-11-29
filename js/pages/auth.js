@@ -56,6 +56,7 @@ function errText(err) {
   const m = String(err?.message || err || '');
   if (/invalid login/i.test(m)) return 'Неправильний email або пароль.';
   if (/not confirmed/i.test(m)) return 'Email ще не підтверджено — перевірте пошту.';
+  if (/signups are closed/i.test(m)) return 'Реєстрацію нових людей тимчасово закрито. Спробуйте пізніше.';
   if (/too many signups|database error saving new user/i.test(m)) return 'Сьогодні вже зареєструвалось забагато людей — спробуйте завтра.';
   if (/already registered|already been registered|user already exists/i.test(m)) return 'Такий email уже зареєстровано — увійдіть або відновіть пароль.';
   if (/should be different|same.*password/i.test(m)) return 'Новий пароль має відрізнятися від старого.';
@@ -313,6 +314,9 @@ function loginView(view, initial) {
           saveEmail(email);
           await afterLogin('Вітаю! Синхронізую дані…');
         } else {
+          // реєстрацію могли тимчасово закрити (#/admin → «Модерація», R4) — питаємо до спроби
+          try { const { getSupa } = await import('../supa.js'); const c = await getSupa(); const { data: open } = await c.rpc('signup_open'); if (open === false) throw new Error('Signups are closed'); }
+          catch (e2) { if (/closed/.test(String(e2?.message))) throw e2; }
           const res = await signUp(email, p1);
           // email підтверджується автоматично (тригер у БД) — одразу входимо
           if (!res.session) await signIn(email, p1);

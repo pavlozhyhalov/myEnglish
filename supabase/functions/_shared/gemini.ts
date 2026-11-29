@@ -323,16 +323,39 @@ export async function createLiveToken(setup: Record<string, unknown>, { uses = 1
   return { token: j.name as string, expireTime: new Date(now + minutes * 60_000).toISOString() };
 }
 
-export function wav(pcm: Uint8Array, rate = 24000, channels = 1, bits = 16): Uint8Array<ArrayBuffer> {
+/** AI Act ст. 50(2) (2026-11-29): машинозчитувана позначка синтетичного звуку — блок LIST/INFO (ICMT, ISFT) у WAV */
+export const AI_AUDIO_NOTE = 'AI-generated synthetic speech (text-to-speech: Google Gemini). Marked under EU AI Act Art. 50(2).';
+function infoChunk(fields: [string, string][]) {
+  const enc = new TextEncoder();
+  const parts = fields.map(([id, text]) => {
+    const body = enc.encode(text + '\0');
+    const pad = body.length % 2;
+    const c = new Uint8Array(8 + body.length + pad);
+    const v = new DataView(c.buffer);
+    for (let i = 0; i < 4; i++) c[i] = id.charCodeAt(i);
+    v.setUint32(4, body.length, true); c.set(body, 8);
+    return c;
+  });
+  const size = 4 + parts.reduce((s, p) => s + p.length, 0);
+  const out = new Uint8Array(8 + size);
+  const v = new DataView(out.buffer);
+  out.set([76, 73, 83, 84], 0); v.setUint32(4, size, true); out.set([73, 78, 70, 79], 8);   // 'LIST', 'INFO'
+  let o = 12; for (const p of parts) { out.set(p, o); o += p.length; }
+  return out;
+}
+export function wav(pcm: Uint8Array, rate = 24000, channels = 1, bits = 16, note: string | null = AI_AUDIO_NOTE): Uint8Array<ArrayBuffer> {
+  const info = note ? infoChunk([['ICMT', note], ['ISFT', 'Google Gemini TTS']]) : new Uint8Array(0);
   const header = new ArrayBuffer(44);
   const v = new DataView(header);
   const w = (o: number, s: string) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
-  w(0, 'RIFF'); v.setUint32(4, 36 + pcm.length, true); w(8, 'WAVE'); w(12, 'fmt ');
+  w(0, 'RIFF'); v.setUint32(4, 36 + info.length + pcm.length, true); w(8, 'WAVE'); w(12, 'fmt ');
   v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, channels, true);
   v.setUint32(24, rate, true); v.setUint32(28, rate * channels * bits / 8, true);
   v.setUint16(32, channels * bits / 8, true); v.setUint16(34, bits, true);
   w(36, 'data'); v.setUint32(40, pcm.length, true);
-  const out = new Uint8Array(44 + pcm.length);
-  out.set(new Uint8Array(header), 0); out.set(pcm, 44);
+  // порядок: RIFF/WAVE, fmt, LIST/INFO, data (fmt і data — у заголовку з 44 байтів, тож LIST вставляється між ними)
+  const out = new Uint8Array(44 + info.length + pcm.length);
+  const h8 = new Uint8Array(header);
+  out.set(h8.subarray(0, 36), 0); out.set(info, 36); out.set(h8.subarray(36, 44), 36 + info.length); out.set(pcm, 44 + info.length);
   return out;
 }
