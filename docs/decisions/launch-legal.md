@@ -63,3 +63,7 @@
   - Supabase Auth → власний SMTP: Gmail-скринька Speakavo (пароль застосунку, двоетапна перевірка), відправник «Speakavo <support@speakavo.com>» (Gmail «Надсилати як», SPF домену з include:_spf.google.com). Ліміт 30 листів/год.
   - Шаблони (скидання пароля, підтвердження реєстрації, зміна email) — 7 мовами за `user_metadata.lang` (`js/supa.js` syncUserLang, міграція 0055); джерело — `scripts/email-templates.py` → `docs/owner/email-templates/`; тема ≤ 255 символів. Зміна тексту → перегенерувати й вставити в Supabase → Authentication → Emails → Templates.
 - **2026-11-29 · Двофакторний вхід на акаунтах власника** — Google (основний і скринька Speakavo), GitHub (автентифікатор + GitHub Mobile), Cloudflare (автентифікатор), Supabase — вхід через GitHub з 2FA (пароль у Supabase навмисно не додано). Резервні коди — у власника.
+- **2026-11-29 · Резервні копії поза Supabase працюють** (власник додав секрети за покроковою інструкцією Claude; перевірено запуском)
+  - Cloudflare R2, сховище `speakavo-backups` (юрисдикція ЄС), окремий R2-ключ лише на це сховище. Секрети GitHub: SUPABASE_DB_URL, SUPABASE_SERVICE_ROLE_KEY (legacy JWT), R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, BACKUP_PASSPHRASE, OFFSITE_SECRET; адреса й назва сховища — за замовчуванням у workflow.
+  - Перший запуск: база (pg_dump → gpg → R2) і файли — успіх; перевірка відновлення в тимчасовий Postgres — успіх (профілі, картки, розмови, помилки, сесії, чати, акаунти — є дані).
+  - R2-ключі потрапили на скріншот у чаті — перестворити (Cloudflare → R2 → API Tokens) і оновити два секрети GitHub.
