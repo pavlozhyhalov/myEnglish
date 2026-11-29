@@ -7,7 +7,7 @@
 - [x] Premium — каркас екрана (`#/premium`, міграція 0056, вивантаження даних)
 - [x] Договір передачі прав на код → під фізичних осіб, Україна (`docs/legal/ip-transfer-template.md` + PDF у `docs/owner/`; заповнений — лише в scratchpad)
 - [x] Перевірити узгодженість доручення представника з договором передачі прав (п. 5)
-- [ ] DPA: Supabase, Google (Gemini платний), Cloudflare, GitHub — що прийняти й де (PDF `docs/owner/dpa.pdf`), перевірено за офіційними сторінками
-- [ ] Реєстр обробки (`ropa.md`) → PDF для представника (`docs/owner/ropa.pdf`), звірити з поточним станом
+- [x] DPA: Supabase, Google (Gemini платний), Cloudflare, GitHub — що прийняти й де (PDF `docs/owner/dpa.pdf`), перевірено за офіційними сторінками
+- [x] Реєстр обробки (`ropa.md`) → PDF для представника (`docs/owner/ropa.pdf`), звірити з поточним станом
 - [ ] Стара адреса github.io — чи є ще заходи; пропозиція дати вимкнення
 - [ ] CONTEXT, plan.md — оновити; звіт
