@@ -1,5 +1,6 @@
-// Переїзд на speakavo.com (2026-11-29, власник купив домен; стара адреса github.io працює паралельно на час переїзду).
-// На старій адресі — шторка «Speakavo переїхав»: спершу синхронізація з хмарою, потім перехід на ту саму сторінку нової адреси.
+// Переїзд на speakavo.com (2026-11-29). Власник того ж дня: «ми переїхали повністю на домен, роби як правильно» —
+// стара адреса github.io одразу веде на ту саму сторінку speakavo.com (autoMove); якщо на пристрої є незбережене — спершу в хмару.
+// Без мережі (незбережене не пішло) — шторка «Speakavo переїхав» (checkMove) з тією самою синхронізацією й переходом.
 // Дані на пристрої прив'язані до адреси сайту: на новій адресі учень входить у свій акаунт — і все підтягується з хмари.
 import { h, ic } from './ui/dom.js';
 import * as store from './store.js';
@@ -7,7 +8,21 @@ import { user } from './supa.js';
 
 export const NEW_SITE = 'https://speakavo.com/';
 export const onOldSite = () => /\.github\.io$/i.test(location.hostname);
-let shown = false;
+let shown = false, moving = false;
+
+const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]);
+
+/** Одразу на speakavo.com (та сама сторінка); незбережене на пристрої — спершу в хмару */
+export async function autoMove() {
+  if (!onOldSite() || moving || shown) return;
+  moving = true;
+  const go = () => location.replace(NEW_SITE + (location.hash || ''));
+  if (!user() || !store.pendingCount()) { go(); return; }
+  try { for (let i = 0; i < 3 && store.pendingCount(); i++) await withTimeout(store.sync(), 10000); } catch { /* офлайн — шторка нижче */ }
+  if (!store.pendingCount()) { go(); return; }
+  moving = false;
+  checkMove();
+}
 
 export function checkMove() {
   if (shown || !onOldSite() || document.hidden) return;

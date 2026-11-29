@@ -75,9 +75,12 @@ function header() {
   store.on(t => { if (t === 'synced') setTimeout(autoSum, 4000); });
   // згоди, записані без мережі, — у журнал на сервері (js/consent.js)
   store.on(t => { if (t === 'synced') import('./consent.js').then(m => m.flushConsents()).catch(() => {}); });
-  // переїзд на speakavo.com: на старій адресі (github.io) — шторка з синхронізацією й переходом (js/move.js)
-  setTimeout(() => import('./move.js').then(m => m.checkMove()).catch(() => {}), 3000);
-  store.on(t => { if (t === 'synced') setTimeout(() => import('./move.js').then(m => m.checkMove()).catch(() => {}), 1500); });
+  // переїзд завершено (власник 2026-11-29: «ми переїхали повністю на домен»): на старій адресі (github.io) — одразу на speakavo.com,
+  // спершу дозберігши незбережене в хмару; без мережі — шторка (js/move.js)
+  if (/\.github\.io$/i.test(location.hostname)) {
+    setTimeout(() => import('./move.js').then(m => m.autoMove()).catch(() => {}), 0);
+    store.on(t => { if (t === 'synced') import('./move.js').then(m => m.autoMove()).catch(() => {}); });
+  }
   // оновлені Умови й Політика (18+) — один раз шторка тим, хто ще не прийняв поточну редакцію (js/terms.js)
   store.on(t => { if (t === 'synced') setTimeout(() => import('./terms.js').then(m => m.checkTerms(!!authUser())).catch(() => {}), 2500); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(autoSum, 5000); });

@@ -5,7 +5,7 @@
 Рішення, ухвалені власником, — у розділі «Рішення» нижче; нова сесія їх не переглядає.
 
 ## Стек і правила
-- Статика без build-кроку: HTML + CSS + vanilla JS (ES modules). Хостинг — **Cloudflare Pages, https://speakavo.com** (з 2026-11-29): push у `main` → GitHub Actions `cloudflare.yml` (секрет `CLOUDFLARE_API_TOKEN`) публікує сайт без службових тек. Стара адреса GitHub Pages (`pages.yml`) працює паралельно на час переїзду — там шторка «Speakavo переїхав» (`js/move.js`).
+- Статика без build-кроку: HTML + CSS + vanilla JS (ES modules). Хостинг — **Cloudflare Pages, https://speakavo.com** (з 2026-11-29): push у `main` → GitHub Actions `cloudflare.yml` (секрет `CLOUDFLARE_API_TOKEN`) публікує сайт без службових тек. Стара адреса GitHub Pages (`pages.yml`) лише переводить на speakavo.com (`js/move.js` `autoMove`, з дозбереженням у хмару; noindex/canonical).
 - Сторонні бібліотеки лише вендорені в `/vendor` (`supabase.js`, `ts-fsrs.js` — ESM-збірки esbuild). Без CDN у рантаймі.
 - Бекенд — окремий Supabase-проєкт `uxqdklwnxdtyifksphoz` (у панелі ще називається «myEnglish», eu-central-1). Не Resonance.
 - Gemini API key — лише в секретах Supabase (`GEMINI_API_KEY`). Перед комітом: `git grep -nE "AIza|sk-|service_role"` має бути порожнім.
