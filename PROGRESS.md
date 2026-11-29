@@ -9,7 +9,7 @@
 - [ ] B · Зміст Pre-A1: читання, аудіювання, озвучка Kokoro, переклади змісту (агент «pre-a1»): `data/reading.json`, `data/listening.json`, `data/l10n/*`, `audio/*`
 - [ ] C · «Слухати в дорозі» у фоні на iPhone (агент «bg-audio»): `js/pages/listengo.js`, `native/ios/*`
 - [ ] D · Двофакторний вхід для адмінки (агент «admin-2fa»): `js/pages/auth.js`, `js/pages/admin.js`, `supabase/functions/admin`, `_shared/auth.ts`
-- [ ] E · Стара адреса github.io → перенаправлення (супервайзер): `js/move.js`, `.github/workflows/pages.yml`
+- [x] E · Стара адреса github.io → перенаправлення (супервайзер): `js/move.js`, `.github/workflows/pages.yml`
 - [ ] F · Інтеграція: переклади нових рядків 7 мовами, bump, Playwright (iPhone 390/320, темна/світла), рецензент, push main, деплой, CONTEXT
 
 ### B · Зміст Pre-A1 (агент «pre-a1»)
