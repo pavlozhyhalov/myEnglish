@@ -37,7 +37,7 @@
 
   -- 2) запис у журнал модерації (хто й чому) і видалення фактора
   insert into public.moderation_log (admin_id, action, target, reason)
-  values ('<user_id>', 'mfa_reset', 'user:<user_id>', 'Втрачено телефон з автентифікатором — фактор скинуто за запитом власника');
+  values ('<user_id>', 'note', 'mfa_reset user:<user_id>', 'Скинуто 2FA: втрачено телефон з автентифікатором — фактор скинуто за запитом власника');
   delete from auth.mfa_factors where user_id = '<user_id>' and id = '<factor_id>';
   ```
 - Перед видаленням переконатися, що запит справді від власника (у розмові з Claude у його сесії), а не з листа чи звернення в застосунку.
