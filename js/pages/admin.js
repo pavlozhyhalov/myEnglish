@@ -358,10 +358,10 @@ export default async function adminPage(view, r = {}) {
           onclick: () => { if (confirm(mod.open ? 'Закрити реєстрацію нових людей?' : 'Відкрити реєстрацію?')) loadMod(!mod.open); } }),
         tx({ icon: 'pencil-line', label: 'Записати в журнал', sub: 'напр. звернення до поліції', onclick: () => {
           const note = prompt('Що сталося й що зроблено (для журналу модерації)?'); if (!note || note.trim().length < 3) return;
-          loadMod({ note: note.trim(), police: confirm('Це звернення до поліції / Dyżurnet.pl?') });
+          loadMod({ note: note.trim(), police: confirm('Це звернення до поліції (Кіберполіція / INHOPE)?') });
         } })], 2),
       rows.length ? txRows(rows) : h('p.xs.dim.adm-note', 'Журнал порожній.'),
-      h('p.xs.dim.adm-note', 'Незаконний вміст (зокрема матеріали насильства над дітьми): сховати, не пересилати й не завантажувати, зберегти дані, повідомити Policja й Dyżurnet.pl — docs/legal/illegal-content.md.'),
+      h('p.xs.dim.adm-note', 'Незаконний вміст (зокрема матеріали насильства над дітьми): сховати, не пересилати й не завантажувати, зберегти дані, повідомити Кіберполіцію (cyberpolice.gov.ua, 102) і гарячу лінію INHOPE країни учня — docs/legal/illegal-content.md.'),
     ]);
   }
 
