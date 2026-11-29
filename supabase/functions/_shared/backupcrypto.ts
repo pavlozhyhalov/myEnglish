@@ -23,7 +23,7 @@ export async function encryptBackup(json: string, keyHex: string): Promise<Uint8
 }
 
 export async function decryptBackup(file: Uint8Array, keyHex: string): Promise<string> {
-  if (String.fromCharCode(...file.slice(0, 4)) !== 'MEB1') throw new Error('not a myEnglish backup');
+  if (String.fromCharCode(...file.slice(0, 4)) !== 'MEB1') throw new Error('not a Speakavo backup');
   const iv = file.slice(4, 16);
   const gz = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, await aesKey(keyHex, 'decrypt'), file.slice(16) as BufferSource));
   return new TextDecoder().decode(await pipe(gz, new DecompressionStream('gzip')));

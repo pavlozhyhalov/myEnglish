@@ -6,7 +6,7 @@ Para los traductores de contenido (`data/l10n/es/*`). Usa estos términos para q
 - Trato de **tú** (no «usted», no «vos»); sin «vosotros»: para el plural, **ustedes** («Escríbanse en inglés»).
 - Español neutro, sin regionalismos ni jerga. «Celular/móvil» → mejor «teléfono»; «computadora/ordenador» → «computadora» solo si hace falta, mejor «dispositivo».
 - Frases cortas y naturales, como en Duolingo o Apple. Usa dos puntos en lugar del guion largo ucraniano: «Sin errores: ¡genial!».
-- Comillas «…» (las mismas que en ucraniano). No traduzcas el inglés, los niveles (A1, B2, Pre-A1), «myEnglish» ni los nombres de los tiempos verbales (Present Perfect, Past Simple).
+- Comillas «…» (las mismas que en ucraniano). No traduzcas el inglés, los niveles (A1, B2, Pre-A1), «Speakavo» ni los nombres de los tiempos verbales (Present Perfect, Past Simple).
 - «українською» → «en tu idioma»; «для українців» → «para hispanohablantes» o simplemente sin mencionarlo.
 
 ## Secciones y navegación

@@ -6,7 +6,7 @@ const UA = typeof navigator !== 'undefined' ? navigator.userAgent || '' : '';
 export function inApp() { return /FBAN|FBAV|Instagram|Viber|Line\/|MicroMessenger|; wv\)|Snapchat|TikTok/i.test(UA); }
 function micHelp() {
   // застосунок iOS (Capacitor): дозвіл — у налаштуваннях самого застосунку
-  if (globalThis.Capacitor?.isNativePlatform?.()) return 'Немає доступу до мікрофона. Налаштування iPhone → myEnglish → Мікрофон → увімкнути, і спробуйте ще раз.';
+  if (globalThis.Capacitor?.isNativePlatform?.()) return 'Немає доступу до мікрофона. Налаштування iPhone → Speakavo → Мікрофон → увімкнути, і спробуйте ще раз.';
   if (inApp()) return 'Цей вбудований браузер не дає доступу до мікрофона. Відкрийте сайт у Chrome або Safari: меню ⋮ → «Відкрити в браузері».';
   if (/Android/i.test(UA)) return /SamsungBrowser/i.test(UA)
     ? 'Немає доступу до мікрофона. Samsung Internet: ☰ → Налаштування → Сайти й завантаження → Дозволи сайтів → Мікрофон. Або Налаштування телефону → Програми → Samsung Internet → Дозволи → Мікрофон.'
@@ -16,7 +16,7 @@ function micHelp() {
 }
 
 export const S = {
-  app: 'myEnglish',
+  app: 'Speakavo',
   nav: {
     home: 'Головна', tutor: 'Вчитель', cards: 'Картки', vocab: 'Лексика', grammar: 'Граматика',
     listening: 'Аудіювання', reading: 'Читання', pronunciation: 'Вимова', writing: 'Письмо', scenarios: 'Розмова',

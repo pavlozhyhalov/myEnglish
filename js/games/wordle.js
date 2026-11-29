@@ -173,7 +173,7 @@ export default async function wordle(view, r) {
     hintBox.replaceChildren();
     kb.hidden = true;
     const w = { en: info.en, uk: info.uk, ipa: info.ipa, ex: info.ex, exUk: info.exUk };
-    const title = practice ? 'myEnglish · Тренування' : `myEnglish · Слово дня ${new Date().toLocaleDateString(loc(), { day: '2-digit', month: '2-digit' })} · ${lvLabel(lv)}`;
+    const title = practice ? 'Speakavo · Тренування' : `Speakavo · Слово дня ${new Date().toLocaleDateString(loc(), { day: '2-digit', month: '2-digit' })} · ${lvLabel(lv)}`;
     const text = tLines(shareText({ title, rows, won, hint }));
     const share = async () => {
       try {

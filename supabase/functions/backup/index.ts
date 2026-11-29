@@ -23,7 +23,7 @@ async function alertAdmins(db: SupabaseClient, text: string) {
   const { data: secret } = await db.rpc('push_cron_secret');
   if (typeof secret === 'string') await fetch(`${Deno.env.get('SUPABASE_URL')}/functions/v1/push`, {
     method: 'POST', headers: { 'Content-Type': 'application/json', 'x-cron-secret': secret },
-    body: JSON.stringify({ action: 'admin_alert', title: 'myEnglish: резервна копія', text }),
+    body: JSON.stringify({ action: 'admin_alert', title: 'Speakavo: резервна копія', text }),
   }).catch(() => {});
 }
 

@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>myEnglish</string>
+	<string>Speakavo</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -39,7 +39,7 @@
 	<key>NSCameraUsageDescription</key>
 	<string>The camera is used only if you choose to attach a photo to a message for the developer.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>myEnglish uses the microphone so you can speak with the AI tutor and practise pronunciation.</string>
+	<string>Speakavo uses the microphone so you can speak with the AI tutor and practise pronunciation.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Photos are used only if you choose to attach a screenshot to a message for the developer.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>

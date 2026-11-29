@@ -441,7 +441,7 @@ export async function buildMonthPdf(ym) {
 
   // ================= 1. Підсумок =================
   doc.setFillColor(...C.accent); doc.rect(0, 0, A4.w, 50, 'F');
-  L.font('head', 11, [199, 211, 245]); doc.text('myEnglish · звіт вчителя', M, 14);
+  L.font('head', 11, [199, 211, 245]); doc.text('Speakavo · звіт вчителя', M, 14);
   L.font('head', 24, C.white); doc.text(`Прогрес за ${tt(R.title).toLowerCase()}`, M, 29);
   L.font('body', 10, [199, 211, 245]);
   doc.text([name ? `Учень: ${name}` : null, `рівень ${lvLabel(lvl)} · ${LEVEL_NAME[lvl] || ''}`].filter(Boolean).join(' · '), M, 38);
@@ -724,13 +724,13 @@ export async function buildMonthPdf(ym) {
   for (let p = 1; p <= pages; p++) {
     doc.setPage(p);
     doc.setFont('Onest', 'normal'); doc.setFontSize(8); doc.setTextColor(...C.dim);
-    doc.text(`myEnglish · звіт вчителя за ${tt(R.title).toLowerCase()}${name ? ` · ${name}` : ''}`, M, A4.h - 8);
+    doc.text(`Speakavo · звіт вчителя за ${tt(R.title).toLowerCase()}${name ? ` · ${name}` : ''}`, M, A4.h - 8);
     doc.text(`${p} / ${pages}`, A4.w - M, A4.h - 8, { align: 'right' });
   }
-  doc.setProperties({ title: `myEnglish — звіт вчителя за ${R.title}`, subject: 'Прогрес в англійській', creator: 'myEnglish',
+  doc.setProperties({ title: `Speakavo — звіт вчителя за ${R.title}`, subject: 'Прогрес в англійській', creator: 'Speakavo',
     // AI Act ст. 50(2): частина текстів (висновки, порада, аналіз) може бути згенерована AI — позначка в метаданих
     keywords: 'AI-generated content, EU AI Act Art. 50' });
-  return { blob: doc.output('blob'), name: `myEnglish-${ym}.pdf`, title: tt(`Звіт за ${R.title}`) };
+  return { blob: doc.output('blob'), name: `Speakavo-${ym}.pdf`, title: tt(`Звіт за ${R.title}`) };
 }
 
 /** Сформувати й віддати користувачу: «Поділитися» (iPhone — «Зберегти у Файли») або завантаження */

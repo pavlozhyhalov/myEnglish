@@ -1,8 +1,8 @@
-# Türkçe sözlük (tr) — myEnglish arayüz terimleri
+# Türkçe sözlük (tr) — Speakavo arayüz terimleri
 
 Hitap: **siz** (Deneyin, Başlayın, Dokunun). Kısa ve doğal; kutucuklar dar (telefonda yan yana 3).
 Sayı + isim: Türkçede tekil kalır («5 gün», «12 kelime»). Değişken kelimelere ek getirmeyin (`$1'de` yerine «Seviye: $1», «$1 / $2»).
-Seviye adları (A1, B2, Pre-A1), «myEnglish», İngilizce örnekler ve oyun adları İngilizce olanlar — çevrilmez. Tırnak: “…”.
+Seviye adları (A1, B2, Pre-A1), «Speakavo», İngilizce örnekler ve oyun adları İngilizce olanlar — çevrilmez. Tırnak: “…”.
 
 | Ukraynaca | Türkçe |
 |---|---|

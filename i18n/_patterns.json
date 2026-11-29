@@ -720,8 +720,8 @@
   "file": "js/games/wordle.js"
  },
  {
-  "re": "^myEnglish · Слово дня (.+?) · (.+?)$",
-  "src": "myEnglish · Слово дня ${new Date().toLocaleDateString(loc(), { day: '2-digit', month: '2-digit' })} · ${lvLabel(lv)}",
+  "re": "^Speakavo · Слово дня (.+?) · (.+?)$",
+  "src": "Speakavo · Слово дня ${new Date().toLocaleDateString(loc(), { day: '2-digit', month: '2-digit' })} · ${lvLabel(lv)}",
   "file": "js/games/wordle.js"
  },
  {
@@ -735,8 +735,8 @@
   "file": "js/games/wordle.js"
  },
  {
-  "re": "^Приєднуйся до нашої групи «(.+?)» у myEnglish — вчимо англійську разом:$",
-  "src": "Приєднуйся до нашої групи «${title || 'English'}» у myEnglish — вчимо англійську разом:",
+  "re": "^Приєднуйся до нашої групи «(.+?)» у Speakavo — вчимо англійську разом:$",
+  "src": "Приєднуйся до нашої групи «${title || 'English'}» у Speakavo — вчимо англійську разом:",
   "file": "js/invite.js"
  },
  {
@@ -3170,8 +3170,8 @@
   "file": "js/pages/report.js"
  },
  {
-  "re": "^Мій (.+?) в англійській \\(myEnglish\\):$",
-  "src": "Мій ${MONTH_ACC[M.monthIdx]} в англійській (myEnglish):",
+  "re": "^Мій (.+?) в англійській \\(Speakavo\\):$",
+  "src": "Мій ${MONTH_ACC[M.monthIdx]} в англійській (Speakavo):",
   "file": "js/pages/report.js"
  },
  {
@@ -3270,8 +3270,8 @@
   "file": "js/pages/settings.js"
  },
  {
-  "re": "^myEnglish · збірка (.+?)$",
-  "src": "myEnglish · збірка ${BUILD}",
+  "re": "^Speakavo · збірка (.+?)$",
+  "src": "Speakavo · збірка ${BUILD}",
   "file": "js/pages/settings.js"
  },
  {
@@ -4205,13 +4205,13 @@
   "file": "js/pdfreport.js"
  },
  {
-  "re": "^myEnglish · звіт вчителя за (.+?)(.+?)$",
-  "src": "myEnglish · звіт вчителя за ${tt(R.title).toLowerCase()}${name ? ` · ${name}` : ''}",
+  "re": "^Speakavo · звіт вчителя за (.+?)(.+?)$",
+  "src": "Speakavo · звіт вчителя за ${tt(R.title).toLowerCase()}${name ? ` · ${name}` : ''}",
   "file": "js/pdfreport.js"
  },
  {
-  "re": "^myEnglish — звіт вчителя за (.+?)$",
-  "src": "myEnglish — звіт вчителя за ${R.title}",
+  "re": "^Speakavo — звіт вчителя за (.+?)$",
+  "src": "Speakavo — звіт вчителя за ${R.title}",
   "file": "js/pdfreport.js"
  },
  {

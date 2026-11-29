@@ -305,7 +305,7 @@ export default async function listenGo(view) {
       if (!('mediaSession' in navigator) || typeof MediaMetadata === 'undefined') return;
       try {
         navigator.mediaSession.metadata = new MediaMetadata({
-          title: it.en, artist: it.uk || SOURCES.find(x => x.id === it.src).kind, album: 'myEnglish · Слухати в дорозі',
+          title: it.en, artist: it.uk || SOURCES.find(x => x.id === it.src).kind, album: 'Speakavo · Слухати в дорозі',
           artwork: [{ src: 'assets/icons/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: 'assets/icons/icon-512.png', sizes: '512x512', type: 'image/png' }],
         });
       } catch { /* */ }

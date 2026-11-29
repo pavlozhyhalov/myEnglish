@@ -36,7 +36,7 @@ async function rpc(name, args) {
 export async function shareLink(url, text) {
   text = tLines(text);
   if (navigator.share) {
-    try { await navigator.share({ title: 'myEnglish', text, url }); return; }
+    try { await navigator.share({ title: 'Speakavo', text, url }); return; }
     catch (e) { if (e?.name === 'AbortError') return; }
   }
   try { await navigator.clipboard.writeText(`${text}\n${url}`); toast('Посилання скопійовано — надішліть його друзям'); }
@@ -45,7 +45,7 @@ export async function shareLink(url, text) {
 export async function shareGroup(roomId, title) {
   try {
     const code = await rpc('chat_invite_link', { p_room: roomId });
-    await shareLink(groupLink(code), `Приєднуйся до нашої групи «${title || 'English'}» у myEnglish — вчимо англійську разом:`);
+    await shareLink(groupLink(code), `Приєднуйся до нашої групи «${title || 'English'}» у Speakavo — вчимо англійську разом:`);
   } catch { toast('Не вдалося створити посилання', { kind: 'bad' }); }
 }
 
@@ -55,7 +55,7 @@ const errText = (e) => ERR[Object.keys(ERR).find(k => String(e?.message || e?.co
 /** Картка запрошення без входу */
 function loginLanding(view, kind) {
   view.replaceChildren(h('div.stack-lg.inv',
-    txResult({ icon: kind === 'group' ? 'users-three' : 'user-plus', tone: 'accent', label: 'Запрошення', title: kind === 'group' ? 'Вас запрошують у групу myEnglish' : 'Вас запрошують у друзі в myEnglish',
+    txResult({ icon: kind === 'group' ? 'users-three' : 'user-plus', tone: 'accent', label: 'Запрошення', title: kind === 'group' ? 'Вас запрошують у групу Speakavo' : 'Вас запрошують у друзі в Speakavo',
       sub: 'Вчимо англійську разом: переписка англійською, спільні виклики й домашнє від вчителя' }),
     txPrimary({ icon: 'user-plus', label: 'Зареєструватися й приєднатися', sub: 'Хвилина — і ви вже разом', onclick: () => { savePending(location.hash); go('/auth?tab=up'); } }),
     tx({ icon: 'key', wide: true, label: 'У мене вже є акаунт', onclick: () => { savePending(location.hash); go('/auth'); } })));

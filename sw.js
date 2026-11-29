@@ -1,5 +1,5 @@
 // Service worker: офлайн-кеш оболонки й контенту. AI і Supabase — завжди мережа.
-const BUILD = '20261129091359';
+const BUILD = '20261129110001';
 const CACHE = `myenglish-${BUILD}`;
 importScripts(`precache-list.js?v=${BUILD}`);
 
@@ -144,12 +144,12 @@ self.addEventListener('push', (e) => {
   try { d = e.data ? e.data.json() : {}; } catch { d = { body: e.data ? e.data.text() : '' }; }
   const url = typeof d.url === 'string' && d.url.startsWith('#/') ? d.url : '#/';
   const tag = d.tag || 'myenglish-reminder';
-  e.waitUntil(self.registration.showNotification(d.title || 'myEnglish', {
+  e.waitUntil(self.registration.showNotification(d.title || 'Speakavo', {
     body: d.body || '',
     tag,
     renotify: tag !== 'myenglish-reminder',   // нове повідомлення в тому ж чаті — знову звук/вібрація
     icon: 'assets/icons/icon-192.png',
-    badge: 'assets/icons/badge-96.png',   // Android: дрібний значок у рядку стану — одноколірний «En» на прозорому (кольоровий там стає білим квадратом)
+    badge: 'assets/icons/badge-96.png',   // Android: дрібний значок у рядку стану — одноколірна бульбашка з «S» на прозорому (кольоровий там стає білим квадратом)
     lang: 'uk',
     data: { url },
   }).then(syncBadge));

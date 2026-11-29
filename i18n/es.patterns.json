@@ -88,8 +88,8 @@
   "Hasta el examen $1: quedan {$2|lección|lecciones} y {$3|palabra|palabras}; ritmo: {$4|lección|lecciones} por semana y $5 palabras nuevas al día."
  ],
  [
-  "^Приєднуйся до нашої групи «(.+?)» у myEnglish — вчимо англійську разом:$",
-  "Únete a nuestro grupo «$1» en myEnglish: aprendemos inglés juntos:"
+  "^Приєднуйся до нашої групи «(.+?)» у Speakavo — вчимо англійську разом:$",
+  "Únete a nuestro grupo «$1» en Speakavo: aprendemos inglés juntos:"
  ],
  [
   "^«(.+?)» — вивчено\\. Повтор для перевірки — приблизно через півтора місяця$",
@@ -540,8 +540,8 @@
   "Minutos por día de esta semana: $1"
  ],
  [
-  "^Мій (.+?) в англійській \\(myEnglish\\):$",
-  "Mi $1 de inglés (myEnglish):"
+  "^Мій (.+?) в англійській \\(Speakavo\\):$",
+  "Mi $1 de inglés (Speakavo):"
  ],
  [
   "^Позначено вчителем: вжито в (.+?) (?:розмові|розмовах|розмовах)$",
@@ -596,12 +596,12 @@
   "$1% · gramática $2% · palabras $3% · $4"
  ],
  [
-  "^myEnglish · звіт вчителя за (.+?)(.+?)$",
-  "myEnglish · informe del profesor de $1$2"
+  "^Speakavo · звіт вчителя за (.+?)(.+?)$",
+  "Speakavo · informe del profesor de $1$2"
  ],
  [
-  "^myEnglish — звіт вчителя за (.+?)$",
-  "myEnglish: informe del profesor de $1"
+  "^Speakavo — звіт вчителя за (.+?)$",
+  "Speakavo: informe del profesor de $1"
  ],
  [
   "^Нові повідомлення в групі «(.+?)»$",
@@ -704,8 +704,8 @@
   "$1 segundos · a, an, the o —"
  ],
  [
-  "^myEnglish · Слово дня (.+?) · (.+?)$",
-  "myEnglish · Palabra del día $1 · $2"
+  "^Speakavo · Слово дня (.+?) · (.+?)$",
+  "Speakavo · Palabra del día $1 · $2"
  ],
  [
   "^(.+?) відкритих · (.+?)% виправлено$",
@@ -1176,8 +1176,8 @@
   "• Errores cerrados: $1"
  ],
  [
-  "^myEnglish · збірка (.+?)$",
-  "myEnglish · build $1"
+  "^Speakavo · збірка (.+?)$",
+  "Speakavo · build $1"
  ],
  [
   "^(.+?) (?:частина|частини|частин), письмо й розмова$",

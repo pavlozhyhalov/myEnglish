@@ -150,7 +150,7 @@ export function chatsList(view) {
       // друзів ще немає — одразу запросити посиланням (друг додасться одним дотиком)
       try {
         const me = (await chat.rpc('my_friend_code', { p_tz: null }))?.[0];
-        if (me?.code) return shareLink(friendLink(me.code), 'Вчимо англійську разом у myEnglish! Додай мене в друзі — одним дотиком:');
+        if (me?.code) return shareLink(friendLink(me.code), 'Вчимо англійську разом у Speakavo! Додай мене в друзі — одним дотиком:');
       } catch { /* нижче — на сторінку друзів */ }
       go('/friends'); return;
     }
@@ -541,7 +541,7 @@ export function chatRoom(view, roomId) {
           else { toast('Уже запрошено або в групі немає місця'); btn.textContent = 'Запрошено'; }
         } catch (e) { toast(chat.chatErrText(e), { kind: 'bad' }); btn.disabled = false; }
       } }, sent.has(p.user_id) ? 'Запрошено' : 'Запросити');
-      return h('div.tx-row.friend-row', ava(p.name), h('span.tx-body', h('span.tx-l', p.name), h('span.tx-s', p.hint || (p.status === 'friend' ? 'Друг' : p.streak ? `${p.streak} ${daysWord(p.streak)} поспіль` : 'Учень myEnglish'))), btn);
+      return h('div.tx-row.friend-row', ava(p.name), h('span.tx-body', h('span.tx-l', p.name), h('span.tx-s', p.hint || (p.status === 'friend' ? 'Друг' : p.streak ? `${p.streak} ${daysWord(p.streak)} поспіль` : 'Учень Speakavo'))), btn);
     };
     const load = async () => {
       const my = ++seq;

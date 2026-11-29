@@ -1,4 +1,4 @@
-"CFBundleDisplayName" = "myEnglish";
+"CFBundleDisplayName" = "Speakavo";
 "NSMicrophoneUsageDescription" = "Mikrofon pozwala rozmawiać z nauczycielem AI i ćwiczyć wymowę.";
 "NSSpeechRecognitionUsageDescription" = "Rozpoznawanie mowy zamienia Twój mówiony angielski na tekst, żeby nauczyciel mógł go sprawdzić.";
 "NSCameraUsageDescription" = "Aparat jest używany tylko wtedy, gdy dołączasz zdjęcie do wiadomości dla dewelopera.";

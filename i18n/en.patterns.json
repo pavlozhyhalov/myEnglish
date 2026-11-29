@@ -576,8 +576,8 @@
   ". Try $1 of $2."
  ],
  [
-  "^myEnglish · Слово дня (.+?) · (.+?)$",
-  "myEnglish · Word of the day $1 · $2"
+  "^Speakavo · Слово дня (.+?) · (.+?)$",
+  "Speakavo · Word of the day $1 · $2"
  ],
  [
   "^Прослухати слово (.+?)$",
@@ -588,8 +588,8 @@
   "streak · max $1"
  ],
  [
-  "^Приєднуйся до нашої групи «(.+?)» у myEnglish — вчимо англійську разом:$",
-  "Join our group “$1” on myEnglish. Let's learn English together:"
+  "^Приєднуйся до нашої групи «(.+?)» у Speakavo — вчимо англійську разом:$",
+  "Join our group “$1” on Speakavo. Let's learn English together:"
  ],
  [
   "^(.+?) — у ваших друзях$",
@@ -2468,8 +2468,8 @@
   "learnt $1"
  ],
  [
-  "^Мій (.+?) в англійській \\(myEnglish\\):$",
-  "My $1 in English (myEnglish):"
+  "^Мій (.+?) в англійській \\(Speakavo\\):$",
+  "My $1 in English (Speakavo):"
  ],
  [
   "^• (.+?) хв практики, (.+?) (?:активний день|активні дні|активних днів), найдовша серія — (.+?) (?:день|дні|днів)$",
@@ -2548,8 +2548,8 @@
   "Browser voices: $1"
  ],
  [
-  "^myEnglish · збірка (.+?)$",
-  "myEnglish · build $1"
+  "^Speakavo · збірка (.+?)$",
+  "Speakavo · build $1"
  ],
  [
   "^(.+?) хв на день$",
@@ -3300,12 +3300,12 @@
   "Goal: $1"
  ],
  [
-  "^myEnglish · звіт вчителя за (.+?)(.+?)$",
-  "myEnglish · tutor's report for $1$2"
+  "^Speakavo · звіт вчителя за (.+?)(.+?)$",
+  "Speakavo · tutor's report for $1$2"
  ],
  [
-  "^myEnglish — звіт вчителя за (.+?)$",
-  "myEnglish: tutor's report for $1"
+  "^Speakavo — звіт вчителя за (.+?)$",
+  "Speakavo: tutor's report for $1"
  ],
  [
   "^між (.+?) і (.+?)$",

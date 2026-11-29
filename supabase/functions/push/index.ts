@@ -28,7 +28,7 @@ type SubRow = {
 const json = (body: unknown, status = 200, extra: Record<string, string> = {}) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors, 'Content-Type': 'application/json', ...extra } });
 
-const SUBJECT = 'https://pavlozhyhalov.github.io/myEnglish/';
+const SUBJECT = 'https://speakavo.com/';
 const service = () => createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
 
 /** Ключі VAPID: env → app_keys → згенерувати (P-256) і зберегти; паралельний перший запуск — on conflict, потім перечитати */
@@ -119,7 +119,7 @@ async function monitor(db: SupabaseClient, secret: string, vapid: Vapid) {
   const ids = (users?.users || []).filter(u => admins.includes(u.id.toLowerCase()) || (u.email && admins.includes(u.email.toLowerCase()))).map(u => u.id);
   if (ids[0]) await db.from('client_errors').insert({ user_id: ids[0], build: 'monitor', route: 'monitor', message: `Автомонітор: ${text}`.slice(0, 1000), ua: 'pg_cron' });
   const { data: subs } = ids.length ? await db.from('push_subscriptions').select('endpoint, keys').in('user_id', ids).eq('enabled', true) : { data: [] };
-  for (const s of subs || []) await sendPush({ endpoint: s.endpoint, keys: s.keys }, { title: 'myEnglish: автомонітор', body: text.slice(0, 180), url: '#/admin', tag: 'myenglish-monitor' }, vapid).catch(() => {});
+  for (const s of subs || []) await sendPush({ endpoint: s.endpoint, keys: s.keys }, { title: 'Speakavo: автомонітор', body: text.slice(0, 180), url: '#/admin', tag: 'myenglish-monitor' }, vapid).catch(() => {});
 }
 
 
@@ -354,7 +354,7 @@ Deno.serve(async (req) => {
     const b = body as { title?: string; text?: string };
     const { data: admins } = await db.from('app_admins').select('user_id');
     let sent = 0;
-    for (const a of admins || []) sent += await sendToUser(db, a.user_id, { title: String(b.title || 'myEnglish').slice(0, 60), body: String(b.text || '').slice(0, 180), url: '#/admin', tag: 'myenglish-admin-alert' }, vapid, { urgency: 'high', ttl: 86400 });
+    for (const a of admins || []) sent += await sendToUser(db, a.user_id, { title: String(b.title || 'Speakavo').slice(0, 60), body: String(b.text || '').slice(0, 180), url: '#/admin', tag: 'myenglish-admin-alert' }, vapid, { urgency: 'high', ttl: 86400 });
     return json({ sent });
   }
   // запит у друзі (тригер friend_requests_notify, міграція 0030): новий — тому, кому надіслали; прийнято — тому, хто надсилав

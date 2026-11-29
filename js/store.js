@@ -354,13 +354,13 @@ async function pull() {
 // ---------- Експорт / імпорт ----------
 export function exportJson() {
   return {
-    app: 'myEnglish', version: 1, exported_at: nowIso(),
+    app: 'Speakavo', version: 1, exported_at: nowIso(),
     profile: profile.data,
     ...Object.fromEntries(TABLES.map(t => [t, [...data[t].values()]])),
   };
 }
 export async function importJson(obj) {
-  if (!obj || obj.app !== 'myEnglish') throw new Error('Це не файл експорту myEnglish');
+  if (!obj || !['Speakavo', 'myEnglish'].includes(obj.app)) throw new Error('Це не файл експорту Speakavo');   // myEnglish — давня назва застосунку
   if (obj.profile) setProf(obj.profile);
   for (const t of TABLES) {
     for (const r of obj[t] || []) {
