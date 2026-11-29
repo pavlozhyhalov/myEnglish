@@ -1,0 +1,35 @@
+# Публікація сайту на Cloudflare Pages (speakavo.com) з гілки main — 2026-11-29 (рішення власника: Cloudflare Pages).
+# Секрет CLOUDFLARE_API_TOKEN (Settings → Secrets → Actions): токен «Claude speakavo» (Pages Edit). Без секрету завдання пропускається.
+name: Cloudflare Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: cloudflare-pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: secret
+        env:
+          T: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: if [ -n "$T" ]; then echo "ok=1" >> "$GITHUB_OUTPUT"; else echo "::notice::Секрет CLOUDFLARE_API_TOKEN ще не додано — пропускаю."; fi
+      - if: steps.secret.outputs.ok == '1'
+        name: Зібрати сайт (без службових тек)
+        run: |
+          mkdir -p ../site
+          git ls-files -z | grep -zvE '^(native|supabase|scripts|docs|s3|\.github|\.claude)/|^[A-Z]+\.md$|^\.gitignore$' | xargs -0 -I{} cp --parents {} ../site/
+          du -sh ../site; find ../site -type f | wc -l
+      - if: steps.secret.outputs.ok == '1'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - if: steps.secret.outputs.ok == '1'
+        name: Опублікувати
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 19dfd29a34dd00d0611b4b20a62f980e
+        run: npx -y wrangler@3.112.0 pages deploy ../site --project-name speakavo --branch main --commit-dirty=true
