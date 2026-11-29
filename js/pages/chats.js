@@ -271,7 +271,10 @@ export function chatRoom(view, roomId) {
       sub = group ? `${typers.slice(0, 2).map(m => m.name).join(', ')} ${typers.length > 1 ? 'друкують' : 'друкує'}…` : 'друкує…';
       cls = '.ch-live';
     } else if (group) {
-      sub = `${members.size} ${members.size < 5 ? 'учасники' : 'учасників'}${online.length ? ` · ${online.length} у мережі` : ` · ${others.slice(0, 3).map(m => m.name).join(', ')}${others.length > 3 ? '…' : ''}`}`;
+      const n = members.size, n10 = n % 10, n100 = n % 100;
+      const word = n10 === 1 && n100 !== 11 ? 'учасник' : n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14) ? 'учасники' : 'учасників';
+      const tail = online.length ? `${online.length} у мережі` : others.length ? `${others.slice(0, 3).map(m => m.name).join(', ')}${others.length > 3 ? '…' : ''}` : '';
+      sub = [`${n} ${word}`, tail].filter(Boolean).join(' · ');
     } else if (info.is_friend === false) sub = 'Більше не у друзях';
     else {
       const seen = chat.seenLabel(others[0]?.seen_at);

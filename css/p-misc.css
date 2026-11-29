@@ -174,3 +174,6 @@ body .sel-pop-more::after{inset:-2px}
 .about-sec>summary{min-height:52px;padding:9px 14px}
 .about-sec .pg-fold-b{padding:0 14px 14px}
 .about-sec .pg-fold-b p{line-height:1.55;color:var(--ink)}
+/* Адмінка «Активність»: смужка частки виду занять */
+.adm-meter{height:6px;border-radius:3px;background:var(--track);overflow:hidden}
+.adm-meter>i{display:block;height:100%;border-radius:3px;background:var(--accent-ink)}

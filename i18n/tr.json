@@ -3912,5 +3912,15 @@
  "Розгорнути все": "Tümünü genişlet",
  "Сервіс": "Hizmet",
  "Хто й які дані": "Kim ve hangi veriler",
- "Чати й спільнота": "Sohbetler ve topluluk"
+ "Чати й спільнота": "Sohbetler ve topluluk",
+ "Акаунти ·": "Hesaplar ·",
+ "За тиждень ніхто не займався.": "Bu hafta kimse çalışmadı.",
+ "Не займались 7 днів ·": "7 gündür etkin değil ·",
+ "Хто займався · 7 днів ·": "Kim çalıştı · 7 gün ·",
+ "Чим займаються · 7 днів": "Ne yapıyorlar · 7 gün",
+ "востаннє": "son görülme",
+ "год занять за 7 днів": "7 günde çalışma saati",
+ "за 30 днів": "30 günde",
+ "останнє": "son",
+ "хто й чим займається": "kim ne yapıyor"
 }

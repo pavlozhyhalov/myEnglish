@@ -18,12 +18,14 @@ function actionEl(base, o, kids) {
  * Плитка. o: { icon, label, sub, href | onclick, on, wide, primary, tone: 'good'|'warn'|'bad', full, end (вузол праворуч), extra (вузол під текстом), cls, attrs }
  * Без wide — іконка зверху, текст під нею (для сіток по 2–3); wide — іконка ліворуч, текст праворуч (рядок на всю ширину).
  */
+// Плитка «назад» (стрілка вліво) не має стрілки вправо — інакше «стрілочки в 2 сторони» (власник 2026-11-29)
+const isBack = (o) => /^(arrow-left|caret-left|arrow-u-up-left)$/.test(o.icon || '');
 export function tx(o) {
   const kids = [];
   if (o.icon) kids.push(h('span.tx-sq', ic(o.icon, { size: 20, fill: !!(o.on || o.primary) })));
   kids.push(h('span.tx-body', h('span.tx-l', o.label), o.sub ? h('span.tx-s', o.sub) : null, o.extra || null));
   if (o.end !== undefined) kids.push(h('span.tx-end', o.end));
-  else if (o.wide && (o.href || o.onclick)) kids.push(h('span.tx-end', ic('caret-right', { size: 18 })));
+  else if (o.wide && (o.href || o.onclick) && !isBack(o)) kids.push(h('span.tx-end', ic('caret-right', { size: 18 })));
   return actionEl('.tx' + clsOf(o), o, kids);
 }
 
@@ -74,7 +76,7 @@ export function txRow(o) {
   kids.push(h('span.tx-body', h('span.tx-l', o.label), o.sub ? h('span.tx-s', o.sub) : null));
   if (o.pill) kids.push(txPill(o.pill.text, o.pill.tone));
   if (o.end) kids.push(o.end);
-  if (o.chevron ?? !!(o.href || o.onclick)) kids.push(ic('caret-right', { size: 16 }));
+  if (o.chevron ?? (!!(o.href || o.onclick) && !isBack(o))) kids.push(ic('caret-right', { size: 16 }));
   return actionEl('.tx-row' + (o.on ? '.on' : '') + (o.cls ? '.' + o.cls : ''), o, kids);
 }
 export const txRows = (items) => h('div.tx-rows', items.filter(Boolean));
