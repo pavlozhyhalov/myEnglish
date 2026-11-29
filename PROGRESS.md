@@ -5,12 +5,12 @@
 
 ## Велике завдання 2026-11-29 (вечір): гості, Pre-A1, фон, 2FA, переїзд
 Супервайзер — головна сесія (інтеграція: переклади інтерфейсу, bump, тести, push у main, деплой, рецензент). Агенти: кожен — свої файли, коміт лише своїх файлів, без bump і без i18n/*.json.
-- [ ] A · Демо-дані й екскурсія для гостя (агент «guest-demo»): `js/demo.js`, `js/tour.js`, `js/guest.js`, `js/store.js` (лише гачок демо), `css/guest.css`, атрибути `data-tour`
-  - [ ] A1 гачок демо в `js/store.js` (читання — знімок демо, запис — у пам'ять демо, черга синхронізації й IndexedDB не чіпаються)
-  - [ ] A2 `js/demo.js`: детермінований учень B1 (сесії ~60 днів, серія ~3 тижні, картки FSRS, уроки, помилки з `rules.js`, тести); вимкнення при вході
-  - [ ] A3 `css/guest.css` (перенос `.gg-*`), позначка «Приклад»
-  - [ ] A4 `js/tour.js`: екскурсія (spotlight, safe-area, visualViewport, фокус-пастка, Escape, aria-live), `data-tour` атрибути, перезапуск
-  - [ ] A5 Playwright: гість/увійшов, 390×844, 320×568, iPhone 13, світла/темна, IndexedDB без демо
+- [x] A · Демо-дані й екскурсія для гостя (агент «guest-demo»): `js/demo.js`, `js/tour.js`, `js/guest.js`, `js/store.js` (лише гачок демо), `css/guest.css`, атрибути `data-tour`
+  - [x] A1 гачок демо в `js/store.js` (читання — знімок демо, запис — у пам'ять демо, черга синхронізації й IndexedDB не чіпаються)
+  - [x] A2 `js/demo.js`: детермінований учень B1 (сесії ~60 днів, серія ~3 тижні, картки FSRS, уроки, помилки з `rules.js`, тести); вимкнення при вході
+  - [x] A3 `css/guest.css` (перенос `.gg-*`), позначка «Приклад»
+  - [x] A4 `js/tour.js`: екскурсія (spotlight, safe-area, visualViewport, фокус-пастка, Escape, aria-live), `data-tour` атрибути, перезапуск
+  - [x] A5 Playwright: гість/увійшов, 390×844, 320×568, iPhone 13, світла/темна, IndexedDB без демо
 - [ ] B · Зміст Pre-A1: читання, аудіювання, озвучка Kokoro, переклади змісту (агент «pre-a1»): `data/reading.json`, `data/listening.json`, `data/l10n/*`, `audio/*`
 - [ ] C · «Слухати в дорозі» у фоні на iPhone (агент «bg-audio»): `js/pages/listengo.js`, `native/ios/*`
   - [ ] C1 `js/speech.js`: `audioUrl()` (Kokoro → Gemini, без зміни наявного API)
