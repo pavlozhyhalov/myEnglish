@@ -94,7 +94,7 @@ async function reviewPractice(view) {
   const box = h('div.gx-exbox');
   const why = { due: 'час повторити', weak: 'слабке місце', old: 'пройдений рівень' };
   view.replaceChildren(h('div.stack-lg.gx', box,
-    txGroup('У цьому повторенні', set.map(l => txRow({ icon: 'puzzle-piece', label: l.title, sub: `${l.level} · ${l.ruleLabel ? `слабке місце: ${l.ruleLabel}` : why[l.why]}`, href: `#/grammar/${l.id}` })))));
+    txGroup('У цьому повторенні', set.map(l => txRow({ icon: 'puzzle-piece', label: l.title, sub: `${lvLabel(l.level)} · ${l.ruleLabel ? `слабке місце: ${l.ruleLabel}` : why[l.why]}`, href: `#/grammar/${l.id}` })))));
   runExercises(box, list, {
     title: 'Повторення',
     onMistake: (ex, given) => addMistake({ wrong: given || '—', right: answerText(ex), type: ex._lesson.mistakeType || 'tenses', explanation_uk: `${ex._lesson.title}: ${ex.explanation || ''}`, source: 'exercise' }),

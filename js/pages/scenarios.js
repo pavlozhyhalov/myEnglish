@@ -7,7 +7,7 @@ import * as store from '../store.js';
 import { savePhrases, guessSituation, hasPhrase, situation as phraseSit } from '../phrases.js';
 import { toast } from '../ui/toast.js';
 import { go } from '../router.js';
-import { byFit, levelTag, myLevel, levelChips, levelCounts, levelPick, filterByLevel, fallbackNote, pickOfDay } from '../level.js';
+import { byFit, levelTag, myLevel, levelChips, levelCounts, levelPick, filterByLevel, fallbackNote, pickOfDay, lvLabel } from '../level.js';
 import { scenarioOfDay, scenarioPlayed, scenarioDoneToday } from '../done.js';
 import { tx, txPrimary, txGroup, txRow, txRows } from '../ui/tiles.js';
 
@@ -44,7 +44,7 @@ export default async function scenarios(view, r) {
     }).filter(Boolean));
   };
   view.replaceChildren(h('div.stack-lg',
-    day ? sqEmo(txPrimary({ icon: scenarioDoneToday(day.id) ? 'check' : 'users-three', label: day.title, sub: scenarioDoneToday(day.id) ? 'Сценарій дня · готово' : `Сценарій дня · ${day.short || `рівень ${day.level}`}`, href: `#/scenarios/${day.id}` }), day.emoji || 'theater') : null,
+    day ? sqEmo(txPrimary({ icon: scenarioDoneToday(day.id) ? 'check' : 'users-three', label: day.title, sub: scenarioDoneToday(day.id) ? 'Сценарій дня · готово' : `Сценарій дня · ${day.short || `рівень ${lvLabel(day.level)}`}`, href: `#/scenarios/${day.id}` }), day.emoji || 'theater') : null,
     txGroup('Рольові ігри', [levelChips('scenarios', levelCounts(list), () => { open = false; draw(); }), body])));
   draw();
 }

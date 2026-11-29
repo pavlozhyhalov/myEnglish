@@ -271,7 +271,7 @@ function dialogues(box, data) {
   };
   drawList();
   box.replaceChildren(h('div.stack-lg',
-    day ? sqEmo(txPrimary({ icon: 'headphones', label: day.title, sub: dialogueDone(day.title) ? `Діалог дня · пройдено · ${dialogueDone(day.title).best} з ${dialogueDone(day.title).total || day.questions.length}` : `Діалог дня · ${day.level} · ${day.lines.length} ${plural(day.lines.length, 'репліка', 'репліки', 'реплік')}`, onclick: () => open(day) }), day.emoji || 'headphone') : null,
+    day ? sqEmo(txPrimary({ icon: 'headphones', label: day.title, sub: dialogueDone(day.title) ? `Діалог дня · пройдено · ${dialogueDone(day.title).best} з ${dialogueDone(day.title).total || day.questions.length}` : `Діалог дня · ${lvLabel(day.level)} · ${day.lines.length} ${plural(day.lines.length, 'репліка', 'репліки', 'реплік')}`, onclick: () => open(day) }), day.emoji || 'headphone') : null,
     txGroup('Готові діалоги', [levelChips('dialogues', levelCounts(data.dialogues), () => { all = false; drawList(); }), listBox]),
     txGroup('Новий діалог від AI', h('div.chips.scroll', { role: 'group', 'aria-label': 'Тема нового діалогу' }, topics.map(t => h('button.chip', { type: 'button', onclick: async (e) => {
       if (!user()) { toast(S.err.needLogin); return; }
@@ -367,7 +367,7 @@ function playDialogue(box, d, timer, onBack, next) {
   });
   box.replaceChildren(h('div.stack-lg.ls',
     h('div.gx-lhead', h('button.icon-btn', { type: 'button', 'aria-label': 'До діалогів', onclick: () => { stopFlag = true; stopSpeech(); onBack(); } }, ic('arrow-left')),
-      h('div.grow', h('div.tx-label.gx-eyebrow', `${d.level === 'AI' ? 'Новий від AI' : d.level} · Діалог`), h('h2.gx-lh1', d.title))),
+      h('div.grow', h('div.tx-label.gx-eyebrow', `${d.level === 'AI' ? 'Новий від AI' : lvLabel(d.level)} · Діалог`), h('h2.gx-lh1', d.title))),
     h('section.tx-group', playBtn, textBtn, transcript),
     txGroup(`Питання на розуміння · ${d.questions.length}`, [qBox, total])));
 }

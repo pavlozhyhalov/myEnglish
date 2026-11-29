@@ -8,7 +8,7 @@ import { setTitle } from '../ui/shell.js';
 import { activityTimer } from '../stats.js';
 import { runExercises, answerText } from '../ui/exercises.js';
 import { tappable } from '../ui/wordtap.js';
-import { byFit, levelTag, myLevel, levelChips, levelCounts, levelPick, filterByLevel, fallbackNote, pickOfDay } from '../level.js';
+import { byFit, levelTag, myLevel, levelChips, levelCounts, levelPick, filterByLevel, fallbackNote, pickOfDay, lvLabel } from '../level.js';
 import { tx, txPrimary, txGroup, txRow, txRows, txGrid, txKpis, txPill, txResult } from '../ui/tiles.js';
 
 /** Іконка теми (назва з мапи emo()) у квадратику плитки */
@@ -219,7 +219,7 @@ export function reader(view, t, list, opts = {}) {
         if (classic) savePos(t.id, paras.length - 1, paras.length);
         quiz.replaceChildren(resultBlock(res, prev),
           h('section.tx-group',
-            next ? sqEmo(txPrimary({ icon: 'book-open', label: classic ? 'Наступне оповідання' : 'Наступний текст', sub: `${next.title} · ${next.level} · ${classic ? next.authorUk : topicLabel(next)}`, href: `#/reading/${next.id}` }), classic ? 'books' : TOPICS[next.topic]?.[1] || 'book-open')
+            next ? sqEmo(txPrimary({ icon: 'book-open', label: classic ? 'Наступне оповідання' : 'Наступний текст', sub: `${next.title} · ${lvLabel(next.level)} · ${classic ? next.authorUk : topicLabel(next)}`, href: `#/reading/${next.id}` }), classic ? 'books' : TOPICS[next.topic]?.[1] || 'book-open')
               : txPrimary({ icon: 'book-open', label: 'До текстів', sub: 'Усі тексти вашого рівня', href: '#/reading' }),
             txGrid([
               tx({ icon: 'arrow-clockwise', label: 'Ще раз', sub: 'Ті самі питання', onclick: () => { window.scrollTo({ top: 0, behavior: 'smooth' }); startQuiz(); } }),
@@ -291,7 +291,7 @@ export function reader(view, t, list, opts = {}) {
   const n = words(t);
   view.replaceChildren(h('div.stack-lg.rd',
     h('div.gx-lhead', h('a.icon-btn', { href: ch ? ch.back : classic ? '#/reading/library' : '#/reading', 'aria-label': ch ? 'До змісту' : 'До текстів' }, ic('arrow-left')),
-      h('div.grow', h('div.tx-label.gx-eyebrow', ch ? `${ch.book.title} · ${ch.k} з ${ch.total}` : classic ? `${t.level} · ${t.authorUk}` : `${t.level} · ${topicLabel(t)}`), h('h2.gx-lh1', { lang: 'en' }, t.title),
+      h('div.grow', h('div.tx-label.gx-eyebrow', ch ? `${ch.book.title} · ${ch.k} з ${ch.total}` : classic ? `${lvLabel(t.level)} · ${t.authorUk}` : `${lvLabel(t.level)} · ${topicLabel(t)}`), h('h2.gx-lh1', { lang: 'en' }, t.title),
         h('div.small.dim.rd-sub', ch ? `${ch.book.authorUk} · ${n} ${plural(n, 'слово', 'слова', 'слів')} · ~${minText(minutes(t))}`
           : `${t.titleUk} · ${classic ? `${t.year} · ` : ''}${n} ${plural(n, 'слово', 'слова', 'слів')} · ~${minText(minutes(t))}`)),
       p ? txPill(`${p.best}%`, 'good') : null),

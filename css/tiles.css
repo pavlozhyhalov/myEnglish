@@ -352,3 +352,6 @@ h1,h2,h3,.tx-l,.gx-res-t,.td-title,.app-header .title,.set-l,.drawer .tn-label{l
 .lang-opt.on .lang-code{background:var(--accent);color:#fff}
 .lang-opt .lang-name{flex:1}
 @media (hover:hover){.lang-opt:hover{background:var(--tile-sq)}}
+/* довгі числа в плитках-показниках (js/ui/tiles.js txKpi) */
+.tx-n.long{font-size:clamp(15px,4.6vw,19px)}
+.tx-n.xlong{font-size:clamp(13px,3.8vw,16px)}

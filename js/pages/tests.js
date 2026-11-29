@@ -573,8 +573,8 @@ async function placementTest(view, { quick = false, from = '' } = {}) {
           { value: okN, unit: `/${items.length}`, label: 'правильних відповідей', ariaLabel: `${okN} з ${items.length} правильних відповідей` },
         ], 2)),
       ...(preA1 ? preA1Choice(fromWelcome ? '#/welcome?step=talk' : '#/') : [
-        fromWelcome ? txPrimary({ icon: 'arrow-right', label: 'Далі: перша розмова', sub: `План уже під рівень ${o.level}`, href: '#/welcome?step=talk' })
-          : txPrimary({ icon: 'house', label: 'На головну', sub: `План дня вже під рівень ${o.level}`, href: '#/' })]),
+        fromWelcome ? txPrimary({ icon: 'arrow-right', label: 'Далі: перша розмова', sub: `План уже під рівень ${lvLabel(o.level)}`, href: '#/welcome?step=talk' })
+          : txPrimary({ icon: 'house', label: 'На головну', sub: `План дня вже під рівень ${lvLabel(o.level)}`, href: '#/' })]),
       txGroup('За навичками', [txRows(skillRows),
         skipped.length ? h('p.xs.dim', { style: { margin: '0 4px' } }, `Не враховано: ${skipped.join(', ')}.`) : null]),
       wr?.level || wr?.comment_uk ? txGroup('Письмо: відгук', h('div.gx-card.stack', { style: { gap: '8px' } },

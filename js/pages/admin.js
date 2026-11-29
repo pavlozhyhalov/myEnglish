@@ -575,7 +575,7 @@ export default async function adminPage(view, r = {}) {
         txGroup(`Хто займався · 7 днів · ${active.length}`, active.length
           ? h('div.list', active.map(x => h('a.list-row', { href: '#/admin/users' },
             h('div.grow', { style: wrap },
-              h('div.small', h('b', x.name || 'Учень'), x.level ? ` · ${x.level}` : ''),
+              h('div.small', h('b', x.name || 'Учень'), x.level ? ` · ${lvLabel(x.level)}` : ''),
               h('div.sub', [`${dur(x.sec7)} за 7 дн.`, `останнє ${dShort(x.last_active)}`,
                 (x.by_type || []).filter(t => (t.sec7 || 0) >= 60).sort((m, n) => n.sec7 - m.sec7).slice(0, 2).map(t => typeName(t.type)).join(', ')].filter(Boolean).join(' · '))),
             spark(x.days7))))

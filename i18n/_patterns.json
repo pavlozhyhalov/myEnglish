@@ -2591,7 +2591,7 @@
  },
  {
   "re": "^Діалог дня · (.+?) · (.+?) (?:репліка|репліки|реплік)$",
-  "src": "Діалог дня · ${day.level} · ${day.lines.length} ${plural(day.lines.length, 'репліка', 'репліки', 'реплік')}",
+  "src": "Діалог дня · ${lvLabel(day.level)} · ${day.lines.length} ${plural(day.lines.length, 'репліка', 'репліки', 'реплік')}",
   "file": "js/pages/listening.js"
  },
  {
@@ -2606,7 +2606,7 @@
  },
  {
   "re": "^(.+?) · Діалог$",
-  "src": "${d.level === 'AI' ? 'Новий від AI' : d.level} · Діалог",
+  "src": "${d.level === 'AI' ? 'Новий від AI' : lvLabel(d.level)} · Діалог",
   "file": "js/pages/listening.js"
  },
  {
@@ -3216,12 +3216,12 @@
  },
  {
   "re": "^Сценарій дня · (.+?)$",
-  "src": "Сценарій дня · ${day.short || `рівень ${day.level}`}",
+  "src": "Сценарій дня · ${day.short || `рівень ${lvLabel(day.level)}`}",
   "file": "js/pages/scenarios.js"
  },
  {
   "re": "^рівень (.+?)$",
-  "src": "рівень ${day.level}",
+  "src": "рівень ${lvLabel(day.level)}",
   "file": "js/pages/scenarios.js"
  },
  {
@@ -3371,12 +3371,12 @@
  },
  {
   "re": "^План уже під рівень (.+?)$",
-  "src": "План уже під рівень ${o.level}",
+  "src": "План уже під рівень ${lvLabel(o.level)}",
   "file": "js/pages/tests.js"
  },
  {
   "re": "^План дня вже під рівень (.+?)$",
-  "src": "План дня вже під рівень ${o.level}",
+  "src": "План дня вже під рівень ${lvLabel(o.level)}",
   "file": "js/pages/tests.js"
  },
  {
