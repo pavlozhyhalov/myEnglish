@@ -267,7 +267,7 @@ function loginView(view, initial) {
     pass2.field.hidden = !up; pass2.input.required = up;
     meter.dataset.off = up ? '' : '1';
     meter.hidden = !up || !pass.input.value;
-    terms.hidden = !up; match.hidden = !up; agree.hidden = !up;
+    terms.hidden = true; match.hidden = true; agree.hidden = !up;   // вимоги й збіг пароля — у переліку вимог (auth-rules)
     nameF.hidden = !up; dobF.hidden = !up; rules.hidden = !up; perks.hidden = !up; dobInp.required = up;
     if (!up) emailTip.hidden = true;
     forgot.hidden = up;
