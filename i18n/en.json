@@ -3946,5 +3946,20 @@
  "Після входу": "After signing in",
  "Скарга на вміст": "Report content",
  "Телефон": "Phone",
- "У чаті швидше: дотик по повідомленню чи людині → «Поскаржитися»": "Faster in a chat: tap a message or a person → “Report”"
+ "У чаті швидше: дотик по повідомленню чи людині → «Поскаржитися»": "Faster in a chat: tap a message or a person → “Report”",
+ "AI-вчитель іноді тимчасово недоступний. Спробуйте за кілька хвилин; картки, граматика, читання й ігри працюють і без нього.": "The AI teacher is sometimes temporarily unavailable. Try again in a few minutes; cards, grammar, reading and games work without it.",
+ "«Акаунт» → «Видалити акаунт» — назавжди, з усіма даними. Спершу можна завантажити копію: «Акаунт» → «Завантажити мої дані».": "“Account” → “Delete account” — permanently, with all your data. You can download a copy first: “Account” → “Download my data”.",
+ "Вчитель «відпочиває» чи не відповідає": "The teacher is “resting” or not replying",
+ "Дозвольте мікрофон: iPhone — «Параметри» → «Safari» → «Мікрофон» → «Дозволити», потім перезапустіть Speakavo. На комп'ютері — значок біля адреси сайту → «Мікрофон» → «Дозволити».": "Allow the microphone: iPhone — “Settings” → “Safari” → “Microphone” → “Allow”, then restart Speakavo. On a computer — the icon next to the site address → “Microphone” → “Allow”.",
+ "Не працює мікрофон": "The microphone doesn’t work",
+ "Не приходить лист для зміни пароля": "The password email doesn’t arrive",
+ "Оплата йде через App Store. Скасувати: «Параметри» iPhone → ваше ім'я → «Підписки» → Speakavo. Повернути гроші: reportaproblem.apple.com. Видалення застосунку підписку не скасовує.": "Payment goes through the App Store. To cancel: iPhone “Settings” → your name → “Subscriptions” → Speakavo. Refunds: reportaproblem.apple.com. Deleting the app does not cancel a subscription.",
+ "Отримали! Відповімо письмово, зазвичай протягом доби — тут і в дзвіночку": "Received! We’ll reply in writing, usually within a day — here and in the bell",
+ "Перевірте «Спам» і «Промоакції». Посилання діє 1 годину. Не прийшов за 10 хвилин — напишіть на support@speakavo.com з тієї ж адреси.": "Check “Spam” and “Promotions”. The link is valid for 1 hour. Not there after 10 minutes — write to support@speakavo.com from the same address.",
+ "Прогрес на іншому пристрої": "Progress on another device",
+ "Підтримка відповідає письмово, зазвичай протягом доби.": "Support replies in writing, usually within a day.",
+ "Увійдіть у той самий акаунт — прогрес підтягнеться сам за хвилину. Без входу дані зберігаються лише на цьому пристрої.": "Sign in to the same account — your progress will load by itself within a minute. Without signing in, data is stored only on this device.",
+ "Часті питання": "FAQ",
+ "Як видалити акаунт і дані": "How to delete my account and data",
+ "Як скасувати підписку чи повернути гроші": "How to cancel a subscription or get a refund"
 }

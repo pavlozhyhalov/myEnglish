@@ -65,7 +65,7 @@ export default function feedback(view, r) {
       const { error } = await c.from('feedback').insert({ user_id: uid, kind, body, route, build: BUILD, ua: navigator.userAgent, image_path });
       if (error) throw error;
       ta.value = ''; file = null; paintShot();
-      toast('Дякую! Звернення надіслано — відповідь прийде сюди й у дзвіночок');
+      toast('Отримали! Відповімо письмово, зазвичай протягом доби — тут і в дзвіночку');
       loadMine();
     } catch (e) {
       toast(String(e?.message || '').includes('rate_limited') ? 'Сьогодні вже 10 звернень — напишіть завтра' : navigator.onLine ? 'Не вдалося надіслати. Спробуйте ще раз.' : 'Немає мережі', { kind: 'bad' });

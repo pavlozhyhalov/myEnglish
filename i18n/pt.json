@@ -3948,5 +3948,20 @@
  "Після входу": "Depois de entrar",
  "Скарга на вміст": "Denunciar conteúdo",
  "Телефон": "Telefone",
- "У чаті швидше: дотик по повідомленню чи людині → «Поскаржитися»": "Mais rápido no chat: toque na mensagem ou na pessoa → “Denunciar”"
+ "У чаті швидше: дотик по повідомленню чи людині → «Поскаржитися»": "Mais rápido no chat: toque na mensagem ou na pessoa → “Denunciar”",
+ "AI-вчитель іноді тимчасово недоступний. Спробуйте за кілька хвилин; картки, граматика, читання й ігри працюють і без нього.": "Às vezes o professor de IA fica temporariamente indisponível. Tente em alguns minutos; cartões, gramática, leitura e jogos funcionam sem ele.",
+ "«Акаунт» → «Видалити акаунт» — назавжди, з усіма даними. Спершу можна завантажити копію: «Акаунт» → «Завантажити мої дані».": "“Conta” → “Excluir conta” — para sempre, com todos os seus dados. Antes, você pode baixar uma cópia: “Conta” → “Baixar meus dados”.",
+ "Вчитель «відпочиває» чи не відповідає": "O professor está “descansando” ou não responde",
+ "Дозвольте мікрофон: iPhone — «Параметри» → «Safari» → «Мікрофон» → «Дозволити», потім перезапустіть Speakavo. На комп'ютері — значок біля адреси сайту → «Мікрофон» → «Дозволити».": "Permita o microfone: iPhone — “Ajustes” → “Safari” → “Microfone” → “Permitir” e reinicie o Speakavo. No computador — o ícone ao lado do endereço do site → “Microfone” → “Permitir”.",
+ "Не працює мікрофон": "O microfone não funciona",
+ "Не приходить лист для зміни пароля": "O e-mail para trocar a senha não chega",
+ "Оплата йде через App Store. Скасувати: «Параметри» iPhone → ваше ім'я → «Підписки» → Speakavo. Повернути гроші: reportaproblem.apple.com. Видалення застосунку підписку не скасовує.": "O pagamento é feito pela App Store. Cancelar: “Ajustes” do iPhone → seu nome → “Assinaturas” → Speakavo. Reembolso: reportaproblem.apple.com. Apagar o app não cancela a assinatura.",
+ "Отримали! Відповімо письмово, зазвичай протягом доби — тут і в дзвіночку": "Recebemos! Vamos responder por escrito, normalmente em até um dia — aqui e no sininho",
+ "Перевірте «Спам» і «Промоакції». Посилання діє 1 годину. Не прийшов за 10 хвилин — напишіть на support@speakavo.com з тієї ж адреси.": "Verifique “Spam” e “Promoções”. O link vale por 1 hora. Se não chegar em 10 minutos, escreva para support@speakavo.com pelo mesmo endereço.",
+ "Прогрес на іншому пристрої": "Progresso em outro dispositivo",
+ "Підтримка відповідає письмово, зазвичай протягом доби.": "O suporte responde por escrito, normalmente em até um dia.",
+ "Увійдіть у той самий акаунт — прогрес підтягнеться сам за хвилину. Без входу дані зберігаються лише на цьому пристрої.": "Entre na mesma conta — o progresso carrega sozinho em um minuto. Sem entrar, os dados ficam só neste dispositivo.",
+ "Часті питання": "Perguntas frequentes",
+ "Як видалити акаунт і дані": "Como excluir a conta e os dados",
+ "Як скасувати підписку чи повернути гроші": "Como cancelar a assinatura ou pedir reembolso"
 }

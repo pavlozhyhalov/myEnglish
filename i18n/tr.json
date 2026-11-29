@@ -3947,5 +3947,20 @@
  "Після входу": "Giriş yaptıktan sonra",
  "Скарга на вміст": "İçeriği şikâyet et",
  "Телефон": "Telefon",
- "У чаті швидше: дотик по повідомленню чи людині → «Поскаржитися»": "Sohbette daha hızlı: mesaja veya kişiye dokunun → «Şikâyet et»"
+ "У чаті швидше: дотик по повідомленню чи людині → «Поскаржитися»": "Sohbette daha hızlı: mesaja veya kişiye dokunun → «Şikâyet et»",
+ "AI-вчитель іноді тимчасово недоступний. Спробуйте за кілька хвилин; картки, граматика, читання й ігри працюють і без нього.": "Yapay zekâ öğretmeni bazen geçici olarak kullanılamaz. Birkaç dakika sonra tekrar deneyin; kartlar, dil bilgisi, okuma ve oyunlar onsuz da çalışır.",
+ "«Акаунт» → «Видалити акаунт» — назавжди, з усіма даними. Спершу можна завантажити копію: «Акаунт» → «Завантажити мої дані».": "«Hesap» → «Hesabı sil» — kalıcı olarak, tüm verilerinizle. Önce bir kopya indirebilirsiniz: «Hesap» → «Verilerimi indir».",
+ "Вчитель «відпочиває» чи не відповідає": "Öğretmen «dinleniyor» ya da yanıt vermiyor",
+ "Дозвольте мікрофон: iPhone — «Параметри» → «Safari» → «Мікрофон» → «Дозволити», потім перезапустіть Speakavo. На комп'ютері — значок біля адреси сайту → «Мікрофон» → «Дозволити».": "Mikrofona izin verin: iPhone — «Ayarlar» → «Safari» → «Mikrofon» → «İzin Ver», ardından Speakavo’yu yeniden başlatın. Bilgisayarda — site adresinin yanındaki simge → «Mikrofon» → «İzin ver».",
+ "Не працює мікрофон": "Mikrofon çalışmıyor",
+ "Не приходить лист для зміни пароля": "Şifre değiştirme e-postası gelmiyor",
+ "Оплата йде через App Store. Скасувати: «Параметри» iPhone → ваше ім'я → «Підписки» → Speakavo. Повернути гроші: reportaproblem.apple.com. Видалення застосунку підписку не скасовує.": "Ödeme App Store üzerinden yapılır. İptal: iPhone «Ayarlar» → adınız → «Abonelikler» → Speakavo. Para iadesi: reportaproblem.apple.com. Uygulamayı silmek aboneliği iptal etmez.",
+ "Отримали! Відповімо письмово, зазвичай протягом доби — тут і в дзвіночку": "Aldık! Yazılı olarak, genellikle bir gün içinde yanıt vereceğiz — burada ve zilde",
+ "Перевірте «Спам» і «Промоакції». Посилання діє 1 годину. Не прийшов за 10 хвилин — напишіть на support@speakavo.com з тієї ж адреси.": "«Spam» ve «Promosyonlar» klasörlerine bakın. Bağlantı 1 saat geçerlidir. 10 dakika içinde gelmezse aynı adresten support@speakavo.com’a yazın.",
+ "Прогрес на іншому пристрої": "Başka bir cihazda ilerleme",
+ "Підтримка відповідає письмово, зазвичай протягом доби.": "Destek yazılı olarak, genellikle bir gün içinde yanıt verir.",
+ "Увійдіть у той самий акаунт — прогрес підтягнеться сам за хвилину. Без входу дані зберігаються лише на цьому пристрої.": "Aynı hesaba giriş yapın — ilerlemeniz bir dakika içinde kendiliğinden yüklenir. Giriş yapmadan veriler yalnızca bu cihazda saklanır.",
+ "Часті питання": "Sık sorulan sorular",
+ "Як видалити акаунт і дані": "Hesap ve veriler nasıl silinir",
+ "Як скасувати підписку чи повернути гроші": "Abonelik nasıl iptal edilir veya para nasıl iade alınır"
 }
