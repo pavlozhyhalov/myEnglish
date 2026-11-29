@@ -5,7 +5,7 @@ import { h } from '../ui/dom.js';
 import { setTitle } from '../ui/shell.js';
 import { txGroup, txRow, txRows } from '../ui/tiles.js';
 import { BUILD } from '../config.js';
-import { DEVELOPER, hasDeveloper, developerLine } from '../legal.js';
+import { DEVELOPER, hasDeveloper, developerLine, EU_REP, hasEuRep, euRepLine } from '../legal.js';
 import { user } from '../supa.js';
 import { loc, t } from '../i18n.js';
 
@@ -97,7 +97,8 @@ function contactsView() {
     txGroup('Зв\'язатися з нами', txRows(reach)),
     h('p.xs.dim', 'Підтримка відповідає письмово, зазвичай протягом доби.'),
     txGroup('Розробник', txRows([
-      txRow({ icon: 'buildings', label: hasDeveloper() ? D.name : 'Розробник застосунку Speakavo', sub: 'Мови: українська, англійська', chevron: false })])),
+      txRow({ icon: 'buildings', label: hasDeveloper() ? D.name : 'Розробник застосунку Speakavo', sub: 'Мови: українська, англійська', chevron: false }),
+      hasEuRep() ? txRow({ icon: 'seal-check', label: EU_REP.name, sub: 'Представник у ЄС з питань персональних даних', href: `mailto:${EU_REP.email}` }) : null])),
     txGroup('Скарга на вміст', txRows([
       txRow({ icon: 'warning-circle', label: 'Поскаржитися', sub: 'У чаті швидше: дотик по повідомленню чи людині → «Поскаржитися»', href: logged ? '#/feedback?kind=other' : '#/auth' })])));
 }
@@ -130,7 +131,9 @@ const docView = (items, shelves = null) => {
   if (rest.length) groups.push(['Інше', rest]);
   // дані розробника (js/legal.js) — у розділах про відповідального й контакт (GDPR ст. 13(1)(a), DSA ст. 11–12)
   const devP = (s) => (hasDeveloper() && DEV_SECTIONS.has(s)) ? h('p.small', `${t('Розробник')}: ${[developerLine(), DEVELOPER.email, DEVELOPER.phone].filter(Boolean).join(' · ')}`) : null;
-  const sec = (s) => h('details.pg-fold.about-sec', shelves ? null : { open: true }, h('summary', h('span.tx-body', h('span.tx-l', s))), h('div.pg-fold-b', h('p.small', by.get(s)), devP(s)));
+  // представник у ЄС (GDPR ст. 13(1)(a), 27) — лише в Політиці, у розділі про відповідального
+  const repP = (s) => (hasEuRep() && s === 'Хто відповідає за ваші дані') ? h('p.small', `${t('Представник у ЄС (GDPR ст. 27)')}: ${euRepLine()}`) : null;
+  const sec = (s) => h('details.pg-fold.about-sec', shelves ? null : { open: true }, h('summary', h('span.tx-body', h('span.tx-l', s))), h('div.pg-fold-b', h('p.small', by.get(s)), devP(s), repP(s)));
   const all = h('button.btn.ghost.sm', { type: 'button' }, 'Розгорнути все');
   const wrap = h('div.stack-lg.about-doc',
     h('div.about-head', h('p.small.dim', `Редакція від ${new Date(DOCS_VERSION).toLocaleDateString(loc(), { day: 'numeric', month: 'long', year: 'numeric' })}`), all),

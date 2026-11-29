@@ -12,3 +12,13 @@ export const DEVELOPER = {
 export const hasDeveloper = () => !!DEVELOPER.name;
 /** Рядок «назва, адреса, реєстрація» для документів (порожньо, якщо даних немає) */
 export const developerLine = () => [DEVELOPER.name, DEVELOPER.address, DEVELOPER.reg].filter(Boolean).join(', ');
+
+// Представник у ЄС (GDPR ст. 27) — рішення власника 2026-11-29: безоплатно, за письмовим дорученням розробника;
+// публічно — лише як представник, не розробник. Адреса в ЄС — після рішення власника (дім чи абонентська скринька).
+export const EU_REP = {
+  name: 'Pavlo Zhyhalov',
+  address: '',
+  email: 'privacy@speakavo.com',
+};
+export const hasEuRep = () => !!EU_REP.name;
+export const euRepLine = () => [EU_REP.name, EU_REP.address, EU_REP.email].filter(Boolean).join(' · ');
