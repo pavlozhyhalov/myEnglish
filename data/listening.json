@@ -1,6 +1,156 @@
 {
  "dictation": [
   {
+   "level": "A0",
+   "text": "Hello, my name is Anna.",
+   "uk": "Привіт, мене звати Анна."
+  },
+  {
+   "level": "A0",
+   "text": "I am from Lviv.",
+   "uk": "Я зі Львова."
+  },
+  {
+   "level": "A0",
+   "text": "This is my sister.",
+   "uk": "Це моя сестра."
+  },
+  {
+   "level": "A0",
+   "text": "He is a doctor.",
+   "uk": "Він лікар."
+  },
+  {
+   "level": "A0",
+   "text": "I have a dog.",
+   "uk": "У мене є собака."
+  },
+  {
+   "level": "A0",
+   "text": "The car is red.",
+   "uk": "Машина червона."
+  },
+  {
+   "level": "A0",
+   "text": "I like tea.",
+   "uk": "Я люблю чай."
+  },
+  {
+   "level": "A0",
+   "text": "We are at home.",
+   "uk": "Ми вдома."
+  },
+  {
+   "level": "A0",
+   "text": "It is a big city.",
+   "uk": "Це велике місто."
+  },
+  {
+   "level": "A0",
+   "text": "Thank you very much.",
+   "uk": "Дуже дякую."
+  },
+  {
+   "level": "A0",
+   "text": "How are you?",
+   "uk": "Як справи?"
+  },
+  {
+   "level": "A0",
+   "text": "I am fine, thanks.",
+   "uk": "У мене все добре, дякую."
+  },
+  {
+   "level": "A0",
+   "text": "Where is the bank?",
+   "uk": "Де банк?"
+  },
+  {
+   "level": "A0",
+   "text": "The book is on the table.",
+   "uk": "Книжка на столі."
+  },
+  {
+   "level": "A0",
+   "text": "My phone is new.",
+   "uk": "Мій телефон новий."
+  },
+  {
+   "level": "A0",
+   "text": "She has two children.",
+   "uk": "У неї двоє дітей."
+  },
+  {
+   "level": "A0",
+   "text": "I am twenty-five.",
+   "uk": "Мені двадцять п'ять."
+  },
+  {
+   "level": "A0",
+   "text": "It is cold today.",
+   "uk": "Сьогодні холодно."
+  },
+  {
+   "level": "A0",
+   "text": "A coffee, please.",
+   "uk": "Каву, будь ласка."
+  },
+  {
+   "level": "A0",
+   "text": "The shop is open.",
+   "uk": "Магазин відчинений."
+  },
+  {
+   "level": "A0",
+   "text": "Is this your bag?",
+   "uk": "Це твоя сумка?"
+  },
+  {
+   "level": "A0",
+   "text": "Sorry, I don't know.",
+   "uk": "Вибачте, я не знаю."
+  },
+  {
+   "level": "A0",
+   "text": "My flat is small.",
+   "uk": "Моя квартира маленька."
+  },
+  {
+   "level": "A0",
+   "text": "We eat at seven.",
+   "uk": "Ми їмо о сьомій."
+  },
+  {
+   "level": "A0",
+   "text": "Can you help me?",
+   "uk": "Ви можете мені допомогти?"
+  },
+  {
+   "level": "A0",
+   "text": "I can swim.",
+   "uk": "Я вмію плавати."
+  },
+  {
+   "level": "A0",
+   "text": "There is a cat in the garden.",
+   "uk": "У саду кіт."
+  },
+  {
+   "level": "A0",
+   "text": "Good night!",
+   "uk": "На добраніч!"
+  },
+  {
+   "level": "A0",
+   "text": "See you tomorrow.",
+   "uk": "До завтра."
+  },
+  {
+   "level": "A0",
+   "text": "I live in Kyiv.",
+   "uk": "Я живу в Києві."
+  },
+  {
    "level": "A2",
    "text": "I usually get up at seven o'clock.",
    "uk": "Я зазвичай встаю о сьомій."
@@ -4278,6 +4428,706 @@
      ],
      "answer": 0,
      "explanation_uk": "The labels distinguish… documented and interpretation; let you sit with the uncertainty."
+    }
+   ]
+  },
+  {
+   "title": "Привіт! Як справи?",
+   "level": "A0",
+   "emoji": "wave",
+   "speakers": [
+    "Emma",
+    "Oliver"
+   ],
+   "lines": [
+    {
+     "speaker": 0,
+     "text": "Hi, Oliver!"
+    },
+    {
+     "speaker": 1,
+     "text": "Hello, Emma! How are you?"
+    },
+    {
+     "speaker": 0,
+     "text": "I'm fine, thanks. And you?"
+    },
+    {
+     "speaker": 1,
+     "text": "I'm very well, thank you."
+    },
+    {
+     "speaker": 0,
+     "text": "Nice to see you!"
+    },
+    {
+     "speaker": 1,
+     "text": "You too. See you later!"
+    },
+    {
+     "speaker": 0,
+     "text": "Bye!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "How is Emma?",
+     "options": [
+      "Fine",
+      "Tired",
+      "Sad"
+     ],
+     "answer": 0,
+     "explanation_uk": "I'm fine, thanks — у мене все добре, дякую."
+    },
+    {
+     "q": "How is Oliver?",
+     "options": [
+      "Hungry",
+      "Very well",
+      "Not good"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What does Oliver say at the end?",
+     "options": [
+      "Good morning!",
+      "Thank you!",
+      "See you later!"
+     ],
+     "answer": 2,
+     "explanation_uk": "See you later! — до зустрічі!"
+    }
+   ]
+  },
+  {
+   "title": "Як тебе звати?",
+   "level": "A0",
+   "emoji": "handshake",
+   "speakers": [
+    "Taras",
+    "Emma"
+   ],
+   "lines": [
+    {
+     "speaker": 0,
+     "text": "Hello! I'm Taras. What's your name?"
+    },
+    {
+     "speaker": 1,
+     "text": "Hi, Taras. My name is Emma."
+    },
+    {
+     "speaker": 0,
+     "text": "Nice to meet you, Emma."
+    },
+    {
+     "speaker": 1,
+     "text": "Nice to meet you too. Where are you from?"
+    },
+    {
+     "speaker": 0,
+     "text": "I'm from Ukraine, from Lviv. And you?"
+    },
+    {
+     "speaker": 1,
+     "text": "I'm from London."
+    },
+    {
+     "speaker": 0,
+     "text": "London is a beautiful city!"
+    },
+    {
+     "speaker": 1,
+     "text": "Thank you. Lviv is beautiful too!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "Where is Taras from?",
+     "options": [
+      "Manchester",
+      "Lviv, Ukraine",
+      "London"
+     ],
+     "answer": 1,
+     "explanation_uk": "I'm from Ukraine, from Lviv — я з України, зі Львова."
+    },
+    {
+     "q": "What is the woman's name?",
+     "options": [
+      "Emma",
+      "Anna",
+      "Sophie"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Where is Emma from?",
+     "options": [
+      "Lviv",
+      "Kyiv",
+      "London"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "title": "Замовляю каву",
+   "level": "A0",
+   "emoji": "coffee",
+   "speakers": [
+    "Barista",
+    "Oliver"
+   ],
+   "lines": [
+    {
+     "speaker": 0,
+     "text": "Hello! What would you like?"
+    },
+    {
+     "speaker": 1,
+     "text": "A black coffee, please."
+    },
+    {
+     "speaker": 0,
+     "text": "Small or large?"
+    },
+    {
+     "speaker": 1,
+     "text": "Small, please. And a croissant."
+    },
+    {
+     "speaker": 0,
+     "text": "OK. That's three pounds fifty."
+    },
+    {
+     "speaker": 1,
+     "text": "Here you are."
+    },
+    {
+     "speaker": 0,
+     "text": "Thank you! Have a nice day."
+    },
+    {
+     "speaker": 1,
+     "text": "You too!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "What does Oliver drink?",
+     "options": [
+      "Tea",
+      "Coffee with milk",
+      "Black coffee"
+     ],
+     "answer": 2,
+     "explanation_uk": "A black coffee — чорна кава (без молока)."
+    },
+    {
+     "q": "Small or large?",
+     "options": [
+      "Small",
+      "Large",
+      "Medium"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How much is it?",
+     "options": [
+      "£13.50",
+      "£3.50",
+      "£5.30"
+     ],
+     "answer": 1,
+     "explanation_uk": "Three pounds fifty — три фунти п'ятдесят (пенсів)."
+    }
+   ]
+  },
+  {
+   "title": "Скільки це коштує?",
+   "level": "A0",
+   "emoji": "shop",
+   "speakers": [
+    "Assistant",
+    "Emma"
+   ],
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "Excuse me, how much is this T-shirt?"
+    },
+    {
+     "speaker": 0,
+     "text": "It's twelve pounds."
+    },
+    {
+     "speaker": 1,
+     "text": "And this bag?"
+    },
+    {
+     "speaker": 0,
+     "text": "The bag is twenty pounds."
+    },
+    {
+     "speaker": 1,
+     "text": "OK. I'll take the T-shirt, please."
+    },
+    {
+     "speaker": 0,
+     "text": "Great. Card or cash?"
+    },
+    {
+     "speaker": 1,
+     "text": "Card, please."
+    }
+   ],
+   "questions": [
+    {
+     "q": "How much is the T-shirt?",
+     "options": [
+      "£2",
+      "£12",
+      "£20"
+     ],
+     "answer": 1,
+     "explanation_uk": "Twelve — дванадцять, twenty — двадцять."
+    },
+    {
+     "q": "What does Emma buy?",
+     "options": [
+      "The bag",
+      "The T-shirt and the bag",
+      "The T-shirt"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How does Emma pay?",
+     "options": [
+      "By card",
+      "In cash",
+      "By phone"
+     ],
+     "answer": 0,
+     "explanation_uk": "Card or cash? — карткою чи готівкою?"
+    }
+   ]
+  },
+  {
+   "title": "Де тут банк?",
+   "level": "A0",
+   "emoji": "city",
+   "speakers": [
+    "Oliver",
+    "Woman"
+   ],
+   "lines": [
+    {
+     "speaker": 0,
+     "text": "Excuse me, where is the bank?"
+    },
+    {
+     "speaker": 1,
+     "text": "The bank? Go straight on, then turn left."
+    },
+    {
+     "speaker": 0,
+     "text": "Straight on, then left. Is it far?"
+    },
+    {
+     "speaker": 1,
+     "text": "No, it's near. Five minutes on foot."
+    },
+    {
+     "speaker": 0,
+     "text": "Thank you very much!"
+    },
+    {
+     "speaker": 1,
+     "text": "You're welcome."
+    }
+   ],
+   "questions": [
+    {
+     "q": "Where does Oliver want to go?",
+     "options": [
+      "To the bank",
+      "To the station",
+      "To a café"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "First, go…",
+     "options": [
+      "back",
+      "straight on",
+      "right"
+     ],
+     "answer": 1,
+     "explanation_uk": "Go straight on — ідіть прямо; turn left — поверніть ліворуч."
+    },
+    {
+     "q": "Is the bank far?",
+     "options": [
+      "Yes, very far",
+      "Twenty minutes by bus",
+      "No, five minutes on foot"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "title": "Котра година?",
+   "level": "A0",
+   "emoji": "clock",
+   "speakers": [
+    "Anna",
+    "Tom"
+   ],
+   "lines": [
+    {
+     "speaker": 0,
+     "text": "Excuse me, what time is it?"
+    },
+    {
+     "speaker": 1,
+     "text": "It's ten o'clock."
+    },
+    {
+     "speaker": 0,
+     "text": "Ten? Oh no! My train is at ten past ten."
+    },
+    {
+     "speaker": 1,
+     "text": "The station is near. You have time."
+    },
+    {
+     "speaker": 0,
+     "text": "Thanks! Bye!"
+    },
+    {
+     "speaker": 1,
+     "text": "Good luck!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "What time is it?",
+     "options": [
+      "Ten o'clock",
+      "Ten past ten",
+      "Two o'clock"
+     ],
+     "answer": 0,
+     "explanation_uk": "Ten o'clock — рівно десята."
+    },
+    {
+     "q": "When is Anna's train?",
+     "options": [
+      "At ten",
+      "At two",
+      "At ten past ten"
+     ],
+     "answer": 2,
+     "explanation_uk": "Ten past ten — десять хвилин на одинадцяту (10:10)."
+    },
+    {
+     "q": "Is the station far?",
+     "options": [
+      "There is no station",
+      "No, it's near",
+      "Yes, it's far"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "title": "Номер телефону",
+   "level": "A0",
+   "emoji": "phone",
+   "speakers": [
+    "Oksana",
+    "Tom"
+   ],
+   "lines": [
+    {
+     "speaker": 0,
+     "text": "Tom, what's your phone number?"
+    },
+    {
+     "speaker": 1,
+     "text": "It's oh seven seven, nine four two, three one eight."
+    },
+    {
+     "speaker": 0,
+     "text": "Sorry, can you say that again, please? Slowly."
+    },
+    {
+     "speaker": 1,
+     "text": "Of course. Oh seven seven… nine four two… three one eight."
+    },
+    {
+     "speaker": 0,
+     "text": "Thank you! And your email?"
+    },
+    {
+     "speaker": 1,
+     "text": "It's tom dot green at mail dot com."
+    },
+    {
+     "speaker": 0,
+     "text": "Great. Thanks, Tom!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "What does Oksana ask first?",
+     "options": [
+      "Tom's phone number",
+      "Tom's address",
+      "Tom's age"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Oksana asks Tom to speak…",
+     "options": [
+      "fast",
+      "quietly",
+      "slowly"
+     ],
+     "answer": 2,
+     "explanation_uk": "Can you say that again, please? Slowly. — Можете повторити, будь ласка? Повільно."
+    },
+    {
+     "q": "What is Tom's email?",
+     "options": [
+      "green.tom@mail.com",
+      "tom.green@mail.com",
+      "tom.grey@mail.com"
+     ],
+     "answer": 1,
+     "explanation_uk": "Dot — крапка, at — «равлик» (@)."
+    }
+   ]
+  },
+  {
+   "title": "Готель: у мене бронь",
+   "level": "A0",
+   "emoji": "key",
+   "speakers": [
+    "Receptionist",
+    "Oliver"
+   ],
+   "lines": [
+    {
+     "speaker": 0,
+     "text": "Good evening. Welcome to the hotel."
+    },
+    {
+     "speaker": 1,
+     "text": "Good evening. I have a room booked. My name is Oliver Brown."
+    },
+    {
+     "speaker": 0,
+     "text": "One moment… Yes, a single room for two nights."
+    },
+    {
+     "speaker": 1,
+     "text": "That's right."
+    },
+    {
+     "speaker": 0,
+     "text": "Here is your key. Your room is 214, on the second floor."
+    },
+    {
+     "speaker": 1,
+     "text": "Thank you. What time is breakfast?"
+    },
+    {
+     "speaker": 0,
+     "text": "From seven to ten, in the restaurant."
+    },
+    {
+     "speaker": 1,
+     "text": "Perfect. Thank you!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "How many nights does Oliver stay?",
+     "options": [
+      "Three",
+      "Two",
+      "One"
+     ],
+     "answer": 1,
+     "explanation_uk": "For two nights — на дві ночі."
+    },
+    {
+     "q": "What is his room number?",
+     "options": [
+      "214",
+      "204",
+      "412"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "When is breakfast?",
+     "options": [
+      "From eight to eleven",
+      "At ten",
+      "From seven to ten"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "title": "Дзвінок подрузі",
+   "level": "A0",
+   "emoji": "phone",
+   "speakers": [
+    "Anna",
+    "Emma"
+   ],
+   "lines": [
+    {
+     "speaker": 0,
+     "text": "Hello?"
+    },
+    {
+     "speaker": 1,
+     "text": "Hi, Anna! It's Emma. Are you at home?"
+    },
+    {
+     "speaker": 0,
+     "text": "Yes, I am. Why?"
+    },
+    {
+     "speaker": 1,
+     "text": "I'm at the shop. Do you need anything?"
+    },
+    {
+     "speaker": 0,
+     "text": "Oh, yes! Milk and bread, please."
+    },
+    {
+     "speaker": 1,
+     "text": "OK. Milk and bread. See you soon!"
+    },
+    {
+     "speaker": 0,
+     "text": "Thanks, Emma! See you!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "Where is Emma?",
+     "options": [
+      "At work",
+      "At the shop",
+      "At home"
+     ],
+     "answer": 1,
+     "explanation_uk": "I'm at the shop — я в магазині."
+    },
+    {
+     "q": "Where is Anna?",
+     "options": [
+      "At home",
+      "At the shop",
+      "In a café"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does Anna need?",
+     "options": [
+      "Eggs and cheese",
+      "Coffee",
+      "Milk and bread"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "title": "Квиток на потяг",
+   "level": "A0",
+   "emoji": "plane",
+   "speakers": [
+    "Clerk",
+    "Oksana"
+   ],
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "Hello. One ticket to Oxford, please."
+    },
+    {
+     "speaker": 0,
+     "text": "Single or return?"
+    },
+    {
+     "speaker": 1,
+     "text": "Return, please."
+    },
+    {
+     "speaker": 0,
+     "text": "That's twenty-four pounds."
+    },
+    {
+     "speaker": 1,
+     "text": "What time is the next train?"
+    },
+    {
+     "speaker": 0,
+     "text": "At quarter past nine, from platform three."
+    },
+    {
+     "speaker": 1,
+     "text": "Thank you very much."
+    }
+   ],
+   "questions": [
+    {
+     "q": "Where is Oksana going?",
+     "options": [
+      "To Oxford",
+      "To London",
+      "To Leeds"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What ticket does she buy?",
+     "options": [
+      "Two tickets",
+      "A return ticket",
+      "A single ticket"
+     ],
+     "answer": 1,
+     "explanation_uk": "Return — туди й назад; single — в один бік."
+    },
+    {
+     "q": "Which platform is the train at?",
+     "options": [
+      "Nine",
+      "Four",
+      "Three"
+     ],
+     "answer": 2,
+     "explanation_uk": "Quarter past nine — чверть на десяту (9:15)."
     }
    ]
   }
