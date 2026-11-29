@@ -46,6 +46,7 @@ export function taskOfDay(items, salt, played, doneToday) {
   if (kept) return kept;
   const fresh = items.filter(x => !played(x.id));
   const pick = pickOfDay(fresh.length ? fresh : items, salt);
-  try { if (pick) localStorage.setItem(key, JSON.stringify({ day: today(), id: pick.id })); } catch { /* */ }
+  // гість бачить приклад учня — вибір дня з чужої історії не запам'ятовуємо (після входу — свій)
+  try { if (pick && !store.demoActive()) localStorage.setItem(key, JSON.stringify({ day: today(), id: pick.id })); } catch { /* */ }
   return pick;
 }

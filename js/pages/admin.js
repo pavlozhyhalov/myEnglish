@@ -301,7 +301,11 @@ export default async function adminPage(view, r = {}) {
   // скарга на повідомлення (міграція 0039): route = 'report:msg:<uuid>' → «Сховати повідомлення» (admin_hide_message)
   const reportMsg = (f) => f.kind === 'report' && /^report:msg:([0-9a-f-]{36})$/.exec(f.route || '')?.[1];
   const hideMsg = async (f, id) => {
-    try { const { getSupa } = await import('../supa.js'); const c = await getSupa(); const { error } = await c.rpc('admin_hide_message', { p_id: id }); if (error) throw error;
+    try { const { getSupa } = await import('../supa.js'); const c = await getSupa();
+      let { error } = await c.rpc('admin_hide_message', { p_id: id });
+      // 2FA (міграція 0057): сесія без коду — та сама шторка з кодом, що й для інших дій, і повтор
+      if (error && /mfa_required/.test(error.message || '') && await askCode()) ({ error } = await c.rpc('admin_hide_message', { p_id: id }));
+      if (error) throw error;
       f.hidden = true; await fbSet(f, { status: 'done' }); }
     catch (e) { alert('Не вдалося сховати: ' + (e?.message || e)); }
   };

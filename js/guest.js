@@ -4,7 +4,8 @@
 // звернення, Premium, знайомство), — синя картка замість сторінки (сторож маршрутів js/router.js → guestGate). Підключення — js/app.js.
 // Без входу сторінки показують приклад учня (js/demo.js, лише в пам'яті) з позначкою «Приклад»; новому гостю — екскурсія (js/tour.js).
 import { h, ic } from './ui/dom.js';
-import { user, getSupa } from './supa.js';
+import { user } from './supa.js';
+import { SUPABASE_URL, SUPABASE_KEY } from './config.js';
 import { demoActive } from './store.js';
 
 // Без акаунта на цих сторінках нічого показати — замість них картка-запрошення
@@ -57,7 +58,9 @@ const PERKS = [
 let openP = null;
 /** Чи відкрита реєстрація (R4: до платного Gemini закрита) — один запит на сесію */
 export function signupOpen() {
-  openP ||= getSupa().then(c => c.rpc('signup_open')).then(({ data }) => data !== false).catch(() => true);
+  // прямий запит до REST (без клієнта Supabase ~220 КБ — гостю він не потрібен)
+  openP ||= fetch(`${SUPABASE_URL}/rest/v1/rpc/signup_open`, { method: 'POST', headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' }, body: '{}' })
+    .then(r => (r.ok ? r.json() : true)).then(v => v !== false).catch(() => true);
   return openP;
 }
 
@@ -100,7 +103,8 @@ function stopFor(target) {
   if (user() || !curRoute || FREE.has(curRoute.name)) return null;
   const view = document.getElementById('view');
   if (!view || !target?.closest || !view.contains(target)) return null;
-  if (target.closest('[data-guest-ok], summary, .sheet')) return null;
+  // перегляд: фільтри рівня, вкладки, «Показати всі», пошук — це не заняття (рецензія 2026-11-29)
+  if (target.closest('[data-guest-ok], summary, .sheet, [aria-pressed], [aria-selected], [role="tab"], .tx-showall, input[type="search"]')) return null;
   const el = target.closest(ACTIVE);
   if (!el) return null;
   // перемикачі «показати всі / розгорнути» — це теж перегляд
@@ -183,7 +187,7 @@ export function initGuestReader(onRoute, onAuth) {
     if (e.type === 'click') guestNudge();
   };
   // фаза перехоплення: до обробників сторінки; pointerdown/keydown — щоб не стартували жести, свайпи й клавіші вправ
-  for (const t of ['click', 'pointerdown', 'focusin', 'submit', 'change', 'input']) document.addEventListener(t, stop, true);
+  for (const t of ['click', 'pointerdown', 'submit', 'change', 'input']) document.addEventListener(t, stop, true);
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Tab' || e.key === 'Escape' || e.metaKey || e.ctrlKey) return;
     const el = stopFor(e.target === document.body ? null : e.target);

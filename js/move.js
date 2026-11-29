@@ -16,9 +16,16 @@ const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeo
 export async function autoMove() {
   if (!onOldSite() || moving || shown) return;
   moving = true;
-  const go = () => location.replace(NEW_SITE + (location.hash || ''));
-  if (!user() || !store.pendingCount()) { go(); return; }
-  try { for (let i = 0; i < 3 && store.pendingCount(); i++) await withTimeout(store.sync(), 10000); } catch { /* офлайн — шторка нижче */ }
+  // учень — на вхід (на новій адресі він ще не ввійшов; без входу там приклад гостя — не його дані); гість — та сама сторінка
+  const go = () => location.replace(NEW_SITE + (user() ? '#/auth' : (location.hash || '')));
+  // гість старого локального режиму з прогресом лише на цьому пристрої — шторка з попередженням (інакше прогрес загубився б)
+  if (!user()) { if (store.pendingCount()) { moving = false; checkMove(); } else go(); return; }
+  if (!store.pendingCount()) { go(); return; }
+  try {
+    const { getSupa } = await import('./supa.js');
+    await withTimeout(getSupa(), 10000);        // клієнт ще не підключено — sync() інакше одразу повертає «ні»
+    for (let i = 0; i < 3 && store.pendingCount(); i++) await withTimeout(store.sync(), 10000);
+  } catch { /* офлайн — шторка нижче */ }
   if (!store.pendingCount()) { go(); return; }
   moving = false;
   checkMove();
@@ -53,7 +60,7 @@ export function checkMove() {
       li('phone', 'На iPhone: відкрийте speakavo.com у Safari → «Поділитися» → «На екран Додому», а стару іконку видаліть. Сповіщення увімкніть знову.'),
       msg,
       signed ? btn : h('a.btn.primary.block', { href: '#/auth' }, 'Увійти, щоб зберегти прогрес'),
-      signed ? null : h('a.btn.ghost.block', { href: NEW_SITE }, 'Перейти без перенесення'),
+      h('a.btn.ghost.block', { href: NEW_SITE }, 'Перейти без перенесення'),
       h('button.btn.ghost.block', { type: 'button', onclick: () => s?.close() }, 'Пізніше')));
   }).catch(() => { shown = false; });
 }

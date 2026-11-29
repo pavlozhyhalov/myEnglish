@@ -202,7 +202,7 @@ async function activate() {
   building ||= (async () => {
     const full = Promise.all([grammarIndex().catch(() => []), cards(rng(3)).catch(() => [])])
       .then(([idx, cardRows]) => snapshot({ idx, cardRows }));
-    const quick = await Promise.race([full, new Promise(res => setTimeout(() => res(null), 1500))]);
+    const quick = await Promise.race([full, new Promise(res => setTimeout(() => res(null), 350))]);
     if (user()) return;
     if (quick) { store.setDemo(quick); return; }
     store.setDemo(snapshot());

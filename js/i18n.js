@@ -134,10 +134,10 @@ export function t(s) {
   const str = String(s);
   const core = str.trim();
   if (!core || !/[А-ЯІЇЄҐа-яіїєґ]/.test(core)) return str;
-  if (outs.has(core)) return str;
+  if (outs.has(core) && !dict.has(core)) return str;   // український ключ, що збігся з чужим російським перекладом («себе», «город»), — перекладаємо
   const out = tr(core);
   if (out == null) return str;
-  if (current === 'ru') outs.add(String(out).trim());
+  if (current === 'ru') { if (outs.size > 20000) outs.clear(); outs.add(String(out).trim()); }
   return str.replace(core, out);
 }
 function tr(core) {

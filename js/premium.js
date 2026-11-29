@@ -4,7 +4,7 @@
 //   1) власник: ціни й періоди, продукти в App Store Connect з цими id; 2) нативний модуль покупок (StoreKit 2) у native/ios;
 //   3) функція перевірки покупок (App Store Server API) → таблиця subscriptions (міграція 0056); 4) ліміти AI за планом (_shared/config.ts);
 //   5) Умови: розділ про підписку; 6) PREMIUM.enabled = true.
-import { getSupa, user } from './supa.js';
+import { getSupa, user, onAuth } from './supa.js';
 
 export const PREMIUM = {
   enabled: false,           // доки false — сторінку бачать лише адміністратори (перевірка вигляду)
@@ -47,6 +47,7 @@ export async function restore() {
 }
 
 let planCache = null;
+onAuth(() => { planCache = null; });   // інший акаунт у тій самій вкладці — план питаємо заново
 /** План учня з сервера: 'premium' | 'free' (без входу — 'free') */
 export async function myPlan({ force = false } = {}) {
   if (!user()) return 'free';
