@@ -14,10 +14,10 @@ export const hasDeveloper = () => !!DEVELOPER.name;
 export const developerLine = () => [DEVELOPER.name, DEVELOPER.address, DEVELOPER.reg].filter(Boolean).join(', ');
 
 // Представник у ЄС (GDPR ст. 27) — рішення власника 2026-11-29: безоплатно, за письмовим дорученням розробника;
-// публічно — лише як представник, не розробник. Адреса в ЄС — після рішення власника (дім чи абонентська скринька).
+// публічно — лише як представник, не розробник. Адреса в ЄС — від власника (2026-11-29).
 export const EU_REP = {
   name: 'Pavlo Zhyhalov',
-  address: '',
+  address: 'Pod Dębami 1, 30-389 Kraków, Polska',   // власник 2026-11-29
   email: 'privacy@speakavo.com',
 };
 export const hasEuRep = () => !!EU_REP.name;
