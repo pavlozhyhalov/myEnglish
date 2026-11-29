@@ -38,6 +38,6 @@
 - [x] G1 · 6 сценаріїв A0 (`data/scenarios.json`, у кінці)
 - [x] G2 · 6 завдань письма A0 (`data/writing.json`, у кінці)
 - [x] G3 · Вимова A0: фрази для повтору (нові теми) + пари слів з `level: "A0"` (`data/pronunciation.json`)
-- [ ] G4 · Переклади змісту es, pt, tr, pl, ru, en (`data/l10n/*/…`), `check-i18n` «зміст» ✓
+- [x] G4 · Переклади змісту es, pt, tr, pl, ru, en (`data/l10n/*/…`), `check-i18n` «зміст» ✓
 - [ ] G5 · Озвучка Kokoro нових фраз і слів (`audio/*`)
 - [ ] G6 · Playwright (390/320, світла/темна, uk/pl)
