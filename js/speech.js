@@ -173,6 +173,22 @@ export function prefetch(text, opts = {}) {
     geminiUrl(text, opts.geminiVoice).catch(() => {});
   }).catch(() => {});
 }
+/**
+ * Адреса аудіофайлу для тексту — для власного програвача (фонове «Слухати в дорозі», 2026-11-29): запис Kokoro на сайті →
+ * Gemini TTS (кеш пристрою/сервера; під паузою Gemini — лише готовий запис) → null (файлу немає: лише голос браузера).
+ * opts: accent, voice (Gemini), engine, kokoro (false — не шукати серед записів Kokoro, напр. для українського тексту)
+ */
+export async function audioUrl(text, opts = {}) {
+  if (!text) return null;
+  const st = store.settings();
+  if (opts.kokoro !== false) {
+    const u = await staticUrl(text, opts.accent || st.accent).catch(() => null);
+    if (u) return u;
+  }
+  if ((opts.engine || st.ttsEngine || 'gemini') !== 'gemini' || !user() || !navigator.onLine) return null;
+  const paused = geminiPaused();
+  try { return await geminiUrl(text, opts.voice, paused); } catch (e) { if (!paused) pauseGemini(e); return null; }
+}
 async function playGemini(text, voice, rate, my, cacheOnly = false) {
   const url = await geminiUrl(text, voice, cacheOnly);
   return playSrc(url, rate, my);

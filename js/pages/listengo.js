@@ -3,12 +3,14 @@
 // Джерела: мої слова (до повтору / ті, що вчаться), фрази фразника, відкриті помилки (правильний варіант).
 // Картки НЕ оцінюються (прослуховування — не повтор FSRS); «Знаю — пропустити» лише прибирає пункт з цієї сесії.
 import { h, ic } from '../ui/dom.js';
-import { plural } from '../strings.js';
+import { plural, S } from '../strings.js';
 import * as store from '../store.js';
 import { decks } from '../srs.js';
 import { isPhrase } from '../phrases.js';
-import { speak, stop as stopSpeech } from '../speech.js';
-import { activityTimer } from '../stats.js';
+import { audioUrl, speakBrowser, unlockSpeech, stop as stopSpeech } from '../speech.js';
+import { logSession } from '../stats.js';
+import { sessionPlayback } from '../audiosession.js';
+import { user } from '../supa.js';
 import { setFocus } from '../ui/shell.js';
 import { keepAwake } from '../ui/wakelock.js';
 import { onLeave } from '../router.js';
@@ -86,7 +88,11 @@ function buildQueue(pool, src) {
   return out;
 }
 
-// ---------- Озвучення з захистом від «завислого» speechSynthesis ----------
+// ---------- Звук ----------
+// Фон на iPhone (2026-11-29, власник: «щоб грало й із заблокованим екраном»): iOS призупиняє сторінку, щойно вона замовкає, —
+// таймери (setTimeout) у фоні спиняються, а speechSynthesis при заблокованому екрані обривається. Тому все звучить через ОДИН
+// елемент <audio>: англійською — записи Kokoro (або Gemini TTS), українською — Gemini TTS, паузи — файли тиші; наступний
+// фрагмент вмикається подією `ended`, без таймерів. Голос браузера — лише запасний і лише з відкритим екраном.
 let ukVoice = null;
 function findUkVoice() {
   if (!synth) return null;
@@ -96,32 +102,18 @@ function findUkVoice() {
 }
 if (synth) { ukVoice = findUkVoice(); synth.addEventListener?.('voiceschanged', () => { ukVoice = findUkVoice(); }); }
 
-/** Скільки чекати кінця репліки, перш ніж вважати синтез завислим */
+/** Скільки чекати кінця репліки голосом браузера, перш ніж вважати синтез завислим */
 const budget = (text, rate) => Math.min(30000, 4000 + String(text).length * 95 / Math.max(0.5, rate));
-
-/** Обіцянка з таймаутом: якщо синтез не відповів — скидаємо його (cancel + resume) і йдемо далі */
 function guarded(p, ms) {
   let t;
   return Promise.race([p, new Promise(res => { t = setTimeout(() => { unstick(); res(); }, ms); })]).finally(() => clearTimeout(t));
 }
 function unstick() {
-  try { stopSpeech(); } catch { /* */ }
   try { synth?.cancel(); synth?.resume(); } catch { /* */ }
-}
-function prepSynth() {
-  // iOS / Chrome: синтез інколи лишається на паузі після згортання — відновлюємо
-  try { if (synth?.paused) synth.resume(); } catch { /* */ }
-}
-
-function speakEn(text, rate) {
-  prepSynth();
-  const engine = store.settings().ttsEngine;
-  return guarded(speak(text, { rate }), budget(text, rate) + (engine === 'gemini' ? 10000 : 0));
 }
 function speakUk(text, rate) {
   if (!synth || !ukVoice || !text) return null;
-  prepSynth();
-  try { synth.cancel(); } catch { /* */ }
+  try { if (synth.paused) synth.resume(); synth.cancel(); } catch { /* */ }
   const p = new Promise((resolve) => {
     const u = new SpeechSynthesisUtterance(text);
     u.lang = ukVoice.lang || loc();
@@ -132,7 +124,25 @@ function speakUk(text, rate) {
   });
   return guarded(p, budget(text, rate));
 }
+function speakEnBrowser(text, rate) {
+  try { if (synth?.paused) synth.resume(); } catch { /* */ }
+  return guarded(speakBrowser(text, { rate, accent: store.settings().accent }), budget(text, rate));
+}
 
+/** Тиша заданої тривалості — WAV у пам'яті (8 кГц, моно): паузи між фрагментами без таймерів */
+const silences = new Map();
+function silence(ms) {
+  ms = Math.max(100, Math.round(ms / 100) * 100);
+  if (!silences.has(ms)) {
+    const rate = 8000, n = Math.round(rate * ms / 1000), buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
+    const w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+    w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt ');
+    v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, rate, true);
+    v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+    silences.set(ms, URL.createObjectURL(new Blob([buf], { type: 'audio/wav' })));
+  }
+  return silences.get(ms);
+}
 // ---------- Сторінка ----------
 export default async function listenGo(view) {
   const prefs = readPrefs();
@@ -212,7 +222,7 @@ export default async function listenGo(view) {
       primary,
       txGroup('Що слухати', txRows(SOURCES.map(srcRow))),
       txGroup('Тривалість', durSeg),
-      txRows([txRow({ icon: 'gear-six', label: voiceInfo, sub: ukVoice ? 'Переклад звучить українською' : 'Переклад — на екрані (немає українського голосу)', href: '#/settings', cls: 'lg-set' })])));
+      txRows([txRow({ icon: 'gear-six', label: voiceInfo, sub: ukVoice || ((st.ttsEngine || 'gemini') === 'gemini' && user()) ? 'Переклад звучить українською' : 'Переклад — на екрані (немає українського голосу)', href: '#/settings', cls: 'lg-set' })])));
   }
 
   // ----- Програвач -----
@@ -220,6 +230,7 @@ export default async function listenGo(view) {
     const queue = buildQueue(pool, prefs.src);
     if (!queue.length) return;
     session?.destroy();
+    unlockSpeech();          // запасний голос браузера дозволено лише з дотику (iOS)
     session = player(queue, prefs.min);
   }
 
@@ -229,15 +240,26 @@ export default async function listenGo(view) {
     const target = minutes * 60000;
     let idx = 0, round = 1;
     let running = false, token = 0;
-    let played = 0, runFrom = 0;
-    let timer = null;
+    let played = 0, runFrom = 0, logged = 0;
     let done = 0, skipped = 0;
     const heard = new Set();
     let phase = 0;            // 0 англ., 1 укр., 2 англ. повільніше
     let ticker = null, ended = false;
+    // стан звуку: segs — фрагменти поточного пункту, si — номер фрагмента; mode 'wait' — тиша, поки готується озвучка пункту
+    let segs = null, si = 0, mode = 'wait', waitN = 0, sayId = 0, selfPause = false, errRun = 0, skipRun = 0, wantRate = 1;
+    const plans = new Map();   // пункт → { done, v: { en, uk } } — адреси озвучки (готуються наперед)
+    const blobs = new Map();   // адреса запису → Promise<blob: URL> (запис уже на пристрої — у фоні не чекаємо мережі)
 
     setFocus(true);
     keepAwake(true);
+    stopSpeech();
+
+    const audio = document.createElement('audio');
+    audio.preload = 'auto';
+    audio.hidden = true;
+    audio.setAttribute('playsinline', '');
+    audio.setAttribute('aria-hidden', 'true');
+    document.body.append(audio);
 
     // розмітка
     const elBar = h('div.lg-bar');
@@ -247,6 +269,7 @@ export default async function listenGo(view) {
     const elEn = h('div.lg-en', { lang: 'en' });
     const elWrong = h('div.lg-wrong');
     const elUk = h('div.lg-uk', { lang: 'uk' });
+    const elNote = h('div.lg-wrong', { role: 'status', hidden: true });
     const steps = ['English', 'Українською', 'Повільніше'].map(t => h('span.lg-step', t));
     const btnPlay = h('button.lg-play', { type: 'button', onclick: () => (running ? pause() : play()) });
     const btnPrev = h('button.lg-nav', { type: 'button', 'aria-label': 'Попередня', onclick: () => jump(-1) }, ic('caret-left', { size: 26 }));
@@ -261,6 +284,7 @@ export default async function listenGo(view) {
       h('section.lg-now', { 'aria-label': 'Зараз звучить' },
         elKind, elEn, elWrong, elUk,
         h('div.lg-steps', { 'aria-hidden': 'true' }, steps)),
+      elNote,
       h('div.lg-ctrl', btnPrev, btnPlay, btnNext),
       tx({ wide: true, icon: 'check', label: 'Знаю — пропустити', sub: 'Більше не звучатиме в цій сесії', onclick: () => skip(), cls: 'lg-skip', end: '' }),
       live));
@@ -297,10 +321,12 @@ export default async function listenGo(view) {
       btnPlay.setAttribute('aria-label', running ? 'Пауза' : 'Слухати');
       btnPlay.classList.toggle('on', running);
       if ('mediaSession' in navigator) try { navigator.mediaSession.playbackState = running ? 'playing' : 'paused'; } catch { /* */ }
+      position();
       drawPhase();
     }
+    function note(text) { elNote.textContent = text || ''; elNote.hidden = !text; }
 
-    // Media Session: назва на екрані блокування / в авто, кнопки гарнітури
+    // Media Session: назва на екрані блокування / в авто, кнопки гарнітури, смужка часу сесії
     function media(it) {
       if (!('mediaSession' in navigator) || typeof MediaMetadata === 'undefined') return;
       try {
@@ -310,7 +336,12 @@ export default async function listenGo(view) {
         });
       } catch { /* */ }
     }
-    const handlers = { play: () => play(), pause: () => pause(), stop: () => pause(), nexttrack: () => jump(1), previoustrack: () => jump(-1) };
+    function position() {
+      if (!navigator.mediaSession?.setPositionState) return;
+      try { navigator.mediaSession.setPositionState({ duration: target / 1000, position: Math.min(elapsed(), target) / 1000, playbackRate: 1 }); } catch { /* */ }
+    }
+    // перемотування в межах сесії не має сенсу — лише попередній/наступний пункт (iOS тоді показує ⏮ ⏭, а не ±10 с)
+    const handlers = { play: () => play(), pause: () => pause(), stop: () => pause(), nexttrack: () => jump(1), previoustrack: () => jump(-1), seekbackward: null, seekforward: null, seekto: null };
     function bindMedia(on) {
       if (!('mediaSession' in navigator)) return;
       for (const [a, fn] of Object.entries(handlers)) { try { navigator.mediaSession.setActionHandler(a, on ? fn : null); } catch { /* дія не підтримується */ } }
@@ -318,44 +349,124 @@ export default async function listenGo(view) {
     }
     bindMedia(true);
 
-    // повернулись у застосунок: iOS обриває синтез у фоні — перезапускаємо поточний пункт
-    const onVis = () => { if (!document.hidden && running) { unstick(); loop(); } };
-    document.addEventListener('visibilitychange', onVis);
+    // ----- озвучка пункту: адреси готуються наперед (поточний + 2 наступні) -----
+    function own(url) {
+      if (!url || url.startsWith('blob:') || url.startsWith('data:')) return Promise.resolve(url);
+      if (!blobs.has(url)) blobs.set(url, fetch(url).then(r => (r.ok ? r.blob() : Promise.reject(new Error(r.status))))
+        .then(b => URL.createObjectURL(b)).catch(() => url));   // не вдалось (CORS у застосунку) — грає за адресою
+      return blobs.get(url);
+    }
+    function plan(it) {
+      let e = plans.get(it);
+      if (!e) {
+        e = { done: false, v: null };
+        e.p = Promise.all([
+          audioUrl(it.en).catch(() => null).then(own),
+          it.uk ? audioUrl(it.uk, { kokoro: false }).catch(() => null) : null,
+        ]).then(([en, uk]) => ({ en, uk }), () => ({ en: null, uk: null }))
+          .then(v => { e.v = v; e.done = true; return v; });
+        plans.set(it, e);
+      }
+      return e;
+    }
+    function ahead() { for (let k = 1; k <= 2 && k < queue.length; k++) plan(queue[(idx + k) % queue.length]); }
 
-    const sleep = (ms) => new Promise(r => setTimeout(r, ms));
-
-    async function playItem(it, t) {
-      const alive = () => t === token && running;
-      phase = 0; drawPhase();
-      live.textContent = it.en;
-      await speakEn(it.en, rate);
-      if (!alive()) return false;
-      await sleep(PAUSE_MS); if (!alive()) return false;
-      phase = 1; drawPhase();
-      const uk = speakUk(it.uk, Math.min(1.2, rate));
-      // без українського голосу — переклад лише на екрані: даємо час прочитати
-      await (uk || sleep(it.uk ? Math.min(3500, 1200 + it.uk.length * 40) : 400));
-      if (!alive()) return false;
-      await sleep(PAUSE_MS); if (!alive()) return false;
-      phase = 2; drawPhase();
-      await speakEn(it.en, rate * SLOW);
-      if (!alive()) return false;
-      await sleep(AFTER_MS);
-      return alive();
+    function segments(it, v) {
+      const en = (ph, r) => (v.en ? { ph, url: v.en, rate: r } : { ph, say: 'en', rate: r });
+      const out = [en(0, rate), { ph: 0, sil: PAUSE_MS }];
+      const ukRate = Math.min(1.2, rate);
+      if (v.uk) out.push({ ph: 1, url: v.uk, rate: ukRate });
+      else if (it.uk) out.push({ ph: 1, say: 'uk', rate: ukRate, gap: Math.min(3500, 1200 + it.uk.length * 40) });
+      else out.push({ ph: 1, sil: 400 });
+      out.push({ ph: 1, sil: PAUSE_MS }, en(2, rate * SLOW), { ph: 2, sil: AFTER_MS });
+      return out;
     }
 
-    async function loop() {
+    // ----- відтворення: один <audio>, наступний фрагмент — за подією ended -----
+    function hush() { if (!audio.paused) { selfPause = true; audio.pause(); } }
+    function srcPlay(url, r) {
+      sessionPlayback();
+      wantRate = r;
+      audio.src = url;
+      selfPause = false;   // нове джерело скасовує ще не доставлені події старого (і нашу «паузу»)
+      audio.defaultPlaybackRate = r;
+      audio.playbackRate = r;
+      audio.play().catch((e) => { if (e?.name === 'NotAllowedError' && running) pause(); });   // без дотику не дозволено — чекаємо «Слухати»
+    }
+    audio.addEventListener('playing', () => { if (audio.playbackRate !== wantRate) audio.playbackRate = wantRate; if (mode === 'seg' && segs?.[si]?.url) { errRun = 0; skipRun = 0; } });
+    audio.addEventListener('ended', () => { if (!running || ended) return; if (mode === 'wait') afterWait(); else next(); });
+    audio.addEventListener('error', () => {
+      if (!running || ended || !audio.getAttribute('src')) return;
+      if (++errRun > 6) { pause(); note(S.err.generic); return; }   // звук не відтворюється взагалі — не крутимо по колу
+      if (mode === 'wait') afterWait(); else next();
+    });
+    // пауза не від нас: дзвінок, Siri, вийняли навушники, звук іншого застосунку — показуємо паузу, «Слухати» продовжить
+    audio.addEventListener('pause', () => {
+      if (selfPause) { selfPause = false; return; }
+      if (!running || ended || audio.ended || !audio.paused) return;
+      pause();
+    });
+
+    function startItem() {
       const t = ++token;
-      while (running && t === token && !ended) {
-        const it = cur();
-        timer?.poke();
-        const ok = await playItem(it, t);
-        if (!ok) return;
-        done++; heard.add(key(it.en));
-        if (elapsed() >= target) { finish(); return; }
-        advance(1);
-        drawItem();
+      segs = null; si = 0; waitN = 0;
+      drawItem();
+      const e = plan(cur());
+      ahead();
+      if (!running) return;
+      if (e.done) begin(t);
+      else { mode = 'wait'; srcPlay(silence(300), 1); }   // озвучка ще готується — тиша (аудіосесія не засинає)
+    }
+    function afterWait() {
+      const e = plan(cur());
+      if (e.done) return begin(token);
+      if (++waitN > 60) return unplayable();   // ~18 с без відповіді мережі — далі
+      srcPlay(silence(300), 1);
+    }
+    function begin(t) {
+      if (t !== token || !running) return;
+      const it = cur(), v = plans.get(it).v;
+      // запису немає (без мережі / власне слово без Gemini): з відкритим екраном — голос браузера, у фоні — пропускаємо
+      if (!v.en && document.hidden) return unplayable();
+      segs = segments(it, v); si = 0; mode = 'seg';
+      live.textContent = it.en;
+      playSeg(t);
+    }
+    function unplayable() {
+      if (++skipRun >= queue.length) { pause(); note('У фоні звучать лише слова із записом — відкрийте екран'); return; }
+      advance(1);
+      startItem();
+    }
+    function playSeg(t) {
+      if (t !== token || !running) return;
+      const s = segs[si];
+      phase = s.ph; drawPhase(); position();
+      if (s.say) return say(s, t);
+      srcPlay(s.url || silence(s.sil), s.url ? s.rate : 1);
+    }
+    function say(s, t) {
+      const it = cur();
+      if (document.hidden) {   // голос браузера в фоні не працює
+        if (s.say === 'en') return unplayable();
+        srcPlay(silence(400), 1); return;
       }
+      hush();
+      const my = ++sayId;
+      const p = s.say === 'en' ? speakEnBrowser(it.en, s.rate) : (speakUk(it.uk, s.rate) || null);
+      if (!p) { srcPlay(silence(s.gap || 400), 1); return; }   // немає українського голосу — переклад на екрані, час прочитати
+      p.then(() => { if (my === sayId && t === token && running) next(); });
+    }
+    function next() {
+      if (!segs) return;
+      si++;
+      if (si < segs.length) return playSeg(token);
+      // пункт прослухано
+      const it = cur();
+      done++; heard.add(key(it.en));
+      if (elapsed() - logged >= 60000) checkpoint();
+      if (elapsed() >= target) { finish(); return; }
+      advance(1);
+      startItem();
     }
     function advance(d) {
       idx += d;
@@ -363,51 +474,80 @@ export default async function listenGo(view) {
       if (idx < 0) idx = 0;
     }
 
+    /** Час заняття: усе, що прозвучало, і з заблокованим екраном (activityTimer рахує лише видиму сторінку) */
+    function checkpoint() {
+      const ms = elapsed() - logged;
+      if (ms < 5000) return;
+      if (logSession('listening', ms / 1000)) { logged += ms; try { store.flush(); } catch { /* */ } }
+    }
+
     function play() {
       if (ended || running) return;
       running = true; runFrom = Date.now();
-      timer ||= activityTimer('listening');
+      errRun = 0; skipRun = 0; note('');
       keepAwake(true);
       drawPlay();
-      loop();
+      // продовжити з того самого місця, якщо фрагмент на паузі посередині
+      if (mode === 'seg' && segs && !segs[si].say && audio.getAttribute('src') && !audio.ended && audio.currentTime > 0) {
+        sessionPlayback();
+        audio.play().catch((e) => { if (e?.name === 'NotAllowedError') pause(); else playSeg(token); });
+      } else if (mode === 'seg' && segs) playSeg(token);
+      else startItem();
     }
     function pause() {
       if (!running) return;
       played += Date.now() - runFrom;
-      running = false; token++;
-      unstick();
-      timer?.stop(); timer = null;   // пауза в дорозі може бути довгою — час заняття не йде
-      phase = 0;
+      running = false; token++; sayId++;
+      hush(); unstick();
+      checkpoint();   // пауза в дорозі може бути довгою — час заняття не йде
       drawPlay(); drawProgress();
     }
     function jump(d) {
       if (ended) return;
-      token++; unstick();
+      sayId++; hush(); unstick();
       advance(d);
-      drawItem();
-      if (running) loop();
+      startItem();
     }
     function skip() {
       if (ended) return;
       const it = cur();
       skipped++;
-      token++; unstick();
+      sayId++; hush(); unstick();
       for (let i = queue.length - 1; i >= 0; i--) if (key(queue[i].en) === key(it.en)) { queue.splice(i, 1); if (i < idx) idx--; }
       if (!queue.length) { finish(); return; }
       if (idx >= queue.length) { idx = 0; round++; }
-      drawItem();
-      if (running) loop();
+      startItem();
     }
+
+    // сховали: час — одразу на диск; голос браузера в фоні обривається — далі файлами. Повернулись: якщо iOS призупинив звук — продовжуємо
+    const onVis = () => {
+      if (document.hidden) {
+        checkpoint();
+        if (running && mode === 'seg' && segs?.[si]?.say) { sayId++; unstick(); next(); }
+        return;
+      }
+      if (running && audio.paused && !(mode === 'seg' && segs?.[si]?.say)) {
+        if (mode === 'seg' && segs) playSeg(token); else startItem();
+      }
+      drawProgress(); drawPlay();
+    };
+    const onHide = () => checkpoint();
+    document.addEventListener('visibilitychange', onVis);
+    window.addEventListener('pagehide', onHide);
 
     function stopAll() {
       if (running) played += Date.now() - runFrom;
-      running = false; token++;
-      unstick();
+      running = false; token++; sayId++;
+      hush(); unstick();
+      audio.removeAttribute('src'); try { audio.load(); } catch { /* */ }
+      audio.remove();
       clearInterval(ticker);
       document.removeEventListener('visibilitychange', onVis);
+      window.removeEventListener('pagehide', onHide);
       bindMedia(false);
-      const r = timer?.stop(); timer = null;
-      return r;
+      checkpoint();
+      for (const p of blobs.values()) p.then(u => { if (u?.startsWith('blob:')) URL.revokeObjectURL(u); });
+      blobs.clear(); plans.clear();
     }
     function finish() {
       if (ended) return;
@@ -417,14 +557,13 @@ export default async function listenGo(view) {
       result({ done, distinct: heard.size, skipped, ms: played });
     }
 
-    ticker = setInterval(drawProgress, 500);
+    ticker = setInterval(() => { drawProgress(); if (running && !document.hidden) position(); }, 1000);
     drawItem(); drawProgress(); drawPlay();
-    // старт — у тому самому дотику (iOS дозволяє синтез лише з жесту користувача)
+    // старт — у тому самому дотику: iOS дозволяє звук лише з жесту, далі той самий <audio> грає й у фоні
     play();
 
     return { destroy() { if (!ended) { ended = true; stopAll(); } } };
   }
-
   // ----- Підсумок -----
   function result({ done, distinct, skipped, ms }) {
     setFocus(false);
