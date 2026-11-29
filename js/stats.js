@@ -104,13 +104,22 @@ export function secondsByDay() {
 }
 export function todaySeconds() { return secondsByDay().get(today()) || 0; }
 
+/** Серія днів (≥ 5 хв занять). «Захист серії» (власник 2026-11-29): один короткий чи пропущений день на 7 днів
+ *  не рве серію й зараховується, якщо день перед ним повноцінний; два слабкі дні поспіль — серія рветься.
+ *  Те саме правило на сервері — private.streak_days (міграція 0051). */
 export function streak() {
   const m = secondsByDay();
-  let n = 0;
+  const ok = (dt) => (m.get(dayKey(dt)) || 0) >= ACTIVE_DAY_SEC;
   const d = noon();
-  if ((m.get(dayKey(d)) || 0) < ACTIVE_DAY_SEC) d.setDate(d.getDate() - 1); // сьогодні ще не зараховано — стрік не рветься
+  if (!ok(d)) d.setDate(d.getDate() - 1); // сьогодні ще не зараховано — стрік не рветься
+  let n = 0, i = 0, lastFree = -99;
   for (;;) {
-    if ((m.get(dayKey(d)) || 0) >= ACTIVE_DAY_SEC) { n++; d.setDate(d.getDate() - 1); } else break;
+    if (ok(d)) n++;
+    else {
+      const prev = new Date(d); prev.setDate(prev.getDate() - 1);
+      if (i - lastFree >= 7 && ok(prev)) { n++; lastFree = i; } else break;
+    }
+    d.setDate(d.getDate() - 1); i++;
   }
   return n;
 }
