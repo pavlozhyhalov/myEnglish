@@ -73,6 +73,9 @@ export function setLang(id, { reload = true } = {}) {
 const dict = new Map();          // інтерфейс + завантажений зміст
 let patterns = [];               // [RegExp, replacement]
 let plural = null;
+// російська — теж кирилиця: готовий переклад спостерігач DOM бачив знову й «перекладав» шаблонами («У меня…» → «В меня…», 2026-11-29);
+// тут — уже перекладені рядки, їх не чіпаємо
+const outs = new Set();
 
 async function getJson(url) {
   try {
@@ -89,6 +92,7 @@ export async function initI18n(build = '') {
   const v = build ? `?v=${build}` : '';
   const [ui, pats] = await Promise.all([getJson(`i18n/${current}.json${v}`), getJson(`i18n/${current}.patterns.json${v}`)]);
   if (ui) for (const [k, val] of Object.entries(ui)) if (val) dict.set(k, val);
+  if (current === 'ru') for (const val of dict.values()) outs.add(String(val).trim());
   // від конкретних до загальних: більше буквального тексту — раніше (інакше ^(.+?)$ перехоплював би все)
   // форма множини (?:урок|уроки|уроків) — теж буквальний текст (найкоротша форма), інакше «${n} уроків» відкидався б
   const literal = (re) => re.replace(/\(\?:([^)]*)\)/g, (_, a) => a.split('|').sort((x, y) => x.length - y.length)[0].replace(/\\./g, 'x'))
@@ -101,7 +105,7 @@ export async function initI18n(build = '') {
 }
 
 /** Додати переклади змісту (з data/l10n) у спільний словник DOM */
-export function addDict(obj) { if (obj && current !== 'uk') for (const [k, v] of Object.entries(obj)) if (v && !dict.has(k)) dict.set(k, v); }
+export function addDict(obj) { if (obj && current !== 'uk') for (const [k, v] of Object.entries(obj)) if (v && !dict.has(k)) { dict.set(k, v); if (current === 'ru') outs.add(String(v).trim()); } }
 
 /** Підстановка у шаблон: $1… і {$1|one|few|many|other} — форма множини за правилами мови */
 function fill(rep, m) {
@@ -130,8 +134,10 @@ export function t(s) {
   const str = String(s);
   const core = str.trim();
   if (!core || !/[А-ЯІЇЄҐа-яіїєґ]/.test(core)) return str;
+  if (outs.has(core)) return str;
   const out = tr(core);
   if (out == null) return str;
+  if (current === 'ru') outs.add(String(out).trim());
   return str.replace(core, out);
 }
 function tr(core) {
