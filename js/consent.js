@@ -7,8 +7,10 @@ const read = () => { try { return JSON.parse(localStorage.getItem(Q) || '[]'); }
 const write = (a) => { try { localStorage.setItem(Q, JSON.stringify(a.slice(-40))); } catch { /* */ } };
 
 /** kinds: ['terms','privacy','age18','ai','email','renew']; source: signup | renew | settings | app */
+const SOURCES = ['signup', 'renew', 'settings', 'app'];   // = перевірка consent_log_source_check у базі (міграція 0045)
 export function logConsent(kinds, granted, version, source = 'app') {
   const at = new Date().toISOString();
+  if (!SOURCES.includes(source)) source = 'app';
   write([...read(), ...kinds.map(kind => ({ kind, granted: !!granted, version: String(version).slice(0, 20), source, at }))]);
   return flushConsents();
 }
@@ -22,9 +24,18 @@ export function flushConsents() {
     const sb = await getSupa();
     if (!sb) return;
     const ua = navigator.userAgent.slice(0, 300);
-    const { error } = await sb.from('consent_log').insert(q.map(({ kind, granted, version, source }) => ({ user_id: u.id, kind, granted, version, source, ua })));
-    if (!error) write(read().slice(q.length));
-    else console.warn('consent log', error.message);
+    const row = ({ kind, granted, version, source }) => ({ user_id: u.id, kind, granted, version, source, ua });
+    const { error } = await sb.from('consent_log').insert(q.map(row));
+    if (!error) { write(read().slice(q.length)); return; }
+    console.warn('consent log', error.message);
+    // помилка даних (перевірка, формат — коди 22/23), а не мережі: поштучно, невалідний запис відкидається — інакше він назавжди блокує чергу
+    if (!/^2[23]/.test(String(error.code || ''))) return;
+    const keep = [];
+    for (const r of q) {
+      const { error: e } = await sb.from('consent_log').insert(row(r));
+      if (e && !/^2[23]/.test(String(e.code || ''))) keep.push(r);
+    }
+    write([...keep, ...read().slice(q.length)]);
   })().catch(e => console.warn('consent log', e?.message || e)).finally(() => { busy = null; });
   return busy;
 }
