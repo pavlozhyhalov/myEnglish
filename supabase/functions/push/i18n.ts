@@ -36,6 +36,7 @@ export type PushText = {
   hwDoTitle: (room: string | null) => string; hwDoBody: (left: number) => string;
   friendReqTitle: string; friendReqBody: (name: string) => string; friendOkTitle: string; friendOkBody: (name: string) => string;
   devReplyTitle: string; groupInviteTitle: string; groupInviteBody: (name: string, room: string) => string;
+  moveTitle: string; moveBody: string;
 };
 
 const uk: PushText = {
@@ -60,6 +61,7 @@ const uk: PushText = {
   friendReqTitle: 'Запит у друзі', friendReqBody: n => `${n} хоче додати вас у друзі`,
   friendOkTitle: 'Запит прийнято', friendOkBody: n => `${n} тепер у ваших друзях — напишіть англійською!`,
   devReplyTitle: 'Відповідь розробника', groupInviteTitle: 'Запрошення в групу', groupInviteBody: (n, r) => `${n} запрошує вас у групу «${r}»`,
+  moveTitle: 'Speakavo переїхав на speakavo.com', moveBody: 'Відкрийте, додайте speakavo.com на екран «Додому» і знову ввімкніть нагадування. Стару іконку можна видалити.',
 };
 
 const ru: PushText = {
@@ -84,6 +86,7 @@ const ru: PushText = {
   friendReqTitle: 'Запрос в друзья', friendReqBody: n => `${n} хочет добавить вас в друзья`,
   friendOkTitle: 'Запрос принят', friendOkBody: n => `${n} теперь у вас в друзьях — напишите по-английски!`,
   devReplyTitle: 'Ответ разработчика', groupInviteTitle: 'Приглашение в группу', groupInviteBody: (n, r) => `${n} приглашает вас в группу «${r}»`,
+  moveTitle: 'Speakavo переехал на speakavo.com', moveBody: 'Откройте, добавьте speakavo.com на экран «Домой» и снова включите напоминания. Старую иконку можно удалить.',
 };
 
 const es: PushText = {
@@ -108,6 +111,7 @@ const es: PushText = {
   friendReqTitle: 'Solicitud de amistad', friendReqBody: n => `${n} te ha enviado una solicitud de amistad`,
   friendOkTitle: 'Solicitud aceptada', friendOkBody: n => `${n} y tú ya son amigos: ¡escríbele en inglés!`,
   devReplyTitle: 'Respuesta del desarrollador', groupInviteTitle: 'Invitación a un grupo', groupInviteBody: (n, r) => `${n} te invita al grupo «${r}»`,
+  moveTitle: 'Speakavo se ha mudado a speakavo.com', moveBody: 'Ábrelo, añade speakavo.com a la pantalla de inicio y vuelve a activar los recordatorios. Puedes borrar el icono antiguo.',
 };
 
 const pt: PushText = {
@@ -132,6 +136,7 @@ const pt: PushText = {
   friendReqTitle: 'Pedido de amizade', friendReqBody: n => `${n} enviou um pedido de amizade para você`,
   friendOkTitle: 'Pedido aceito', friendOkBody: n => `Agora você e ${n} são amigos — escreva em inglês!`,
   devReplyTitle: 'Resposta do desenvolvedor', groupInviteTitle: 'Convite para grupo', groupInviteBody: (n, r) => `${n} convidou você para o grupo «${r}»`,
+  moveTitle: 'O Speakavo mudou para speakavo.com', moveBody: 'Abra, adicione speakavo.com à tela inicial e ative os lembretes de novo. Você pode apagar o ícone antigo.',
 };
 
 const tr: PushText = {
@@ -156,6 +161,7 @@ const tr: PushText = {
   friendReqTitle: 'Arkadaşlık isteği', friendReqBody: n => `${n} sizi arkadaş olarak eklemek istiyor`,
   friendOkTitle: 'İstek kabul edildi', friendOkBody: n => `${n} artık arkadaşınız — ona İngilizce yazın!`,
   devReplyTitle: 'Geliştiriciden yanıt', groupInviteTitle: 'Grup daveti', groupInviteBody: (n, r) => `${n} sizi «${r}» grubuna davet ediyor`,
+  moveTitle: 'Speakavo, speakavo.com adresine taşındı', moveBody: "Açın, speakavo.com'u ana ekrana ekleyin ve hatırlatıcıları yeniden açın. Eski simgeyi silebilirsiniz.",
 };
 
 const pl: PushText = {
@@ -180,6 +186,7 @@ const pl: PushText = {
   friendReqTitle: 'Zaproszenie do znajomych', friendReqBody: n => `${n} chce dodać cię do znajomych`,
   friendOkTitle: 'Zaproszenie przyjęte', friendOkBody: n => `${n} jest teraz w twoich znajomych — napisz po angielsku!`,
   devReplyTitle: 'Odpowiedź dewelopera', groupInviteTitle: 'Zaproszenie do grupy', groupInviteBody: (n, r) => `${n} zaprasza cię do grupy «${r}»`,
+  moveTitle: 'Speakavo przeniósł się na speakavo.com', moveBody: 'Otwórz, dodaj speakavo.com do ekranu początkowego i ponownie włącz przypomnienia. Starą ikonę możesz usunąć.',
 };
 
 const en: PushText = {
@@ -204,6 +211,7 @@ const en: PushText = {
   friendReqTitle: 'Friend request', friendReqBody: n => `${n} wants to add you as a friend`,
   friendOkTitle: 'Request accepted', friendOkBody: n => `${n} is now your friend — write to them in English!`,
   devReplyTitle: 'Reply from the developer', groupInviteTitle: 'Group invitation', groupInviteBody: (n, r) => `${n} invites you to the group “${r}”`,
+  moveTitle: 'Speakavo has moved to speakavo.com', moveBody: 'Open it, add speakavo.com to your Home Screen and turn reminders back on. You can delete the old icon.',
 };
 
 export const PUSH_TEXT: Record<UiLang, PushText> = { uk, ru, es, pt, tr, pl, en };

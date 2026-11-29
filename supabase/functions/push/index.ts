@@ -349,6 +349,22 @@ Deno.serve(async (req) => {
 
   let vapid: Vapid;
   try { vapid = await loadVapid(db); } catch (e) { console.error('vapid', (e as Error).message); return json({ error: 'vapid_not_configured' }, 500); }
+  // разове повідомлення про переїзд на speakavo.com (2026-11-29, власник): підписки до переїзду прив'язані до старої адреси —
+  // дотик відкриває стару адресу зі шторкою «Speakavo переїхав». Лише учням (не адміністраторам), один раз (позначка в app_keys).
+  if ((body as { action?: string })?.action === 'announce_move') {
+    const { data: done } = await db.from('app_keys').select('id').eq('id', 'announce_move').maybeSingle();
+    if (done) return json({ sent: 0, already: true });
+    const [{ data: subs }, { data: admins }] = await Promise.all([
+      db.from('push_subscriptions').select('user_id, created_at').eq('enabled', true).limit(5000),
+      db.from('app_admins').select('user_id')]);
+    const skip = new Set((admins || []).map(a => a.user_id));
+    const fresh = new Set((subs || []).filter(s => s.created_at >= '2026-11-29T12:00:00Z').map(s => s.user_id));   // вже на новій адресі
+    const users = [...new Set((subs || []).map(s => s.user_id))].filter(u => !skip.has(u) && !fresh.has(u));
+    await db.from('app_keys').upsert({ id: 'announce_move', value: { at: new Date().toISOString(), users: users.length } });
+    let sent = 0;
+    for (const u of users) sent += await sendToUser(db, u, T => ({ title: T.moveTitle, body: T.moveBody, url: '#/', tag: 'speakavo-move' }), vapid, { urgency: 'high', ttl: 7 * 86400 });
+    return json({ users: users.length, sent });
+  }
   // тривога адміністраторам (функція backup: збій резервної копії)
   if ((body as { action?: string })?.action === 'admin_alert') {
     const b = body as { title?: string; text?: string };
