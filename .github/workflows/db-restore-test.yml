@@ -30,8 +30,8 @@ jobs:
           --health-interval=5s --health-timeout=5s --health-retries=15
     env:
       SUPABASE_URL: https://uxqdklwnxdtyifksphoz.supabase.co
-      R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
-      R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
+      R2_ENDPOINT: ${{ secrets.R2_ENDPOINT || 'https://19dfd29a34dd00d0611b4b20a62f980e.eu.r2.cloudflarestorage.com' }}
+      R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME || 'speakavo-backups' }}
       AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
       AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
       AWS_DEFAULT_REGION: auto
