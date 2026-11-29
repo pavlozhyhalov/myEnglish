@@ -30,5 +30,5 @@
 - [x] B1 · 12 текстів читання A0 (`data/reading.json`, у кінці; словнички, питання з `why`)
 - [x] B2 · 10 діалогів A0 + 30 речень диктанту A0 (`data/listening.json`, діалоги в кінці — індекси адрес не зсуваються)
 - [x] B3 · Переклади змісту es, pt, tr, pl, ru, en (`data/l10n/*/reading.json`, `listening.json`), `check-i18n` ✓
-- [ ] B4 · Озвучка Kokoro (`audio/us`, `audio/uk`, `audio/index.json`)
-- [ ] B5 · Перевірка Playwright (390/320, світла/темна, uk/pl) + аудит шляху Pre-A1 у звіті
+- [x] B4 · Озвучка Kokoro (`audio/us`, `audio/uk`, `audio/index.json`)
+- [x] B5 · Перевірка Playwright (390/320, світла/темна, uk/pl) + аудит шляху Pre-A1 у звіті
