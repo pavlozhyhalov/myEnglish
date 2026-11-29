@@ -110,6 +110,8 @@ export async function load() {
   TABLES.forEach((t, i) => { for (const row of tables[i] || []) data[t].set(row.id, row); });
   applyJournal();
   housekeeping();
+  // гість (без входу): приклад учня лише в пам'яті (js/demo.js) — до першого рендера, щоб шапка й сторінки вже були «живі»
+  try { await (await import('./demo.js')).initDemo(); } catch (e) { console.warn('demo', e); }
 }
 
 function applyJournal() {
@@ -144,14 +146,45 @@ function housekeeping() {
 export function on(fn) { listeners.add(fn); return () => listeners.delete(fn); }
 function emit(table) { listeners.forEach(fn => { try { fn(table); } catch (e) { console.error(e); } }); }
 
+// ---------- Демо для гостя (js/demo.js, рішення власника 2026-11-29) ----------
+// Поки ніхто не ввійшов, сторінки читають приклад учня з пам'яті, а будь-який запис іде туди ж. Справжні дані (data, profile),
+// черга dirty, журнал і IndexedDB демо не бачать; після входу демо вимикається (setDemo(null)) і далі все як завжди.
+let demo = null;                   // { data: { table: Map }, prof: {}, settings: {} }
+const demoObjs = new WeakSet();    // рядки демо: якщо сторінка допише такий рядок уже після входу — він не потрапить у справжні дані
+export const demoActive = () => !!demo;
+/** Увімкнути (знімок з js/demo.js) або вимкнути (null) демо; сторінки отримують події всіх таблиць */
+export function setDemo(snap) {
+  if (snap) {
+    const d = Object.fromEntries(TABLES.map(t => [t, new Map()]));
+    for (const t of TABLES) for (const r of snap[t] || []) { demoObjs.add(r); d[t].set(r.id, r); }
+    demo = { data: d, prof: { ...(snap.profile || {}) }, settings: { ...(snap.settings || {}) } };
+    demoProfSettings();
+  } else if (!demo) return;
+  else demo = null;
+  TABLES.forEach(emit); emit('profile');
+}
+/** prof().settings у демо — налаштування гостя (тема, мова…) поверх налаштувань прикладу */
+function demoProfSettings() { if (demo) demo.prof.settings = { ...demo.settings, ...(profile.data.settings || {}) }; }
+const rows = (t) => (demo ? demo.data[t] : data[t]);
+function demoPut(table, row) {
+  if (!row.id) row.id = uid();
+  const now = nowIso();
+  if (!row.created_at && COLUMNS[table].includes('created_at')) row.created_at = now;
+  row.updated_at = now;
+  demoObjs.add(row);
+  demo.data[table].set(row.id, row);
+}
+/** Запис рядка з демо після входу — відкидаємо (справжні дані й синхронізація прикладу не отримують) */
+const staleDemo = (row) => !demo && row && demoObjs.has(row);
+
 // ---------- CRUD ----------
 const T = (s) => (s ? Date.parse(s) || 0 : 0);
 export const nowIso = () => new Date().toISOString();
 export const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
 
-export function get(table, id) { const r = data[table].get(id); return r && !r.deleted ? r : undefined; }
-export function all(table) { return [...data[table].values()].filter(r => !r.deleted); }
-export function count(table) { let n = 0; for (const r of data[table].values()) if (!r.deleted) n++; return n; }
+export function get(table, id) { const r = rows(table).get(id); return r && !r.deleted ? r : undefined; }
+export function all(table) { return [...rows(table).values()].filter(r => !r.deleted); }
+export function count(table) { let n = 0; for (const r of rows(table).values()) if (!r.deleted) n++; return n; }
 
 function touch(table, row) {
   row.updated_at = nowIso();
@@ -162,6 +195,8 @@ function touch(table, row) {
 }
 
 export function put(table, row) {
+  if (demo) { demoPut(table, row); emit(table); return row; }
+  if (staleDemo(row)) return row;
   if (!row.id) row.id = uid();
   if (!row.created_at && COLUMNS[table].includes('created_at')) row.created_at = nowIso();
   touch(table, row);
@@ -170,6 +205,8 @@ export function put(table, row) {
   return row;
 }
 export function putMany(table, rows) {
+  if (demo) { for (const row of rows) demoPut(table, row); emit(table); return; }
+  rows = rows.filter(r => !staleDemo(r));
   for (const row of rows) {
     if (!row.id) row.id = uid();
     if (!row.created_at && COLUMNS[table].includes('created_at')) row.created_at = nowIso();
@@ -178,6 +215,7 @@ export function putMany(table, rows) {
   emit(table); queueSync();
 }
 export function remove(table, id) {
+  if (demo) { const d = demo.data[table].get(id); if (d) { d.deleted = true; d.updated_at = nowIso(); emit(table); } return; }
   const r = data[table].get(id);
   if (!r) return;
   if (COLUMNS[table].includes('deleted')) { r.deleted = true; touch(table, r); }
@@ -186,15 +224,26 @@ export function remove(table, id) {
 }
 
 // ---------- Профіль і налаштування ----------
-export function prof() { return profile.data; }
+export function prof() { return demo ? demo.prof : profile.data; }
 export function setProf(patch) {
+  if (demo) {
+    // демо: зміст профілю — у пам'ять прикладу; на пристрій (як і раніше для гостя) — лише налаштування: тема, мова, озвучка
+    const { settings: s, ...rest } = patch || {};
+    Object.assign(demo.prof, rest);
+    if (s === undefined || s === null) { emit('profile'); return; }
+    const own = { ...s };
+    // значення прикладу (рівень B1…), скопійовані зі settings(), — не налаштування гостя
+    for (const [k, v] of Object.entries(demo.settings)) if (own[k] === v && !(k in (profile.data.settings || {}))) delete own[k];
+    patch = { settings: own };
+  }
   Object.assign(profile.data, patch);
   profile.updated_at = nowIso();
   dirty.add('profile');
   scheduleSave('profile'); scheduleSave('dirty');
+  demoProfSettings();
   emit('profile'); queueSync();
 }
-export function settings() { return { ...DEFAULTS, ...(profile.data.settings || {}) }; }
+export function settings() { return { ...DEFAULTS, ...(demo?.settings || {}), ...(profile.data.settings || {}) }; }
 export function setSetting(k, v) { setProf({ settings: { ...(profile.data.settings || {}), [k]: v } }); }
 
 // ---------- Синхронізація ----------

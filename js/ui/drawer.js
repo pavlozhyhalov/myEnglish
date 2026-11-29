@@ -15,7 +15,7 @@ export function initDrawer() {
   scrim = h('div.scrim', { onclick: close });
   list = h('nav', { 'aria-label': S.menu });
   profileBox = h('div.profile');
-  drawer = h('aside.drawer#drawer', { 'aria-label': S.menu, 'aria-hidden': 'true', tabindex: '-1' },
+  drawer = h('aside.drawer#drawer', { 'data-tour': 'drawer', 'aria-label': S.menu, 'aria-hidden': 'true', tabindex: '-1' },
     h('div.brand', h('div.logo', 'S'), h('span.wordmark', h('b', 'Speak'), 'avo')), list, profileBox);
   document.body.append(scrim, drawer);
   renderList();

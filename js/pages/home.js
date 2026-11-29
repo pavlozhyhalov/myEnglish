@@ -41,7 +41,7 @@ export default async function home(view) {
 
   // ---- «Старт» (перші 7 днів після знайомства, js/start.js): одна дія на день замість «Сьогодні» ----
   const sDay = startDay();
-  const hero = h('section.plan-hero.hm-hero' + (sDay ? '.st-hero' : ''), { 'aria-label': sDay ? `Старт, день ${sDay} з 7` : 'Сьогодні' }, heroSkeleton());
+  const hero = h('section.plan-hero.hm-hero' + (sDay ? '.st-hero' : ''), { 'aria-label': sDay ? `Старт, день ${sDay} з 7` : 'Сьогодні', 'data-tour': 'plan' }, heroSkeleton());
   // гість: план дня — після входу (одна головна дія — «Зареєструватися»); hero будується, але не показується
   if (!invite) blocks.push(hero);
   if (sDay) {

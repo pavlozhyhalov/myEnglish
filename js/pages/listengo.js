@@ -15,7 +15,7 @@ import { setFocus } from '../ui/shell.js';
 import { keepAwake } from '../ui/wakelock.js';
 import { onLeave } from '../router.js';
 import { tx, txPrimary, txGroup, txGrid, txKpis, txRow, txRows, txBar, txPill, txResult } from '../ui/tiles.js';
-import { loc } from '../i18n.js';
+import { loc, lang, t as tr } from '../i18n.js';
 
 const PREFS_KEY = 'me:listengo';
 const SOURCES = [
@@ -96,7 +96,9 @@ function buildQueue(pool, src) {
 let ukVoice = null;
 function findUkVoice() {
   if (!synth) return null;
-  const vs = synth.getVoices().filter(v => /^uk([-_]|$)/i.test(v.lang));
+  // переклад звучить мовою інтерфейсу (на екрані він теж перекладений)
+  const re = new RegExp(`^${lang()}([-_]|$)`, 'i');
+  const vs = synth.getVoices().filter(v => re.test(v.lang));
   const score = (v) => (/natural|neural|online|google|siri|premium|enhanced/i.test(v.name) ? 0 : 1);
   return vs.sort((a, b) => score(a) - score(b))[0] || null;
 }
@@ -362,7 +364,7 @@ export default async function listenGo(view) {
         e = { done: false, v: null };
         e.p = Promise.all([
           audioUrl(it.en).catch(() => null).then(own),
-          it.uk ? audioUrl(it.uk, { kokoro: false }).catch(() => null) : null,
+          it.uk ? audioUrl(tr(it.uk), { kokoro: false }).catch(() => null) : null,
         ]).then(([en, uk]) => ({ en, uk }), () => ({ en: null, uk: null }))
           .then(v => { e.v = v; e.done = true; return v; });
         plans.set(it, e);
@@ -452,7 +454,7 @@ export default async function listenGo(view) {
       }
       hush();
       const my = ++sayId;
-      const p = s.say === 'en' ? speakEnBrowser(it.en, s.rate) : (speakUk(it.uk, s.rate) || null);
+      const p = s.say === 'en' ? speakEnBrowser(it.en, s.rate) : (speakUk(tr(it.uk), s.rate) || null);
       if (!p) { srcPlay(silence(s.gap || 400), 1); return; }   // немає українського голосу — переклад на екрані, час прочитати
       p.then(() => { if (my === sayId && t === token && running) next(); });
     }

@@ -1010,6 +1010,11 @@
   "file": "js/pages/admin.js"
  },
  {
+  "re": "^додано (.+?)$",
+  "src": "додано ${dShort(f.created_at)}",
+  "file": "js/pages/admin.js"
+ },
+ {
   "re": "^За 7 днів · (.+?) · сьогодні (.+?)$",
   "src": "За 7 днів · ${s.errors?.total7 ?? 0} · сьогодні ${s.errors?.today ?? 0}",
   "file": "js/pages/admin.js"

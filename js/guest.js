@@ -2,8 +2,10 @@
 // без входу видно справжні сторінки (уроки, тексти, колоди, вчитель), але будь-яка дія — кнопка, поле, вправа — відкриває шторку
 // «Зареєструйтеся» (initGuestReader); знизу — плашка «Режим перегляду». Сторінки, де без акаунта показувати нічого (друзі, профіль,
 // звернення, Premium, знайомство), — синя картка замість сторінки (сторож маршрутів js/router.js → guestGate). Підключення — js/app.js.
+// Без входу сторінки показують приклад учня (js/demo.js, лише в пам'яті) з позначкою «Приклад»; новому гостю — екскурсія (js/tour.js).
 import { h, ic } from './ui/dom.js';
 import { user, getSupa } from './supa.js';
+import { demoActive } from './store.js';
 
 // Без акаунта на цих сторінках нічого показати — замість них картка-запрошення
 const HARD = new Set(['friends', 'profile', 'feedback', 'premium', 'welcome', 'lab', 'session']);
@@ -54,7 +56,7 @@ const PERKS = [
 
 let openP = null;
 /** Чи відкрита реєстрація (R4: до платного Gemini закрита) — один запит на сесію */
-function signupOpen() {
+export function signupOpen() {
   openP ||= getSupa().then(c => c.rpc('signup_open')).then(({ data }) => data !== false).catch(() => true);
   return openP;
 }
@@ -121,7 +123,7 @@ export async function guestNudge() {
   { onClose: () => { nudgeOpen = false; } });
 }
 
-/** Плашка «Режим перегляду» над нижньою панеллю */
+/** Плашка «Режим перегляду» над нижньою панеллю: «?» — екскурсія, праворуч — вхід */
 let bar = null;
 function paintBar() {
   const show = !user() && curRoute && curRoute.name !== 'auth';
@@ -129,10 +131,41 @@ function paintBar() {
   if (!bar) {
     const cta = h('a.gg-bar-cta', { href: '#/auth?tab=up' }, 'Зареєструватися');
     signupOpen().then(open => { if (!open) { cta.href = '#/auth'; cta.textContent = 'Увійти'; } });
-    bar = h('div.gg-bar', { role: 'status' }, h('span.gg-bar-ic', ic('eye', { size: 16 })), h('span.gg-bar-t', 'Режим перегляду'), cta);
+    const help = h('button.gg-bar-help', { type: 'button', 'aria-label': 'Екскурсія застосунком', title: 'Екскурсія застосунком',
+      onclick: () => import('./tour.js').then(m => m.startTour()).catch(e => console.warn('tour', e)) }, ic('question', { size: 18 }));
+    bar = h('div.gg-bar', { role: 'group', 'aria-label': 'Режим перегляду' }, h('span.gg-bar-ic', ic('eye', { size: 16 })), h('span.gg-bar-t', 'Режим перегляду'), help, cta);
     document.body.append(bar);
   }
   document.body.classList.add('gg-reader');
+}
+
+// ---------- Позначка «Приклад» на сторінках з даними учня (демо, js/demo.js) ----------
+const SAMPLE = new Set(['progress', 'analysis', 'report', 'mistakes', 'today', 'vocab']);
+let sampleMo = null;
+function paintSample(r) {
+  sampleMo?.disconnect(); sampleMo = null;
+  if (user() || !demoActive() || !SAMPLE.has(r.name) || r.parts.length) return;
+  const host = [...document.querySelectorAll('#view > [data-page]')].pop();
+  if (!host || host.dataset.page !== r.name) return;
+  const tag = h('div.gg-sample', { 'data-guest-ok': '' }, ic('eye', { size: 14 }), h('span', 'Приклад: так виглядатиме ваш прогрес'));
+  // сторінка перемальовує свій контейнер (replaceChildren) — позначка повертається першою; заглушку «Завантаження…» не позначаємо
+  const ensure = () => {
+    if (!host.isConnected) { sampleMo?.disconnect(); return; }
+    const first = host.firstElementChild;
+    if (!first || first === tag || (first.classList.contains('empty') && first.getAttribute('role') === 'status')) return;
+    host.prepend(tag);
+  };
+  sampleMo = new MutationObserver(ensure);
+  sampleMo.observe(host, { childList: true });
+  ensure();
+}
+
+/** Перший показ головної новому гостю — екскурсія (один раз, js/tour.js) */
+let tourAsked = false;
+function maybeTour(r) {
+  if (tourAsked || user() || r.name !== 'home') return;
+  tourAsked = true;
+  import('./tour.js').then(m => { if (!m.tourDone()) m.startTour({ auto: true }); }).catch(e => console.warn('tour', e));
 }
 
 /** Увімкнути режим перегляду (js/app.js): перехоплення дій гостя, плашка; onRoute — з роутера */
@@ -156,11 +189,13 @@ export function initGuestReader(onRoute, onAuth) {
     const el = stopFor(e.target === document.body ? null : e.target);
     if (el) { e.preventDefault(); e.stopImmediatePropagation(); if (e.key === 'Enter' || e.key === ' ') guestNudge(); }
   }, true);
-  onRoute((r) => { curRoute = r; paintBar(); });
-  onAuth(() => paintBar());
+  onRoute((r) => { curRoute = r; paintBar(); paintSample(r); maybeTour(r); });
+  onAuth((s) => { paintBar(); if (s) { sampleMo?.disconnect(); document.querySelectorAll('.gg-sample').forEach(e => e.remove()); import('./tour.js').then(m => m.closeTour()).catch(() => {}); } });
 }
 
 /** Головна для гостя: коротка картка-запрошення зверху */
 export function guestHomeCard() {
-  return user() ? null : inviteCard(['sparkle', 'Англійська з AI-вчителем', 'Зареєструйтеся, щоб почати: план дня, слова, граматика й розмова з вчителем'], { compact: true });
+  // з прикладом учня гість бачить живий «Мій день» (кільце, серія, кроки); запрошення — на плашці й у кінці екскурсії
+  if (user() || demoActive()) return null;
+  return inviteCard(['sparkle', 'Англійська з AI-вчителем', 'Зареєструйтеся, щоб почати: план дня, слова, граматика й розмова з вчителем'], { compact: true });
 }
