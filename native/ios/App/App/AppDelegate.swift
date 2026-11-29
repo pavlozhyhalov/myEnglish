@@ -1,4 +1,5 @@
 import UIKit
+import AVFoundation
 import Capacitor
 
 @UIApplicationMain
@@ -7,7 +8,13 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        // Override point for customization after application launch.
+        // «Слухати в дорозі» грає й із заблокованим екраном (2026-11-29): категорія «відтворення» (+ UIBackgroundModes audio в Info.plist).
+        // Сесію активує сам WebKit, коли <audio> починає грати; мікрофон WebKit перемикає на запис і назад сам.
+        do {
+            try AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio, options: [])
+        } catch {
+            print("AVAudioSession: \(error)")
+        }
         return true
     }
 
