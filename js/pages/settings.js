@@ -113,6 +113,8 @@ export default function settings(view) {
       row('speaker-high', 'Автоозвучення карток', toggle(st.autoSpeak !== false, set('autoSpeak'), 'Автоозвучення')),
     ]),
     remindersGroup(),
+    // підтримка — завжди на видноті, не в «Ще» (власник 2026-11-29: «якщо мені важко знайти — як знайде клієнт?»)
+    txRows([txRow({ icon: 'question', label: 'Підтримка', sub: 'Пошта, телефон, написати в застосунку', href: '#/support' })]),
     h('div.stack', moreRow, more)));
 }
 

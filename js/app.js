@@ -155,6 +155,7 @@ const PAGE_FILES = {
   'listen-go': 'listengo',
   feedback: 'feedback',
   about: 'about',
+  support: 'about',
   abc: 'abc',
   welcome: 'welcome',
 };

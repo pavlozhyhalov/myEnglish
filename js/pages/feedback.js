@@ -26,7 +26,7 @@ async function shrink(file) {
 }
 
 export default function feedback(view) {
-  if (!user()) { view.replaceChildren(h('div.stack-lg', txLogin('Написати розробнику — після входу'))); return; }
+  if (!user()) { view.replaceChildren(h('div.stack-lg', txLogin('Написати в підтримку — після входу'))); return; }
   let kind = 'bug', file = null, busy = false, alive = true;
   const ta = h('textarea.input.fb-text', { rows: 6, maxlength: 2000, placeholder: PH.bug, 'aria-label': 'Текст звернення' });
   const shotInp = h('input', { type: 'file', accept: 'image/*', hidden: true });

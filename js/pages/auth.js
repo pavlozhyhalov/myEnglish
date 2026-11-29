@@ -362,7 +362,8 @@ function loginView(view, initial) {
   view.replaceChildren(h('div.stack-lg.auth',
     headTile('key', 'Speakavo', heading, lead),
     h('section.card.stack.auth-card', tabs, form),
-    txRow({ icon: 'cards', cls: 'auth-note', label: 'Можна й без акаунта', sub: 'Картки, уроки й ігри — на цьому пристрої' })));
+    txRows([txRow({ icon: 'cards', cls: 'auth-note', label: 'Можна й без акаунта', sub: 'Картки, уроки й ігри — на цьому пристрої' }),
+      txRow({ icon: 'question', label: 'Не вдається увійти? Підтримка', href: '#/support' })])));
   setTab(tab);
   (em.input.value ? pass.input : em.input).focus({ preventScroll: true });
 }
@@ -395,7 +396,8 @@ function forgotView(view, presetEmail) {
   view.replaceChildren(h('div.stack-lg.auth',
     headTile('envelope-simple', 'Забули пароль?', 'Надішлемо лист із посиланням', 'Вкажіть email акаунта. Перейдіть за посиланням на цьому пристрої й задайте новий пароль.'),
     h('section.card.stack.auth-card', form),
-    txRows([txRow({ icon: 'key', label: 'Згадали пароль? Увійти', href: '#/auth' })])));
+    txRows([txRow({ icon: 'key', label: 'Згадали пароль? Увійти', href: '#/auth' }),
+      txRow({ icon: 'question', label: 'Лист не прийшов? Підтримка', href: '#/support' })])));
   em.input.focus({ preventScroll: true });
   return () => clearInterval(timer);
 }
@@ -485,6 +487,7 @@ function accountView(view, u) {
         loginView(view, 'in');
       } })]), changeBox]),
     txGroup('Інше', txRows([
+      txRow({ icon: 'question', label: 'Підтримка', sub: 'Пошта, телефон, написати в застосунку', href: '#/support' }),
       txRow({ icon: 'info', label: 'Про застосунок', sub: 'Документи, ліцензії, AI', href: '#/about' }),
       txRow({ icon: 'trash', cls: 'ch-danger', label: 'Видалити акаунт', sub: 'Назавжди — усі дані й файли', onclick: () => deleteSheet(view, u) })]))));
 }
