@@ -6,6 +6,7 @@ import { setTitle } from '../ui/shell.js';
 import { txGroup, txRow, txRows } from '../ui/tiles.js';
 import { BUILD } from '../config.js';
 import { DEVELOPER, hasDeveloper } from '../legal.js';
+import { loc, t } from '../i18n.js';
 
 export const DOCS_VERSION = '2026-11-29';
 
@@ -84,14 +85,47 @@ function contactsView() {
       txRow({ icon: 'warning-circle', label: 'Дотик по повідомленню чи людині → «Поскаржитися»', chevron: false })])));
 }
 
-const docView = (items) => h('div.stack-lg.about-doc',
-  h('p.small.dim', `Редакція від ${new Date(DOCS_VERSION).toLocaleDateString(document.documentElement.lang || 'uk', { day: 'numeric', month: 'long', year: 'numeric' })}`),
-  ...items.map(([t, p]) => h('section.card.stack', h('h2.tx-label', t), h('p.small', p))));
+/** Полиці документів: група → назви розділів (порядок читання). Розділ без полиці — в останню групу «Інше» */
+const PRIVACY_SHELVES = [
+  ['Хто й які дані', ['Хто відповідає за ваші дані', 'Які дані ми збираємо', 'Навіщо', 'Правові підстави']],
+  ['Кому передаємо', ['AI-вчитель: Google Gemini', 'Автоматизовані рішення', 'Хто ще обробляє дані']],
+  ['Зберігання й безпека', ['Скільки зберігаємо', 'Дані на пристрої', 'Безпека']],
+  ['Ваші права', ['Ваші права', 'Вік', 'Зміни']],
+];
+const TERMS_SHELVES = [
+  ['Сервіс', ['Про сервіс', 'AI-вчитель', 'Лише англійська', 'Технічні вимоги', 'Доступність сервісу', 'Ціна']],
+  ['Ви й ваш акаунт', ['Вік і відповідальність', 'Ваш акаунт', 'Ваш вміст', 'Припинення']],
+  ['Чати й спільнота', ['Правила спільноти', 'Заборонений вміст', 'Скарги й модерація']],
+  ['Право й зміни', ['Скарги на роботу застосунку', 'Відповідальність', 'Мовні версії', 'Контакт і право', 'Зміни умов']],
+];
+
+/** Документ «по полочках»: дата редакції й «Розгорнути все», групи з підписом, розділи — згорнуті плитки */
+const docView = (items, shelves = null) => {
+  const by = new Map(items);
+  const used = new Set();
+  const groups = (shelves || [[null, items.map(([t]) => t)]]).map(([label, titles]) => {
+    const secs = titles.filter(t => by.has(t)).map(t => { used.add(t); return t; });
+    return [label, secs];
+  });
+  const rest = items.map(([t]) => t).filter(t => !used.has(t));
+  if (rest.length) groups.push(['Інше', rest]);
+  const sec = (t) => h('details.pg-fold.about-sec', shelves ? null : { open: true }, h('summary', h('span.tx-body', h('span.tx-l', t))), h('div.pg-fold-b', h('p.small', by.get(t))));
+  const all = h('button.btn.ghost.sm', { type: 'button' }, 'Розгорнути все');
+  const wrap = h('div.stack-lg.about-doc',
+    h('div.about-head', h('p.small.dim', `Редакція від ${new Date(DOCS_VERSION).toLocaleDateString(loc(), { day: 'numeric', month: 'long', year: 'numeric' })}`), all),
+    ...groups.map(([label, secs]) => label ? txGroup(label, h('div.stack', ...secs.map(sec))) : h('div.stack', ...secs.map(sec))));
+  all.onclick = () => {
+    const open = !!wrap.querySelector('details:not([open])');
+    wrap.querySelectorAll('details').forEach(d => { d.open = open; });
+    all.textContent = t(open ? 'Згорнути все' : 'Розгорнути все');
+  };
+  return wrap;
+};
 
 export default function about(view, r) {
   const sub = r?.parts?.[0];
-  if (sub === 'privacy') { setTitle('Політика приватності'); view.replaceChildren(docView(PRIVACY)); return; }
-  if (sub === 'terms') { setTitle('Умови користування'); view.replaceChildren(docView(TERMS)); return; }
+  if (sub === 'privacy') { setTitle('Політика приватності'); view.replaceChildren(docView(PRIVACY, PRIVACY_SHELVES)); return; }
+  if (sub === 'terms') { setTitle('Умови користування'); view.replaceChildren(docView(TERMS, TERMS_SHELVES)); return; }
   if (sub === 'ai') { setTitle('Як працює AI-вчитель'); view.replaceChildren(docView(AI_PAGE)); return; }
   if (sub === 'contacts') { setTitle('Контакти'); view.replaceChildren(contactsView()); return; }
   if (sub === 'licenses') {

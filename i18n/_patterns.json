@@ -881,7 +881,7 @@
  },
  {
   "re": "^Редакція від (.+?)$",
-  "src": "Редакція від ${new Date(DOCS_VERSION).toLocaleDateString(document.documentElement.lang || 'uk', { day: 'numeric', month: 'long', year: 'numeric' })}",
+  "src": "Редакція від ${new Date(DOCS_VERSION).toLocaleDateString(loc(), { day: 'numeric', month: 'long', year: 'numeric' })}",
   "file": "js/pages/about.js"
  },
  {
