@@ -64,74 +64,93 @@ code{font-family:Onest;background:var(--tile);padding:0 1mm;border-radius:1mm;fo
 .stage .who{float:right;font-size:8pt}
 .cb{display:grid;grid-template-columns:5mm 1fr;gap:1.5mm;margin:1mm 0}
 .cb span:first-child{font-size:11pt;line-height:1.1}
+.cb.ok span:first-child{color:var(--grn)}
+.cb.ok span:last-child{color:var(--dim)}
 .done{margin-top:1.5mm;font-size:9pt;color:var(--grn)}
 .flow{display:flex;flex-wrap:wrap;gap:1.5mm;align-items:center;margin:2mm 0 4mm;font-size:9pt}
 .flow b{background:var(--acc);color:#fff;border-radius:2mm;padding:1mm 2.2mm;font-weight:600}
 .flow i{color:var(--dim);font-style:normal}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
 </style>
 <h1>План запуску</h1>
-<div class="sub">Від особистого застосунку до App Store. Порядок задаєте ви: спершу <b>розробник і його пошта</b>, потім <b>назва</b>, потім <b>домен</b>, далі все інше йде від цього. Позначки: <span class="pill p-you">ви</span> — дія ваша, <span class="pill p-me">Claude</span> — зробить Claude. Деталі — <code>SPEC.md</code>, розділ 10.</div>
+<div class="sub">Від особистого застосунку до App Store · стан на 29.11.2026. Порядок задаєте ви: спершу <b>розробник і пошта</b>, потім <b>назва</b>, потім <b>домен</b>, далі все йде від цього. <span class="pill p-you">ви</span> — дія ваша, <span class="pill p-me">Claude</span> — зробить Claude; ☑ — зроблено. Деталі — <code>SPEC.md</code> (розділ 10) і <code>docs/legal/plan.md</code>.</div>
 
-<div class="flow"><b>1 Розробник</b><i>→</i><b>2 Назва</b><i>→</i><b>3 Домен</b><i>→</i><b>4 Переїзд і бренд</b><i>+</i><b>5 Пошта</b><i>→</i><b>6 Юридичне</b><i>→</i><b>7 Гроші</b><i>→</i><b>8 App Store</b><i>→</i><b>9 Після запуску</b></div>
-<div class="box tile">Можна раніше, паралельно: після етапу 1 — увімкнути оплату Gemini й вирішити ціну (етап 7) і зареєструватись в Apple Developer (етап 8). Компанії Apple потрібен номер D-U-N-S, а його видають 1–2 тижні.</div>
+<div class="flow"><b>0 Зараз</b><i>→</i><b>1 Розробник</b><i>→</i><b>2 Назва</b><i>→</i><b>3 Домен</b><i>→</i><b>4 Переїзд</b><i>+</i><b>5 Пошта</b><i>→</i><b>6 Юридичне</b><i>→</i><b>7 Гроші</b><i>→</i><b>8 App Store</b><i>→</i><b>9 Після</b></div>
 
-<div class="stage"><span class="who pill p-you">ви</span><h3>1. Розробник — від цього залежить усе юридичне</h3>
-<div class="cb"><span>☐</span><span>Вирішити, хто розробник і адміністратор даних: фізична особа, JDG чи компанія. Розібрати з Claude в чаті питання 1–5 з <code>legal-questions.pdf</code>.</span></div>
-<div class="cb"><span>☐</span><span>Ім'я чи назва розробника, країна, адреса для документів. Apple для ЄС публікує адресу, телефон і email «трейдера», тож подумайте про адресу компанії чи віртуального офісу.</span></div>
-<div class="cb"><span>☐</span><span>Окрема пошта розробника (тимчасова, до пошти на домені).</span></div>
-<div class="done">Готово, коли: ім'я/назва, адреса й пошта розробника відомі.</div></div>
+<h2>Що вже готово</h2>
+<div class="grid2">
+<div class="box grn"><b class="t">Застосунок і юридичне</b>
+Реєстрація 18+ з датою народження й окремими згодами, журнал згод; Політика, Умови (польський regulamin, права споживача), «Контакти», «Як працює AI-вчитель» — 7 мовами; видалення акаунта й вивантаження даних; маркування AI (AI Act, термін 02.12.2026); модерація з журналом; паролі з витоків відхиляються.</div>
+<div class="box grn"><b class="t">Підготовка до запуску</b>
+Застосунок iPhone збирається автоматично; тексти й скріншоти App Store; резервні копії (в Supabase працюють, поза Supabase — чекають ваших секретів); місячний бюджет AI на учня; вільні назви перевірено; інструкції PDF.</div>
+</div>
+
+<div class="stage"><span class="who pill p-you">ви</span><h3>0. Зараз, не чекаючи решти</h3>
+<div class="cb"><span>☐</span><span><b>Платний Gemini або закрити реєстрацію (R4).</b> Умови Google дозволяють учнів з ЄС лише на платному тарифі — це головна діра зараз. Рекомендовано: увімкнути оплату з бюджетом-тривогою. Інакше — <code>#/admin</code> → «Модерація» → закрити реєстрацію нових людей (наявні вчаться далі).</span></div>
+<div class="cb"><span>☐</span><span>Двофакторний вхід і менеджер паролів на GitHub, Supabase, Google, Cloudflare, Apple.</span></div>
+<div class="cb"><span>☐</span><span>Резервні копії поза Supabase — <code>backup-setup.pdf</code> (≈ 20 хв).</span></div></div>
+
+<div class="stage"><span class="who pill p-you">ви</span><h3>1. Розробник — від цього залежить усе юридичне (R1)</h3>
+<div class="cb"><span>☐</span><span>Вирішити, хто розробник і адміністратор даних. Рекомендація плану захисту — <b>spółka z o.o.</b>: відповідальність переходить з особи на компанію, особисті дані не публічні. До App Store нічого не реєструвати, тестувати через TestFlight. Розібрати з Claude питання 1–5 з <code>legal-questions.pdf</code>.</span></div>
+<div class="cb"><span>☐</span><span>Адреса для документів і службовий номер (R5): Apple для ЄС публікує адресу, телефон і email «трейдера» — віртуальний офіс ≈ 50–150 zł/міс.</span></div>
+<div class="cb"><span>☐</span><span>Окрема пошта розробника (тимчасова, до пошти на домені). Усі акаунти (Apple, Google Cloud, Supabase, Cloudflare, GitHub, домен) — на розробника; договір передачі прав на код, зміст і назву — шаблон готовий (<code>docs/legal/ip-transfer-template.md</code>).</span></div>
+<div class="cb"><span>☐</span><span>Країни запуску (R3): рекомендовано ЄС/ЄЕЗ + Україна; США, Велику Британію, Бразилію, Туреччину — пізніше; Росію й Білорусь — ніколи. Мови інтерфейсу від цього не змінюються.</span></div>
+<div class="done">Готово, коли: назва розробника, адреса, телефон і пошта відомі → Claude вписує їх в одне місце, і вони з'являються в Політиці, Умовах і «Контактах».</div></div>
 
 <div class="stage"><span class="who"><span class="pill p-me">Claude</span> <span class="pill p-you">ви</span></span><h3>2. Назва застосунку й сайту</h3>
-<div class="cb"><span>☐</span><span><b>Claude:</b> шорт-лист 8–10 назв, перевірених в App Store, доменах .com/.app/.pl і на схожість з конкурентами. Уже вільні всюди: <b>Speakavo</b>, <b>Englavo</b>.</span></div>
-<div class="cb"><span>☐</span><span><b>Ви:</b> вибрати назву й перевірити її в базі торгових марок ЄС — EUIPO eSearch plus, класи 9 і 41 (Claude дасть PDF-інструкцію).</span></div>
-<div class="cb"><span>☐</span><span>За бажанням, пізніше: зареєструвати марку ЄС (≈ €850).</span></div></div>
+<div class="cb ok"><span>☑</span><span><b>Claude:</b> перевірено App Store і домени .com/.app/.pl. Вільні всюди: <b>Speakavo</b> (рекомендовано), <b>Englavo</b>, Englumo, Spokova (<code>docs/launch/names.md</code>).</span></div>
+<div class="cb"><span>☐</span><span><b>Ви:</b> обрати назву й запасну, перевірити марку в EUIPO, WIPO і польській базі (класи 9, 41, 42) — <code>name-domain.pdf</code>, ≈ 20 хв.</span></div>
+<div class="cb"><span>☐</span><span>Пізніше, після перших доходів (R6): зареєструвати марку ЄС (≈ €850).</span></div></div>
 
-<div class="stage"><span class="who pill p-you">ви</span><h3>3. Домен і акаунти (≈ 30 хв, Claude дасть PDF)</h3>
-<div class="cb"><span>☐</span><span>Акаунт Cloudflare на розробника → купити <code>назва.com</code> (+ <code>.app</code> за бажанням), ≈ $10–25/рік.</span></div>
-<div class="cb"><span>☐</span><span>Безкоштовна організація GitHub з назвою бренду, щоб в адресі коду не було вашого ніка.</span></div></div>
+<div class="stage"><span class="who pill p-you">ви</span><h3>3. Домен і акаунти (≈ 30 хв, <code>name-domain.pdf</code>)</h3>
+<div class="cb"><span>☐</span><span>Cloudflare на розробника → <code>назва.com</code> (+ <code>.app</code>), ≈ $10–25/рік, автопродовження; <code>.pl</code> — за бажанням у польського реєстратора.</span></div>
+<div class="cb"><span>☐</span><span>Організація GitHub з назвою бренду (без вашого ніка в адресах).</span></div></div>
 
 <div class="stage"><span class="who"><span class="pill p-me">Claude</span> <span class="pill p-you">ви</span></span><h3>4. Переїзд на домен і новий бренд</h3>
-<div class="cb"><span>☐</span><span><b>Claude:</b> перенести репозиторій в організацію, сайт — на домен (стара адреса перенаправлятиме), оновити адреси входу й пароля.</span></div>
-<div class="cb"><span>☐</span><span><b>Claude:</b> нова назва всюди — інтерфейс 7 мовами, іконка й логотип, PDF-звіт, сповіщення, сторінка підтримки, тексти й скріншоти App Store; ідентифікатор iPhone <code>com.назва.app</code>.</span></div>
-<div class="cb"><span>☐</span><span><b>Ви:</b> кілька записів DNS у Cloudflare за інструкцією.</span></div>
+<div class="cb"><span>☐</span><span><b>Claude:</b> репозиторій в організацію й <b>приватний</b> (R8), сайт — на домен (Cloudflare Pages, стара адреса перенаправлятиме), адреси входу й пароля.</span></div>
+<div class="cb"><span>☐</span><span><b>Claude:</b> нова назва всюди — інтерфейс 7 мовами, іконка й логотип, PDF-звіт, сповіщення, підтримка, App Store; ідентифікатор iPhone.</span></div>
+<div class="cb"><span>☐</span><span><b>Ви:</b> кілька записів DNS за інструкцією.</span></div>
 <div class="done">Готово, коли: сайт на домені, у застосунку нова назва, старі посилання працюють.</div></div>
 
 <div class="stage"><span class="who"><span class="pill p-me">Claude</span> <span class="pill p-you">ви</span></span><h3>5. Пошта на домені</h3>
 <div class="cb"><span>☐</span><span><code>support@</code> і <code>privacy@</code> → пересилання на пошту розробника (безкоштовно в Cloudflare).</span></div>
-<div class="cb"><span>☐</span><span>Сервіс відправки листів (Resend або Brevo, безкоштовно до ~3000 на місяць), налаштування SMTP у Supabase — листи пароля доходять усім.</span></div>
-<div class="cb"><span>☐</span><span><b>Claude:</b> шаблони службових листів 7 мовами.</span></div></div>
+<div class="cb"><span>☐</span><span>Сервіс листів (Resend або Brevo) і SMTP у Supabase — листи пароля доходять усім; підтвердження підписки на листи (double opt-in).</span></div>
+<div class="cb"><span>☐</span><span><b>Claude:</b> шаблони листів 7 мовами, розсилки за <code>email-plan.md</code>.</span></div></div>
 
 <div class="stage"><span class="who"><span class="pill p-me">Claude</span> <span class="pill p-you">ви</span></span><h3>6. Юридичне завершення</h3>
-<div class="cb"><span>☐</span><span><b>Claude:</b> дані розробника в Політиці, Умовах, підтримці, App Store (7 мов).</span></div>
-<div class="cb"><span>☐</span><span><b>Ви:</b> прийняти договори обробки даних (DPA) у Supabase, Google, Cloudflare — кнопкою в панелях.</span></div>
-<div class="cb"><span>☐</span><span><b>Ви:</b> резервні копії поза Supabase — <code>backup-setup.pdf</code> (≈ 20 хв).</span></div>
-<div class="cb"><span>☐</span><span><b>Ви + Claude в чаті:</b> решта <code>legal-questions.pdf</code> (податки, підписка, чати).</span></div></div>
+<div class="cb ok"><span>☑</span><span><b>Claude:</b> технічні задачі захисту T1–T16 (18+, згоди, журнали, маркування AI, модерація, приватність за замовчуванням), Умови за переліком заборонених пунктів UOKiK, внутрішні документи (<code>docs/legal/</code>).</span></div>
+<div class="cb"><span>☐</span><span><b>Claude:</b> дані розробника в документах, підтримці, App Store (7 мов) — одразу після етапу 1.</span></div>
+<div class="cb"><span>☐</span><span><b>Ви:</b> прийняти договори обробки даних (DPA) у Supabase, Google, Cloudflare — кнопкою в панелях, від імені розробника.</span></div>
+<div class="cb"><span>☐</span><span><b>Ви:</b> страхування OC / кібер (R7) — після компанії; решта питань <code>legal-questions.pdf</code> з Claude в чаті.</span></div></div>
 
 <div class="stage"><span class="who"><span class="pill p-you">ви</span> <span class="pill p-me">Claude</span></span><h3>7. Гроші: платний AI і Premium</h3>
-<div class="cb"><span>☐</span><span><b>Ви:</b> оплата Gemini на розробника, бюджет $30–50/міс з тривогою. Розрахунок — <code>gemini-cost.md</code>.</span></div>
-<div class="cb"><span>☐</span><span><b>Ви:</b> плани й ціни (рекомендація: безкоштовно + Premium ≈ €12,99/міс або €99/рік).</span></div>
+<div class="cb ok"><span>☑</span><span><b>Claude:</b> облік собівартості AI на кожного учня, місячний бюджет $8 на учня, ліміти видно лише вам; розрахунок цін — <code>gemini-cost.md</code>.</span></div>
+<div class="cb"><span>☐</span><span><b>Ви:</b> оплата Gemini на розробника, бюджет-тривога $30–50/міс (якщо не зробили на етапі 0).</span></div>
+<div class="cb"><span>☐</span><span><b>Ви:</b> плани й ціни (рекомендація: безкоштовно + Premium ≈ €12,99/міс або €99/рік); бухгалтер — VAT і податки до першої виплати.</span></div>
 <div class="cb"><span>☐</span><span><b>Claude:</b> Premium у застосунку — покупка через App Store, перевірка на сервері, ліміти за планом, екран з ціною й скасуванням (7 мов).</span></div></div>
 
 <div class="stage"><span class="who"><span class="pill p-you">ви</span> <span class="pill p-me">Claude</span></span><h3>8. App Store</h3>
-<div class="cb"><span>☐</span><span><b>Ви:</b> Apple Developer Program ($99/рік) на розробника; угода Paid Apps, банк, податкова форма.</span></div>
-<div class="cb"><span>☐</span><span><b>Ви:</b> ключ API → 4 секрети в GitHub; ключ сповіщень APNs. <b>Claude:</b> підключає.</span></div>
-<div class="cb"><span>☐</span><span><b>Ви:</b> створити застосунок в App Store Connect. <b>Claude:</b> тексти, скріншоти, анкети (вік 18+).</span></div>
-<div class="cb"><span>☐</span><span>TestFlight: перевірити на своєму iPhone і в знайомих (голос, чати, покупка, видалення акаунта).</span></div>
-<div class="cb"><span>☐</span><span><b>Ви:</b> «Submit for Review». <b>Claude:</b> відповіді Apple, якщо відхилять.</span></div></div>
+<div class="cb ok"><span>☑</span><span><b>Claude:</b> збірка iPhone, файл приватності, експортне шифрування, тексти й скріншоти 7 мовами, демо-акаунт, відповіді для анкет (<code>docs/appstore/</code>).</span></div>
+<div class="cb"><span>☐</span><span><b>Ви:</b> Apple Developer Program ($99/рік) на розробника (компанії потрібен D-U-N-S — 1–2 тижні); угода Paid Apps, банк, податкова форма.</span></div>
+<div class="cb"><span>☐</span><span><b>Ви:</b> ключ API → 4 секрети в GitHub; ключ сповіщень APNs; застосунок в App Store Connect. <b>Claude:</b> підключає й заповнює.</span></div>
+<div class="cb"><span>☐</span><span>TestFlight: перевірка на своєму iPhone і в знайомих (голос, чати, покупка, видалення акаунта). Потім «Submit for Review».</span></div></div>
 
 <div class="stage"><span class="who pill p-me">Claude</span><h3>9. Після запуску</h3>
-<div class="cb"><span>☐</span><span>Розсилки за планом (<code>email-plan.md</code>), моніторинг витрат і відгуків, щотижневий огляд; Android — за потреби.</span></div></div>
+<div class="cb"><span>☐</span><span>Розсилки, моніторинг витрат і відгуків, щотижневий огляд; раз на квартал — перегляд юридичного плану й змін законів; Android — за потреби.</span></div></div>
 
 <h2>Витрати</h2>
 <table>
-<tr><th>Що</th><th>Скільки</th><th>Коли</th></tr>
+<tr><th>Що</th><th>Скільки (орієнтовно)</th><th>Коли</th></tr>
+<tr><td>Gemini (платний)</td><td>≈ $1–5 на активного учня на місяць; бюджет-тривога $30–50</td><td>етап 0 / 7</td></tr>
+<tr><td>spółka z o.o. (якщо R1 — компанія)</td><td>реєстрація онлайн (S24) ≈ 350 zł; бухгалтерія ≈ 300–600 zł/міс — уточнити в бухгалтера</td><td>етап 1</td></tr>
+<tr><td>Віртуальний офіс і службовий номер</td><td>≈ 50–150 zł/міс</td><td>етап 1</td></tr>
 <tr><td>Домен .com (+ .app)</td><td>≈ $10–25/рік</td><td>етап 3</td></tr>
 <tr><td>Apple Developer Program</td><td>$99/рік</td><td>етап 8</td></tr>
-<tr><td>Gemini (платний)</td><td>≈ $1–5 на активного учня на місяць; бюджет-тривога $30–50</td><td>етап 7</td></tr>
-<tr><td>Supabase Pro (за потреби, при рості)</td><td>$25/міс</td><td>після запуску</td></tr>
+<tr><td>Страхування OC / кібер</td><td>за пропозицією страховика</td><td>після компанії</td></tr>
+<tr><td>Supabase Pro (при рості)</td><td>$25/міс</td><td>після запуску</td></tr>
 <tr><td>Cloudflare R2, пошта, Resend, GitHub</td><td>0 (безкоштовні межі)</td><td>—</td></tr>
-<tr><td>Торгова марка ЄС</td><td>≈ €850 (за бажанням)</td><td>будь-коли</td></tr>
+<tr><td>Торгова марка ЄС</td><td>≈ €850</td><td>після перших доходів</td></tr>
 </table>
 
-<div class="box amb"><b class="t">Вік — лише 18+</b>Умови Google для Gemini API й Vertex AI забороняють сервіси, якими ймовірно користуються люди до 18. Тому застосунок для дорослих: підтвердження віку, захисні пункти в Умовах, категорія 18+ в App Store, без дитячої реклами.</div>
+<div class="box amb"><b class="t">Вік — лише 18+</b>Умови Google для Gemini API й Vertex AI забороняють сервіси, якими ймовірно користуються люди до 18. Застосунок для дорослих: дата народження при реєстрації, захисні пункти в Умовах, категорія 18+ в App Store, без дитячої реклами.</div>
 </body></html>
