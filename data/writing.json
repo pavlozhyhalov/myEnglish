@@ -1292,5 +1292,242 @@
   ],
   "sample": "Klara and the Sun by Kazuo Ishiguro\n\nKazuo Ishiguro's Klara and the Sun is narrated by Klara, an \"Artificial Friend\" — a solar-powered robot bought as a companion for Josie, a lonely and often unwell teenager. Without giving too much away, the novel follows Klara as she tries to understand the family she has joined and to protect the girl she has come to care for.\n\nWhat makes the book stand out is its narrator. Klara observes the world with a mixture of precision and innocence, and Ishiguro handles this limited point of view with remarkable subtlety. We often understand more than she does, which makes her loyalty all the more heartbreaking. Her almost religious faith in the Sun, which she believes can heal, is one of the most original ideas I have come across in recent fiction. At its heart, the novel is a quiet but deeply moving reflection on love, loneliness and what makes a person irreplaceable.\n\nThat said, the pace occasionally drags, particularly in the first third, where Klara's careful descriptions of the shop can feel repetitive. Some readers may also find the world-building frustratingly vague: key elements of this future society are hinted at but never fully explained. My main reservation, however, is that the ending, though beautiful, feels slightly rushed.\n\nOn balance, this is a thoughtful, elegant and memorable novel rather than a gripping one. I would wholeheartedly recommend it to anyone who enjoys slow, reflective fiction and is willing to read between the lines. Four stars out of five.",
   "level": "C1"
+ },
+ {
+  "id": "a0-intro-me",
+  "kind": "other",
+  "kindLabel": "Про себе",
+  "emoji": "wave",
+  "title": "Привіт, це я",
+  "task": "Напишіть 3–5 речень про себе: як вас звати, звідки ви, де живете, ким працюєте і що любите.",
+  "context": "Почніть з «Hello! My name is…». Кожне речення — з великої літери, у кінці — крапка.",
+  "words": "10–30",
+  "placeholder": "Hello! My name is…",
+  "phrases": [
+   {
+    "group": "Про себе",
+    "items": [
+     "Hello!",
+     "My name is…",
+     "I'm from…",
+     "I live in…"
+    ]
+   },
+   {
+    "group": "Робота",
+    "items": [
+     "I'm a teacher.",
+     "I'm a driver.",
+     "I'm a nurse.",
+     "I work in an office."
+    ]
+   },
+   {
+    "group": "Що я люблю",
+    "items": [
+     "I like coffee.",
+     "I like music.",
+     "I like my job."
+    ]
+   }
+  ],
+  "sample": "Hello! My name is Emma. I'm from England. I live in London. I'm a nurse. I like music and coffee.",
+  "level": "A0"
+ },
+ {
+  "id": "a0-message-cafe",
+  "kind": "teams",
+  "kindLabel": "Повідомлення · друг",
+  "emoji": "phone",
+  "title": "Я в кафе — приходь!",
+  "task": "Напишіть другові коротке повідомлення: ви в кафе. Скажіть, де саме, і запросіть прийти.",
+  "context": "Повідомлення — це 2–4 короткі речення. Наприкінці можна написати «See you!».",
+  "words": "10–25",
+  "placeholder": "Hi Tom! I'm in…",
+  "phrases": [
+   {
+    "group": "Привітання",
+    "items": [
+     "Hi Tom!",
+     "Hello, Anna!"
+    ]
+   },
+   {
+    "group": "Де я",
+    "items": [
+     "I'm in a café.",
+     "It's on Green Street.",
+     "It's near the station.",
+     "The coffee is very good!"
+    ]
+   },
+   {
+    "group": "Запрошення",
+    "items": [
+     "Are you free now?",
+     "Come here!",
+     "See you!",
+     "Bye!"
+    ]
+   }
+  ],
+  "sample": "Hi Tom! I'm in a café on Green Street. It's near the station. The coffee is very good! Are you free now? Come here!\n\nSee you!\nOliver",
+  "level": "A0"
+ },
+ {
+  "id": "a0-shop-list",
+  "kind": "other",
+  "kindLabel": "Записка · покупки",
+  "emoji": "shop",
+  "title": "Що купити?",
+  "task": "Хтось із вашої родини зараз у магазині. Напишіть повідомлення: що вдома вже є, а що треба купити.",
+  "context": "Корисні слова: We have… — у нас є; We need… — нам треба; some — трохи; two, three, six — числа.",
+  "words": "10–30",
+  "placeholder": "Hi! We need…",
+  "phrases": [
+   {
+    "group": "Початок",
+    "items": [
+     "Hi Taras!",
+     "Are you at the shop?"
+    ]
+   },
+   {
+    "group": "Що є і що треба",
+    "items": [
+     "We have bread.",
+     "We have some cheese.",
+     "We need milk.",
+     "We need six eggs.",
+     "We need apples and bananas."
+    ]
+   },
+   {
+    "group": "Завершення",
+    "items": [
+     "Thank you!",
+     "Love,"
+    ]
+   }
+  ],
+  "sample": "Hi Taras! Are you at the shop? We have bread and cheese. We need milk, six eggs and some apples. Thank you!\n\nLove,\nOksana",
+  "level": "A0"
+ },
+ {
+  "id": "a0-my-room",
+  "kind": "other",
+  "kindLabel": "Опис · дім",
+  "emoji": "house",
+  "title": "Моя кімната",
+  "task": "Опишіть свою кімнату в 4–5 реченнях: велика вона чи маленька, що в ній є, якого кольору стіни і чи подобається вона вам.",
+  "context": "Для опису: There is a… — є (один предмет); There are two… — є (кілька); It is big / small.",
+  "words": "15–35",
+  "placeholder": "My room is…",
+  "phrases": [
+   {
+    "group": "Кімнати",
+    "items": [
+     "My room is small.",
+     "My room is big and light.",
+     "The walls are white."
+    ]
+   },
+   {
+    "group": "Що є в кімнаті",
+    "items": [
+     "There is a bed.",
+     "There is a desk and a chair.",
+     "There are two windows.",
+     "There is a lamp on the desk."
+    ]
+   },
+   {
+    "group": "Враження",
+    "items": [
+     "I like my room.",
+     "It is very nice."
+    ]
+   }
+  ],
+  "sample": "My room is small, but it is light. The walls are white. There is a bed, a desk and a chair. There are two windows. There is a lamp on the desk. I like my room!",
+  "level": "A0"
+ },
+ {
+  "id": "a0-my-day",
+  "kind": "other",
+  "kindLabel": "Розповідь",
+  "emoji": "calendar",
+  "title": "Мій звичайний день",
+  "task": "Напишіть 4–6 речень про свій звичайний будній день: коли встаєте, коли йдете на роботу чи навчання, коли обідаєте і лягаєте спати.",
+  "context": "Час пишіть так: at seven — о сьомій, at one — о першій. Кожне речення можна почати з I.",
+  "words": "15–40",
+  "placeholder": "I get up at…",
+  "phrases": [
+   {
+    "group": "Ранок",
+    "items": [
+     "I get up at seven.",
+     "I have breakfast at home.",
+     "I go to work at eight."
+    ]
+   },
+   {
+    "group": "День",
+    "items": [
+     "I have lunch at one.",
+     "I work until five.",
+     "I go home by bus."
+    ]
+   },
+   {
+    "group": "Вечір",
+    "items": [
+     "I cook dinner.",
+     "I watch TV.",
+     "I go to bed at eleven."
+    ]
+   }
+  ],
+  "sample": "I get up at seven. I have breakfast at home. I go to work by bus at eight. I have lunch at one. I go home at six. In the evening I cook dinner and watch TV. I go to bed at eleven.",
+  "level": "A0"
+ },
+ {
+  "id": "a0-birthday-card",
+  "kind": "other",
+  "kindLabel": "Листівка · свято",
+  "emoji": "party",
+  "title": "З днем народження!",
+  "task": "Напишіть коротке привітання з днем народження другові чи колезі: привітайте, побажайте гарного дня і підпишіться.",
+  "context": "В англійських листівках після «Love,» або «Best wishes,» своє ім'я пишуть з нового рядка.",
+  "words": "8–25",
+  "placeholder": "Dear …,",
+  "phrases": [
+   {
+    "group": "Привітання",
+    "items": [
+     "Dear Emma,",
+     "Happy birthday!",
+     "Happy birthday, Anna!"
+    ]
+   },
+   {
+    "group": "Побажання",
+    "items": [
+     "Have a great day!",
+     "Have a lovely party!",
+     "All the best!"
+    ]
+   },
+   {
+    "group": "Підпис",
+    "items": [
+     "Love,",
+     "Best wishes,",
+     "See you soon!"
+    ]
+   }
+  ],
+  "sample": "Dear Emma,\n\nHappy birthday! Have a great day and a lovely party. All the best!\n\nLove,\nOliver",
+  "level": "A0"
  }
 ]

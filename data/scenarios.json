@@ -878,5 +878,125 @@
    "Could we perhaps put it to a vote before the end of the meeting?"
   ],
   "level": "C1"
+ },
+ {
+  "id": "a0-neighbour",
+  "group": "life",
+  "emoji": "wave",
+  "title": "Новий сусід",
+  "short": "Привітатися, назвати себе, попрощатися",
+  "situation": "Ви щойно переїхали в новий будинок. Біля ліфта стоїть сусідка. Вона усміхається і каже: «Hello!»",
+  "myRole": "Новий мешканець будинку",
+  "tutorRole": "Сусідка Emma. Говорить дуже повільно, фразами по 2–5 слів, охоче повторює",
+  "goal": "Привітатися, назвати своє ім'я, сказати, звідки ви, запитати, як її звати, і попрощатися.",
+  "phrases": [
+   "Hello! How are you?",
+   "I'm fine, thank you.",
+   "My name is Oliver. What's your name?",
+   "I'm from Ukraine.",
+   "Nice to meet you!",
+   "Goodbye! See you!"
+  ],
+  "level": "A0"
+ },
+ {
+  "id": "a0-kiosk",
+  "group": "travel",
+  "emoji": "coffee",
+  "title": "Кава з собою",
+  "short": "Замовити напій і заплатити",
+  "situation": "Ранок, ви на вокзалі в Лондоні. Біля платформи — маленький кіоск з кавою. До потяга п'ять хвилин.",
+  "myRole": "Пасажир",
+  "tutorRole": "Продавець у кіоску. Питає коротко: «Tea or coffee?», «Milk?», «Small or large?» — повільно, по 2–4 слова",
+  "goal": "Замовити каву чи чай, сказати, з молоком чи без, обрати розмір і заплатити карткою.",
+  "phrases": [
+   "A coffee, please.",
+   "With milk, please.",
+   "No sugar, thank you.",
+   "A small one, please.",
+   "Can I pay by card?",
+   "Thank you! Have a nice day!"
+  ],
+  "level": "A0"
+ },
+ {
+  "id": "a0-tshirt",
+  "group": "life",
+  "emoji": "shop",
+  "title": "Скільки коштує?",
+  "short": "Ціна, розмір, колір",
+  "situation": "Ви в магазині одягу. Вам подобається синя футболка, але на ній немає цінника.",
+  "myRole": "Покупець",
+  "tutorRole": "Продавчиня в магазині одягу. Говорить повільно, короткими фразами, чітко називає числа й ціни",
+  "goal": "Запитати ціну, попросити інший розмір або колір, сказати, що берете, і заплатити.",
+  "phrases": [
+   "Excuse me, how much is this?",
+   "Sorry? How much?",
+   "Do you have a medium?",
+   "In black, please.",
+   "OK, I'll take it.",
+   "Here you are. Thank you!"
+  ],
+  "level": "A0"
+ },
+ {
+  "id": "a0-where-is",
+  "group": "travel",
+  "emoji": "magnifier",
+  "title": "Де тут…?",
+  "short": "Туалет, вихід, автобусна зупинка",
+  "situation": "Ви в торговому центрі в незнайомому місті. Треба знайти туалет, а потім вихід до автобусної зупинки.",
+  "myRole": "Відвідувач торгового центру",
+  "tutorRole": "Працівник інформаційної стійки. Відповідає дуже просто: left, right, upstairs, over there — і повторює, якщо треба",
+  "goal": "Запитати, де туалет і де вихід до автобуса, зрозуміти відповідь (ліворуч, праворуч, нагорі) і подякувати.",
+  "phrases": [
+   "Excuse me, where is the toilet?",
+   "Where is the exit?",
+   "Where is the bus stop?",
+   "Left or right?",
+   "Sorry, can you say that again?",
+   "Thank you very much!"
+  ],
+  "level": "A0"
+ },
+ {
+  "id": "a0-hotel-checkin",
+  "group": "travel",
+  "emoji": "key",
+  "title": "Заселення в готель",
+  "short": "Прізвище по буквах, номер, сніданок",
+  "situation": "Ви приїхали в невеликий готель в Единбурзі. Номер заброньовано на ваше ім'я — Тарас Бондар. Адміністраторка просить назвати прізвище по буквах.",
+  "myRole": "Гість готелю",
+  "tutorRole": "Адміністраторка готелю (receptionist). Говорить повільно, просить прізвище по буквах, називає номер кімнати й час сніданку числами",
+  "goal": "Сказати, що у вас бронювання, назвати прізвище по буквах, дати паспорт і дізнатися номер кімнати й час сніданку.",
+  "phrases": [
+   "Hello! I have a booking.",
+   "My name is Taras Bondar.",
+   "B-O-N-D-A-R.",
+   "Here is my passport.",
+   "What time is breakfast?",
+   "Thank you. Good night!"
+  ],
+  "level": "A0"
+ },
+ {
+  "id": "a0-phone-school",
+  "group": "life",
+  "emoji": "phone",
+  "title": "Дзвінок у мовну школу",
+  "short": "Дізнатися час заняття, перепитати",
+  "situation": "Ви хочете ходити на курси англійської. Телефонуєте в мовну школу, щоб дізнатися, коли заняття для початківців.",
+  "myRole": "Майбутній студент",
+  "tutorRole": "Адміністраторка мовної школи. Говорить повільно і просто, охоче повторює, називає дні тижня й час",
+  "goal": "Привітатися по телефону, назвати себе, запитати, коли заняття для початківців, перепитати, якщо не зрозуміли, і попрощатися.",
+  "phrases": [
+   "Hello! Is this the English school?",
+   "My name is Oksana.",
+   "When is the class for beginners?",
+   "On Monday? At six?",
+   "Can you speak more slowly, please?",
+   "Thank you. Goodbye!"
+  ],
+  "level": "A0"
  }
 ]
