@@ -96,7 +96,8 @@
 
 **Мої рішення й дії** (по порядку)
 1. **Хто розробник (R1)** — компанія чи особа, пошта; після цього — дані в `js/legal.js`, Політиці, підтримці, App Store; DPA в Supabase, Google, Cloudflare.
-2. **Назва й домен — ✅ Speakavo, speakavo.com.** Лишилось: пошта для пересилання (Cloudflare → Email Routing → Destination addresses), адреси входу в Supabase (Authentication → URL Configuration: `https://speakavo.com/**`), за бажанням — перейменувати проєкт Supabase і (разом із R8) репозиторій.
+2. **Відкрите питання — пошта.** Власник створить нову пошту пізніше (особисту не використовуємо). Тоді: Cloudflare → speakavo.com → Email Routing (уже ввімкнено 29.11) → Destination addresses → нова пошта → підтвердити → Claude створює правила support@ і privacy@speakavo.com. До того листи на ці адреси нікуди не пересилаються; на ній же — розробник у документах (R1) і SMTP для листів.
+3. **Назва й домен — ✅ Speakavo, speakavo.com.** Лишилось: пошта для пересилання (Cloudflare → Email Routing → Destination addresses), адреси входу в Supabase (Authentication → URL Configuration: `https://speakavo.com/**`), за бажанням — перейменувати проєкт Supabase і (разом із R8) репозиторій.
 3. **R4 — платний Gemini зараз** (рекомендовано: для учнів з ЄС умови Google дозволяють лише платний) **або закрити реєстрацію** — перемикач: `#/admin` → «Модерація». Ціна підписки — `docs/ops/gemini-cost.md`.
 4. **Резервні копії поза Supabase** — ≈ 20 хв: `docs/owner/backup-setup.pdf`.
 5. **Apple:** Developer Program, ключі API й APNs, застосунок в App Store Connect (`docs/appstore/`).
