@@ -1,0 +1,64 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><title>Speakavo — договори обробки даних (DPA)</title><style>
+@font-face{font-family:Onest;font-weight:400;src:url(../../fonts/onest-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:Onest;font-weight:400;src:url(../../fonts/onest-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Onest;font-weight:600;src:url(../../fonts/onest-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:Onest;font-weight:600;src:url(../../fonts/onest-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Head;src:url(../../fonts/days-one-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-04FF}
+@font-face{font-family:Head;src:url(../../fonts/days-one-latin-400-normal.woff2) format('woff2')}
+@page{size:A4;margin:16mm 15mm 16mm 15mm}
+:root{--ink:#0F1A2E;--dim:#55617A;--acc:#1E40AF;--line:#DCE1EA;--tile:#F1F4F9;--red:#B42318;--redbg:#FDECEA;--amb:#8A5A00;--ambbg:#FFF4DB;--grn:#11683A;--grnbg:#E6F5EC}
+*{box-sizing:border-box}
+body{font-family:Onest,sans-serif;color:var(--ink);font-size:10pt;line-height:1.45;margin:0}
+h1,h2,h3{font-family:Head,Onest,sans-serif;font-weight:400;letter-spacing:.01em}
+h1{font-size:22pt;margin:0 0 4mm;color:var(--acc)}
+h2{font-size:14pt;margin:8mm 0 3mm;padding-bottom:1.5mm;border-bottom:2px solid var(--acc);break-after:avoid}
+h3{font-size:11pt;margin:5mm 0 2mm;break-after:avoid}
+p{margin:0 0 2mm}
+.sub{color:var(--dim);font-size:10.5pt;margin-bottom:6mm}
+.box{border-radius:3mm;padding:3mm 4mm;margin:2mm 0 3mm;break-inside:avoid}
+.red{background:var(--redbg);border-left:3px solid var(--red)}
+.amb{background:var(--ambbg);border-left:3px solid var(--amb)}
+.grn{background:var(--grnbg);border-left:3px solid var(--grn)}
+.tile{background:var(--tile)}
+.box b.t{display:block;margin-bottom:1mm}
+table{width:100%;border-collapse:collapse;margin:2mm 0 4mm;font-size:9pt;break-inside:auto}
+tr{break-inside:avoid}
+th{text-align:left;background:var(--tile);font-weight:600;padding:1.6mm 2mm;border-bottom:1px solid var(--line)}
+td{padding:1.6mm 2mm;border-bottom:1px solid var(--line);vertical-align:top}
+.pill{display:inline-block;font-size:7.5pt;font-weight:600;padding:.3mm 1.8mm;border-radius:2mm;white-space:nowrap}
+.p-no{background:var(--redbg);color:var(--red)}
+.p-part{background:var(--ambbg);color:var(--amb)}
+.p-ok{background:var(--grnbg);color:var(--grn)}
+.p-me{background:#E3E9FB;color:var(--acc)}
+.p-you{background:#F3E8FF;color:#6B21A8}
+ul{margin:0 0 2mm;padding-left:5mm}
+li{margin:.6mm 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.small{font-size:8.5pt;color:var(--dim)}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm;margin:3mm 0 5mm}
+.kpi div{background:var(--tile);border-radius:3mm;padding:3mm}
+.kpi b{font-family:Head,Onest;font-weight:400;font-size:15pt;color:var(--acc);display:block}
+.kpi span{font-size:8.5pt;color:var(--dim)}
+.pb{break-before:page}
+code{font-family:Onest;background:var(--tile);padding:0 1mm;border-radius:1mm;font-size:9pt}
+.step{display:grid;grid-template-columns:8mm 1fr;gap:2mm;margin:2.5mm 0;break-inside:avoid}
+.step .n{font-family:Head,Onest;background:var(--acc);color:#fff;border-radius:50%;width:7mm;height:7mm;display:flex;align-items:center;justify-content:center;font-size:9.5pt}
+.path{font-weight:600}
+.copy{background:#E3E9FB;color:var(--acc);font-weight:600;padding:0 1.2mm;border-radius:1mm}
+</style></head><body>
+<h1>Договори обробки даних (DPA)</h1>
+<p class="sub">Що це, з ким і коли — 2 сторінки. Час: ~20 хвилин, безкоштовно.</p>
+<div class="box grn"><b class="t">Що це</b>Кожен сервіс, що зберігає чи обробляє дані учнів, має договір обробки (GDPR ст. 28). У великих сервісів він уже готовий — треба лише прийняти або зберегти копію. Підписує <b>розробник</b> (Anatolii Zhyhalov), бо він адміністратор даних. Тому робити це варто <b>після передачі акаунтів на розробника</b> (договір передачі прав, п. 7) або одразу вказувати в формах його ім'я.</div>
+<h2>Коли</h2>
+<table><tr><th>Сервіс</th><th>Коли</th><th>Що зробити</th></tr>
+<tr><td><b>Supabase</b> (база)</td><td>до відкриття реєстрації</td><td>Dashboard → ваша організація → Settings → <span class="path">Legal Documents</span> → DPA → запит на email → підписати в PandaDoc (ім'я — розробника). Якщо розділу немає — DPA діє разом з умовами Supabase; збережіть PDF з supabase.com/legal/dpa.</td></tr>
+<tr><td><b>Google</b> (Gemini)</td><td>одразу після підключення оплати</td><td>DPA діє <b>лише на платному тарифі</b>. Google Cloud Console → проєкт з ключем Gemini → IAM та адміністрування → <span class="path">Конфіденційність і безпека</span> (Privacy &amp; Security) → Data Processing Terms → переглянути й прийняти, вказати контакт privacy@speakavo.com.</td></tr>
+<tr><td><b>Cloudflare</b> (сайт, пошта, копії)</td><td>будь-коли</td><td>DPA входить в умови самообслуговування. Збережіть PDF з cloudflare.com/dpa. Якщо в панелі запропонують «Accept» — прийміть.</td></tr>
+<tr><td><b>GitHub</b> (код, копії)</td><td>будь-коли</td><td>DPA — частина умов GitHub. Збережіть копію GitHub Data Protection Agreement (github.com/customer-terms).</td></tr>
+<tr><td><b>Apple</b></td><td>при реєстрації Apple Developer</td><td>Нічого окремо: умови в угоді Apple Developer Program.</td></tr></table>
+<h2>Одна прогалина — пошта</h2>
+<div class="box amb"><b class="t">Gmail без DPA</b>Листи акаунта йдуть через звичайний Gmail, а в нього договору обробки немає (є лише в платному Google Workspace). Поки реєстрація закрита — не критично. <b>До відкриття реєстрації</b> треба вибрати: Google Workspace (≈ $7/міс, та сама пошта) або сервіс розсилки з DPA і серверами в ЄС (Brevo, Resend — є безкоштовні тарифи; налаштую я, від вас — лише реєстрація). Рішення — ваше, разом з оплатою Gemini.</div>
+<h2>Де зберігати</h2>
+<p>PDF-копії договорів — у вашому особистому хмарному сховищі, папка «Speakavo — DPA». У репозиторій не класти. Потім напишіть Claude «DPA прийнято» — я відмічу в <code>docs/legal/processors.md</code>.</p>
+<div class="box tile"><b class="t">Застереження</b>Шляхи в панелях могли змінитися — шукайте розділи «Legal», «Privacy», «DPA». Claude — не юрист; перелік сервісів — <code>docs/legal/processors.md</code>.</div>
+</body></html>
