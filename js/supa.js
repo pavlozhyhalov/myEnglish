@@ -3,6 +3,7 @@
 // user() синхронний: до завантаження клієнта сесію читаємо з localStorage (той самий storageKey), потім клієнт її підтверджує.
 import { SUPABASE_URL, SUPABASE_KEY } from './config.js';
 import { siteBase } from './native.js';
+import { lang } from './i18n.js';
 
 const STORAGE_KEY = 'me-auth';
 
@@ -70,12 +71,23 @@ export function getSupa() {
       // INITIAL_SESSION приходить з null і при мережевій помилці — не «виходимо», поки сесія є в сховищі
       if (ev === 'INITIAL_SESSION' && !s && readStored()) return;
       setSession(s);
+      if (s?.user) syncUserLang(c, s.user);
     });
     return c;
   })();
   // повторна спроба — лише якщо клієнт не створено (інакше вийшли б два GoTrueClient на одному сховищі)
   clientP.catch(() => { clientP = supa ? Promise.resolve(supa) : null; });
   return clientP;
+}
+
+/** Мова учня в user_metadata.lang — шаблони листів Supabase (скидання пароля, підтвердження) пишуть нею (2026-11-29).
+ *  Оновлюється лише коли відрізняється: після входу й після зміни мови (setLang перезавантажує сторінку). */
+let langSynced = '';
+function syncUserLang(c, u) {
+  const l = lang();
+  if (!l || langSynced === l || u.user_metadata?.lang === l) { langSynced = l; return; }
+  langSynced = l;
+  c.auth.updateUser({ data: { lang: l } }).catch(() => { langSynced = ''; });
 }
 
 const idle = (fn) => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 2500 }) : setTimeout(fn, 400));
@@ -108,7 +120,7 @@ export async function signIn(email, password) {
 export async function signUp(email, password) {
   const c = await getSupa();
   const { data, error } = await c.auth.signUp({
-    email, password, options: { emailRedirectTo: siteBase() },
+    email, password, options: { emailRedirectTo: siteBase(), data: { lang: lang() } },
   });
   if (error) throw error;
   return data;
