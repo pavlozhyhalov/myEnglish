@@ -58,7 +58,20 @@ def body(kind):
             + switch(one) +
             '</div><p style="text-align:center;font-size:12px;color:#8A93A6;margin:14px 0 0">speakavo.com</p></div>\n')
 def subject(kind):
-    return LANGVAR + switch(lambda L: T[kind][L][0])
+    # Supabase: тема ≤ 255 символів. Відправник і так «Speakavo», тож у темі — лише суть; мови за пріоритетом,
+    # скільки влізе (решта — англійською; тіло листа однаково мовою учня).
+    t = lambda L: T[kind][L][0].split(': ', 1)[1].capitalize() if L != 'tr' else T[kind][L][0].split(': ', 1)[1][:1].upper() + T[kind][L][0].split(': ', 1)[1][1:]
+    def build(ls):
+        out = '{{$l:=.Data.lang}}'
+        for i, L in enumerate(ls):
+            out += ('{{if' if i == 0 else '{{else if') + f' eq $l "{L}"}}}}' + t(L)
+        return out + '{{else}}' + t('en') + '{{end}}'
+    ls = []
+    for L in ['uk', 'ru', 'pl', 'es', 'pt', 'tr']:
+        if len(build(ls + [L])) <= 255: ls.append(L)
+    SUBJ_LANGS[kind] = ls
+    return build(ls)
+SUBJ_LANGS = {}
 os.makedirs(OUT, exist_ok=True)
 names = {'recovery': 'Reset password', 'confirmation': 'Confirm signup', 'email_change': 'Change email address'}
 with open(os.path.join(OUT, 'subjects.txt'), 'w', encoding='utf-8') as f:
@@ -66,4 +79,4 @@ with open(os.path.join(OUT, 'subjects.txt'), 'w', encoding='utf-8') as f:
         open(os.path.join(OUT, f'{k}.html'), 'w', encoding='utf-8').write(body(k))
         f.write(f'# {names[k]}\n{subject(k)}\n\n')
         open(os.path.join(OUT, f'{k}.subject.txt'), 'w', encoding='utf-8').write(subject(k))
-print('ok', sorted(os.listdir(OUT)))
+print('ok', SUBJ_LANGS)
