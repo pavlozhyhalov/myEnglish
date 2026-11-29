@@ -67,3 +67,4 @@
   - Cloudflare R2, сховище `speakavo-backups` (юрисдикція ЄС), окремий R2-ключ лише на це сховище. Секрети GitHub: SUPABASE_DB_URL, SUPABASE_SERVICE_ROLE_KEY (legacy JWT), R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, BACKUP_PASSPHRASE, OFFSITE_SECRET; адреса й назва сховища — за замовчуванням у workflow.
   - Перший запуск: база (pg_dump → gpg → R2) і файли — успіх; перевірка відновлення в тимчасовий Postgres — успіх (профілі, картки, розмови, помилки, сесії, чати, акаунти — є дані).
   - R2-ключі потрапили на скріншот у чаті — перестворити (Cloudflare → R2 → API Tokens) і оновити два секрети GitHub.
+- **2026-11-29 · Ключі зі скріншотів не перестворюємо** (власник: «забий на ті ключі, я цей чат скоро видалю») — R2-ключ `speakavo-backups` і токен Cloudflare «Claude speakavo» лишаються; не нагадувати. Копії в R2 зашифровані окремим ключем.

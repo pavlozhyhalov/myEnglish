@@ -100,8 +100,8 @@
 2. **R1 — вирішено 29.11:** розробник — фізична особа без ФОП (Україна; дохід — річна декларація й податок) (не власник). Лишилось: **хто саме** — тоді ім'я й пошта в `js/legal.js` (стануть публічними в Політиці й App Store), акаунти Apple/Google/Supabase/Cloudflare на цю особу, DPA. Наслідки — `docs/legal/plan.md`, «R1: фізична особа».
 3. **Пошта — закрито 29.11:** support@ і privacy@speakavo.com пересилаються Cloudflare Email Routing на окрему скриньку власника (адресу ніде не публікувати); catch-all вимкнено. Листи акаунта (скидання пароля, підтвердження, зміна email) — від support@speakavo.com через Gmail SMTP, 7 мовами (29.11, працює).
 3а. **Телефон — відкрите питання** (власник 29.11): окрема eSIM є, на сайті не показується; застосунок буде платним → перед платними функціями вирішити, як вказати номер у даних трейдера App Store, щоб не було дзвінків (підтримка — письмова, «Часті питання» на `#/support`).
-4. **Замінити токен Cloudflare** «Claude speakavo» (29.11 був видний на скріншоті в чаті): Cloudflare → My Profile → API Tokens → Roll → новий — у форму Claude (api.cloudflare.com) і в GitHub-секрет `CLOUDFLARE_API_TOKEN`.
-5. **Резервні копії поза Supabase** — ≈ 20 хв: `docs/owner/backup-setup.pdf`.
+4. **Токен Cloudflare** — заміну скасовано власником 29.11 (не нагадувати).
+5. **Резервні копії поза Supabase — працюють з 29.11** (R2 `speakavo-backups`, перевірка відновлення щонеділі).
 6. **Apple:** Developer Program, ключі API й APNs, застосунок в App Store Connect (`docs/appstore/`; bundle id `com.speakavo.app`).
 7. **R3, R5–R8:** країни запуску, віртуальний офіс і службовий номер, марка ЄС, страхування, приватний репозиторій (разом — перейменувати репозиторій і проєкт Supabase на Speakavo). Юридичні питання — з Claude за `docs/owner/legal-questions.pdf`.
 8. **Безпека акаунтів — зроблено 29.11:** двофакторний вхід на Google, GitHub, Cloudflare; Supabase — через GitHub.
