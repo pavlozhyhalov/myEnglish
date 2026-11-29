@@ -76,3 +76,14 @@ export async function lastInternal(db: SupabaseClient) {
   const list = (await names(db, 'daily')).sort();
   return list.length ? list[list.length - 1].slice(6, 16) : null;
 }
+
+/** Скріншоти звернень «Написати розробнику» — не довше 90 днів (план юридичного захисту, 2026-11-29). Повертає кількість */
+export async function purgeOldScreenshots(db: SupabaseClient, days = 90) {
+  const before = new Date(Date.now() - days * 864e5).toISOString();
+  const { data } = await db.from('feedback').select('id, image_path').not('image_path', 'is', null).lt('created_at', before).limit(500);
+  const rows = (data || []) as { id: string; image_path: string }[];
+  if (!rows.length) return 0;
+  await db.storage.from('feedback').remove(rows.map(r => r.image_path));
+  await db.from('feedback').update({ image_path: null }).in('id', rows.map(r => r.id));
+  return rows.length;
+}

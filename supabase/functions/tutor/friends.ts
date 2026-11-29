@@ -2,6 +2,7 @@
 // (public.chat_feedback, RLS — лише свої рядки). Текст: клієнт сам вставляє повідомлення (миттєво, Realtime), потім `friend_check`.
 // Голос: клієнт вантажить аудіо в бакет chat-voice, `friend_voice` розпізнає й перевіряє одним викликом і вставляє повідомлення від імені учня.
 // Квота: lite-моделі, кожен виклик — 1 текстовий (charge), плюс власні межі: перевірок тексту — 40 на добу, голосових — 30 на добу.
+import { aiAllowed } from '../_shared/grouptutor.ts';
 import { HttpError } from '../_shared/http.ts';
 import { charge, type Ctx } from '../_shared/auth.ts';
 import { generateJson } from '../_shared/gemini.ts';
@@ -94,7 +95,11 @@ export async function friendCheck(ctx: Ctx, p: Record<string, unknown>, level: s
   await charge(ctx, 'text');
   const { data: prev } = await ctx.db.from('chat_messages').select('user_id, body, kind').eq('room_id', msg.room_id).lt('created_at', msg.created_at)
     .in('kind', ['text', 'voice']).is('deleted_at', null).order('created_at', { ascending: false }).limit(5);
-  const ctxLines = (prev || []).reverse().map(m => `${m.user_id === ctx.user.id ? 'LEARNER' : 'FRIEND'}: ${txt(m.body, 300)}`).join('\n');
+  // чужі репліки — лише тих, хто дозволив AI (план юридичного захисту T3, 2026-11-29)
+  const others = [...new Set((prev || []).map(m => m.user_id).filter(u => u !== ctx.user.id))];
+  const { data: oprof } = others.length ? await ctx.admin.from('profiles').select('user_id, data').in('user_id', others) : { data: [] };
+  const okIds = new Set((oprof || []).filter(p => aiAllowed((p.data || {}) as Record<string, unknown>)).map(p => p.user_id));
+  const ctxLines = (prev || []).reverse().map(m => m.user_id === ctx.user.id ? `LEARNER: ${txt(m.body, 300)}` : `FRIEND: ${okIds.has(m.user_id) ? txt(m.body, 300) : '(hidden — this friend has not allowed AI)'}`).join('\n');
   const r = await generateJson<{ fixes?: unknown }>(LIGHT_MODELS, {
     system: friendCheckPrompt(level, disputes, lang),
     contents: [{ role: 'user', parts: [{ text: `${ctxLines ? `PREVIOUS LINES (context only):\n${ctxLines}\n\n` : ''}MESSAGE:\n${txt(msg.body, 1000)}` }] }],

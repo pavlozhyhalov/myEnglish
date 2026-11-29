@@ -1,6 +1,6 @@
 // AI-вчитель: режими, текстовий чат зі стрімінгом, підсумок сесії, історія
 import { skelCard } from '../ui/skeleton.js';
-import { h, ic, emo, fmtMin } from '../ui/dom.js';
+import { h, ic, emo, fmtMin, aiBadge } from '../ui/dom.js';
 import { S, plural } from '../strings.js';
 import * as store from '../store.js';
 import * as srs from '../srs.js';
@@ -674,7 +674,7 @@ function chatUI(view, row, { scenario, ask, topic, resumed } = {}) {
     const out = [];
     if (parsed.fixes.length) out.push(fixCard({ fixes: parsed.fixes }, false));
     // англійські слова відповіді вчителя перекладаються дотиком (лише готові повідомлення, не під час стрімінгу)
-    const bubble = h('div.msg.ai', m.kind === 'simpler' ? h('div.msg-label', ic('text-aa', { size: 14 }), 'Простіше') : null,
+    const bubble = h('div.msg.ai', { 'data-ai': 'generated' }, aiBadge(), m.kind === 'simpler' ? h('div.msg-label', ic('text-aa', { size: 14 }), 'Простіше') : null,
       tappable(h('div.msg-body', md(parsed.body)), { onAsk: askInChat }));
     if (m.words?.length) bubble.append(wordsBlock(m.words));
     if (actions && !coach) {
@@ -812,7 +812,7 @@ function chatUI(view, row, { scenario, ask, topic, resumed } = {}) {
         if (now - lastPaint < 60) return; lastPaint = now;
         const b = parseReply(acc).body;
         if (!b.trim()) return;
-        if (!body) { body = h('div.msg-body', { 'aria-hidden': 'true' }); bubble.classList.remove('pending'); bubble.replaceChildren(body, h('span.typing.inline', { 'aria-hidden': 'true' }, h('i'), h('i'), h('i'))); }
+        if (!body) { body = h('div.msg-body', { 'aria-hidden': 'true' }); bubble.classList.remove('pending'); bubble.dataset.ai = 'generated'; bubble.replaceChildren(aiBadge(), body, h('span.typing.inline', { 'aria-hidden': 'true' }, h('i'), h('i'), h('i'))); }
         body.replaceChildren(md(b));
         follow();
       }, { signal: ac.signal, onEnd: finalize, onMeta: (x) => { meta = cleanMeta(x); applyMeta(); } });

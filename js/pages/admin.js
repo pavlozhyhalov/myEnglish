@@ -26,6 +26,7 @@ function tokenCost(model, r) {
   return (r.in_text * p[0] + r.in_audio * p[1] + (r.out_text + r.thoughts) * p[2] + r.out_audio * p[3]) / 1e6;
 }
 
+let memo = null;   // дані адмінки між сторінками розділів
 function cached() {
   try {
     const c = JSON.parse(localStorage.getItem(CACHE) || 'null');
@@ -151,7 +152,15 @@ function usersSection(ud, limits = {}, budget = {}) {
         fact('Голосових розмов', `${u.voice7 ?? 0} за 7 дн. · ${u.voice_total ?? 0} усього`),
         fact('Нагадування', u.push ? 'увімкнені' : 'вимкнені'),
         fact('Знайомство пройдено', onb),
-        fact('AI сьогодні', `текст ${ai.text ?? 0}/${limits.textCalls ?? '—'} · сильні ${ai.strong ?? 0}/${limits.strongCalls ?? '—'} · голос ${mins(ai.voice_sec)}/${Math.round((limits.voiceSeconds || 0) / 60) || '—'} хв`)),
+        fact('AI сьогодні', `текст ${ai.text ?? 0}/${limits.textCalls ?? '—'} · сильні ${ai.strong ?? 0}/${limits.strongCalls ?? '—'} · голос ${mins(ai.voice_sec)}/${Math.round((limits.voiceSeconds || 0) / 60) || '—'} хв`),
+        // видалення адміністратором (неповнолітній, порушник, запит людини) — з причиною в журнал модерації (T1/T15)
+        h('button.btn.ghost.sm', { type: 'button', style: { marginTop: '10px', color: 'var(--bad)' }, onclick: async (e) => {
+          const reason = prompt('Причина видалення (неповнолітній / порушення правил / запит людини). Дію не скасувати.');
+          if (!reason || reason.trim().length < 3) return;
+          e.currentTarget.disabled = true;
+          try { await ai('admin', 'delete_user', { id: u.id, reason: reason.trim() }); alert('Акаунт видалено.'); location.reload(); }
+          catch (err) { alert(aiErrorText(err)); e.currentTarget.disabled = false; }
+        } }, 'Видалити акаунт')),
       types.length ? h('div', { style: { marginTop: '10px' } },
         h('div.xs.dim', { style: { marginBottom: '6px' } }, 'Час за видами · 7 днів / усього'),
         ...types.map(t => h('div', { style: { display: 'grid', gridTemplateColumns: 'minmax(0,1fr) auto', gap: '2px 10px', alignItems: 'center', marginBottom: '6px' } },
@@ -197,7 +206,8 @@ function usersSection(ud, limits = {}, budget = {}) {
     : h('p.xs.dim.adm-note', 'Ще немає зареєстрованих користувачів.'))];
 }
 
-export default async function adminPage(view) {
+export default async function adminPage(view, r = {}) {
+  const sub = r.parts?.[0] || '';
   let showEmails = false, days = 7, data = null, udata = null;
   // Для всіх, крім адміністратора, сторінки «не існує» (власник 2026-11-14): без входу чи без прав — тихо на головну,
   // жодного заголовка чи згадки про адміністрування; заголовок з'являється лише після підтвердження сервером.
@@ -208,7 +218,9 @@ export default async function adminPage(view) {
   head.hidden = true;
   view.replaceChildren(h('div.stack-lg', head, body));
 
-  const load = async () => {
+  const load = async (force = false) => {
+    // переходи між розділами — без повторного завантаження (кеш на хвилину)
+    if (!force && memo && Date.now() - memo.at < 60_000) { ({ data, udata, fdata } = memo); head.hidden = false; render(); return; }
     body.replaceChildren(head.hidden ? '' : txRows([txRow({ icon: 'hourglass', label: 'Завантаження…', chevron: false })]));
     try {
       const [st, us] = await Promise.all([
@@ -217,6 +229,7 @@ export default async function adminPage(view) {
         ai('admin', 'feedback').catch(() => null),
       ]).then(([a, b, c]) => { fdata = c; return [a, b]; });
       data = st; udata = us;
+      memo = { data, udata, fdata, at: Date.now() };
       remember(true);
       head.hidden = false; setTitle('Адміністрування');
       render();
@@ -324,6 +337,33 @@ export default async function adminPage(view) {
 
   // резервні копії (міграція 0040): щоденні зашифровані знімки бази в приватному бакеті; завантажити файл — копія поза Supabase
   let bk = null, bkBusy = false, bkErr = '';
+  // Модерація (план юридичного захисту T15, R4): реєстрація нових людей, журнал дій адміністратора, запис звернення до поліції
+  let mod = null, modErr = '';
+  async function loadMod(change) {
+    modErr = '';
+    try {
+      const [sg, lg] = await Promise.all([ai('admin', 'signup', typeof change === 'boolean' ? { open: change } : {}), ai('admin', 'modlog', change?.note ? { id: change.police ? 'police' : 'note', reason: change.note } : {})]);
+      mod = { open: sg.open, log: lg.log || [] };
+    } catch (e) { modErr = aiErrorText(e); }
+    render();
+  }
+  const MOD_ACT = { hide_message: 'Сховано повідомлення', delete_account: 'Видалено акаунт', block: 'Заблоковано', report_reviewed: 'Скаргу розглянуто', report_police: 'Повідомлено поліцію', signup_open: 'Реєстрацію відкрито', signup_closed: 'Реєстрацію закрито', note: 'Нотатка' };
+  function modSection() {
+    if (!mod) return txGroup('Модерація', [modErr ? h('div.xs.adm-note', modErr) : null, txGrid([tx({ icon: 'warning-circle', label: 'Показати', onclick: () => loadMod() })], 1)]);
+    const rows = mod.log.slice(0, 12).map(r => txRow({ icon: 'warning-circle', label: MOD_ACT[r.action] || r.action, sub: [dtShort(r.created_at), r.reason].filter(Boolean).join(' · '), chevron: false }));
+    return txGroup('Модерація', [
+      txGrid([
+        tx({ icon: mod.open ? 'user-plus' : 'x-circle', label: mod.open ? 'Реєстрація відкрита' : 'Реєстрацію закрито', sub: mod.open ? 'Дотик — закрити' : 'Дотик — відкрити',
+          onclick: () => { if (confirm(mod.open ? 'Закрити реєстрацію нових людей?' : 'Відкрити реєстрацію?')) loadMod(!mod.open); } }),
+        tx({ icon: 'pencil-line', label: 'Записати в журнал', sub: 'напр. звернення до поліції', onclick: () => {
+          const note = prompt('Що сталося й що зроблено (для журналу модерації)?'); if (!note || note.trim().length < 3) return;
+          loadMod({ note: note.trim(), police: confirm('Це звернення до поліції / Dyżurnet.pl?') });
+        } })], 2),
+      rows.length ? txRows(rows) : h('p.xs.dim.adm-note', 'Журнал порожній.'),
+      h('p.xs.dim.adm-note', 'Незаконний вміст (зокрема матеріали насильства над дітьми): сховати, не пересилати й не завантажувати, зберегти дані, повідомити Policja й Dyżurnet.pl — docs/legal/illegal-content.md.'),
+    ]);
+  }
+
   async function loadBackups(now = false) {
     bkBusy = true; bkErr = ''; render();
     try { bk = await ai('admin', now ? 'backup_now' : 'backups'); } catch (e) { bkErr = aiErrorText(e); }
@@ -359,71 +399,91 @@ export default async function adminPage(view) {
     ]);
   }
 
+  // Адмінка — огляд із плитками, кожен розділ — окрема сторінка #/admin/<розділ> (власник 2026-11-29: «журнали окремими сторінками… компактно»)
+  const PAGES = {
+    feedback: 'Звернення', users: 'Користувачі', moderation: 'Модерація', errors: 'Помилки', ai: 'AI й собівартість', backups: 'Резервні копії', activity: 'Активність',
+  };
+  const back = () => txRows([txRow({ icon: 'arrow-left', label: 'Адміністрування', href: '#/admin' })]);
   function render() {
     const s = data.stats || {}, u = s.users || {}, t = s.ai_totals || {}, lim = data.limits || {};
     const today = s.today;
-    const from = new Date(Date.parse(today) - (days - 1) * 864e5).toISOString().slice(0, 10);
-    const usage = (s.ai_usage || []).filter(r => r.day >= from);
-    const byDay = {};
-    for (const r of usage) (byDay[r.day] ||= []).push(r);
+    if (PAGES[sub]) setTitle(PAGES[sub]);
+    head.style.display = 'none';   // заголовок дублював шапку — компактно (власник 2026-11-29)
+    const page = (...parts) => body.replaceChildren(back(), ...parts.filter(Boolean));
 
-    const people = udata?.users ? usersSection(udata.users, udata.limits || lim, udata.budget) : null;
-    body.replaceChildren(...[
-      fdata?.feedback ? feedbackSection(fdata.feedback) : null,
-      ...(people || []),
-      udata?.chats ? txGroup('Переписка друзів · лише кількість', txKpis([
-        stat(udata.chats.today, 'повідомлень за добу'), stat(udata.chats.week, 'за 7 днів'), stat(udata.chats.senders_week, 'пишуть'),
-        stat(udata.chats.groups, 'груп'), stat(udata.chats.voice_week, 'голосових'), stat(udata.chats.fixes_week, 'виправлень'),
-      ])) : null,
-      txGroup(`Оновлено ${dtShort(s.generated_at)}`, txGrid([
-        tx({ icon: showEmails ? 'eye-slash' : 'eye', label: showEmails ? 'Сховати email' : 'Показати email', attrs: { 'aria-pressed': String(showEmails) }, onclick: () => { showEmails = !showEmails; render(); } }),
-        tx({ icon: 'arrow-clockwise', label: 'Оновити', onclick: load })], 2)),
+    if (sub === 'feedback') return page(fdata?.feedback ? feedbackSection(fdata.feedback) : h('p.xs.dim.adm-note', 'Звернень немає.'));
+    if (sub === 'moderation') { if (!mod && !modErr) loadMod(); return page(modSection()); }
+    if (sub === 'backups') { if (!bk && !bkBusy && !bkErr) loadBackups(); return page(backupSection()); }
+    if (sub === 'users') {
+      const people = udata?.users ? usersSection(udata.users, udata.limits || lim, udata.budget) : [];
+      return page(...people,
+        udata?.chats ? txGroup('Переписка друзів · лише кількість', txKpis([
+          stat(udata.chats.today, 'повідомлень за добу'), stat(udata.chats.week, 'за 7 днів'), stat(udata.chats.senders_week, 'пишуть'),
+          stat(udata.chats.groups, 'груп'), stat(udata.chats.voice_week, 'голосових'), stat(udata.chats.fixes_week, 'виправлень'),
+        ])) : null,
+        txGrid([tx({ icon: showEmails ? 'eye-slash' : 'eye', label: showEmails ? 'Сховати email' : 'Показати email', attrs: { 'aria-pressed': String(showEmails) }, onclick: () => { showEmails = !showEmails; render(); } })], 1));
+    }
+    if (sub === 'errors') {
+      const top = s.errors?.top || [];
+      return page(txGroup(`За 7 днів · ${s.errors?.total7 ?? 0} · сьогодні ${s.errors?.today ?? 0}`, top.length
+        ? h('div.list', top.map(e => h('div.list-row', { style: { display: 'block' } },
+          h('div.small', { style: wrap }, e.msg),
+          h('div.sub', `${e.n}× · ${e.users} ${e.users === 1 ? 'користувач' : 'користувачів'} · останнє ${dtShort(e.last_at)} · ${e.route || '—'} · ${e.ua || '—'} · збірка ${e.build || '—'}`),
+          e.stack ? h('details', h('summary.xs.dim', 'Стек'), h('pre.xs', { style: { whiteSpace: 'pre-wrap', ...wrap, margin: '4px 0 0' } }, e.stack)) : null)))
+        : h('div.xs.dim.adm-note', 'Помилок не зафіксовано.')));
+    }
+    if (sub === 'ai') {
+      if (!cost && !costErr) loadCosts();
+      const from = new Date(Date.parse(today) - (days - 1) * 864e5).toISOString().slice(0, 10);
+      const byDay = {};
+      for (const r of (s.ai_usage || []).filter(r => r.day >= from)) (byDay[r.day] ||= []).push(r);
+      return page(
+        txGroup('Сьогодні · за 7 днів', [
+          txKpis([stat(`${t.text_today ?? 0} · ${t.text7 ?? 0}`, `текст (ліміт ${lim.textCalls ?? '—'}/день)`), stat(`${t.tts_today ?? 0} · ${t.tts7 ?? 0}`, `озвучення (ліміт ${lim.ttsCalls ?? '—'})`)], 2),
+          txKpis([stat(`${t.live_today ?? 0} · ${t.live7 ?? 0}`, `токени Live (ліміт ${lim.liveTokens ?? '—'})`), stat(`${mins(t.voice_sec_today)} · ${mins(t.voice_sec7)}`, 'голос')], 2)]),
+        costSection(),
+        h('section.tx-group',
+          h('div.tx-label-row', h('h2.tx-label', 'За користувачами й днями'),
+            h('div.seg.adm-seg', { role: 'group', 'aria-label': 'Період' },
+              [7, 14].map(n => h('button', { type: 'button', 'aria-pressed': String(days === n), onclick: () => { days = n; render(); } }, `${n} дн.`)))),
+          Object.keys(byDay).length
+            ? h('div.list', Object.entries(byDay).sort((a, b) => b[0].localeCompare(a[0])).flatMap(([day, rows]) => [
+              h('div.list-row', h('b.small', day === today ? 'Сьогодні' : dShort(day))),
+              ...rows.map(r => h('div.list-row', h('div.grow', { style: wrap }, h('div.small', email(r.email)),
+                h('div.sub', `текст ${r.text_calls} · озвучення ${r.tts_calls} · Live ${r.live_tokens} · голос ${mins(r.voice_seconds)}`)))),
+            ]))
+            : h('div.xs.dim.adm-note', 'За цей період викликів AI не було.')));
+    }
+    if (sub === 'activity') {
+      return page(
+        txGroup('Користувачі', [
+          txKpis([stat(u.total, 'усього акаунтів'), stat(u.signups7, 'нових за 7 днів'), stat(u.active30, 'активних за 30 днів')])]),
+        txGroup('Реєстрації й активність за 14 днів', h('section.card.stack.adm-card',
+          h('div.xs.dim', 'Реєстрації'), ...bars(s.signups_by_day || [], 'Реєстрації по днях'),
+          h('div.xs.dim', 'Активні користувачі'), ...bars(s.active_by_day || [], 'Активні по днях'))),
+        udata?.users ? null : txGroup('Акаунти (за останньою активністю)',
+          h('div.list', (s.user_list || []).map(x => h('div.list-row', h('div.grow', { style: wrap },
+            h('div.small', email(x.email)),
+            h('div.sub', `реєстрація ${dShort(x.created_at)} · вхід ${dShort(x.last_sign_in_at)} · активність ${dShort(x.last_active)} · ${mins(x.sec7)} за 7 дн.`)))))));
+    }
 
-      people ? null : txGroup('Користувачі', [
-        txKpis([stat(u.total, 'усього акаунтів'), stat(u.signups7, 'нових за 7 днів')], 2),
-        txKpis([stat(u.active_today, 'активних сьогодні'), stat(u.active7, 'активних за 7 днів')], 2),
-        h('p.xs.dim.adm-note', `Активний — мав заняття (синхронізовані сесії) або виклики AI. За 30 днів: ${u.active30 ?? 0}.`)]),
-      txGroup('Реєстрації й активність за 14 днів', h('section.card.stack.adm-card',
-        h('div.xs.dim', 'Реєстрації'), ...bars(s.signups_by_day || [], 'Реєстрації по днях'),
-        h('div.xs.dim', 'Активні користувачі'), ...bars(s.active_by_day || [], 'Активні по днях'))),
-
-      txGroup('AI сьогодні · за 7 днів', [
-        txKpis([
-          stat(`${t.text_today ?? 0} · ${t.text7 ?? 0}`, `текстових викликів (ліміт ${lim.textCalls ?? '—'}/день на особу)`),
-          stat(`${t.tts_today ?? 0} · ${t.tts7 ?? 0}`, `озвучень (ліміт ${lim.ttsCalls ?? '—'})`)], 2),
-        txKpis([
-          stat(`${t.live_today ?? 0} · ${t.live7 ?? 0}`, `токенів Live (ліміт ${lim.liveTokens ?? '—'})`),
-          stat(`${mins(t.voice_sec_today)} · ${mins(t.voice_sec7)}`, 'голосу')], 2)]),
-
-      h('section.tx-group',
-        h('div.tx-label-row', h('h2.tx-label', 'AI за користувачами й днями'),
-          h('div.seg.adm-seg', { role: 'group', 'aria-label': 'Період' },
-            [7, 14].map(n => h('button', { type: 'button', 'aria-pressed': String(days === n), onclick: () => { days = n; render(); } }, `${n} дн.`)))),
-        Object.keys(byDay).length
-          ? h('div.list', Object.entries(byDay).sort((a, b) => b[0].localeCompare(a[0])).flatMap(([day, rows]) => [
-            h('div.list-row', h('b.small', day === today ? 'Сьогодні' : dShort(day))),
-            ...rows.map(r => h('div.list-row', h('div.grow', { style: wrap }, h('div.small', email(r.email)),
-              h('div.sub', `текст ${r.text_calls} · озвучення ${r.tts_calls} · Live ${r.live_tokens} · голос ${mins(r.voice_seconds)}`)))),
-          ]))
-          : h('div.xs.dim.adm-note', 'За цей період викликів AI не було.')),
-
-      txGroup(`Помилки клієнтів за 7 днів · ${s.errors?.total7 ?? 0} (сьогодні ${s.errors?.today ?? 0})`, [
-        (s.errors?.top || []).length
-          ? h('div.list', s.errors.top.map(e => h('div.list-row', { style: { display: 'block' } },
-            h('div.small', { style: wrap }, e.msg),
-            h('div.sub', `${e.n}× · ${e.users} ${e.users === 1 ? 'користувач' : 'користувачів'} · останнє ${dtShort(e.last_at)} · ${e.route || '—'} · ${e.ua || '—'} · збірка ${e.build || '—'}`),
-            e.stack ? h('details', h('summary.xs.dim', 'Стек'), h('pre.xs', { style: { whiteSpace: 'pre-wrap', ...wrap, margin: '4px 0 0' } }, e.stack)) : null)))
-          : h('div.xs.dim.adm-note', 'Помилок не зафіксовано.')]),
-
-      costSection(),
-      backupSection(),
-
-      people ? null : txGroup('Акаунти (за останньою активністю)',
-        h('div.list', (s.user_list || []).map(x => h('div.list-row', h('div.grow', { style: wrap },
-          h('div.small', email(x.email)),
-          h('div.sub', `реєстрація ${dShort(x.created_at)} · вхід ${dShort(x.last_sign_in_at)} · активність ${dShort(x.last_active)} · ${mins(x.sec7)} за 7 дн.`)))))),
-
-    ].filter(Boolean));
+    // ---------- Огляд: три цифри й плитки розділів ----------
+    setTitle('Адміністрування');
+    const fbNew = (fdata?.feedback || []).filter(f => f.status === 'new').length;
+    const reports = (fdata?.feedback || []).filter(f => f.kind === 'report' && f.status !== 'done').length;
+    const err7 = s.errors?.total7 ?? 0;
+    const tile = (id, icon, sub2, tone) => tx({ icon, label: PAGES[id], sub: sub2, href: `#/admin/${id}`, ...(tone ? { cls: `adm-${tone}` } : {}) });
+    body.replaceChildren(
+      txKpis([stat(u.active_today, 'активні сьогодні'), stat(u.active7, 'за 7 днів'), stat(u.signups7, 'нових за тиждень')]),
+      txGrid([
+        tile('feedback', 'envelope-simple', fbNew || reports ? [fbNew ? `${fbNew} нових` : '', reports ? `скарг ${reports}` : ''].filter(Boolean).join(' · ') : 'нових немає', fbNew || reports ? 'alert' : ''),
+        tile('users', 'users-three', `акаунтів: ${(udata?.users || []).filter(x => !isDemo(x)).length || u.total || 0}`),
+        tile('moderation', 'warning-circle', 'реєстрація, журнал'),
+        tile('errors', 'warning', err7 ? `${err7} за 7 днів` : 'немає', err7 ? 'alert' : ''),
+        tile('ai', 'chart-line-up', `сьогодні ${t.text_today ?? 0} викл. · ${mins(t.voice_sec_today)}`),
+        tile('backups', 'download-simple', 'копії й ключ'),
+        tile('activity', 'chart-pie-slice', 'реєстрації, графіки'),
+        tx({ icon: 'arrow-clockwise', label: 'Оновити', sub: `дані ${dtShort(s.generated_at)}`, onclick: () => load(true) })], 2));
   }
 
   await load();

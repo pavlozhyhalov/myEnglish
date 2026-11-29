@@ -85,7 +85,10 @@ def enc(samples, sr, path):
     import soundfile as sf
     with tempfile.NamedTemporaryFile(suffix='.wav') as w:
         sf.write(w.name, samples, sr)
-        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', w.name, '-ac', '1', '-c:a', 'aac', '-b:a', os.environ.get('BITRATE', '40k'), '-movflags', '+faststart', path], check=True)
+        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', w.name, '-ac', '1', '-c:a', 'aac', '-b:a', os.environ.get('BITRATE', '40k'),
+                    # AI Act ст. 50(2) (2026-11-29): машинозчитувана позначка синтетичного звуку
+                    '-metadata', 'comment=AI-generated synthetic speech (text-to-speech: Kokoro-82M). Marked under EU AI Act Art. 50(2).',
+                    '-metadata', 'description=AI-generated synthetic speech', '-movflags', '+faststart', path], check=True)
 
 def job_item(a):
     acc, k, text, speed = a

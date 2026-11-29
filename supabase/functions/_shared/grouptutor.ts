@@ -95,10 +95,17 @@ export function praiseFallback(name: string, others: string[]) {
 }
 
 /** Учасники групи з рівнями */
+/** Учасник дозволив AI-вчителя (profiles.data.aiConsent, js/aiconsent.js; v ≥ 1 — і давніші згоди) */
+export const aiAllowed = (d: Record<string, any>) => Number(d?.aiConsent?.v || 0) >= 1 && !d?.aiConsent?.off;
+/** Рядок розмови для AI: текст учасника без дозволу на AI не передається (план юридичного захисту T3, 2026-11-29) */
+export function chatLine(name: string, body: unknown, allowed: boolean) {
+  return `${name}: ${allowed ? (cut(body, 400) || '(voice message)') : '(message hidden — this member has not allowed AI)'}`;
+}
+
 export async function groupMembers(db: SupabaseClient, room: string) {
   const { data: mem } = await db.from('chat_members').select('user_id').eq('room_id', room).is('left_at', null);
   const ids = (mem || []).map(m => m.user_id);
-  if (!ids.length) return [] as Array<{ user_id: string; name: string; level: string; lang: UiLang }>;
+  if (!ids.length) return [] as Array<{ user_id: string; name: string; level: string; lang: UiLang; ai: boolean }>;
   const [{ data: fps }, { data: profs }] = await Promise.all([
     db.from('friend_profiles').select('user_id, display_name').in('user_id', ids),
     db.from('profiles').select('user_id, data').in('user_id', ids),
@@ -107,7 +114,7 @@ export async function groupMembers(db: SupabaseClient, room: string) {
     const d = ((profs || []).find(p => p.user_id === id)?.data || {}) as Record<string, any>;
     const name = cut((fps || []).find(f => f.user_id === id)?.display_name, 40) || cut(d.about?.name, 40) || 'Учень';
     const level = String(d.settings?.level || d.level || 'B1');
-    return { user_id: id, name, level: LV.includes(level) ? level : 'B1', lang: readUiLang(d.settings?.lang) };
+    return { user_id: id, name, level: LV.includes(level) ? level : 'B1', lang: readUiLang(d.settings?.lang), ai: aiAllowed(d) };
   });
 }
 
@@ -142,12 +149,13 @@ async function say(system: string, data: string, fallback: string) {
 export async function tutorReply(db: SupabaseClient, room: string, isGroup = true) {
   const members = await groupMembers(db, room);
   const names = new Map(members.map(m => [m.user_id, m.name]));
+  const allowedIds = new Set(members.filter(m => m.ai).map(m => m.user_id));
   const { data: msgs } = await db.from('chat_messages').select('user_id, kind, body, meta').eq('room_id', room).is('deleted_at', null)
     .in('kind', ['text', 'voice', 'system']).order('created_at', { ascending: false }).limit(25);
   const lines = (msgs || []).reverse().filter(m => m.kind !== 'system' || (m.meta as any)?.event === 'tutor' || (m.meta as any)?.event === 'topic')
     .slice(-15).map(m => m.kind === 'system'
       ? ((m.meta as any).event === 'topic' ? `[Topic of the day: ${cut((m.meta as any).q, 200)}]` : `Teacher: ${cut((m.meta as any).text, 300)}`)
-      : `${names.get(m.user_id) || 'Student'}: ${cut(m.body, 400) || '(voice message)'}`);
+      : chatLine(names.get(m.user_id) || 'Student', m.body, allowedIds.has(m.user_id)));
   const level = lowestLevel(members.map(m => m.level));
   return say(replyPrompt(level, !isGroup, groupLang(members.map(m => m.lang))), `${isGroup ? 'GROUP MEMBERS' : 'CHAT MEMBERS'}: ${members.map(m => m.name).join(', ')}\nCHAT (oldest first):\n${lines.join('\n')}`, 'Good question! Let me think... Can someone in the group try to answer first?');
 }
@@ -195,7 +203,8 @@ export async function tutorChime(db: SupabaseClient, room: string) {
   const names = new Map(members.map(m => [m.user_id, m.name]));
   const { data: msgs } = await db.from('chat_messages').select('user_id, kind, body').eq('room_id', room).is('deleted_at', null)
     .in('kind', ['text', 'voice']).order('created_at', { ascending: false }).limit(15);
-  const lines = (msgs || []).reverse().map(m => `${names.get(m.user_id) || 'Student'}: ${cut(m.body, 400) || '(voice message)'}`);
+  const allowedIds = new Set(members.filter(m => m.ai).map(m => m.user_id));
+  const lines = (msgs || []).reverse().map(m => chatLine(names.get(m.user_id) || 'Student', m.body, allowedIds.has(m.user_id)));
   return say(chimePrompt(lowestLevel(members.map(m => m.level)), groupLang(members.map(m => m.lang))), `GROUP MEMBERS: ${members.map(m => m.name).join(', ')}\nCHAT (oldest first):\n${lines.join('\n')}`,
     'Great chat, everyone! A useful phrase for you: "That sounds fun!" What are your plans for the weekend?');
 }

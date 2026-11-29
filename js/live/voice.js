@@ -1,5 +1,5 @@
 // Голосовий режим: Gemini Live у реальному часі + запасний режим «рація»
-import { h, ic, emo } from '../ui/dom.js';
+import { h, ic, emo, aiBadge } from '../ui/dom.js';
 import { S } from '../strings.js';
 import * as store from '../store.js';
 import { LiveClient, AudioIO } from './client.js';
@@ -122,8 +122,8 @@ export async function voiceSession(view, opts = {}) {
     // виправлення — під двома останніми репліками учня (старіші й так прокручуються вгору; загальна кількість — на лічильнику)
     const withFix = new Set(recent.filter(m => m.role === 'user').slice(-2));
     subs.replaceChildren(...recent.flatMap(m => {
-      const line = h('div.line' + (m.role === 'user' ? '.me' : '') + (m.pending ? '.pending' : ''),
-        m.text.trim(), m.pending ? h('span.xs.dim', ' · уточнюю…') : null);
+      const line = h('div.line' + (m.role === 'user' ? '.me' : '') + (m.pending ? '.pending' : ''), m.role === 'user' ? {} : { 'data-ai': 'generated' },
+        m.role === 'user' ? null : aiBadge(), m.text.trim(), m.pending ? h('span.xs.dim', ' · уточнюю…') : null);
       return m.fixes?.length && withFix.has(m) ? [line, h('div.vfixes', m.fixes.map(fixChip))] : [line];
     }));
     subs.scrollTop = subs.scrollHeight;
@@ -718,6 +718,8 @@ export async function voiceSession(view, opts = {}) {
   async function uploadClip(t, sec) {
     const u = user();
     if (!u || !row.id) return;
+    // лише за окремою згодою (GDPR ст. 6(1)(a), план юридичного захисту T2, 2026-11-29): «Зберігати мій голос для звіту «тоді й зараз»» у Налаштуваннях
+    if (store.prof().clipConsent?.on !== true) return;
     const text = String(t.msg.text || '').trim();
     const path = `${u.id}/${new Date().toISOString().slice(0, 7)}/${row.id}.wav`;
     const sb = await getSupa();

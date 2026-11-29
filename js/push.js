@@ -183,11 +183,14 @@ export async function enable() {
     sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
     await save(sub);
   }
+  // згода на нагадування (push) — у журнал згод (план юридичного захисту T11)
+  import('./consent.js').then(m => m.logConsent(['push'], true, '1', 'settings')).catch(() => {});
   return true;
 }
 
 /** Вимкнути на цьому пристрої: прибрати рядок на сервері й скасувати підписку */
 export async function disable() {
+  import('./consent.js').then(m => m.logConsent(['push'], false, '1', 'settings')).catch(() => {});
   if (nativeApp()) return localCancel();
   const sub = await currentSubscription();
   if (!sub) return;

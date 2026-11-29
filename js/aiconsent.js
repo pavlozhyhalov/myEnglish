@@ -7,7 +7,9 @@ import * as store from './store.js';
 // v2 (2026-11-28): + підтвердження 18+ — умови Gemini API забороняють сервіси для людей до 18; хто погодився раніше (v1), підтверджує ще раз
 export const AI_CONSENT_V = 2;
 export const hasAiConsent = () => (store.prof().aiConsent?.v || 0) >= AI_CONSENT_V && !store.prof().aiConsent?.off;
-export function setAiConsent(on) { store.setProf({ aiConsent: on ? { v: AI_CONSENT_V, at: new Date().toISOString(), age18: true } : { v: 0, off: true, at: new Date().toISOString() } }); }
+export function setAiConsent(on, source = 'app') {
+  import('./consent.js').then(m => m.logConsent(['ai'], on, String(AI_CONSENT_V), source)).catch(() => {});
+  store.setProf({ aiConsent: on ? { v: AI_CONSENT_V, at: new Date().toISOString(), age18: true } : { v: 0, off: true, at: new Date().toISOString() } }); }
 
 let pending = null, declined = false;
 /** Явний запит (перемикач у «Налаштуваннях»): шторка з підтвердженням 18+ навіть після «Не зараз» */

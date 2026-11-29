@@ -26,3 +26,11 @@ Deno.test('mentionsTutor: просто звертання, без вигадок
   for (const t of ['My teacher at school was strict', 'I asked the teacher yesterday', 'She is a teacher', 'Teachers are great', 'I want to be a teacher, really', 'teachery', 'Мій учитель був добрий'])
     assertEquals(mentionsTutor(t), false, t);
 });
+
+Deno.test('chatLine: текст учасника без дозволу на AI не йде в промпт (T3)', async () => {
+  const { chatLine, aiAllowed } = await import('./grouptutor.ts');
+  const hidden = chatLine('Emma', 'My secret plans for Friday', false);
+  if (hidden.includes('secret') || !hidden.startsWith('Emma:')) throw new Error(hidden);
+  if (!chatLine('Oliver', 'Hello there', true).includes('Hello there')) throw new Error('allowed');
+  if (aiAllowed({}) || aiAllowed({ aiConsent: { v: 2, off: true } }) || !aiAllowed({ aiConsent: { v: 2 } })) throw new Error('aiAllowed');
+});

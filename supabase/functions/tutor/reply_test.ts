@@ -237,3 +237,9 @@ Deno.test('latinizeName: English context → Latin, Ukrainian context unchanged;
   let out = ''; for await (const c of latinizeStream(src() as any, 'Тарас', 'Taras')) out += c;
   assertEquals(out, 'Great job, Taras! Tell me more about it.');
 });
+
+Deno.test('cleanMemory: спецкатегорії не зберігаються (T4)', () => {
+  const out = cleanMemory(['Had knee surgery in Oct 2026', 'Takes medication for anxiety', 'Goes to church every Sunday', 'Votes for the Green party',
+    'Was arrested in 2020', 'Is a member of a trade union', 'Is pregnant', 'Works as a nurse in a hospital ward', 'Plays tennis on Saturdays', 'Has a daughter, Emma, aged 6'], [], 10);
+  assertEquals(out, ['Plays tennis on Saturdays', 'Has a daughter, Emma, aged 6']);
+});

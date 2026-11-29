@@ -3458,5 +3458,65 @@
  [
   "^(.+?) КБ$",
   "$1 KB"
+ ],
+ [
+  "^Щонайменше (.+?) символів$",
+  "Al menos $1 caracteres"
+ ],
+ [
+  "^Мені виповнилось (.+?) років, і дата народження вказана правдиво$",
+  "Tengo $1 años o más y mi fecha de nacimiento es verdadera"
+ ],
+ [
+  "^Застосунок лише для повнолітніх \\((.+?)\\+\\)\\. Спробувати знову з цього пристрою можна через добу\\.$",
+  "La aplicación es solo para adultos ($1+). Podrás volver a intentarlo desde este dispositivo en 24 horas."
+ ],
+ [
+  "^На жаль, застосунок лише для повнолітніх \\((.+?)\\+\\): цього вимагають умови AI-сервісу Google, на якому працює вчитель\\.$",
+  "Lo sentimos, la aplicación es solo para adultos ($1+): lo exigen las condiciones del servicio de IA de Google con el que funciona el profesor."
+ ],
+ [
+  "^Підтвердьте, що вам виповнилось (.+?) років\\.$",
+  "Confirma que tienes $1 años o más."
+ ],
+ [
+  "^За 7 днів · (.+?) · сьогодні (.+?)$",
+  "7 días · $1 · hoy $2"
+ ],
+ [
+  "^текст \\(ліміт (.+?)/день\\)$",
+  "texto (límite $1/día)"
+ ],
+ [
+  "^озвучення \\(ліміт (.+?)\\)$",
+  "locución (límite $1)"
+ ],
+ [
+  "^токени Live \\(ліміт (.+?)\\)$",
+  "tokens Live (límite $1)"
+ ],
+ [
+  "^скарг (.+?)$",
+  "denuncias $1"
+ ],
+ [
+  "^(.+?) осіб$",
+  "$1 personas"
+ ],
+ [
+  "^(.+?) за 7 днів$",
+  "$1 en 7 días"
+ ],
+ [
+  "^сьогодні (.+?) викл\\. · (.+?)$",
+  "hoy $1 llamadas · $2"
+ ],
+ [
+  "^дані (.+?)$",
+  "datos $1"
+ ],
+ [
+  "^акаунтів: (.+?)$",
+  "cuentas: $1"
  ]
 ]

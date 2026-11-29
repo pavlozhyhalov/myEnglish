@@ -228,3 +228,18 @@ Deno.test('readFocus + focusBlock: up to 3 known rules with the student examples
   assert(basePrompt(st({ focus: f })).includes("THIS WEEK'S RULES"));
   assert(!basePrompt(st()).includes("THIS WEEK'S RULES"));
 });
+
+Deno.test('wav: позначка AI (LIST/INFO) і коректні розміри', async () => {
+  const { wav } = await import('./gemini.ts');
+  const pcm = new Uint8Array(1000);
+  const w = wav(pcm, 24000);
+  const v = new DataView(w.buffer);
+  const tag = (o: number) => String.fromCharCode(...w.subarray(o, o + 4));
+  if (tag(0) !== 'RIFF' || tag(8) !== 'WAVE' || tag(12) !== 'fmt ' || tag(36) !== 'LIST') throw new Error('layout');
+  if (v.getUint32(4, true) !== w.length - 8) throw new Error('riff size');
+  const listSize = v.getUint32(40, true);
+  const dataAt = 44 + listSize;
+  if (tag(dataAt) !== 'data' || v.getUint32(dataAt + 4, true) !== 1000 || w.length !== dataAt + 8 + 1000) throw new Error('data');
+  if (!new TextDecoder().decode(w).includes('AI-generated')) throw new Error('note');
+  if (wav(pcm, 24000, 1, 16, null).length !== 1044) throw new Error('plain');
+});
