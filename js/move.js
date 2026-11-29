@@ -27,7 +27,8 @@ export function checkMove() {
         msg.replaceChildren(h('div.feedback.no', { role: 'alert' }, 'Не вдалося зберегти все в хмару — перевірте інтернет і спробуйте ще раз.'));
         return;
       }
-      location.href = NEW_SITE + (location.hash || '#/home');
+      // одразу на вхід: на новій адресі пристрій «новий» — без входу головна відкрила б «Знайомство» й «Старт» поверх даних акаунта
+      location.href = NEW_SITE + '#/auth';
     };
     s = sheet('Speakavo переїхав на speakavo.com', h('div.stack',
       li('sparkle', 'Нова назва й нова адреса — той самий застосунок і ваш прогрес.'),
