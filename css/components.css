@@ -646,3 +646,12 @@ body.has-subnav main#view{padding-top:calc(var(--header-h) + var(--safe-t) + 60p
 .gg-back{display:inline-flex;align-items:center;gap:8px;align-self:center;padding:10px 14px;border-radius:12px;font-size:14px;font-weight:600;color:var(--ink-dim);text-decoration:none}
 html.kbd .gg-cta:focus-visible,html.kbd .gg-link:focus-visible,html.kbd .gg-back:focus-visible{outline:2px solid #fff;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.gg-cta{transition:none}}
+/* Режим перегляду (гість): плашка над нижньою панеллю й шторка «Зареєструйтеся» */
+.gg-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--quickbar-h) + var(--safe-b) + 12px);z-index:31;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 32px);padding:6px 6px 6px 14px;border-radius:999px;background:color-mix(in srgb,var(--hero) 92%,transparent);color:#fff;border:1px solid rgba(255,255,255,.16);box-shadow:0 12px 28px -12px rgba(11,21,48,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);white-space:nowrap}
+.gg-bar-ic{display:grid;place-items:center;color:var(--hero-dim)}
+.gg-bar-t{font-size:13px;font-weight:600;color:#fff;overflow:hidden;text-overflow:ellipsis}
+.gg-bar-cta{flex:none;padding:7px 14px;border-radius:999px;background:#fff;color:#172D6E;font-size:13px;font-weight:700;text-decoration:none}
+body.gg-reader #view{padding-bottom:calc(var(--quickbar-h) + var(--safe-b) + 72px)}
+.gg-nudge{gap:12px}
+.gg-nudge .gg-card{box-shadow:none}
+.gg-more{min-height:48px}

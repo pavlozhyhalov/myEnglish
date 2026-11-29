@@ -8,7 +8,7 @@ import { initDrawer, toggle as toggleDrawer, setActive as drawerActive, renderPr
 import { initQuickbar, setActive as qbActive } from './ui/quickbar.js';
 import { toast } from './ui/toast.js';
 import { route, fallback, onRoute, start, go, parse, setGuard, render as renderRoute } from './router.js';
-import { guestBlocked, guestRule, guestGate } from './guest.js';
+import { guestBlocked, guestRule, guestGate, initGuestReader } from './guest.js';
 import { sectionFor, menuItemOf, tabsetOf } from './nav.js';
 import { initAuth, onAuth, onClient, recoveryPending, user as authUser } from './supa.js';
 import { initErrlog } from './errlog.js';
@@ -248,6 +248,7 @@ async function boot() {
   for (const [name, loader] of Object.entries(pages)) route(name, loader);
   // гість лише переглядає (2026-11-29): заняття — екран «Зареєструйтеся» (js/guest.js)
   setGuard(guestBlocked, guestGate);
+  initGuestReader(onRoute, onAuth);
   fallback((view) => { view.replaceChildren(h('div.empty', emo('magnifier', 'xl'), h('p', 'Сторінку не знайдено'), h('a.btn.soft', { href: '#/' }, S.nav.home))); });
   onRoute((r) => {
     const sec = sectionFor(r.path);

@@ -1,20 +1,17 @@
-// Гість лише переглядає (рішення власника 2026-11-29, docs/decisions/platform.md): без входу відкриті головна, меню, списки розділів,
-// налаштування й документи; будь-яке заняття — екран «Зареєструйтеся» з назвою розділу, перевагами й кнопками.
-// Сторож маршрутів — js/router.js (setGuard), підключення — js/app.js.
+// Гість лише переглядає — «режим перегляду», як режим читача в Resonance (рішення власника 2026-11-29, docs/decisions/platform.md):
+// без входу видно справжні сторінки (уроки, тексти, колоди, вчитель), але будь-яка дія — кнопка, поле, вправа — відкриває шторку
+// «Зареєструйтеся» (initGuestReader); знизу — плашка «Режим перегляду». Сторінки, де без акаунта показувати нічого (друзі, профіль,
+// звернення, Premium, знайомство), — синя картка замість сторінки (сторож маршрутів js/router.js → guestGate). Підключення — js/app.js.
 import { h, ic } from './ui/dom.js';
 import { user, getSupa } from './supa.js';
 
-// Відкрито без входу: перегляд і службові сторінки
-const OPEN = new Set(['home', 'settings', 'about', 'support', 'auth', 'admin']);
-// Розділи, де відкритий лише список (сам урок, текст, гра, завдання — після входу)
-const LIST_ONLY = new Set(['grammar', 'reading', 'writing', 'scenarios', 'games']);
+// Без акаунта на цих сторінках нічого показати — замість них картка-запрошення
+const HARD = new Set(['friends', 'profile', 'feedback', 'premium', 'welcome', 'lab', 'session']);
+// Тут гість може й натискати (налаштування, вхід, документи)
+const FREE = new Set(['settings', 'auth', 'about', 'support', 'admin']);
 
 /** Чи закритий маршрут для гостя (правило, незалежно від того, хто зараз увійшов) */
-export function guestRule(r) {
-  if (OPEN.has(r.name)) return false;
-  if (LIST_ONLY.has(r.name)) return !(r.parts.length === 0 || (r.name === 'reading' && r.parts.length === 1 && r.parts[0] === 'library'));
-  return true;
-}
+export function guestRule(r) { return HARD.has(r.name); }
 /** Чи закрито цей маршрут зараз (гість і правило) */
 export const guestBlocked = (r) => !user() && guestRule(r);
 
@@ -90,6 +87,71 @@ export function guestGate(view, r) {
   view.replaceChildren(h('div.stack-lg.gg-page',
     inviteCard(SECTIONS[r.name] || DEFAULT),
     h('a.gg-back', { href: '#/home' }, ic('arrow-left', { size: 16 }), h('span', 'Подивитися розділи'))));
+}
+
+// ---------- Режим перегляду: дії → шторка «Зареєструйтеся» ----------
+const ACTIVE = 'button, input, textarea, select, [role="button"], [role="slider"], [role="checkbox"], [role="switch"], [contenteditable=""], [contenteditable="true"], label';
+let curRoute = null, nudgeOpen = false;
+
+/** Чи дію гостя треба зупинити: лише на сторінках розділів (#view), не на посиланнях-переходах і не на «розгорнути» */
+function stopFor(target) {
+  if (user() || !curRoute || FREE.has(curRoute.name)) return null;
+  const view = document.getElementById('view');
+  if (!view || !target?.closest || !view.contains(target)) return null;
+  if (target.closest('[data-guest-ok], summary, .sheet')) return null;
+  const el = target.closest(ACTIVE);
+  if (!el) return null;
+  // перемикачі «показати всі / розгорнути» — це теж перегляд
+  if (el.hasAttribute('aria-expanded') || el.hasAttribute('aria-controls')) return null;
+  return el;
+}
+
+/** Шторка «Це режим перегляду»: картка-запрошення розділу й «Продовжити огляд» */
+export async function guestNudge() {
+  if (nudgeOpen) return;
+  nudgeOpen = true;
+  const { sheet } = await import('./ui/sheet.js');
+  const r = curRoute || { name: 'home' };
+  const [icon, title] = SECTIONS[r.name] || DEFAULT;
+  let s = null;
+  const card = inviteCard([icon, title, 'Тут можна все роздивитися. Щоб займатися, говорити з вчителем і зберігати прогрес, — увійдіть в акаунт.'], { compact: true });
+  card.querySelectorAll('a').forEach(a => a.addEventListener('click', () => s?.close()));
+  s = sheet('Режим перегляду', h('div.stack.gg-nudge', card,
+    h('button.btn.block.gg-more', { type: 'button', 'data-guest-ok': '', onclick: () => s.close() }, 'Продовжити огляд')),
+  { onClose: () => { nudgeOpen = false; } });
+}
+
+/** Плашка «Режим перегляду» над нижньою панеллю */
+let bar = null;
+function paintBar() {
+  const show = !user() && curRoute && curRoute.name !== 'auth';
+  if (!show) { bar?.remove(); bar = null; document.body.classList.remove('gg-reader'); return; }
+  if (!bar) {
+    const cta = h('a.gg-bar-cta', { href: '#/auth?tab=up' }, 'Зареєструватися');
+    signupOpen().then(open => { if (!open) { cta.href = '#/auth'; cta.textContent = 'Увійти'; } });
+    bar = h('div.gg-bar', { role: 'status' }, h('span.gg-bar-ic', ic('eye', { size: 16 })), h('span.gg-bar-t', 'Режим перегляду'), cta);
+    document.body.append(bar);
+  }
+  document.body.classList.add('gg-reader');
+}
+
+/** Увімкнути режим перегляду (js/app.js): перехоплення дій гостя, плашка; onRoute — з роутера */
+export function initGuestReader(onRoute, onAuth) {
+  const stop = (e) => {
+    const el = stopFor(e.target);
+    if (!el) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    if (e.type === 'click' || e.type === 'focusin') { if (e.type === 'focusin') el.blur?.(); guestNudge(); }
+  };
+  // фаза перехоплення: до обробників сторінки; pointerdown/keydown — щоб не стартували жести, свайпи й клавіші вправ
+  for (const t of ['click', 'pointerdown', 'focusin', 'submit', 'change', 'input']) document.addEventListener(t, stop, true);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Tab' || e.key === 'Escape' || e.metaKey || e.ctrlKey) return;
+    const el = stopFor(e.target === document.body ? null : e.target);
+    if (el) { e.preventDefault(); e.stopImmediatePropagation(); if (e.key === 'Enter' || e.key === ' ') guestNudge(); }
+  }, true);
+  onRoute((r) => { curRoute = r; paintBar(); });
+  onAuth(() => paintBar());
 }
 
 /** Головна для гостя: коротка картка-запрошення зверху */
