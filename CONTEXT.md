@@ -97,7 +97,7 @@
 **Мої рішення й дії** (по порядку)
 1. **R4 — закрито 29.11:** реєстрацію нових людей закрито до платного ключа Gemini (міграція 0054). Відкрити — `#/admin` → «Модерація», разом з увімкненням білінгу (ціна — `docs/ops/gemini-cost.md`).
 2. **R1 — вирішено 29.11:** розробник — фізична особа без ФОП (Україна; дохід — річна декларація й податок) (не власник). Лишилось: **хто саме** — тоді ім'я й пошта в `js/legal.js` (стануть публічними в Політиці й App Store), акаунти Apple/Google/Supabase/Cloudflare на цю особу, DPA. Наслідки — `docs/legal/plan.md`, «R1: фізична особа».
-3. **Відкрите питання — пошта.** Створю нову пошту пізніше (особисту не використовуємо). Тоді: Cloudflare → speakavo.com → Email Routing (уже ввімкнено 29.11) → Destination addresses → нова пошта → підтвердити → Claude створює правила support@ і privacy@speakavo.com. До того листи на ці адреси нікуди не пересилаються; на цій же пошті — розробник у документах (R1), SMTP для листів пароля й розсилки.
+3. **Пошта — закрито 29.11:** support@ і privacy@speakavo.com пересилаються Cloudflare Email Routing на окрему скриньку власника (адресу ніде не публікувати); catch-all вимкнено. Лишилось: SMTP для листів Supabase (скидання пароля, розсилки) — окремо, за рішенням власника.
 4. **Замінити токен Cloudflare** «Claude speakavo» (29.11 був видний на скріншоті в чаті): Cloudflare → My Profile → API Tokens → Roll → новий — у форму Claude (api.cloudflare.com) і в GitHub-секрет `CLOUDFLARE_API_TOKEN`.
 5. **Резервні копії поза Supabase** — ≈ 20 хв: `docs/owner/backup-setup.pdf`.
 6. **Apple:** Developer Program, ключі API й APNs, застосунок в App Store Connect (`docs/appstore/`; bundle id `com.speakavo.app`).
