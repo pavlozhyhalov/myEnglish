@@ -2,6 +2,7 @@
 import * as store from './store.js';
 import { RULES } from './rules.js';
 import { focusRules } from './focus.js';
+import { user } from './supa.js';
 
 const ACTIVE_DAY_SEC = 5 * 60;   // день зараховується в стрік від 5 хв практики
 
@@ -21,7 +22,8 @@ const noon = (d = new Date()) => { const t = new Date(d); t.setHours(12, 0, 0, 0
  */
 export function logSession(type, seconds, ref = null) {
   seconds = Math.max(0, Math.round(seconds));
-  if (seconds < 5) return null;
+  // гість лише переглядає (2026-11-29): огляд — не заняття; інакше цей час після входу пішов би в акаунт і серію
+  if (seconds < 5 || !user()) return null;
   const now = new Date(), midnight = new Date(now); midnight.setHours(0, 0, 0, 0);
   const sinceMidnight = Math.floor((now - midnight) / 1000);
   const before = seconds - sinceMidnight;

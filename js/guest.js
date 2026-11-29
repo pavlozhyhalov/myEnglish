@@ -137,11 +137,17 @@ function paintBar() {
 
 /** Увімкнути режим перегляду (js/app.js): перехоплення дій гостя, плашка; onRoute — з роутера */
 export function initGuestReader(onRoute, onAuth) {
+  // фокус, який сторінка ставить сама (поле вчителя, вправи), — не дія гостя: прибираємо мовчки, шторку — лише після його дотику чи клавіші
+  let gestureAt = 0;
+  const mark = () => { gestureAt = Date.now(); };
+  document.addEventListener('pointerdown', mark, true);
+  document.addEventListener('keydown', mark, true);
   const stop = (e) => {
     const el = stopFor(e.target);
     if (!el) return;
+    if (e.type === 'focusin') { el.blur?.(); if (Date.now() - gestureAt < 1000) guestNudge(); return; }
     e.preventDefault(); e.stopImmediatePropagation();
-    if (e.type === 'click' || e.type === 'focusin') { if (e.type === 'focusin') el.blur?.(); guestNudge(); }
+    if (e.type === 'click') guestNudge();
   };
   // фаза перехоплення: до обробників сторінки; pointerdown/keydown — щоб не стартували жести, свайпи й клавіші вправ
   for (const t of ['click', 'pointerdown', 'focusin', 'submit', 'change', 'input']) document.addEventListener(t, stop, true);
