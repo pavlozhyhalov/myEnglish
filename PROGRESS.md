@@ -20,8 +20,8 @@
 - [ ] D · Двофакторний вхід для адмінки (агент «admin-2fa»): `js/pages/auth.js`, `js/pages/admin.js`, `supabase/functions/admin`, `_shared/auth.ts`
   - [x] D1 сервер: `_shared/auth.ts` (tokenAal, hasVerifiedFactor, requireAal2IfEnrolled), `admin` — aal2, якщо є фактор (403 mfa_required); ping — без коду
   - [x] D2 клієнт: `js/mfa.js`, крок коду після пароля (`auth.js`), «Безпека» й нагадування в адмінці (`admin.js`), шторка коду на mfa_required
-  - [ ] D3 деплой `admin` на SHA коміту + перевірка 401
-  - [ ] D4 `docs/ops/admin-2fa.md` — відновлення й інструкція власнику
+  - [x] D3 деплой `admin` на SHA коміту + перевірка 401
+  - [x] D4 `docs/ops/admin-2fa.md` — відновлення й інструкція власнику
   - [ ] D5 Playwright (вхід без/з фактором, увімкнення, mfa_required; 390/320, світла/темна)
 - [x] E · Стара адреса github.io → перенаправлення (супервайзер): `js/move.js`, `.github/workflows/pages.yml`
 - [ ] F · Інтеграція: переклади нових рядків 7 мовами, bump, Playwright (iPhone 390/320, темна/світла), рецензент, push main, деплой, CONTEXT
