@@ -8,7 +8,7 @@ import { go } from '../router.js';
 import { setTitle } from '../ui/shell.js';
 import { activityTimer } from '../stats.js';
 import { t as tr } from '../i18n.js';
-import { byFit, levelTag, myLevel, levelChips, levelCounts, levelPick, filterByLevel, fallbackNote, pickOfDay } from '../level.js';
+import { byFit, levelTag, myLevel, levelChips, levelCounts, levelPick, filterByLevel, fallbackNote, pickOfDay, lvLabel } from '../level.js';
 import { taskOfDay, writingWritten, writingDoneToday } from '../done.js';
 import { tx, txPrimary, txGroup, txRow, txRows } from '../ui/tiles.js';
 
@@ -80,7 +80,7 @@ function taskView(view, t) {
   };
   view.replaceChildren(h('div.stack-lg.wr',
     h('div.gx-lhead', h('a.icon-btn', { href: '#/writing', 'aria-label': 'До завдань' }, ic('arrow-left')),
-      h('div.grow', h('div.tx-label.gx-eyebrow', `${t.level ? t.level + ' · ' : ''}${t.kindLabel}`), h('h2.gx-lh1', t.title))),
+      h('div.grow', h('div.tx-label.gx-eyebrow', `${t.level ? lvLabel(t.level) + ' · ' : ''}${t.kindLabel}`), h('h2.gx-lh1', t.title))),
     txGroup('Завдання', h('section.gx-card.stack.wr-task', h('div', t.task), t.context ? h('div.small.dim', t.context) : null)),
     txGroup('Фрази · торкніться, щоб вставити', h('div.stack.wr-phr',
       t.phrases.map(g => h('details.wr-gl', { open: g === t.phrases[0] ? true : null },

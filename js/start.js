@@ -293,10 +293,10 @@ async function readingPick() {
 
 // сценарії за ціллю (id з data/scenarios.json)
 const GOAL_SCEN = {
-  travel: ['airport', 'hotel', 'taxi', 'train-ticket', 'hostel', 'directions', 'ask-way', 'lost-luggage', 'hotel-problem', 'formal-complaint'],
-  relocation: ['doctor', 'bank', 'flat', 'pharmacy', 'kindergarten', 'negotiate-rent', 'neighbour', 'phone-call', 'parking-fine'],
+  travel: ['airport', 'hotel', 'taxi', 'train-ticket', 'hostel', 'directions', 'ask-way', 'lost-luggage', 'hotel-problem', 'formal-complaint', 'a0-kiosk', 'a0-where-is', 'a0-hotel-checkin'],
+  relocation: ['doctor', 'bank', 'flat', 'pharmacy', 'kindergarten', 'negotiate-rent', 'neighbour', 'phone-call', 'parking-fine', 'a0-phone-school', 'a0-tshirt'],
   work: ['interview', 'phone-call', 'supplier-delay', 'presentation-qna'],
-  social: ['introduce', 'party', 'dinner-invite', 'my-family', 'new-hobby', 'cafe-simple'],
+  social: ['introduce', 'party', 'dinner-invite', 'my-family', 'new-hobby', 'cafe-simple', 'a0-neighbour'],
 };
 async function scenarioPick(goal = null) {
   const all = await loadScenarios().catch(() => []);

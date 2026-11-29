@@ -8,7 +8,7 @@ import { speak, stop as stopSpeech, recognize, canRecognize, recordAndTranscribe
 import { pron, aiErrorText } from '../ai.js';
 import * as store from '../store.js';
 import { activityTimer, addMistake } from '../stats.js';
-import { byFit, levelChips, levelCounts, levelPick, filterByLevel, fallbackNote } from '../level.js';
+import { byFit, levelChips, levelCounts, levelPick, filterByLevel, fallbackNote, lvLabel, myLevel } from '../level.js';
 import { user } from '../supa.js';
 
 async function listen(onInterim) {
@@ -202,7 +202,7 @@ function shadowing(box, data, timer) {
     if (wantTopic && allTopics.includes(wantTopic)) { topic = wantTopic; wantTopic = null; if (!groups.includes(topic)) groups.unshift(topic); }
     if (!groups.includes(topic)) topic = groups[0] || null;
     topicsBox.replaceChildren(fallbackNote(fallback),
-      h('div.chips.scroll', groups.map(g => h('button.chip', { type: 'button', 'aria-pressed': String(g === topic), onclick: (e) => { topic = g; active = 0; e.currentTarget.parentNode.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(c === e.currentTarget))); drawList(); } }, lvOf(g) ? `${g} · ${lvOf(g)}` : g))));
+      h('div.chips.scroll', groups.map(g => h('button.chip', { type: 'button', 'aria-pressed': String(g === topic), onclick: (e) => { topic = g; active = 0; e.currentTarget.parentNode.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(c === e.currentTarget))); drawList(); } }, lvOf(g) ? `${g} · ${lvLabel(lvOf(g))}` : g))));
     drawList();
   };
   const counts = levelCounts(allTopics, lvOf);
@@ -212,7 +212,9 @@ function shadowing(box, data, timer) {
 }
 
 function pairs(box, data, timer) {
-  const all = data.pairs.slice().sort(() => Math.random() - 0.5).slice(0, 10);
+  // Pre-A1 — пари свого рівня (і без рівня), щоб новачок не отримував складніших (2026-11-29)
+  const pool = myLevel() === 'A0' ? data.pairs.filter(p => !p.level || p.level === 'A0') : data.pairs;
+  const all = pool.slice().sort(() => Math.random() - 0.5).slice(0, 10);
   let i = 0, right = 0;
   const step = () => {
     cancelRecordings();
