@@ -221,18 +221,49 @@ export default async function adminPage(view, r = {}) {
   head.hidden = true;
   view.replaceChildren(h('div.stack-lg', head, body));
 
+  // Двофакторний вхід (js/mfa.js, docs/ops/admin-2fa.md): сервер відповідає 403 mfa_required, коли фактор є, а сесія — без коду (aal1).
+  // Тоді — шторка з кодом і повтор того самого запиту; на сторінці (перше завантаження) — картка з кодом замість даних.
+  let mfaMod = null, mfa = null;   // mfa: { verified: [...] } або null, доки не завантажено
+  const mfaLib = async () => (mfaMod ||= await import('../mfa.js'));
+  let asking = null;   // одна шторка на кілька паралельних запитів
+  const askCode = () => asking ||= new Promise((resolve) => {
+    Promise.all([import('../ui/sheet.js'), mfaLib()]).then(([{ sheet }, M]) => {
+      let ok = false, s = null;
+      const card = M.codeCard({ onCode: async (code) => { await M.verifyCode(code); ok = true; s.close(); }, onCancel: () => s.close() });
+      s = sheet('Двофакторний вхід', card.el, { onClose: () => { asking = null; resolve(ok); } });
+      setTimeout(card.focus, 300);
+    }).catch(() => { asking = null; resolve(false); });
+  });
+  const call = async (action, payload) => {
+    try { return await ai('admin', action, payload); }
+    catch (e) { if (e.code === 'mfa_required' && await askCode()) return ai('admin', action, payload); throw e; }
+  };
+  const loadMfa = async () => { try { const M = await mfaLib(); mfa = await M.factors(); } catch { mfa = mfa || null; } };
+  function codeGate() {
+    head.hidden = false; setTitle('Адміністрування');
+    mfaLib().then((M) => {
+      const card = M.codeCard({ sub: 'Для адміністрування потрібен 6-значний код із застосунку-автентифікатора.',
+        onCode: async (code) => { await M.verifyCode(code); await load(true); }, onCancel: () => go('/home', { replace: true }) });
+      body.replaceChildren(card.el);
+      card.focus();
+    });
+  }
+
   const load = async (force = false) => {
+    // сесія без коду, а 2FA ввімкнено — спершу код (рівень читається із сесії, без запиту)
+    if (await mfaLib().then(M => M.needsCode()).catch(() => false)) return codeGate();
     // переходи між розділами — без повторного завантаження (кеш на хвилину)
-    if (!force && memo && Date.now() - memo.at < 60_000) { ({ data, udata, fdata } = memo); head.hidden = false; render(); return; }
+    if (!force && memo && Date.now() - memo.at < 60_000) { ({ data, udata, fdata } = memo); mfa = memo.mfa || mfa; head.hidden = false; render(); return; }
     body.replaceChildren(head.hidden ? '' : txRows([txRow({ icon: 'hourglass', label: 'Завантаження…', chevron: false })]));
     try {
       const [st, us] = await Promise.all([
         ai('admin', 'stats', { days: 14 }),
         ai('admin', 'users').catch(() => null),   // стара версія функції без дії `users` — показуємо решту
         ai('admin', 'feedback').catch(() => null),
+        loadMfa(),
       ]).then(([a, b, c]) => { fdata = c; return [a, b]; });
       data = st; udata = us;
-      memo = { data, udata, fdata, at: Date.now() };
+      memo = { data, udata, fdata, mfa, at: Date.now() };
       remember(true);
       head.hidden = false; setTitle('Адміністрування');
       render();
@@ -240,6 +271,9 @@ export default async function adminPage(view, r = {}) {
       if (e.code === 'not_admin' || e.code === 'not_allowed') {
         remember(false);
         away();
+      } else if (e.code === 'mfa_required') {
+        remember(true);
+        codeGate();
       } else {
         // збій мережі: адміністраторові (уже підтвердженому раніше) — «Повторити», решті — нічого не показуємо
         if (!cached()?.ok) return away();
@@ -272,7 +306,7 @@ export default async function adminPage(view, r = {}) {
     catch (e) { alert('Не вдалося сховати: ' + (e?.message || e)); }
   };
   const fbSet = async (f, patch) => {
-    try { await ai('admin', 'feedback_update', { id: f.id, ...patch }); Object.assign(f, patch, patch.reply ? { status: 'done', replied_at: new Date().toISOString() } : {}); render(); }
+    try { await call('feedback_update', { id: f.id, ...patch }); Object.assign(f, patch, patch.reply ? { status: 'done', replied_at: new Date().toISOString() } : {}); render(); }
     catch (e) { alert(aiErrorText(e) || 'Не вдалося'); }
   };
   function replySheet(f) {
@@ -288,7 +322,7 @@ export default async function adminPage(view, r = {}) {
   function feedbackSection(list) {
     const fresh = list.filter(f => f.status === 'new');
     // відкрили сторінку — нові стали «переглянуто» (цифра в дзвіночку зникає)
-    for (const f of fresh) ai('admin', 'feedback_update', { id: f.id, status: 'seen' }).then(() => { f.status = 'seen'; }).catch(() => {});
+    for (const f of fresh) call('feedback_update', { id: f.id, status: 'seen' }).then(() => { f.status = 'seen'; }).catch(() => {});
     const shown = fbAll ? list : list.slice(0, 6);
     const row = (f) => h('div.tx-row.adm-fb' + (fresh.includes(f) ? '.on' : ''),
       h('span.tx-body', { style: wrap },
@@ -311,7 +345,7 @@ export default async function adminPage(view, r = {}) {
   let cost = null, costErr = '';
   async function loadCosts() {
     costErr = '';
-    try { cost = await ai('admin', 'costs'); } catch (e) { costErr = aiErrorText(e); }
+    try { cost = await call('costs'); } catch (e) { costErr = aiErrorText(e); }
     render();
   }
   function costSection() {
@@ -345,7 +379,7 @@ export default async function adminPage(view, r = {}) {
   async function loadMod(change) {
     modErr = '';
     try {
-      const [sg, lg] = await Promise.all([ai('admin', 'signup', typeof change === 'boolean' ? { open: change } : {}), ai('admin', 'modlog', change?.note ? { id: change.police ? 'police' : 'note', reason: change.note } : {})]);
+      const [sg, lg] = await Promise.all([call('signup', typeof change === 'boolean' ? { open: change } : {}), call('modlog', change?.note ? { id: change.police ? 'police' : 'note', reason: change.note } : {})]);
       mod = { open: sg.open, log: lg.log || [] };
     } catch (e) { modErr = aiErrorText(e); }
     render();
@@ -369,7 +403,7 @@ export default async function adminPage(view, r = {}) {
 
   async function loadBackups(now = false) {
     bkBusy = true; bkErr = ''; render();
-    try { bk = await ai('admin', now ? 'backup_now' : 'backups'); } catch (e) { bkErr = aiErrorText(e); }
+    try { bk = await call(now ? 'backup_now' : 'backups'); } catch (e) { bkErr = aiErrorText(e); }
     bkBusy = false; render();
   }
   // Копії поза Supabase (GitHub Actions → Cloudflare R2, міграція 0043): стан трьох завдань або кроки налаштування
@@ -405,7 +439,65 @@ export default async function adminPage(view, r = {}) {
   // Адмінка — огляд із плитками, кожен розділ — окрема сторінка #/admin/<розділ> (власник 2026-11-29: «журнали окремими сторінками… компактно»)
   const PAGES = {
     feedback: 'Звернення', users: 'Користувачі', moderation: 'Модерація', errors: 'Помилки', ai: 'AI й собівартість', backups: 'Резервні копії', activity: 'Активність',
+    security: 'Безпека',
   };
+
+  // ---------- Безпека: двофакторний вхід (TOTP) ----------
+  let enr = null, secBusy = false, secMsg = '', secOff = null;   // enr: { id, qr, secret } — підключення в процесі; secOff — id фактора, що вимикаємо
+  const secErr = (t) => t ? h('div.feedback.no', { role: 'alert' }, t) : null;
+  async function startEnroll() {
+    if (secBusy) return;
+    secBusy = true; secMsg = ''; render();
+    try { enr = await (await mfaLib()).enroll(); }
+    catch (e) { secMsg = 'Не вдалося почати: ' + (e?.message || e); }
+    secBusy = false; render();
+  }
+  function securitySection() {
+    if (!mfa) { loadMfa().then(() => { if (mfa) render(); }); return txGroup('Двофакторний вхід', txRows([txRow({ icon: 'hourglass', label: 'Завантаження…', chevron: false })])); }
+    const on = mfa.verified.length > 0;
+    const status = txRows([txRow({ icon: on ? 'seal-check' : 'warning', cls: on ? '' : 'adm-alert', label: on ? 'Двофакторний вхід увімкнено' : 'Двофакторний вхід вимкнено',
+      sub: on ? 'Після пароля — код із застосунку-автентифікатора' : 'Увімкніть: без коду ніхто не відкриє адміністрування навіть з вашим паролем',
+      pill: on ? { text: 'увімкнено', tone: 'good' } : { text: 'вимкнено', tone: 'warn' }, chevron: false })]);
+    if (enr) {
+      const M = mfaMod;
+      const secret = h('code.small', { style: { overflowWrap: 'anywhere', userSelect: 'all', fontVariantNumeric: 'tabular-nums' } }, enr.secret.replace(/(.{4})/g, '$1 ').trim());
+      const copy = h('button.btn.sm.soft', { type: 'button', onclick: async (e) => {
+        const b = e.currentTarget;
+        try { await navigator.clipboard.writeText(enr.secret); b.textContent = 'Скопійовано'; } catch { b.textContent = 'Виділіть і скопіюйте вручну'; }
+      } }, ic('copy', { size: 16 }), ' Копіювати ключ');
+      const card = M.codeForm({ id: 'mfa-enroll', submitLabel: 'Увімкнути',
+        onCode: async (code) => { await M.verifyCode(code, enr.id); enr = null; mfa = null; await loadMfa(); memo = null; render(); },
+        onCancel: async () => { const id = enr.id; enr = null; render(); await M.cancelEnroll(id); } });
+      const step = (n, t) => h('div.row', { style: { gap: '10px', alignItems: 'baseline' } }, h('b.small', `${n}.`), h('span.small', t));
+      setTimeout(() => card.focus(), 0);
+      return txGroup('Увімкнути двофакторний вхід', h('section.card.stack.adm-card',
+        step(1, 'Відкрийте застосунок-автентифікатор (Google Authenticator, Microsoft Authenticator, 1Password тощо) і відскануйте QR-код.'),
+        enr.qr ? h('img', { src: enr.qr, alt: 'QR-код для застосунку-автентифікатора', width: 180, height: 180,
+          style: { width: '180px', height: '180px', alignSelf: 'center', background: '#fff', padding: '8px', borderRadius: '12px' } }) : null,
+        step(2, 'Не вдається відсканувати? Додайте ключ вручну:'),
+        h('div.row', { style: { gap: '8px', alignItems: 'center', flexWrap: 'wrap' } }, secret, copy),
+        step(3, 'Введіть 6-значний код, який показує застосунок.'),
+        card.el));
+    }
+    if (secOff) {
+      const M = mfaMod;
+      const card = M.codeCard({ title: 'Вимкнути двофакторний вхід?', sub: 'Для підтвердження введіть поточний код. Після вимкнення для входу знову достатньо пароля.',
+        submitLabel: 'Вимкнути', onCode: async (code) => { await M.disable(secOff, code); secOff = null; mfa = null; await loadMfa(); memo = null; render(); },
+        onCancel: () => { secOff = null; render(); } });
+      setTimeout(() => card.focus(), 0);
+      return [status, card.el];
+    }
+    const rows = mfa.verified.map(f => txRow({ icon: 'key', label: f.friendly_name || 'Застосунок-автентифікатор', sub: `додано ${dShort(f.created_at)}`, chevron: false,
+      end: h('button.btn.sm.ghost', { type: 'button', style: { color: 'var(--bad)' }, onclick: () => {
+        if (!confirm('Вимкнути двофакторний вхід? Адміністрування знову відкриватиметься лише паролем.')) return;
+        secOff = f.id; render();
+      } }, 'Вимкнути') }));
+    return [status,
+      on ? txGroup('Застосунки-автентифікатори', txRows(rows)) : txGrid([tx({ icon: 'key', wide: true, label: secBusy ? 'Зачекайте…' : 'Увімкнути двофакторний вхід',
+        sub: 'QR-код → код із застосунку', onclick: startEnroll })], 1),
+      secErr(secMsg),
+      h('p.xs.dim.adm-note', 'Загубили телефон — відновлення: docs/ops/admin-2fa.md.')];
+  }
   const back = () => txRows([txRow({ icon: 'arrow-left', label: 'Адміністрування', href: '#/admin', chevron: false })]);
   function render() {
     const s = data.stats || {}, u = s.users || {}, t = s.ai_totals || {}, lim = data.limits || {};
@@ -414,6 +506,7 @@ export default async function adminPage(view, r = {}) {
     head.style.display = 'none';   // заголовок дублював шапку — компактно (власник 2026-11-29)
     const page = (...parts) => body.replaceChildren(back(), ...parts.filter(Boolean));
 
+    if (sub === 'security') { const sec = securitySection(); return page(...(Array.isArray(sec) ? sec : [sec])); }
     if (sub === 'feedback') return page(fdata?.feedback ? feedbackSection(fdata.feedback) : h('p.xs.dim.adm-note', 'Звернень немає.'));
     if (sub === 'moderation') { if (!mod && !modErr) loadMod(); return page(modSection()); }
     if (sub === 'backups') { if (!bk && !bkBusy && !bkErr) loadBackups(); return page(backupSection()); }
@@ -502,7 +595,10 @@ export default async function adminPage(view, r = {}) {
     const reports = (fdata?.feedback || []).filter(f => f.kind === 'report' && f.status !== 'done').length;
     const err7 = s.errors?.total7 ?? 0;
     const tile = (id, icon, sub2, tone) => tx({ icon, label: PAGES[id], sub: sub2, href: `#/admin/${id}`, ...(tone ? { cls: `adm-${tone}` } : {}) });
+    const no2fa = mfa && !mfa.verified.length;
     body.replaceChildren(
+      // поки адміністратор без 2FA — нагадування першим рядком (сервер без фактора пускає й без коду)
+      no2fa ? txRows([txRow({ icon: 'warning', cls: 'adm-alert', label: 'Увімкніть двофакторний вхід', sub: 'Захистить адміністрування, якщо пароль стане відомий іншим', href: '#/admin/security' })]) : null,
       txKpis([stat(u.active_today, 'активні сьогодні'), stat(u.active7, 'за 7 днів'), stat(u.signups7, 'нових за тиждень')]),
       txGrid([
         tile('feedback', 'envelope-simple', fbNew || reports ? [fbNew ? `${fbNew} нових` : '', reports ? `скарг ${reports}` : ''].filter(Boolean).join(' · ') : 'нових немає', fbNew || reports ? 'alert' : ''),
@@ -512,6 +608,7 @@ export default async function adminPage(view, r = {}) {
         tile('ai', 'chart-line-up', `сьогодні ${t.text_today ?? 0} викл. · ${mins(t.voice_sec_today)}`),
         tile('backups', 'download-simple', 'копії й ключ'),
         tile('activity', 'chart-pie-slice', 'хто й чим займається'),
+        tile('security', no2fa ? 'warning' : 'key', !mfa ? 'двофакторний вхід' : no2fa ? '2FA вимкнено' : '2FA увімкнено', no2fa ? 'alert' : ''),
         tx({ icon: 'arrow-clockwise', label: 'Оновити', sub: `дані ${dtShort(s.generated_at)}`, onclick: () => load(true) })], 2));
   }
 

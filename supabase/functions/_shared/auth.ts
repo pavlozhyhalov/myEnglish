@@ -81,3 +81,35 @@ export async function charge(ctx: Ctx, kind: 'text' | 'tts' | 'live', amount = 1
   if (error) { console.error('usage', error.message); throw new HttpError(503, 'server', 'Usage accounting failed'); }
   if (data !== true) throw new HttpError(429, 'quota');
 }
+
+/** Рівень входу з JWT (aal1 — пароль, aal2 — пароль + код). Токен уже перевірено сервером Auth у authenticate() (getUser),
+ *  тож тут лише читаємо його вміст. Некоректний токен — aal1 (найнижчий рівень). */
+export function tokenAal(req: Request): 'aal1' | 'aal2' {
+  try {
+    const token = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
+    const part = token.split('.')[1] || '';
+    const b64 = part.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((part.length + 3) % 4);
+    const claims = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b64), c => c.charCodeAt(0))));
+    return claims?.aal === 'aal2' ? 'aal2' : 'aal1';
+  } catch { return 'aal1'; }
+}
+
+/** Чи має користувач підтверджений другий фактор (TOTP). Спершу — factors з відповіді getUser, інакше — запит службовим ключем.
+ *  Збій запиту — помилка 503 (повторити), а не «фактора немає»: так збій не відкриває дію без коду. */
+export async function hasVerifiedFactor(ctx: Ctx): Promise<boolean> {
+  const own = (ctx.user as User & { factors?: { status?: string }[] }).factors;
+  if (own?.some(f => f.status === 'verified')) return true;
+  const { data, error } = await ctx.admin.auth.admin.mfa.listFactors({ userId: ctx.user.id });
+  if (error) { console.error('mfa factors', error.message); throw new HttpError(503, 'server', 'MFA check failed'); }
+  return (data?.factors || []).some((f: { status?: string }) => f.status === 'verified');
+}
+
+/** Двофакторний вхід (2026-11-29): хто має підтверджений фактор — дія лише з сесією aal2, інакше 403 mfa_required
+ *  (клієнт питає 6-значний код і повторює). Без фактора — працює як раніше (не замикаємо власника; адмінка нагадує ввімкнути). */
+export async function requireAal2IfEnrolled(req: Request, ctx: Ctx) {
+  const aal = tokenAal(req);
+  if (aal === 'aal2') return { enrolled: true, aal };
+  const enrolled = await hasVerifiedFactor(ctx);
+  if (enrolled) throw new HttpError(403, 'mfa_required', 'Two-factor code required');
+  return { enrolled, aal };
+}

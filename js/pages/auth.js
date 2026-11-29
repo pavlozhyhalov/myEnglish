@@ -328,6 +328,9 @@ function loginView(view, initial) {
         if (tab === 'in') {
           await signIn(email, p1);
           saveEmail(email);
+          // двофакторний вхід (адміністратор, js/mfa.js): є підтверджений фактор — спершу код; рівень читається із сесії без запиту
+          const mfa = await import('../mfa.js');
+          if (await mfa.needsCode()) { mfaStep(view, mfa); return; }
           await afterLogin('Вітаю! Синхронізую дані…');
         } else {
           // реєстрацію могли тимчасово закрити (#/admin → «Модерація», R4) — питаємо до спроби
@@ -366,6 +369,20 @@ function loginView(view, initial) {
       txRow({ icon: 'question', label: 'Не вдається увійти? Підтримка', href: '#/support' })])));
   setTab(tab);
   (em.input.value ? pass.input : em.input).focus({ preventScroll: true });
+}
+
+// ---------- Код двофакторного входу (після пароля, лише в кого ввімкнено 2FA) ----------
+function mfaStep(view, mfa) {
+  setTitle('Вхід');
+  const card = mfa.codeCard({
+    submitLabel: 'Увійти',
+    onCode: async (code) => { await mfa.verifyCode(code); await afterLogin('Вітаю! Синхронізую дані…'); },
+    onCancel: async () => { await signOut().catch(() => {}); loginView(view, 'in'); },
+  });
+  view.replaceChildren(h('div.stack-lg.auth',
+    headTile('key', 'Speakavo', 'Ще один крок', 'Пароль правильний. Для цього акаунта ввімкнено двофакторний вхід.'),
+    card.el));
+  card.focus();
 }
 
 // ---------- Забули пароль ----------

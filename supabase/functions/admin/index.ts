@@ -2,8 +2,9 @@
 // Доступ — лише адміністраторам (ALLOWED_USERS, isAdmin); решті — 403 (клієнт за цим ховає посилання).
 // Дані — RPC admin_stats (міграція 0013) і admin_users (0020, дія `users`: активність кожного користувача — ім'я або частина email до «@»,
 // хвилини, рівень, лічильники) через service role; лише агрегати, без вмісту розмов. Переписка друзів — лише кількість (admin_chat_stats, 0023).
+// Двофакторний вхід: хто ввімкнув TOTP — усе, крім ping, лише з сесією aal2 (403 mfa_required), без фактора — як раніше.
 import { handler, json, HttpError } from '../_shared/http.ts';
-import { authenticate, isAdmin } from '../_shared/auth.ts';
+import { authenticate, isAdmin, requireAal2IfEnrolled, hasVerifiedFactor, tokenAal } from '../_shared/auth.ts';
 import { runBackup, names, readOffsite } from '../_shared/backup.ts';
 import { LIMITS } from '../_shared/config.ts';
 import { deleteAccountCompletely } from '../_shared/accountdelete.ts';
@@ -12,7 +13,10 @@ Deno.serve(handler(async (req) => {
   const ctx = await authenticate(req);
   if (!isAdmin(ctx.user)) throw new HttpError(403, 'not_admin');
   const p = await req.json().catch(() => ({})) as { action?: string; days?: number; id?: string; reason?: string; open?: boolean };
-  if (p.action === 'ping') return json({ admin: true });
+  // ping — лише «чи адміністратор» і стан 2FA (без даних), тож працює й без коду: клієнт за ним показує посилання й питає код
+  if (p.action === 'ping') return json({ admin: true, mfa: { enrolled: await hasVerifiedFactor(ctx).catch(() => null), aal: tokenAal(req) } }, 200, { 'Cache-Control': 'no-store' });
+  // Двофакторний вхід (2026-11-29, docs/ops/admin-2fa.md): адміністратор з підтвердженим TOTP — усі інші дії лише з сесією aal2
+  await requireAal2IfEnrolled(req, ctx);
   // Модерація (план юридичного захисту T1/T15, 2026-11-29): кожна дія — у журнал moderation_log (міграція 0046)
   const modlog = (action: string, target: string | null, reason: string | null) =>
     ctx.admin.from('moderation_log').insert({ admin_id: ctx.user.id, action, target: target?.slice(0, 200) || null, reason: reason?.slice(0, 1000) || null }).then(({ error }) => { if (error) console.error('modlog', error.message); });
