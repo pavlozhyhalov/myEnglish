@@ -3452,8 +3452,8 @@
   "Yapay zekâ maliyeti · $1 günlük kayıt"
  ],
  [
-  "^Ціни — попередні \\(docs/gemini-cost\\.md\\)\\. Учнів з AI за 30 днів: (.+?), голосу: (.+?) хв\\.$",
-  "Fiyatlar ön değerlendirmedir (docs/gemini-cost.md). 30 günde yapay zekâ kullanan öğrenci: $1, ses: $2 dk."
+  "^Ціни — попередні \\(docs/ops/gemini-cost\\.md\\)\\. Учнів з AI за 30 днів: (.+?), голосу: (.+?) хв\\.$",
+  "Fiyatlar ön değerlendirmedir (docs/ops/gemini-cost.md). 30 günde yapay zekâ kullanan öğrenci: $1, ses: $2 dk."
  ],
  [
   "^(.+?) КБ$",

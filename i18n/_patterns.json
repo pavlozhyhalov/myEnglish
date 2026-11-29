@@ -881,7 +881,7 @@
  },
  {
   "re": "^Редакція від (.+?)$",
-  "src": "Редакція від ${new Date(DOCS_VERSION).toLocaleDateString(document.documentElement.lang || 'uk', { day: 'numeric', month: 'long', year: 'numeric' })}",
+  "src": "Редакція від ${new Date(DOCS_VERSION).toLocaleDateString(loc(), { day: 'numeric', month: 'long', year: 'numeric' })}",
   "file": "js/pages/about.js"
  },
  {
@@ -995,8 +995,8 @@
   "file": "js/pages/admin.js"
  },
  {
-  "re": "^Ціни — попередні \\(docs/gemini-cost\\.md\\)\\. Учнів з AI за 30 днів: (.+?), голосу: (.+?) хв\\.$",
-  "src": "Ціни — попередні (docs/gemini-cost.md). Учнів з AI за 30 днів: ${cost.people}, голосу: ${cost.voiceMin} хв.",
+  "re": "^Ціни — попередні \\(docs/ops/gemini-cost\\.md\\)\\. Учнів з AI за 30 днів: (.+?), голосу: (.+?) хв\\.$",
+  "src": "Ціни — попередні (docs/ops/gemini-cost.md). Учнів з AI за 30 днів: ${cost.people}, голосу: ${cost.voiceMin} хв.",
   "file": "js/pages/admin.js"
  },
  {

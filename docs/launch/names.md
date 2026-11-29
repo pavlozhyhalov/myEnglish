@@ -1,7 +1,7 @@
 # Назва застосунку — короткий перелік (перевірено 2026-11-29)
 
 «MyEnglish» у App Store зайнята кількома застосунками — потрібна власна назва, під неї домен і пошта.
-Перевірка: App Store (пошук iTunes, точний збіг), домени .com / .app / .pl (RDAP реєстрів: 404 = вільний). Не перевірено: Google Play, марки EUIPO/WIPO (інструкція — `docs/name-domain.pdf`).
+Перевірка: App Store (пошук iTunes, точний збіг), домени .com / .app / .pl (RDAP реєстрів: 404 = вільний). Не перевірено: Google Play, марки EUIPO/WIPO (інструкція — `docs/owner/name-domain.pdf`).
 
 | Назва | .com | .app | .pl | App Store | Звучання / ризики |
 |---|---|---|---|---|---|
@@ -16,8 +16,8 @@
 
 ## Порядок дій власника
 1. Обрати 1–2 назви (рекомендація — Speakavo, запасна — Englavo).
-2. Перевірити марку: EUIPO eSearch plus + WIPO Global Brand Database (класи 9, 41, 42) — `docs/name-domain.pdf`.
-3. Купити домен .com (і за бажанням .app, .pl) — `docs/name-domain.pdf`.
+2. Перевірити марку: EUIPO eSearch plus + WIPO Global Brand Database (класи 9, 41, 42) — `docs/owner/name-domain.pdf`.
+3. Купити домен .com (і за бажанням .app, .pl) — `docs/owner/name-domain.pdf`.
 4. Повідомити Claude — далі: назва в застосунку, сайт на домені, пошта, App Store Connect.
 
 Домени й назви в магазині вільні на дату перевірки; будь-хто може зайняти їх раніше.

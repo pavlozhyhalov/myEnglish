@@ -11,7 +11,7 @@ export const withRequest = <T>(fn: () => T): T => reqCtx.run({ uid: '' }, fn);
 export function setRequestUser(uid: string) { const s = reqCtx.getStore(); if (s) s.uid = uid; }
 export const currentUser = () => reqCtx.getStore()?.uid || '';
 
-// Ціни $ за 1 млн токенів [вхід текст, вхід аудіо, вихід текст (і «роздуми»), вихід аудіо] — попередні, як у js/pages/admin.js (docs/gemini-cost.md)
+// Ціни $ за 1 млн токенів [вхід текст, вхід аудіо, вихід текст (і «роздуми»), вихід аудіо] — попередні, як у js/pages/admin.js (docs/ops/gemini-cost.md)
 const PRICES: [RegExp, number[]][] = [
   [/tts/, [1.0, 1.0, 18, 18]],
   [/live|native-audio/, [0.75, 3.0, 4.5, 12]],
@@ -23,7 +23,7 @@ export function costMicros(model: string, u: Usage) {
   const p = (PRICES.find(([re]) => re.test(model)) || PRICES[PRICES.length - 1])[1];
   return Math.round(u.inText * p[0] + u.inAudio * p[1] + (u.outText + u.thoughts) * p[2] + u.outAudio * p[3]);
 }
-/** Голос: оцінка вартості секунди розмови (≈ $0,035/хв, docs/gemini-cost.md) — для місячного бюджету */
+/** Голос: оцінка вартості секунди розмови (≈ $0,035/хв, docs/ops/gemini-cost.md) — для місячного бюджету */
 export const VOICE_MICROS_PER_SEC = 583;
 
 export type Usage = { inText: number; inAudio: number; outText: number; outAudio: number; thoughts: number };

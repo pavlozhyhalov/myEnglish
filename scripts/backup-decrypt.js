@@ -1,7 +1,7 @@
 // Розшифрувати резервну копію myEnglish (.meb, міграція 0040; формат — supabase/functions/_shared/backupcrypto.ts):
 //   node scripts/backup-decrypt.js <файл.meb> <ключ 64 hex> [вихід.json]
 // Ключ — «Ключ розшифрування» в #/admin → «Резервні копії» (тримайте в менеджері паролів окремо від файлів).
-// Результат — JSON { format, at, tables: { 'public.cards': [...], 'auth.users': [...], ... } }. Відновлення — docs/backup.md.
+// Результат — JSON { format, at, tables: { 'public.cards': [...], 'auth.users': [...], ... } }. Відновлення — docs/ops/backup.md.
 const fs = require('fs'), zlib = require('zlib'), crypto = require('crypto');
 const [file, key, out] = process.argv.slice(2);
 if (!file || !/^[0-9a-f]{64}$/i.test(key || '')) { console.error('node scripts/backup-decrypt.js <файл.meb> <ключ 64 hex> [вихід.json]'); process.exit(2); }
