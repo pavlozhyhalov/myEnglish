@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>myEnglish — назва, перевірка марки й домен</title>
+<style>
+@font-face{font-family:Onest;font-weight:400;src:url(../fonts/onest-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:Onest;font-weight:400;src:url(../fonts/onest-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Onest;font-weight:600;src:url(../fonts/onest-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:Onest;font-weight:600;src:url(../fonts/onest-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Head;src:url(../fonts/days-one-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-04FF}
+@font-face{font-family:Head;src:url(../fonts/days-one-latin-400-normal.woff2) format('woff2')}
+@page{size:A4;margin:16mm 15mm 16mm 15mm}
+:root{--ink:#0F1A2E;--dim:#55617A;--acc:#1E40AF;--line:#DCE1EA;--tile:#F1F4F9;--red:#B42318;--redbg:#FDECEA;--amb:#8A5A00;--ambbg:#FFF4DB;--grn:#11683A;--grnbg:#E6F5EC}
+*{box-sizing:border-box}
+body{font-family:Onest,sans-serif;color:var(--ink);font-size:10pt;line-height:1.45;margin:0}
+h1,h2,h3{font-family:Head,Onest,sans-serif;font-weight:400;letter-spacing:.01em}
+h1{font-size:22pt;margin:0 0 4mm;color:var(--acc)}
+h2{font-size:14pt;margin:8mm 0 3mm;padding-bottom:1.5mm;border-bottom:2px solid var(--acc);break-after:avoid}
+h3{font-size:11pt;margin:5mm 0 2mm;break-after:avoid}
+p{margin:0 0 2mm}
+.sub{color:var(--dim);font-size:10.5pt;margin-bottom:6mm}
+.box{border-radius:3mm;padding:3mm 4mm;margin:2mm 0 3mm;break-inside:avoid}
+.red{background:var(--redbg);border-left:3px solid var(--red)}
+.amb{background:var(--ambbg);border-left:3px solid var(--amb)}
+.grn{background:var(--grnbg);border-left:3px solid var(--grn)}
+.tile{background:var(--tile)}
+.box b.t{display:block;margin-bottom:1mm}
+table{width:100%;border-collapse:collapse;margin:2mm 0 4mm;font-size:9pt;break-inside:auto}
+tr{break-inside:avoid}
+th{text-align:left;background:var(--tile);font-weight:600;padding:1.6mm 2mm;border-bottom:1px solid var(--line)}
+td{padding:1.6mm 2mm;border-bottom:1px solid var(--line);vertical-align:top}
+.pill{display:inline-block;font-size:7.5pt;font-weight:600;padding:.3mm 1.8mm;border-radius:2mm;white-space:nowrap}
+.p-no{background:var(--redbg);color:var(--red)}
+.p-part{background:var(--ambbg);color:var(--amb)}
+.p-ok{background:var(--grnbg);color:var(--grn)}
+.p-me{background:#E3E9FB;color:var(--acc)}
+.p-you{background:#F3E8FF;color:#6B21A8}
+ul{margin:0 0 2mm;padding-left:5mm}
+li{margin:.6mm 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.small{font-size:8.5pt;color:var(--dim)}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm;margin:3mm 0 5mm}
+.kpi div{background:var(--tile);border-radius:3mm;padding:3mm}
+.kpi b{font-family:Head,Onest;font-weight:400;font-size:15pt;color:var(--acc);display:block}
+.kpi span{font-size:8.5pt;color:var(--dim)}
+.pb{break-before:page}
+code{font-family:Onest;background:var(--tile);padding:0 1mm;border-radius:1mm;font-size:9pt}
+</style>
+</head>
+<body>
+<h1>Назва, марка й домен</h1>
+<p class="sub">Покрокова інструкція для власника · 29.11.2026 · перелік назв — <code>docs/names.md</code></p>
+
+<div class="box grn"><b class="t">Що вже перевірено (29.11.2026)</b>
+Вільні в App Store і на доменах .com, .app, .pl: <b>Speakavo</b> (рекомендовано), <b>Englavo</b>, Englumo, Spokova. Не перевірено: марки (EUIPO/WIPO/Польща) і Google Play — це крок 2, його робите ви (≈ 20 хв, безкоштовно).</div>
+
+<h2>Крок 1. Обрати назву</h2>
+<ul>
+<li>Скажіть вголос 5 разів, напишіть на слух — чи пишуть її однаково друзі (українці, поляки)?</li>
+<li>Не схожа на конкурентів (Promova, Anglomova, Duolingo, Lingumi, Speak, Praktika, Babbel).</li>
+<li>Оберіть основну й запасну — якщо основна не пройде крок 2.</li>
+</ul>
+
+<h2>Крок 2. Перевірити марку (безкоштовно)</h2>
+<table>
+<tr><th>Де</th><th>Що робити</th><th>Червоний прапорець</th></tr>
+<tr><td><b>EUIPO eSearch plus</b><br>euipo.europa.eu → eSearch plus</td><td>Пошук «Trade marks» → назва (напр. <i>speakavo</i>), потім частини й схожі написання (<i>speakav*</i>, <i>spikavo</i>). Фільтр класів Ніцци: <b>9</b> (застосунки), <b>41</b> (навчання), <b>42</b> (онлайн-сервіси).</td><td>Чинна (Registered / Filed) марка, однакова чи дуже схожа на слух, у класах 9/41/42</td></tr>
+<tr><td><b>WIPO Global Brand Database</b><br>branddb.wipo.int</td><td>Те саме — бачить міжнародні й національні марки багатьох країн (зокрема Україна, США)</td><td>Те саме</td></tr>
+<tr><td><b>Польща (UPRP)</b><br>uprp.gov.pl → e-wyszukiwarka</td><td>Пошук за словом — польські національні марки</td><td>Те саме</td></tr>
+<tr><td><b>Google Play</b> і соцмережі</td><td>Пошук назви в Google Play; вільні імена в Instagram / TikTok / Telegram (бажано однакові)</td><td>Застосунок з такою ж назвою про навчання</td></tr>
+</table>
+<div class="box amb"><b class="t">Як читати результат</b>
+Немає однакових і схожих у класах 9/41/42 — назва придатна. Є схожа в інших класах (одяг, їжа) — зазвичай не заважає. Є схожа саме в 9/41/42 — беріть запасну назву. Зробіть скріншоти результатів з датою — це ваш доказ сумлінності.</div>
+<p>Реєстрація власної марки ЄС (≈ €850 за 1 клас, +€50 за 2-й, +€150 за кожен наступний) — пізніше, після перших доходів (рішення R6). До того назва захищена лише фактом використання — тож не затягуйте із запуском.</p>
+
+<h2>Крок 3. Купити домен</h2>
+<div class="box tile"><b class="t">На кого реєструвати</b>
+Якщо компанію (R1) вже відкрито — одразу на компанію. Якщо ні — можна на себе, а потім змінити власника (у .com після зміни власника — 60 днів без перенесення до іншого реєстратора; можна відмовитись від цього блокування під час зміни). Головне — пошта акаунта реєстратора, до якої маєте доступ завжди, і двофакторний вхід.</div>
+<h3>.com і .app — Cloudflare Registrar (рекомендовано)</h3>
+<ul>
+<li>dash.cloudflare.com → зареєструватися (окрема пошта, двофакторний вхід).</li>
+<li><b>Domain Registration → Register Domains</b> → ввести назву → обрати .com (≈ $10–11/рік) і за бажанням .app (≈ $14/рік; .app працює лише з HTTPS — нам підходить).</li>
+<li>Оплата карткою; ціна — собівартість, без націнки й без дорожчого продовження. Приховування даних власника (WHOIS privacy) — безкоштовно й автоматично.</li>
+<li>Увімкнути <b>Auto-renew</b> (автопродовження) — домен не «злетить».</li>
+</ul>
+<h3>.pl — польський реєстратор</h3>
+<p>Cloudflare не продає .pl. Беріть у реєстратора з прозорою ціною продовження (OVHcloud, home.pl, nazwa.pl тощо) — дивіться ціну <b>продовження</b>, не лише першого року (перший рік часто за 1 zł, а далі 100+ zł). .pl — за бажанням, щоб ніхто не зайняв; сайт працюватиме на .com.</p>
+
+<h2>Крок 4. Повідомити Claude</h2>
+<p>Напишіть у чат назву й куплені домени. Далі зроблю я (з вашими кількома кліками, де потрібен вхід у ваш акаунт):</p>
+<ul>
+<li>сайт на домені (GitHub Pages або Cloudflare Pages), HTTPS, переадресація зі старої адреси;</li>
+<li>пошта: support@ / privacy@ / розсилки (план — <code>docs/email-plan.md</code>), SPF, DKIM, DMARC;</li>
+<li>назва в застосунку, App Store Connect, Політиці й Умовах; адреси входу Supabase.</li>
+</ul>
+<div class="box red"><b class="t">Не робіть</b>
+Не купуйте домен у «перекупників» (домени за $1000+) і не реєструйте назву, що збігається з чужою маркою, — це прямий шлях до спору й втрати домену (UDRP).</div>
+</body></html>

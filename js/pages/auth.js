@@ -60,6 +60,7 @@ function errText(err) {
   if (/too many signups|database error saving new user/i.test(m)) return 'Сьогодні вже зареєструвалось забагато людей — спробуйте завтра.';
   if (/already registered|already been registered|user already exists/i.test(m)) return 'Такий email уже зареєстровано — увійдіть або відновіть пароль.';
   if (/should be different|same.*password/i.test(m)) return 'Новий пароль має відрізнятися від старого.';
+  if (/leaked password/i.test(m)) return LEAKED;
   if (/weak|pwned|leaked|compromised/i.test(m)) return 'Цей пароль занадто простий або вже траплявся у витоках — оберіть інший.';
   if (/password.*(at least|short|characters)/i.test(m)) return `Пароль має містити щонайменше ${MIN_LEN} символів.`;
   if (/rate limit|too many requests|security purposes|only request this after/i.test(m)) return 'Забагато спроб. Зачекайте хвилину й спробуйте ще раз.';
@@ -69,6 +70,21 @@ function errText(err) {
   if (/fetch|network|failed to load/i.test(m)) return 'Немає з\'єднання з сервером. Перевірте інтернет.';
   return `${S.err.generic} (${m})`;
 }
+
+/** Пароль траплявся у витоках (Have I Been Pwned, k-анонімність: іде лише 5 символів SHA-1, не пароль). Збій мережі — null (не блокуємо).
+ *  Supabase Advisors 2026-11-29: «Leaked password protection» на сервері — лише в платному плані, тож перевірка на пристрої */
+export async function pwnedCount(pass) {
+  try {
+    const d = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(pass));
+    const hex = [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+    const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 4000);
+    const r = await fetch(`https://api.pwnedpasswords.com/range/${hex.slice(0, 5)}`, { signal: ctl.signal }).finally(() => clearTimeout(t));
+    if (!r.ok) return null;
+    const line = (await r.text()).split('\n').find(l => l.startsWith(hex.slice(5)));
+    return line ? Number(line.split(':')[1]) || 0 : 0;
+  } catch { return null; }
+}
+const LEAKED = 'Цей пароль траплявся у витоках даних інших сервісів — оберіть інший.';
 
 /** Поле пароля з кнопкою «показати/сховати» і підказкою про Caps Lock */
 function passField({ id, label, autocomplete, placeholder = '' }) {
@@ -317,6 +333,7 @@ function loginView(view, initial) {
           // реєстрацію могли тимчасово закрити (#/admin → «Модерація», R4) — питаємо до спроби
           try { const { getSupa } = await import('../supa.js'); const c = await getSupa(); const { data: open } = await c.rpc('signup_open'); if (open === false) throw new Error('Signups are closed'); }
           catch (e2) { if (/closed/.test(String(e2?.message))) throw e2; }
+          if ((await pwnedCount(p1)) > 0) throw new Error('leaked password');
           const res = await signUp(email, p1);
           // email підтверджується автоматично (тригер у БД) — одразу входимо
           if (!res.session) await signIn(email, p1);
@@ -406,7 +423,7 @@ function newPasswordForm({ onDone, submitLabel = 'Зберегти пароль'
     if (p1.input.value.length < MIN_LEN) { feedback(msg, 'no', `Пароль має містити щонайменше ${MIN_LEN} символів.`); p1.input.focus(); return; }
     if (!check()) { feedback(msg, 'no', 'Паролі не збігаються — введіть однаковий пароль двічі.'); p2.input.focus(); return; }
     btn.run(async () => {
-      try { await updatePassword(p1.input.value); p1.hide(); p2.hide(); await onDone(); }
+      try { if ((await pwnedCount(p1.input.value)) > 0) throw new Error('leaked password'); await updatePassword(p1.input.value); p1.hide(); p2.hide(); await onDone(); }
       catch (err) { feedback(msg, 'no', errText(err)); }
     }, 'Зберігаємо…');
   } },
