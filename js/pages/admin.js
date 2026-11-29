@@ -304,7 +304,7 @@ export default async function adminPage(view, r = {}) {
       : txRows([txRow({ icon: 'envelope-simple', label: 'Звернень поки немає', sub: 'Користувачі пишуть з меню «Я» → конверт', chevron: false })]));
   }
 
-  // собівартість AI (міграція 0041): фактичні токени × ціни платного Gemini (docs/gemini-cost.md); рахується за кнопкою
+  // собівартість AI (міграція 0041): фактичні токени × ціни платного Gemini (docs/ops/gemini-cost.md); рахується за кнопкою
   let cost = null, costErr = '';
   async function loadCosts() {
     costErr = '';
@@ -331,7 +331,7 @@ export default async function adminPage(view, r = {}) {
       txKpis([stat(usd(total), 'усього за платним тарифом'), stat(usd(total / days * 30), '≈ за місяць'),
         stat(cost.people ? usd(total / days * 30 / cost.people) : '—', 'на учня за місяць')]),
       rows.length ? txRows(rows) : h('div.xs.dim.adm-note', 'Облік токенів почався 28.11 — дані з\'являться після перших занять.'),
-      h('p.xs.dim.adm-note', `Ціни — попередні (docs/gemini-cost.md). Учнів з AI за 30 днів: ${cost.people}, голосу: ${cost.voiceMin} хв.`),
+      h('p.xs.dim.adm-note', `Ціни — попередні (docs/ops/gemini-cost.md). Учнів з AI за 30 днів: ${cost.people}, голосу: ${cost.voiceMin} хв.`),
     ]);
   }
 
@@ -378,7 +378,7 @@ export default async function adminPage(view, r = {}) {
       return txRow({ icon, label, sub, pill: e ? { text: e.ok ? 'так' : 'збій', tone: e.ok ? 'good' : 'bad' } : undefined });
     };
     if (!o.db) return h('details.adm-note', h('summary.xs', 'Поза Supabase: не налаштовано — як увімкнути'),
-      h('div.xs.dim', { style: { ...wrap } }, 'GitHub → Settings → Secrets and variables → Actions → додати секрети (docs/backup.md, крок за кроком): SUPABASE_DB_URL, R2_ENDPOINT, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET_NAME, BACKUP_PASSPHRASE (= ключ нижче), OFFSITE_SECRET:'),
+      h('div.xs.dim', { style: { ...wrap } }, 'GitHub → Settings → Secrets and variables → Actions → додати секрети (docs/ops/backup.md, крок за кроком): SUPABASE_DB_URL, R2_ENDPOINT, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET_NAME, BACKUP_PASSPHRASE (= ключ нижче), OFFSITE_SECRET:'),
       bk.offsiteSecret ? h('pre.xs', { style: { whiteSpace: 'pre-wrap', ...wrap, margin: '4px 0 0' } }, bk.offsiteSecret) : null);
     return txRows([row('db', 'Повна копія бази (R2)', 'download-simple'), row('files', 'Файли: голосові, скріншоти (R2)', 'microphone'), row('restore', 'Перевірка відновлення', 'check-circle')]);
   }
@@ -395,7 +395,7 @@ export default async function adminPage(view, r = {}) {
         tx({ icon: 'plus', label: bkBusy ? 'Зачекайте…' : 'Зробити копію зараз', onclick: () => !bkBusy && loadBackups(true) })], 2),
       bk?.key ? h('details', h('summary.xs.dim', 'Ключ розшифрування — збережіть у менеджері паролів'), h('pre.xs', { style: { whiteSpace: 'pre-wrap', ...wrap, margin: '4px 0 0' } }, bk.key)) : null,
       bk ? offsiteBlock(bk) : null,
-      h('p.xs.dim.adm-note', 'Щоночі автоматично: копія в Supabase (7 днів + тижневі 28) і, після налаштування, повна копія поза Supabase. Відновлення — docs/backup.md.'),
+      h('p.xs.dim.adm-note', 'Щоночі автоматично: копія в Supabase (7 днів + тижневі 28) і, після налаштування, повна копія поза Supabase. Відновлення — docs/ops/backup.md.'),
     ]);
   }
 

@@ -2,7 +2,7 @@
 -- Безкоштовний план Supabase не дає завантажуваних резервних копій, тому — власні:
 --   щодня ~02:17 UTC pg_cron → функція `backup` → backup_snapshot() (усі таблиці public + auth.users/identities + перелік файлів)
 --   → gzip → AES-256-GCM (ключ — Vault `backup_key`) → приватний бакет `backups`: daily/<дата>.meb (7 днів), weekly/<дата>.meb щопонеділка (28 днів).
--- Копія поза Supabase — адміністратор завантажує файл на #/admin («Резервні копії»). Розшифрування й відновлення — docs/backup.md, scripts/backup-decrypt.js.
+-- Копія поза Supabase — адміністратор завантажує файл на #/admin («Резервні копії»). Розшифрування й відновлення — docs/ops/backup.md, scripts/backup-decrypt.js.
 
 insert into storage.buckets (id, name, public, file_size_limit)
 values ('backups', 'backups', false, 104857600)

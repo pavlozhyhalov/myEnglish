@@ -3452,8 +3452,8 @@
   "Custo da IA · $1 dias de registro"
  ],
  [
-  "^Ціни — попередні \\(docs/gemini-cost\\.md\\)\\. Учнів з AI за 30 днів: (.+?), голосу: (.+?) хв\\.$",
-  "Preços preliminares (docs/gemini-cost.md). Alunos com IA em 30 dias: $1, voz: $2 min."
+  "^Ціни — попередні \\(docs/ops/gemini-cost\\.md\\)\\. Учнів з AI за 30 днів: (.+?), голосу: (.+?) хв\\.$",
+  "Preços preliminares (docs/ops/gemini-cost.md). Alunos com IA em 30 dias: $1, voz: $2 min."
  ],
  [
   "^(.+?) КБ$",

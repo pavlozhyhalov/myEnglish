@@ -995,8 +995,8 @@
   "file": "js/pages/admin.js"
  },
  {
-  "re": "^Ціни — попередні \\(docs/gemini-cost\\.md\\)\\. Учнів з AI за 30 днів: (.+?), голосу: (.+?) хв\\.$",
-  "src": "Ціни — попередні (docs/gemini-cost.md). Учнів з AI за 30 днів: ${cost.people}, голосу: ${cost.voiceMin} хв.",
+  "re": "^Ціни — попередні \\(docs/ops/gemini-cost\\.md\\)\\. Учнів з AI за 30 днів: (.+?), голосу: (.+?) хв\\.$",
+  "src": "Ціни — попередні (docs/ops/gemini-cost.md). Учнів з AI за 30 днів: ${cost.people}, голосу: ${cost.voiceMin} хв.",
   "file": "js/pages/admin.js"
  },
  {

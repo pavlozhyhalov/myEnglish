@@ -1,6 +1,6 @@
 # App Store Connect — що й куди вписати (myEnglish)
 
-Покроково для власника. Тексти сторінки — `docs/appstore-listing.md`, скріншоти — `docs/screens/`.
+Покроково для власника. Тексти сторінки — `docs/appstore/listing.md`, скріншоти — `docs/appstore/screens/`.
 
 ## 1. Створити застосунок (My Apps → «+» → New App)
 | Поле | Значення |
@@ -63,7 +63,7 @@ Do you or your third-party partners collect data from this app? → **Yes**.
 
 ## 6. App Review Information
 - Sign-in required: **Yes** → демо-акаунт (email і пароль — у повідомленні від Claude, не в репозиторії).
-- Notes — англійський текст з `docs/appstore-listing.md` → «Нотатки для перевірки Apple».
+- Notes — англійський текст з `docs/appstore/listing.md` → «Нотатки для перевірки Apple».
 - Contact: ваше ім'я, телефон, email (бачить лише Apple).
 
 ## 7. Build

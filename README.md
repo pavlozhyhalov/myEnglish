@@ -6,7 +6,7 @@
 
 - Фронтенд: статичний HTML/CSS/JS без збірки, GitHub Pages.
 - Бекенд: Supabase (Auth, Postgres + RLS, Edge Functions), Gemini API.
-- ТЗ — [`SPEC.md`](SPEC.md), правила для розробника — [`CLAUDE.md`](CLAUDE.md).
+- ТЗ — [`SPEC.md`](SPEC.md), правила для розробника — [`CLAUDE.md`](CLAUDE.md), опис для нового діалогу — [`CONTEXT.md`](CONTEXT.md), уся документація — [`docs/`](docs/README.md).
 
 ## ⚠️ Головне правило: усі мови — завжди
 

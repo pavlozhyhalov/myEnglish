@@ -7,7 +7,7 @@ name: DB backup to R2
 # Результат — звіт функції `backup` (x-offsite-secret) → #/admin «Резервні копії»; збій — push адміністраторам; автомонітор стежить, щоб копії не застаріли.
 # Поки секрети не додано, завдання зелене й нічого не робить. Логи публічні (репозиторій відкритий): у них немає даних — лише розміри.
 #
-# Секрети (Settings → Secrets and variables → Actions) — docs/backup.md:
+# Секрети (Settings → Secrets and variables → Actions) — docs/ops/backup.md:
 #   SUPABASE_DB_URL          рядок підключення Session pooler, порт 5432
 #   R2_ENDPOINT (адреса S3 API сховища, напр. https://<id>.eu.r2.cloudflarestorage.com), R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET_NAME
 #   BACKUP_PASSPHRASE        ключ шифрування (#/admin → «Резервні копії» → ключ)
@@ -52,7 +52,7 @@ jobs:
           for v in SUPABASE_DB_URL R2_ENDPOINT R2_BUCKET_NAME AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY BACKUP_PASSPHRASE; do
             if [ -z "${!v:-}" ]; then
               echo "configured=false" >> "$GITHUB_OUTPUT"
-              echo "::notice::Секрети резервної копії ще не додано ($v) — пропускаю. Див. docs/backup.md."
+              echo "::notice::Секрети резервної копії ще не додано ($v) — пропускаю. Див. docs/ops/backup.md."
               exit 0
             fi
           done

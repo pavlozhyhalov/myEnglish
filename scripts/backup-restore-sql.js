@@ -1,7 +1,7 @@
 // SQL для відновлення з розшифрованої копії (scripts/backup-decrypt.js → .json):
 //   node scripts/backup-restore-sql.js <копія.json> [--user <uuid>] [--table public.cards,public.mistakes] > restore.sql
 // --user — лише рядки однієї людини (user_id; у auth.users — id): повернути випадково втрачене одному учню.
-// Вставка «on conflict do nothing» — наявні рядки не перезаписуються; виконувати в SQL Editor Supabase (роль postgres). Порядок — docs/backup.md.
+// Вставка «on conflict do nothing» — наявні рядки не перезаписуються; виконувати в SQL Editor Supabase (роль postgres). Порядок — docs/ops/backup.md.
 const fs = require('fs');
 const args = process.argv.slice(2);
 const file = args[0];
