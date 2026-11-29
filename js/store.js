@@ -225,7 +225,12 @@ export async function sync() {
       await wipeLocal();
       TABLES.forEach(emit); emit('profile');
     }
+    const firstLink = !meta.userId;
     meta.userId = userId;
+    // Перший вхід акаунта на цьому пристрої (новий браузер, нова адреса сайту): профіль, створений до входу
+    // («Знайомство», «Старт»), не перезаписує хмарний. 2026-11-29: після переїзду на speakavo.com двом учням
+    // «Старт · день 1» і onboarded.partial записались поверх акаунтів з історією.
+    if (firstLink && dirty.has('profile')) await adoptServerProfile();
     // збій однієї таблиці не блокує решту і не зупиняє отримання змін
     const pushErr = await push(userId).then(() => null, (e) => e);
     if (pushErr) console.warn('sync push', pushErr);
@@ -238,6 +243,21 @@ export async function sync() {
     syncing = false;
     if (syncAgain) { syncAgain = false; queueSync(200); }
   }
+}
+
+/** Хмарний профіль — головний: локальні ключі лишаються лише там, де в хмарі нічого немає; якщо акаунт уже пройшов
+ *  знайомство — локальні «новачкові» позначки (onboarded, start) відкидаються. Налаштування й «Про вас» — на рівень глибше. */
+async function adoptServerProfile() {
+  const { data: rows, error } = await supa.from('profiles').select('data, updated_at').limit(1);
+  if (error || !rows?.[0]?.data) return;
+  const server = rows[0].data, local = { ...profile.data };
+  if (server.onboarded && !server.onboarded.partial) { delete local.onboarded; delete local.start; }
+  const merged = { ...local, ...server };
+  for (const k of ['settings', 'about']) if (local[k] || server[k]) merged[k] = { ...(local[k] || {}), ...(server[k] || {}) };
+  if (server.onboarded && !server.onboarded.partial && server.start === undefined && local.start) merged.start = null;
+  profile = { data: merged, updated_at: nowIso() };
+  scheduleSave('profile');
+  emit('profile');
 }
 
 async function push(userId) {
