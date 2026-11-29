@@ -13,10 +13,10 @@
   - [x] A5 Playwright: гість/увійшов, 390×844, 320×568, iPhone 13, світла/темна, IndexedDB без демо
 - [ ] B · Зміст Pre-A1: читання, аудіювання, озвучка Kokoro, переклади змісту (агент «pre-a1»): `data/reading.json`, `data/listening.json`, `data/l10n/*`, `audio/*`
 - [ ] C · «Слухати в дорозі» у фоні на iPhone (агент «bg-audio»): `js/pages/listengo.js`, `native/ios/*`
-  - [ ] C1 `js/speech.js`: `audioUrl()` (Kokoro → Gemini, без зміни наявного API)
-  - [ ] C2 `js/pages/listengo.js`: один `<audio>`, перехід за `ended`, паузи — тиша-WAV, наперед — наступний пункт, Media Session (дії, `setPositionState`), перерви (дзвінок, AirPods), час `listening` і в фоні
-  - [ ] C3 `native/ios`: `UIBackgroundModes: audio`, `AVAudioSession .playback/.spokenAudio` в `AppDelegate.swift`
-  - [ ] C4 Playwright: старт, перехід пунктів у схованій вкладці без таймерів, Media Session, 390/320 світла/темна
+  - [x] C1 `js/speech.js`: `audioUrl()` (Kokoro → Gemini, без зміни наявного API)
+  - [x] C2 `js/pages/listengo.js`: один `<audio>`, перехід за `ended`, паузи — тиша-WAV, наперед — наступний пункт, Media Session (дії, `setPositionState`), перерви (дзвінок, AirPods), час `listening` і в фоні
+  - [x] C3 `native/ios`: `UIBackgroundModes: audio`, `AVAudioSession .playback/.spokenAudio` в `AppDelegate.swift`
+  - [x] C4 Playwright: старт, перехід пунктів у схованій вкладці без таймерів, Media Session, 390/320 світла/темна
 - [ ] D · Двофакторний вхід для адмінки (агент «admin-2fa»): `js/pages/auth.js`, `js/pages/admin.js`, `supabase/functions/admin`, `_shared/auth.ts`
   - [x] D1 сервер: `_shared/auth.ts` (tokenAal, hasVerifiedFactor, requireAal2IfEnrolled), `admin` — aal2, якщо є фактор (403 mfa_required); ping — без коду
   - [x] D2 клієнт: `js/mfa.js`, крок коду після пароля (`auth.js`), «Безпека» й нагадування в адмінці (`admin.js`), шторка коду на mfa_required
