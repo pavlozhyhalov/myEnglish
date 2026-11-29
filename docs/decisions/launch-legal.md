@@ -62,3 +62,4 @@
 - **2026-11-29 · Листи акаунта — від support@speakavo.com мовою учня** (власник налаштував за інструкцією Claude; перевірено живим листом)
   - Supabase Auth → власний SMTP: Gmail-скринька Speakavo (пароль застосунку, двоетапна перевірка), відправник «Speakavo <support@speakavo.com>» (Gmail «Надсилати як», SPF домену з include:_spf.google.com). Ліміт 30 листів/год.
   - Шаблони (скидання пароля, підтвердження реєстрації, зміна email) — 7 мовами за `user_metadata.lang` (`js/supa.js` syncUserLang, міграція 0055); джерело — `scripts/email-templates.py` → `docs/owner/email-templates/`; тема ≤ 255 символів. Зміна тексту → перегенерувати й вставити в Supabase → Authentication → Emails → Templates.
+- **2026-11-29 · Двофакторний вхід на акаунтах власника** — Google (основний і скринька Speakavo), GitHub (автентифікатор + GitHub Mobile), Cloudflare (автентифікатор), Supabase — вхід через GitHub з 2FA (пароль у Supabase навмисно не додано). Резервні коди — у власника.

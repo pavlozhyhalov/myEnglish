@@ -104,7 +104,7 @@
 5. **Резервні копії поза Supabase** — ≈ 20 хв: `docs/owner/backup-setup.pdf`.
 6. **Apple:** Developer Program, ключі API й APNs, застосунок в App Store Connect (`docs/appstore/`; bundle id `com.speakavo.app`).
 7. **R3, R5–R8:** країни запуску, віртуальний офіс і службовий номер, марка ЄС, страхування, приватний репозиторій (разом — перейменувати репозиторій і проєкт Supabase на Speakavo). Юридичні питання — з Claude за `docs/owner/legal-questions.pdf`.
-8. **Безпека акаунтів:** двофакторний вхід і менеджер паролів на всіх акаунтах (GitHub, Supabase, Google, Cloudflare, Apple).
+8. **Безпека акаунтів — зроблено 29.11:** двофакторний вхід на Google, GitHub, Cloudflare; Supabase — через GitHub.
 9. **Учні на iPhone:** 29.11 учням розіслано push «Speakavo переїхав» 7 мовами (додати speakavo.com на «Додому», увімкнути нагадування). Далі — їхня дія.
 
 **Зроблено 29.11:** назва **Speakavo** (TMview — 0 збігів), домен **speakavo.com** куплено й підключено (Cloudflare Pages, HTTPS, www), сайт публікується автоматично (GitHub Actions `cloudflare.yml`), Supabase Auth: Site URL і дозволені адреси (speakavo.com + стара на час переїзду), Email Routing увімкнено, старa адреса — шторка «Speakavo переїхав» (синхронізація → вхід), виправлено перезапис профілю при першому вході на новому пристрої (міграція 0053).
