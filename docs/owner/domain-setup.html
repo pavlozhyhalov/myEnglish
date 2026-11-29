@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Speakavo — налаштування домену</title>
+<style>
+@font-face{font-family:Onest;font-weight:400;src:url(../../fonts/onest-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:Onest;font-weight:400;src:url(../../fonts/onest-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Onest;font-weight:600;src:url(../../fonts/onest-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:Onest;font-weight:600;src:url(../../fonts/onest-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Head;src:url(../../fonts/days-one-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-04FF}
+@font-face{font-family:Head;src:url(../../fonts/days-one-latin-400-normal.woff2) format('woff2')}
+@page{size:A4;margin:16mm 15mm 16mm 15mm}
+:root{--ink:#0F1A2E;--dim:#55617A;--acc:#1E40AF;--line:#DCE1EA;--tile:#F1F4F9;--red:#B42318;--redbg:#FDECEA;--amb:#8A5A00;--ambbg:#FFF4DB;--grn:#11683A;--grnbg:#E6F5EC}
+*{box-sizing:border-box}
+body{font-family:Onest,sans-serif;color:var(--ink);font-size:10pt;line-height:1.45;margin:0}
+h1,h2,h3{font-family:Head,Onest,sans-serif;font-weight:400;letter-spacing:.01em}
+h1{font-size:22pt;margin:0 0 4mm;color:var(--acc)}
+h2{font-size:14pt;margin:8mm 0 3mm;padding-bottom:1.5mm;border-bottom:2px solid var(--acc);break-after:avoid}
+h3{font-size:11pt;margin:5mm 0 2mm;break-after:avoid}
+p{margin:0 0 2mm}
+.sub{color:var(--dim);font-size:10.5pt;margin-bottom:6mm}
+.box{border-radius:3mm;padding:3mm 4mm;margin:2mm 0 3mm;break-inside:avoid}
+.red{background:var(--redbg);border-left:3px solid var(--red)}
+.amb{background:var(--ambbg);border-left:3px solid var(--amb)}
+.grn{background:var(--grnbg);border-left:3px solid var(--grn)}
+.tile{background:var(--tile)}
+.box b.t{display:block;margin-bottom:1mm}
+table{width:100%;border-collapse:collapse;margin:2mm 0 4mm;font-size:9pt;break-inside:auto}
+tr{break-inside:avoid}
+th{text-align:left;background:var(--tile);font-weight:600;padding:1.6mm 2mm;border-bottom:1px solid var(--line)}
+td{padding:1.6mm 2mm;border-bottom:1px solid var(--line);vertical-align:top}
+.pill{display:inline-block;font-size:7.5pt;font-weight:600;padding:.3mm 1.8mm;border-radius:2mm;white-space:nowrap}
+.p-no{background:var(--redbg);color:var(--red)}
+.p-part{background:var(--ambbg);color:var(--amb)}
+.p-ok{background:var(--grnbg);color:var(--grn)}
+.p-me{background:#E3E9FB;color:var(--acc)}
+.p-you{background:#F3E8FF;color:#6B21A8}
+ul{margin:0 0 2mm;padding-left:5mm}
+li{margin:.6mm 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.small{font-size:8.5pt;color:var(--dim)}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm;margin:3mm 0 5mm}
+.kpi div{background:var(--tile);border-radius:3mm;padding:3mm}
+.kpi b{font-family:Head,Onest;font-weight:400;font-size:15pt;color:var(--acc);display:block}
+.kpi span{font-size:8.5pt;color:var(--dim)}
+.pb{break-before:page}
+code{font-family:Onest;background:var(--tile);padding:0 1mm;border-radius:1mm;font-size:9pt}
+</style>
+</head>
+<body>
+<h1>Налаштування speakavo.com</h1>
+<p class="sub">Що зробити вам (≈ 15 хв, 4 кроки) · далі все налаштовую я · 29.11.2026</p>
+
+<div class="box grn"><b class="t">Що буде після цього</b>
+Сайт відкриватиметься на <b>speakavo.com</b>, застосунок називатиметься <b>Speakavo</b>, листи на support@speakavo.com і privacy@speakavo.com приходитимуть вам. Стара адреса працюватиме ще кілька тижнів: учні синхронізуються й перейдуть без втрати даних.</div>
+
+<h2>Крок 1. Токен Cloudflare для Claude (≈ 5 хв)</h2>
+<ol>
+<li>dash.cloudflare.com → праворуч угорі значок профілю → <b>My Profile</b> → <b>API Tokens</b> → <b>Create Token</b>.</li>
+<li>Унизу — <b>Create Custom Token</b> → <b>Get started</b>.</li>
+<li>Token name: <code>Claude speakavo</code>.</li>
+<li><b>Permissions</b> — додайте рядки (кнопка «+ Add more»):
+<table>
+<tr><th>Перше поле</th><th>Друге поле</th><th>Третє поле</th></tr>
+<tr><td>Account</td><td>Cloudflare Pages</td><td>Edit</td></tr>
+<tr><td>Account</td><td>Account Settings</td><td>Read</td></tr>
+<tr><td>Account</td><td>Email Routing Addresses</td><td>Read</td></tr>
+<tr><td>Zone</td><td>Zone</td><td>Read</td></tr>
+<tr><td>Zone</td><td>DNS</td><td>Edit</td></tr>
+<tr><td>Zone</td><td>Email Routing Rules</td><td>Edit</td></tr>
+</table></li>
+<li><b>Account Resources</b>: Include → ваш акаунт. <b>Zone Resources</b>: Include → Specific zone → <b>speakavo.com</b>.</li>
+<li><b>Continue to summary</b> → <b>Create Token</b>. З'явиться довгий рядок — це токен. <b>Скопіюйте його</b> (показується один раз; якщо загубили — створіть новий).</li>
+<li>У чаті з Claude з'явиться захищена форма «API credential» для <b>api.cloudflare.com</b> — вставте токен туди. <b>Не вставляйте токен у сам чат.</b></li>
+</ol>
+<div class="box amb"><b class="t">Безпечно?</b>
+Токен дає доступ лише до сайту на Cloudflare Pages і до налаштувань speakavo.com — не до оплат, не до інших доменів. Я не бачу його значення: він підставляється в запити автоматично. Видалити токен можна будь-коли там само (API Tokens → Delete).</div>
+
+<h2>Крок 2. Той самий токен — у GitHub (≈ 2 хв)</h2>
+<p>Щоб кожне оновлення сайту саме публікувалось на speakavo.com.</p>
+<ol>
+<li>github.com → репозиторій <b>myEnglish</b> → <b>Settings</b> → ліворуч <b>Secrets and variables</b> → <b>Actions</b>.</li>
+<li><b>New repository secret</b> → Name: <code>CLOUDFLARE_API_TOKEN</code> → Secret: вставте той самий токен → <b>Add secret</b>.</li>
+</ol>
+
+<h2>Крок 3. Пошта для пересилання (≈ 3 хв)</h2>
+<ol>
+<li>Cloudflare → <b>speakavo.com</b> → ліворуч <b>Email</b> → <b>Email Routing</b> → <b>Get started</b> / <b>Enable</b> (Cloudflare сам додасть записи DNS — погодьтесь).</li>
+<li><b>Destination addresses</b> → <b>Add destination address</b> → ваша особиста пошта, куди мають приходити листи.</li>
+<li>Відкрийте лист від Cloudflare у цій пошті й натисніть <b>Verify email address</b>.</li>
+</ol>
+<p>Адреси support@ і privacy@ на цю пошту налаштую я — ваша особиста адреса ніде не буде видна.</p>
+
+<h2>Крок 4. Адреса для входу в Supabase (≈ 2 хв)</h2>
+<ol>
+<li>supabase.com/dashboard → проєкт <b>myEnglish</b> → <b>Authentication</b> → <b>URL Configuration</b>.</li>
+<li><b>Site URL</b>: <code>https://speakavo.com</code> → Save.</li>
+<li><b>Redirect URLs</b> → Add URL: <code>https://speakavo.com/**</code> і ще одну <code>https://www.speakavo.com/**</code>. Стару адресу github.io <b>не видаляйте</b> — вона потрібна на час переїзду.</li>
+</ol>
+
+<h2>Коли все готово</h2>
+<p>Напишіть у чат «Готово». Я створю сайт на Cloudflare Pages, підключу speakavo.com і www, налаштую пересилання пошти, перевірю вхід і сповіщення на новій адресі й покажу учням картку переїзду на старій адресі.</p>
+<div class="box red"><b class="t">Не робіть</b>
+Не вмикайте в Cloudflare для speakavo.com «Under Attack mode» і не міняйте записи DNS вручну — я налаштую їх через токен.</div>
+</body></html>
