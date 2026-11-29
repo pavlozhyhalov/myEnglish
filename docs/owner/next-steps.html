@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Speakavo — ваші кроки: пошта, 2FA, токен, копії</title>
+<style>
+@font-face{font-family:Onest;font-weight:400;src:url(../../fonts/onest-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:Onest;font-weight:400;src:url(../../fonts/onest-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Onest;font-weight:600;src:url(../../fonts/onest-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:Onest;font-weight:600;src:url(../../fonts/onest-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Head;src:url(../../fonts/days-one-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-04FF}
+@font-face{font-family:Head;src:url(../../fonts/days-one-latin-400-normal.woff2) format('woff2')}
+@page{size:A4;margin:16mm 15mm 16mm 15mm}
+:root{--ink:#0F1A2E;--dim:#55617A;--acc:#1E40AF;--line:#DCE1EA;--tile:#F1F4F9;--red:#B42318;--redbg:#FDECEA;--amb:#8A5A00;--ambbg:#FFF4DB;--grn:#11683A;--grnbg:#E6F5EC}
+*{box-sizing:border-box}
+body{font-family:Onest,sans-serif;color:var(--ink);font-size:10pt;line-height:1.45;margin:0}
+h1,h2,h3{font-family:Head,Onest,sans-serif;font-weight:400;letter-spacing:.01em}
+h1{font-size:22pt;margin:0 0 4mm;color:var(--acc)}
+h2{font-size:14pt;margin:8mm 0 3mm;padding-bottom:1.5mm;border-bottom:2px solid var(--acc);break-after:avoid}
+h3{font-size:11pt;margin:5mm 0 2mm;break-after:avoid}
+p{margin:0 0 2mm}
+.sub{color:var(--dim);font-size:10.5pt;margin-bottom:6mm}
+.box{border-radius:3mm;padding:3mm 4mm;margin:2mm 0 3mm;break-inside:avoid}
+.red{background:var(--redbg);border-left:3px solid var(--red)}
+.amb{background:var(--ambbg);border-left:3px solid var(--amb)}
+.grn{background:var(--grnbg);border-left:3px solid var(--grn)}
+.tile{background:var(--tile)}
+.box b.t{display:block;margin-bottom:1mm}
+table{width:100%;border-collapse:collapse;margin:2mm 0 4mm;font-size:9pt;break-inside:auto}
+tr{break-inside:avoid}
+th{text-align:left;background:var(--tile);font-weight:600;padding:1.6mm 2mm;border-bottom:1px solid var(--line)}
+td{padding:1.6mm 2mm;border-bottom:1px solid var(--line);vertical-align:top}
+.pill{display:inline-block;font-size:7.5pt;font-weight:600;padding:.3mm 1.8mm;border-radius:2mm;white-space:nowrap}
+.p-no{background:var(--redbg);color:var(--red)}
+.p-part{background:var(--ambbg);color:var(--amb)}
+.p-ok{background:var(--grnbg);color:var(--grn)}
+.p-me{background:#E3E9FB;color:var(--acc)}
+.p-you{background:#F3E8FF;color:#6B21A8}
+ul{margin:0 0 2mm;padding-left:5mm}
+li{margin:.6mm 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.small{font-size:8.5pt;color:var(--dim)}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm;margin:3mm 0 5mm}
+.kpi div{background:var(--tile);border-radius:3mm;padding:3mm}
+.kpi b{font-family:Head,Onest;font-weight:400;font-size:15pt;color:var(--acc);display:block}
+.kpi span{font-size:8.5pt;color:var(--dim)}
+.pb{break-before:page}
+code{font-family:Onest;background:var(--tile);padding:0 1mm;border-radius:1mm;font-size:9pt}
+.step{display:grid;grid-template-columns:8mm 1fr;gap:2mm;margin:2.5mm 0;break-inside:avoid}
+.step .n{font-family:Head,Onest;background:var(--acc);color:#fff;border-radius:50%;width:7mm;height:7mm;display:flex;align-items:center;justify-content:center;font-size:9.5pt}
+.path{font-weight:600}
+.copy{background:#E3E9FB;color:var(--acc);font-weight:600;padding:0 1.2mm;border-radius:1mm}
+</style>
+<body>
+<h1>Що зробити вам: 4 задачі</h1>
+<div class="sub">Стан на 29.11.2026. Робіть по порядку; після кожної задачі напишіть Claude коротке слово з рамки «Далі» — решту він зробить і перевірить сам.</div>
+<div class="kpi"><div><b>1</b><span>Листи скидання пароля · ≈ 15 хв</span></div><div><b>2</b><span>Двофакторний вхід · ≈ 20 хв</span></div><div><b>3</b><span>Новий токен Cloudflare · ≈ 5 хв</span></div><div><b>4</b><span>Резервні копії · ≈ 20 хв</span></div></div>
+<div class="box grn"><b class="t">Уже зроблено Claude</b>Пошта support@ і privacy@speakavo.com пересилається на вашу скриньку Gmail для Speakavo; у домені дозволено надсилання через Google (SPF), щоб листи не йшли в спам; сторінка «Підтримка» на сайті.</div>
+<h2>1. Листи скидання пароля</h2>
+<div class="box amb"><b class="t">Навіщо</b>Зараз лист «Забули пароль?» отримує лише команда проєкту — учні його не отримають. Листи підуть від <b>support@speakavo.com</b> через Gmail; адреса Gmail учням не видна.</div>
+<h3>1.1. Пароль застосунку Gmail</h3>
+<div class="step"><div class="n">1</div><div>Увійдіть у <b>скриньку Gmail для Speakavo</b> → <span class="path">myaccount.google.com</span> → <span class="path">Безпека</span> → <span class="path">Двоетапна перевірка</span> → увімкніть (телефон або застосунок Authenticator). Без цього Google не дасть пароль застосунку.</div></div>
+<div class="step"><div class="n">2</div><div>Відкрийте <span class="path">myaccount.google.com/apppasswords</span> → назва: <span class="copy">Speakavo</span> → <span class="path">Створити</span>. Скопіюйте 16 літер — це <b>пароль застосунку</b>. Покажуть лише раз.</div></div>
+<h3>1.2. Gmail: надсилати від support@speakavo.com</h3>
+<div class="step"><div class="n">3</div><div>Gmail → шестерня → <span class="path">Переглянути всі налаштування</span> → вкладка <span class="path">Облікові записи та імпорт</span> → <span class="path">Надсилати пошту як</span> → <span class="path">Додати іншу адресу електронної пошти</span>.</div></div>
+<div class="step"><div class="n">4</div><div>Ім'я: <span class="copy">Speakavo</span>, адреса: <span class="copy">support@speakavo.com</span>, галочку «Вважати псевдонімом» лишіть → <span class="path">Наступний крок</span>.</div></div>
+<div class="step"><div class="n">5</div><div>SMTP-сервер: <span class="copy">smtp.gmail.com</span>, порт <span class="copy">587</span>, ім'я користувача: <b>ваша скринька Gmail для Speakavo</b>, пароль — <b>пароль застосунку</b> з кроку 2, <span class="path">Захищене з'єднання TLS</span> → <span class="path">Додати обліковий запис</span>.</div></div>
+<div class="step"><div class="n">6</div><div>Google надішле лист на support@speakavo.com — він прийде у цей же Gmail. Натисніть посилання в листі (або введіть код).</div></div>
+<h3>1.3. Supabase: підключити пошту</h3>
+<div class="step"><div class="n">7</div><div><span class="path">supabase.com/dashboard</span> → проєкт (у списку ще «myEnglish») → <span class="path">Authentication</span> → <span class="path">Emails</span> → вкладка <span class="path">SMTP Settings</span> → увімкніть <span class="path">Enable custom SMTP</span>.</div></div>
+<table><tr><th>Поле</th><th>Значення</th></tr><tr><td>Sender email</td><td><span class="copy">support@speakavo.com</span></td></tr><tr><td>Sender name</td><td><span class="copy">Speakavo</span></td></tr><tr><td>Host</td><td><span class="copy">smtp.gmail.com</span></td></tr><tr><td>Port number</td><td><span class="copy">465</span></td></tr><tr><td>Minimum interval between emails</td><td><span class="copy">10</span></td></tr><tr><td>Username</td><td><b>ваша скринька Gmail для Speakavo</b></td></tr><tr><td>Password</td><td><b>пароль застосунку</b> з кроку 2</td></tr></table>
+<div class="step"><div class="n">8</div><div><span class="path">Save changes</span>. Потім <span class="path">Authentication</span> → <span class="path">Rate Limits</span> → «Rate limit for sending emails»: <span class="copy">30</span> на годину → <span class="path">Save</span>.</div></div>
+<div class="box tile"><b class="t">Далі</b>Напишіть Claude: <b>«SMTP готово»</b>. Claude перевірить надсилання й перекладе листи (підтвердження, скидання пароля) на 7 мов. Перевірка з вашого боку: «Забули пароль?» на своєму акаунті — лист має прийти від Speakavo &lt;support@speakavo.com&gt;.</div>
+<h2 class="pb">2. Двофакторний вхід на ваших акаунтах</h2>
+<div class="box red"><b class="t">Чому важливо</b>Через ці акаунти можна змінити сайт, базу з даними учнів і пошту. Пароль можуть украсти; другий крок — код з телефона — зупиняє зловмисника. Робить лише власник акаунта: код прив'язується до вашого телефона.</div>
+<div class="step"><div class="n">1</div><div>Поставте на телефон застосунок <span class="copy">Google Authenticator</span> або <span class="copy">Microsoft Authenticator</span>.</div></div>
+<table><tr><th>Акаунт</th><th>Де ввімкнути</th></tr><tr><td><b>Google (скринька Speakavo і ваш основний)</b></td><td><span class="path">myaccount.google.com</span> → <span class="path">Безпека</span> → <span class="path">Двоетапна перевірка</span></td></tr><tr><td><b>GitHub</b></td><td>github.com → аватар → <span class="path">Settings</span> → <span class="path">Password and authentication</span> → <span class="path">Enable two-factor authentication</span> → Authenticator app</td></tr><tr><td><b>Cloudflare</b></td><td>dash.cloudflare.com → <span class="path">My Profile</span> → <span class="path">Authentication</span> → <span class="path">Two-Factor Authentication</span> → Mobile App</td></tr><tr><td><b>Supabase</b></td><td>supabase.com/dashboard → аватар → <span class="path">Account preferences</span> → <span class="path">Security</span> → <span class="path">Add new factor</span></td></tr><tr><td><b>Apple ID</b></td><td>Налаштування iPhone → ваше ім'я → <span class="path">Вхід і безпека</span> — зазвичай уже ввімкнено</td></tr></table>
+<div class="step"><div class="n">2</div><div>Кожен сервіс покаже <b>резервні коди</b> (recovery codes). Роздрукуйте або збережіть у менеджері паролів — без них, якщо загубите телефон, у акаунт не потрапити.</div></div>
+<div class="box tile"><b class="t">Далі</b>Нічого писати не треба. Якщо якийсь сервіс питає незрозуміле — скріншот Claude.</div>
+<h2>3. Новий токен Cloudflare</h2>
+<div class="box amb"><b class="t">Навіщо</b>Токен «Claude speakavo» було видно на скріншоті в чаті 29.11. Новий токен — ті самі права, старий перестане працювати.</div>
+<div class="step"><div class="n">1</div><div>dash.cloudflare.com → <span class="path">My Profile</span> → <span class="path">API Tokens</span> → рядок <span class="path">Claude speakavo</span> → <span class="path">···</span> → <span class="path">Roll</span> → підтвердити. Скопіюйте новий токен.</div></div>
+<div class="step"><div class="n">2</div><div>github.com/pavlozhyhalov/myEnglish → <span class="path">Settings</span> → <span class="path">Secrets and variables</span> → <span class="path">Actions</span> → <span class="copy">CLOUDFLARE_API_TOKEN</span> → <span class="path">Update</span> → вставити → <span class="path">Update secret</span>.</div></div>
+<div class="step"><div class="n">3</div><div>Напишіть Claude <b>«токен замінено»</b> — Claude покаже захищену форму, вставте туди той самий токен (у чат токен не вставляйте).</div></div>
+<h2>4. Резервні копії поза Supabase</h2>
+<p>Окрема покрокова інструкція — <b>docs/owner/backup-setup.pdf</b> (≈ 20 хв: сховище Cloudflare R2, два значення з Supabase, два з адмінки, 8 секретів у GitHub). Cloudflare попросить прив'язати картку для R2; до 10 ГБ безкоштовно, у нас ≈ 0,1 ГБ.</p>
+<div class="box tile"><b class="t">Далі</b>Напишіть Claude <b>«копії налаштовано»</b> — Claude запустить першу копію й перевірку відновлення і покаже результат в адмінці.</div>
+<p class="small">Підтримка для учнів: support@speakavo.com · сторінка «Підтримка» на speakavo.com. Адресу Gmail ніде не публікуйте.</p>
+</body></html>
