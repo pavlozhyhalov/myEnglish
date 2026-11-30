@@ -19,6 +19,8 @@ import { setTitle, setFocus } from '../ui/shell.js';
 import { go } from '../router.js';
 import { about, rememberFacts, undoRemember } from './profile.js';
 import { tx, txPrimary, txGrid, txGroup, txRows, txRow, txKpis, txPill, txDots, txResult, txLogin } from '../ui/tiles.js';
+import { aiMeter } from '../ui/aimeter.js';
+import { PREMIUM } from '../premium.js';
 import { savePhrases, guessSituation, hasPhrase, situation as phraseSit } from '../phrases.js';
 import { markUsedWords, MIN_CHATS } from '../usage.js';
 import { redoItems, redoSub, redoPage } from '../redo.js';
@@ -210,6 +212,8 @@ function overview(view) {
   const voice = MODES.find(m => m.id === 'voice');
   view.replaceChildren(h('div.stack-lg.tt-home',
     needLoginCard(),
+    // шкала «Сили вчителя» без цифр (власник 2026-11-30)
+    user() ? aiMeter({ premiumOn: PREMIUM.enabled }) : null,
     txGroup(`${st.tutorName} · ваш AI-вчитель`, [
       txPrimary({ icon: voice.icon, label: 'Розмова голосом', sub: 'У реальному часі — вчитель слухає й відповідає', href: '#/tutor?mode=voice' }),
       Object.assign(txGrid(MODES.filter(m => m.id !== 'voice').map(m => tx({ icon: m.icon, label: m.title, sub: m.desc, href: m.href || `#/tutor?mode=${m.id}` }))), { className: 'tx-grid tt-modes' }),

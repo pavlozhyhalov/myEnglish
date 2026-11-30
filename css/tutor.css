@@ -544,3 +544,14 @@ html.kbd .redo-link:focus-visible{outline:2px solid var(--accent-ink);outline-of
 .tu-state .sum-wait-bar{width:auto;margin:0 4px}
 .sum-wait-skel{opacity:.7}
 .vc-start,.vc-scen{margin-inline:auto}
+
+/* «Сили вчителя» — шкала без цифр (js/ui/aimeter.js, власник 2026-11-30) */
+.am{background:var(--tile);border-radius:var(--r-tile);padding:14px 16px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow-card)}
+.am-row{display:flex;align-items:center;gap:12px}
+.am-row .tx-body{display:flex;flex-direction:column;min-width:0}
+.am-bar{display:block;height:10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden}
+.am-bar i{display:block;height:100%;border-radius:inherit;background:var(--hero-grad, var(--accent));transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.am[data-level="mid"] .am-bar i{background:linear-gradient(90deg,#3B5BDB,#6C8CFF)}
+.am[data-level="low"] .am-bar i{background:linear-gradient(90deg,#D9822B,#F2B56B)}
+.am-more{font-size:var(--fs-xs);font-weight:600;color:var(--accent-ink);text-decoration:none}
+@media (prefers-reduced-motion:reduce){.am-bar i{transition:none}}

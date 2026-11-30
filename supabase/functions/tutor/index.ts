@@ -619,10 +619,17 @@ Deno.serve(handler(async (req) => {
     // клієнт звітує тривалість голосової сесії
     const sec = Math.max(0, Math.min(3600, Math.round(Number(p.voice_seconds) || 0)));
     if (sec) await ctx.admin.rpc('bump_ai_usage', { p_user: ctx.user.id, p_text: 0, p_voice: sec, p_tts: 0 });
-    // цифри лімітів — лише адміністраторам (власник 2026-11-28: «ліміти тільки мені видно»)
-    if (!isAdmin(ctx.user)) return json({ ok: true });
+    // цифри лімітів — лише адміністраторам (власник 2026-11-28: «ліміти тільки мені видно»);
+    // учню — лише шкала без цифр (власник 2026-11-30: «шкала використання … без цифр, просто шкала»): частки 0–1, округлені до 0,05
     const u = await usage(ctx);
-    return json({ ...u, limits: LIMITS, month: await monthUsage(ctx) });
+    const m = await monthUsage(ctx);
+    const frac = (v: number) => Math.round(Math.max(0, Math.min(1, v)) * 20) / 20;
+    const meter = {
+      day: frac(Math.max((u.text_calls || 0) / LIMITS.textCalls, (u.voice_seconds || 0) / LIMITS.voiceSeconds, (u.tts_calls || 0) / LIMITS.ttsCalls)),
+      month: isAdmin(ctx.user) || !m ? 0 : frac(Math.max(m.usd / LIMITS.monthUsd, m.voiceMin / LIMITS.voiceMonthMinutes)),
+    };
+    if (!isAdmin(ctx.user)) return json({ ok: true, meter });
+    return json({ ...u, limits: LIMITS, month: m, meter });
   }
 
   // домашнє від вчителя в групі (на запит учасника; не частіше ніж раз на 3 дні на групу — інакше повертається наявне)
