@@ -618,3 +618,11 @@ body.has-subnav main#view{padding-top:calc(var(--header-h) + var(--safe-t) + 60p
 .msg.ai > .ai-badge{float:right;margin:0 0 2px 8px}
 .ch-tutor-name .ai-badge{margin-left:6px}
 
+
+/* Premium: шкала «сил вчителя» з 10 поділок, без цифр (js/pages/premium.js, 2026-11-30) */
+.pm-power{display:inline-flex;gap:3px;align-items:center;flex:none}
+.pm-power i{width:6px;height:16px;border-radius:3px;background:color-mix(in srgb,var(--ink) 12%,transparent)}
+.pm-power i.on{background:var(--accent-ink)}
+.pm-end{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none}
+.pm-tier .tx-pill{font-size:11px}
+@media (max-width:360px){.pm-power i{width:4px;height:14px}.pm-power{gap:2px}.pm-tier .tx-pill{display:none}}

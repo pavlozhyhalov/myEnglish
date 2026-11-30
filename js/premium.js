@@ -8,10 +8,17 @@ import { getSupa, user, onAuth } from './supa.js';
 
 export const PREMIUM = {
   enabled: false,           // доки false — сторінку бачать лише адміністратори (перевірка вигляду)
-  products: [
-    { id: 'com.speakavo.app.premium.monthly', period: 'month' },
-    { id: 'com.speakavo.app.premium.yearly', period: 'year' },
+  // рівні (власник 2026-11-30: «не треба переставляти — давай лімітами показувати»): можливості однакові, різниця — «сили вчителя»;
+  // power — частка сил відносно Max (шкала без цифр: 30 / 120 / 300 хв → 1 / 4 / 10 поділок)
+  tiers: [
+    { id: 'plus', name: 'Plus', tag: 'Для старту', power: 1 },
+    { id: 'premium', name: 'Premium', tag: 'Щоденна практика', power: 4, popular: true },
+    { id: 'max', name: 'Max', tag: 'Найбільше розмов', power: 10 },
   ],
+  products: ['plus', 'premium', 'max'].flatMap(t => [
+    { id: `com.speakavo.app.${t}.monthly`, tier: t, period: 'month' },
+    { id: `com.speakavo.app.${t}.yearly`, tier: t, period: 'year' },
+  ]),
   manageUrl: 'https://apps.apple.com/account/subscriptions',
 };
 
@@ -65,4 +72,10 @@ export async function mySubscription() {
   if (!user()) return null;
   const { data } = await (await getSupa()).from('subscriptions').select('product_id,status,expires_at').maybeSingle();
   return data || null;
+}
+
+/** Рівень з продукту (як на сервері, _shared/config.ts planOfProduct): founder_lifetime, internal_premium → premium */
+export function tierOf(productId) {
+  const p = String(productId || '');
+  return /\.max(\.|$)/.test(p) ? 'max' : /\.plus(\.|$)/.test(p) ? 'plus' : 'premium';
 }
