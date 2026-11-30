@@ -40,10 +40,13 @@ export default function premium(view) {
 
   function paintActive(sub) {
     const until = sub?.expires_at ? new Date(sub.expires_at).toLocaleDateString(loc(), { day: 'numeric', month: 'long', year: 'numeric' }) : null;
+    // перші учні (до запуску платних планів) — пожиттєвий Premium (власник 2026-11-30, міграція 0058)
+    const founder = sub?.product_id === 'founder_lifetime';
     view.replaceChildren(h('div.stack-lg',
-      txResult({ icon: 'star', tone: 'good', label: 'Premium', title: 'Premium активний', sub: until ? `${t('Наступне поновлення')}: ${until}` : null }),
+      txResult({ icon: 'star', tone: 'good', label: 'Premium', title: 'Premium активний',
+        sub: founder ? 'Назавжди — дякуємо, що ви з нами від самого початку' : until ? `${t('Наступне поновлення')}: ${until}` : null }),
       txGroup('Що входить', txRows(FEATURES.map(([icon, label, s]) => txRow({ icon, label, sub: s, chevron: false })))),
-      txGroup('Підписка', txRows([
+      founder ? null : txGroup('Підписка', txRows([
         txRow({ icon: 'gear-six', label: 'Керувати підпискою', sub: 'Змінити план або скасувати — в App Store', href: PREMIUM.manageUrl, attrs: { target: '_blank', rel: 'noopener' } })]))));
   }
 
