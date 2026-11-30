@@ -1,6 +1,6 @@
 import { createClient, type SupabaseClient, type User } from 'npm:@supabase/supabase-js@2.118.0';
 import { HttpError } from './http.ts';
-import { LIMITS } from './config.ts';
+import { LIMITS, PLANS, planOfProduct, type Plan } from './config.ts';
 import { setRequestUser, VOICE_MICROS_PER_SEC } from './meter.ts';
 
 export type Ctx = { user: User; db: SupabaseClient; admin: SupabaseClient };
@@ -62,13 +62,27 @@ export async function monthUsage(ctx: Ctx) {
   const voice = Number(d.voice_billed) || 0;
   return { usd: ((Number(d.cost_micros) || 0) + voice * VOICE_MICROS_PER_SEC) / 1e6, voiceMin: voice / 60 };
 }
-export function monthOver(m: { usd: number; voiceMin: number } | null, kind: 'text' | 'tts' | 'live') {
+/** Рівень учня за активною підпискою (міграції 0056, 0058, 0059); один запит на виклик функції. Збій запиту — premium
+ *  (зараз усі учні — перші, з пожиттєвим Premium; краще не замкнути людей через збій обліку) */
+export async function planOf(ctx: Ctx): Promise<Plan> {
+  const c = ctx as Ctx & { __plan?: Plan };
+  if (c.__plan) return c.__plan;
+  const { data, error } = await ctx.admin.from('subscriptions').select('product_id,status,expires_at').eq('user_id', ctx.user.id).maybeSingle();
+  if (error) { console.error('plan', error.message); return (c.__plan = 'premium'); }
+  const active = data && ['active', 'grace'].includes(data.status) && (!data.expires_at || Date.parse(data.expires_at) > Date.now());
+  return (c.__plan = active ? planOfProduct(data.product_id) : 'free');
+}
+/** Місячні межі рівня */
+export async function planLimits(ctx: Ctx) { return PLANS[await planOf(ctx)]; }
+
+export function monthOver(m: { usd: number; voiceMin: number } | null, kind: 'text' | 'tts' | 'live', lim = PLANS.premium) {
   if (!m) return false;
-  return m.usd >= LIMITS.monthUsd || (kind === 'live' && m.voiceMin >= LIMITS.voiceMonthMinutes);
+  if (kind === 'live' && lim.voiceMonthMinutes <= 0) return true;
+  return m.usd >= lim.monthUsd || (kind === 'live' && m.voiceMin >= lim.voiceMonthMinutes);
 }
 export async function checkMonth(ctx: Ctx, kind: 'text' | 'tts' | 'live') {
   if (isAdmin(ctx.user)) return;
-  if (monthOver(await monthUsage(ctx), kind)) throw new HttpError(429, 'quota', 'month');
+  if (monthOver(await monthUsage(ctx), kind, await planLimits(ctx))) throw new HttpError(429, 'quota', 'month');
 }
 
 /** Перевірити ліміт і зарахувати виклик атомарно (charge_ai_usage); збій обліку — відмова, а не безкоштовний виклик */
@@ -76,7 +90,9 @@ export async function charge(ctx: Ctx, kind: 'text' | 'tts' | 'live', amount = 1
   await checkMonth(ctx, kind);
   const { data, error } = await ctx.admin.rpc('charge_ai_usage', {
     p_user: ctx.user.id, p_text: kind === 'text' ? amount : 0, p_voice: 0, p_tts: kind === 'tts' ? amount : 0, p_live: kind === 'live' ? amount : 0,
-    p_lim_text: LIMITS.textCalls, p_lim_voice: LIMITS.voiceSeconds, p_lim_tts: LIMITS.ttsCalls, p_lim_live: LIMITS.liveTokens,
+    // денні запобіжники: платні рівні — спільні LIMITS; безкоштовний — свої, менші
+    ...(await (async () => { const pl = isAdmin(ctx.user) ? PLANS.premium : await planLimits(ctx);
+      return { p_lim_text: pl.textCalls ?? LIMITS.textCalls, p_lim_voice: LIMITS.voiceSeconds, p_lim_tts: pl.ttsCalls ?? LIMITS.ttsCalls, p_lim_live: pl.liveTokens ?? LIMITS.liveTokens }; })()),
   });
   if (error) { console.error('usage', error.message); throw new HttpError(503, 'server', 'Usage accounting failed'); }
   if (data !== true) throw new HttpError(429, 'quota');

@@ -53,4 +53,21 @@ export const LIMITS = {
   // запити не про англійську: перші OFFTOPIC_SOFT за день — вчитель коротко повертає до уроку; далі — відповідь не довша за кілька речень
   offtopicSoft: 3,
 };
+/** Рівні (власник 2026-11-30: «не треба переставляти — давай лімітами показувати»): можливості однакові в усіх платних рівнях,
+ *  різниця — лише місячні «сили вчителя» (жива розмова + текстовий AI; однаково для всіх країн). Перші учні й службові акаунти — premium.
+ *  Безкоштовно: курс без AI + кілька коротких AI-дій на день, без живої розмови. */
+export type Plan = 'free' | 'plus' | 'premium' | 'max';
+export const PLANS: Record<Plan, { monthUsd: number; voiceMonthMinutes: number; textCalls?: number; ttsCalls?: number; liveTokens?: number }> = {
+  free: { monthUsd: 0.15, voiceMonthMinutes: 0, textCalls: 3, ttsCalls: 10, liveTokens: 0 },
+  plus: { monthUsd: Number(env('PLUS_MONTH_USD')) || 1.6, voiceMonthMinutes: Number(env('PLUS_VOICE_MONTH_MINUTES')) || 30 },
+  premium: { monthUsd: Number(env('PREMIUM_MONTH_USD')) || 5.5, voiceMonthMinutes: Number(env('PREMIUM_VOICE_MONTH_MINUTES')) || 120 },
+  max: { monthUsd: Number(env('MAX_MONTH_USD')) || 11, voiceMonthMinutes: Number(env('MAX_VOICE_MONTH_MINUTES')) || 300 },
+};
+/** Продукт App Store / службовий → рівень */
+export function planOfProduct(productId: string): Plan {
+  const p = String(productId || '');
+  if (/\.max(\.|$)/.test(p)) return 'max';
+  if (/\.plus(\.|$)/.test(p)) return 'plus';
+  return 'premium';   // premium.*, founder_lifetime, internal_premium
+}
 export const LIVE_VOICES = ['Puck', 'Charon', 'Kore', 'Fenrir', 'Aoede', 'Leda', 'Orus', 'Zephyr'];

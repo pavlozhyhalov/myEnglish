@@ -3,7 +3,7 @@
 // щоденник, вправи на власні помилки, тижнева порада.
 import { handler, json, HttpError, cors } from '../_shared/http.ts';
 import { offTopic, scopeGuard } from '../_shared/scope.ts';
-import { authenticate, charge, chargeStrong, usage, isAdmin, monthUsage } from '../_shared/auth.ts';
+import { authenticate, charge, chargeStrong, usage, isAdmin, monthUsage, planLimits, planOf } from '../_shared/auth.ts';
 import { generate, generateJson, streamText, tts, createLiveToken, useCooldownStore, coolDown, isCooled, type Content, type GenOpts } from '../_shared/gemini.ts';
 import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2.118.0';
 import { RULE_IDS, RULES_PROMPT } from '../_shared/rules.ts';
@@ -626,9 +626,9 @@ Deno.serve(handler(async (req) => {
     const frac = (v: number) => Math.round(Math.max(0, Math.min(1, v)) * 20) / 20;
     const meter = {
       day: frac(Math.max((u.text_calls || 0) / LIMITS.textCalls, (u.voice_seconds || 0) / LIMITS.voiceSeconds, (u.tts_calls || 0) / LIMITS.ttsCalls)),
-      month: isAdmin(ctx.user) || !m ? 0 : frac(Math.max(m.usd / LIMITS.monthUsd, m.voiceMin / LIMITS.voiceMonthMinutes)),
+      month: isAdmin(ctx.user) || !m ? 0 : await planLimits(ctx).then(pl => frac(Math.max(m.usd / pl.monthUsd, pl.voiceMonthMinutes ? m.voiceMin / pl.voiceMonthMinutes : 0))),
     };
-    if (!isAdmin(ctx.user)) return json({ ok: true, meter });
+    if (!isAdmin(ctx.user)) return json({ ok: true, meter, plan: await planOf(ctx) });
     return json({ ...u, limits: LIMITS, month: m, meter });
   }
 
