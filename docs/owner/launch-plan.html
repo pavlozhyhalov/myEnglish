@@ -73,12 +73,14 @@ code{font-family:Onest;background:var(--tile);padding:0 1mm;border-radius:1mm;fo
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
 </style>
 <h1>План запуску</h1>
-<div class="sub">Від особистого застосунку до App Store · стан на 29.11.2026 (вечір). Етапи 0–5 закрито; далі — гроші (платний Gemini й Premium) і App Store. <span class="pill p-you">ви</span> — дія ваша, <span class="pill p-me">Claude</span> — зробить Claude; ☑ — зроблено. Деталі — <code>SPEC.md</code> (розділ 10) і <code>docs/legal/plan.md</code>.</div>
+<div class="sub">Від особистого застосунку до App Store · стан на 30.11.2026. Етапи 0–5 закрито, етап 6 — майже; далі — гроші (платний Gemini й Premium) і App Store. <span class="pill p-you">ви</span> — дія ваша, <span class="pill p-me">Claude</span> — зробить Claude; ☑ — зроблено. Деталі — <code>SPEC.md</code> (розділ 10) і <code>docs/legal/plan.md</code>.</div>
 
 <div class="flow"><b>0 Зараз</b><i>✓</i><b>1 Розробник</b><i>✓</i><b>2 Назва</b><i>✓</i><b>3 Домен</b><i>✓</i><b>4 Переїзд</b><i>✓</i><b>5 Пошта</b><i>✓</i><b>6 Юридичне</b><i>→</i><b>7 Гроші</b><i>→</i><b>8 App Store</b><i>→</i><b>9 Після</b></div>
 
 <h2>Що вже готово</h2>
 <div class="grid2">
+<div class="box grn"><b class="t">Новачки й гості (29.11)</b>
+Режим перегляду для гостей (як у Resonance): приклад учня й екскурсія; зміст Pre-A1 — читання, діалоги, диктант, сценарії, письмо, вимова (7 мов, озвучка); «Слухати в дорозі» у фоні; двофакторний вхід в адмінку.</div>
 <div class="box grn"><b class="t">Застосунок і юридичне</b>
 Реєстрація 18+ з окремими згодами й журналом; Політика, Умови (право України, права споживача за країною проживання), «Як працює AI-вчитель» — 7 мовами; розробник — фізична особа в Україні; видалення акаунта й вивантаження даних; маркування AI; модерація з журналом.</div>
 <div class="box grn"><b class="t">Підтримка й пошта</b>
@@ -100,9 +102,10 @@ code{font-family:Onest;background:var(--tile);padding:0 1mm;border-radius:1mm;fo
 <div class="stage"><span class="who pill p-you">ви</span><h3>1. Розробник (R1)</h3>
 <div class="cb ok"><span>☑</span><span>Розробник — <b>фізична особа в Україні без ФОП</b>. Дохід — річна декларація й податок, без реєстрації діяльності. Ім'я й support@/privacy@speakavo.com — у Політиці, Умовах і «Підтримці».</span></div>
 <div class="cb ok"><span>☑</span><span>Службовий номер — окрема eSIM; на сайті не показується, лінія вимкнена (дзвінки не проходять). Вказується лише в даних трейдера App Store, коли з'являться платні функції; лінію вмикати на кілька хвилин для SMS-коду.</span></div>
-<div class="cb"><span>☐</span><span>Країни запуску (R3): рекомендовано ЄС/ЄЕЗ + Україна; Росію й Білорусь — ніколи.</span></div>
-<div class="cb"><span>☐</span><span>Представник у ЄС (GDPR ст. 27) — розробник поза ЄС; вирішити до App Store разом із R3 (питання 3 у <code>legal-questions.pdf</code>).</span></div>
-<div class="done">✔ Розробник визначений 29.11; лишились R3 і представник у ЄС.</div></div>
+<div class="cb"><span>☐</span><span>Країни запуску (R3): рекомендовано ЄС/ЄЕЗ + Україна; <b>Велика Британія й Швейцарія — поки ні</b> (там окремі представники); Росію й Білорусь — ніколи.</span></div>
+<div class="cb"><span>☑</span><span>Представник у ЄС (GDPR ст. 27) — <b>ви, безоплатно</b>; ім'я й адреса — у Політиці й «Підтримці». Лишилось підписати доручення (<code>eu-representative.pdf</code>).</span></div>
+<div class="cb"><span>☐</span><span>Договір передачі прав на код розробнику (<code>ip-transfer.pdf</code>): вирішити п. 6 (винагорода) і п. 7 (строк передачі доступів), підписати.</span></div>
+<div class="done">✔ Розробник і представник у ЄС визначені 29.11; лишились R3 і підписи.</div></div>
 
 <div class="stage"><span class="who"><span class="pill p-me">Claude</span> <span class="pill p-you">ви</span></span><h3>2–4. Назва, домен, переїзд</h3>
 <div class="cb ok"><span>☑</span><span>Назва <b>Speakavo</b> (TMview — 0 збігів), домен <b>speakavo.com</b> (Cloudflare Pages), нова назва всюди 7 мовами, стара адреса веде на нову.</span></div>
@@ -117,7 +120,9 @@ code{font-family:Onest;background:var(--tile);padding:0 1mm;border-radius:1mm;fo
 
 <div class="stage"><span class="who"><span class="pill p-me">Claude</span> <span class="pill p-you">ви</span></span><h3>6. Юридичне завершення</h3>
 <div class="cb ok"><span>☑</span><span><b>Claude:</b> T1–T16 (18+, згоди, журнали, маркування AI, модерація); Умови й Політика — право України; дані розробника в документах.</span></div>
-<div class="cb"><span>☐</span><span><b>Ви:</b> прийняти DPA в Supabase, Google, Cloudflare (кнопкою в панелях).</span></div>
+<div class="cb"><span>☐</span><span><b>Ви:</b> прийняти DPA в Supabase, Google, Cloudflare, GitHub — покроково в <code>dpa.pdf</code>.</span></div>
+<div class="cb"><span>☐</span><span><b>Ви:</b> пошта для листів акаунта з DPA (звичайний Gmail його не має) — Brevo безкоштовно / Cloudflare ≈ $5 / Workspace ≈ $7; налаштує Claude. До відкриття реєстрації.</span></div>
+<div class="cb"><span>☑</span><span><b>Claude:</b> реєстр обробки для представника (<code>ropa.pdf</code>), Політика з актуальними обробниками, процедура незаконного вмісту під Україну.</span></div>
 <div class="cb"><span>☐</span><span>Страхування (R7) — за потреби, після доходів.</span></div>
 </div>
 
@@ -125,7 +130,8 @@ code{font-family:Onest;background:var(--tile);padding:0 1mm;border-radius:1mm;fo
 <div class="cb ok"><span>☑</span><span><b>Claude:</b> облік собівартості AI, місячний бюджет $8 на учня, ліміти видно лише вам; розрахунок цін — <code>gemini-cost.md</code>.</span></div>
 <div class="cb"><span>☐</span><span><b>Ви:</b> оплата Gemini, бюджет-тривога $30–50/міс → відкрити реєстрацію.</span></div>
 <div class="cb"><span>☐</span><span><b>Ви:</b> плани й ціни (рекомендація: безкоштовно + Premium ≈ €12,99/міс або €99/рік). Дохід від Apple — у річній декларації в Україні.</span></div>
-<div class="cb"><span>☐</span><span><b>Claude:</b> Premium у застосунку — покупка через App Store, перевірка на сервері, ліміти за планом (7 мов).</span></div>
+<div class="cb"><span>☑</span><span><b>Claude:</b> каркас екрана Premium (<code>#/premium</code>, поки бачите лише ви) і таблиця підписок.</span></div>
+<div class="cb"><span>☐</span><span><b>Claude:</b> після цін — покупка через App Store, перевірка на сервері, ліміти за планом (7 мов).</span></div>
 </div>
 
 <div class="stage"><span class="who"><span class="pill p-me">Claude</span> <span class="pill p-you">ви</span></span><h3>8. App Store</h3>
@@ -148,8 +154,9 @@ code{font-family:Onest;background:var(--tile);padding:0 1mm;border-radius:1mm;fo
 <tr><td>Домен speakavo.com</td><td>≈ $10–12/рік</td><td>щороку</td></tr>
 <tr><td>eSIM службового номера</td><td>мінімальний тариф оператора</td><td>—</td></tr>
 <tr><td>Supabase Pro (при рості)</td><td>$25/міс</td><td>після запуску</td></tr>
-<tr><td>Cloudflare R2, пошта, Gmail SMTP, GitHub</td><td>0 (безкоштовні межі)</td><td>—</td></tr>
-<tr><td>Представник у ЄС (GDPR ст. 27), якщо потрібен</td><td>уточнити</td><td>до App Store</td></tr>
+<tr><td>Cloudflare R2, пересилання пошти, GitHub</td><td>0 (безкоштовні межі)</td><td>—</td></tr>
+<tr><td>Пошта для листів акаунта з DPA</td><td>0 (Brevo) або ≈ $5–7/міс</td><td>до відкриття реєстрації</td></tr>
+<tr><td>Представник у ЄС (GDPR ст. 27)</td><td>0 (ви, безоплатно)</td><td>—</td></tr>
 <tr><td>Торгова марка ЄС</td><td>≈ €850</td><td>після перших доходів</td></tr>
 </table>
 
