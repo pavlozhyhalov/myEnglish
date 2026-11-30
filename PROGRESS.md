@@ -10,7 +10,7 @@
 - [x] D · Push першим учням «Premium назавжди» 7 мовами — заготовка до запуску
 
 ### B · Покупки в iPhone (агент «iap») — чекліст
-- [ ] B1 Міграція 0060: `subscriptions.lifetime/trial/signed_at`, `ai_extra` (+30 хв), `my_plan` з рівнями — застосована
+- [x] B1 Міграція 0060: `subscriptions.lifetime/trial/signed_at`, `ai_extra` (+30 хв), `my_plan` з рівнями — застосована
 - [ ] B2 `_shared/config.ts`/`auth.ts`: план `trial`, lifetime, доплата хвилин місяця; `live-token` — токен не довший за залишок місяця
 - [ ] B3 Функція `iap`: перевірка JWS Apple (ланцюг до Apple Root CA G3), `verify`, сповіщення App Store Server Notifications V2
 - [ ] B4 Тести без Apple (власний тестовий ланцюг сертифікатів, Node) — `supabase/functions/iap/iap_test.mjs`
