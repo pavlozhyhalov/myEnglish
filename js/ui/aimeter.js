@@ -18,16 +18,16 @@ export async function aiUsage({ force = false } = {}) {
   return cache;
 }
 
-/** Скільки сил лишилось (0–1) і на що обмеження: день чи місяць */
+/** Скільки сил лишилось цього місяця (0–1); денний запобіжник вичерпано — «до завтра» (власник 2026-11-30: «лінійка не денна, а місячна — підписка на місяць») */
 function left(m) {
-  const day = 1 - (m.day || 0), month = 1 - (m.month || 0);
-  return month < day ? { v: month, by: 'month' } : { v: day, by: 'day' };
+  return { v: 1 - (m.month || 0), dayOut: (m.day || 0) >= 1 };
 }
-function words(v, by) {
-  if (v <= 0.02) return by === 'month' ? ['Вчитель відпочиває', 'Сили повернуться на початку місяця'] : ['Вчитель відпочиває', 'Сили повернуться завтра'];
-  if (v <= 0.25) return ['Сили закінчуються', by === 'month' ? 'Цього місяця вистачить ненадовго' : 'Сьогодні вистачить ненадовго'];
-  if (v <= 0.6) return ['Сил ще вистачить', by === 'month' ? 'На кілька розмов цього місяця' : 'На кілька розмов сьогодні'];
-  return ['Вчитель повний сил', by === 'month' ? 'Цього місяця — з запасом' : 'Сьогодні — з запасом'];
+function words(v, dayOut) {
+  if (v <= 0.02) return ['Вчитель відпочиває', 'Сили повернуться на початку місяця'];
+  if (dayOut) return ['Вчитель відпочиває', 'Сили повернуться завтра'];
+  if (v <= 0.25) return ['Сили закінчуються', 'Цього місяця вистачить ненадовго'];
+  if (v <= 0.6) return ['Сил ще вистачить', 'На кілька розмов цього місяця'];
+  return ['Вчитель повний сил', 'Цього місяця — з запасом'];
 }
 
 /** Плитка зі шкалою. plan: 'free' | 'trial' | 'premium'; premiumOn — чи продається Premium (js/premium.js PREMIUM.enabled) */
@@ -40,8 +40,8 @@ export function aiMeter({ plan = 'free', premiumOn = false } = {}) {
     h('div.am-row', h('span.tx-sq', ic('lightning', { size: 18 })), h('span.tx-body', title, sub)), bar, more);
   const paint = (m) => {
     if (!m) return;
-    const { v, by } = left(m);
-    const [t, s] = words(v, by);
+    const { v, dayOut } = left(m);
+    const [t, s] = words(v, dayOut);
     title.textContent = t; sub.textContent = s;
     fill.style.width = `${Math.round(Math.max(0.03, v) * 100)}%`;
     el.dataset.level = v <= 0.25 ? 'low' : v <= 0.6 ? 'mid' : 'high';
