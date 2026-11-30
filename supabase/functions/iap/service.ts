@@ -22,7 +22,7 @@ export type SubRow = {
 };
 export type ExtraRow = { transaction_id: string; user_id: string; product_id: string; month: string; voice_minutes: number; environment: string; revoked_at: string | null };
 
-/** Доступ до бази (index.ts — Supabase service_role; тести — у пам'яті). upsertSub НЕ передає lifetime — пожиттєве лишається як є */
+/** Доступ до бази (index.ts — службовий ключ Supabase; тести — у пам'яті). upsertSub НЕ передає lifetime — пожиттєве лишається як є */
 export interface Db {
   subByUser(uid: string): Promise<SubRow | null>;
   subByOtid(otid: string): Promise<SubRow | null>;
