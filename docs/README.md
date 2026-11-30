@@ -8,7 +8,7 @@
 | [`legal/`](legal/) | розробник, юрист | [`plan.md`](legal/plan.md) — план і стан (R — рішення власника, T — техзадачі); [`README.md`](legal/README.md) — аудит вимог; реєстр обробки, процесори, DPIA, безпека, DSA, AI Act, інциденти, запити людей, незаконний вміст, шаблон передачі прав |
 | [`launch/`](launch/) | власник + розробник | [`names.md`](launch/names.md) — вільні назви; [`email-plan.md`](launch/email-plan.md) — розсилки (після домену) |
 | [`appstore/`](appstore/) | розробник | [`connect.md`](appstore/connect.md) — відповіді для App Store Connect; [`listing.md`](appstore/listing.md) — тексти магазину 7 мовами; `screens/` — скріншоти 1320×2868 |
-| [`ops/`](ops/) | розробник | [`backup.md`](ops/backup.md) — резервні копії й відновлення; [`gemini-cost.md`](ops/gemini-cost.md) — вартість AI і ціни; [`admin-2fa.md`](ops/admin-2fa.md) — двофакторний вхід адміністратора й відновлення |
+| [`ops/`](ops/) | розробник | [`backup.md`](ops/backup.md) — резервні копії й відновлення; [`gemini-cost.md`](ops/gemini-cost.md) — вартість AI і ціни; [`admin-2fa.md`](ops/admin-2fa.md) — двофакторний вхід адміністратора й відновлення; [`iap.md`](ops/iap.md) — покупки App Store: схема, продукти, налаштування |
 
 Поза `docs/`: [`SPEC.md`](../SPEC.md) — ТЗ і план; [`CONTEXT.md`](../CONTEXT.md) — опис проєкту для нового діалогу; [`CLAUDE.md`](../CLAUDE.md) — правила розробки; [`PROGRESS.md`](../PROGRESS.md) — незавершена робота.
 

@@ -77,4 +77,7 @@
   - id продуктів: `com.speakavo.app.premium.monthly`, `…yearly`. Лишилось: ціни (власник) → продукти в App Store Connect → модуль StoreKit 2 (`SpeakavoPurchases`) → функція перевірки покупок (App Store Server API) → ліміти AI за планом → розділ про підписку в Умовах → `enabled: true`.
 - **2026-11-29 · Переїзд завершено — стара адреса лише переводить** (власник: «Ми переїхали повністю на домен, роби як правильно»)
   - github.io одразу відкриває ту саму сторінку на speakavo.com (`js/move.js` `autoMove`); якщо на пристрої є незбережене — спершу синхронізація з хмарою (до 3 спроб), без мережі — шторка «Speakavo переїхав». Пошуковим системам — `noindex` і `canonical` на speakavo.com (крок у `.github/workflows/pages.yml`).
+- **2026-11-30 · Покупки підготовлено до запуску** (власник: «Що залишилось? Можеш щось закрити?»)
+  - iPhone: StoreKit 2 (`SpeakavoPurchases.swift`), сервер `iap` (перевірка JWS до Apple Root CA G3, сповіщення V2), міграція 0060 (`lifetime`, `trial`, `ai_extra`), рівень `trial`, «+30 хв» до кінця місяця. Перші учні й службові — `lifetime`: після платного Max повертаються на Premium.
+  - Для власника: `docs/owner/appstore-subscriptions.pdf`; тексти Умов/Політики й push першим учням — у день запуску (`docs/legal/subscription-launch-draft.md`), щоб повторна згода була одна.
 

@@ -1,7 +1,7 @@
 // Згенеровано scripts/bump.sh — не редагувати вручну
 // шлях → хеш вмісту (sha256, 12 символів)
 self.PRECACHE = {
-  './': 'ce1957268a22', './index.html': 'ce1957268a22', './manifest.webmanifest': '0082024b6745',
+  './': 'd1dd46b38bbc', './index.html': 'd1dd46b38bbc', './manifest.webmanifest': '0082024b6745',
   './assets/icons/apple-touch-icon.png': '3c589cf0dd42',
   './assets/icons/badge-96.png': '01c5d0ea20fa',
   './assets/icons/icon-192.png': 'e978f40a2815',
@@ -265,10 +265,10 @@ self.PRECACHE = {
   './js/ai.js': 'dfd416520a10',
   './js/aiconsent.js': '87ecf83a142c',
   './js/analysis.js': 'd4e413c48022',
-  './js/app.js': '9ce7866b184c',
+  './js/app.js': 'cc5a7f1d0e69',
   './js/audiosession.js': '559af3ef813b',
   './js/chat.js': 'f1d3b6f31f97',
-  './js/config.js': '93da21e0d635',
+  './js/config.js': '467897842870',
   './js/consent.js': '00bbde4d07d7',
   './js/daily.js': 'f128a7bf9190',
   './js/data.js': 'e0fdf1bc9be4',
@@ -342,7 +342,7 @@ self.PRECACHE = {
   './js/pdfreport.js': '31cce17f8c67',
   './js/phrases.js': '4350ec633fed',
   './js/placement.js': '38b20c0a1013',
-  './js/premium.js': 'bd20f804c8b1',
+  './js/premium.js': '82d9d4ba8d30',
   './js/push.js': 'b7e8c75d6c7d',
   './js/redo.js': '9460b644cc45',
   './js/review.js': '01f50eb56c6c',

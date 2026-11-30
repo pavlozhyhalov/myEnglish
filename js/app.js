@@ -233,6 +233,8 @@ async function boot() {
 
   header();
   import('./native.js').then(m => m.initNative()).catch(() => {});
+  // покупки App Store: незавершені й поновлені транзакції — на сервер одразу після старту застосунку iPhone (js/premium.js, docs/ops/iap.md)
+  if (globalThis.Capacitor?.isNativePlatform?.()) import('./premium.js').then(m => m.initPurchases()).catch(() => {});
   initDrawer();
   initQuickbar();
   initSelectLookup();   // виділення англійських слів → «Що це?»
