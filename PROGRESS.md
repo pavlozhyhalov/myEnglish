@@ -14,6 +14,6 @@
 - [x] B2 `_shared/config.ts`/`auth.ts`: план `trial`, lifetime, доплата хвилин місяця; `live-token` — токен не довший за залишок місяця
 - [x] B3 Функція `iap`: перевірка JWS Apple (ланцюг до Apple Root CA G3), `verify`, сповіщення App Store Server Notifications V2
 - [x] B4 Тести без Apple (власний тестовий ланцюг сертифікатів, Node) — `supabase/functions/iap/iap_test.mjs`
-- [ ] B5 Нативний модуль StoreKit 2 `SpeakavoPurchases` (native/ios), `js/premium.js` → сервер
+- [x] B5 Нативний модуль StoreKit 2 `SpeakavoPurchases` (native/ios), `js/premium.js` → сервер
 - [ ] B6 Деплой `iap`, `tutor`, `live-token`, `tts`, `pron`, `admin` на закріплений коміт; перевірка (401 без входу)
 - [ ] B7 `docs/ops/iap.md` — що налаштувати власнику

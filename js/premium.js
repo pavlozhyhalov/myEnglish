@@ -1,10 +1,10 @@
 // Premium (етап 7, T10) — КАРКАС (власник 2026-11-29: «ціни й усе, що треба, додамо потім»).
 // Ціни не зашиваються: їх віддає App Store (StoreKit) мовою й валютою учня. Покупка — лише через App Store (In-App Purchase).
-// Що лишилось до запуску (docs/decisions/launch-legal.md, «Premium — каркас»):
-//   1) власник: ціни й періоди, продукти в App Store Connect з цими id; 2) нативний модуль покупок (StoreKit 2) у native/ios;
-//   3) функція перевірки покупок (App Store Server API) → таблиця subscriptions (міграція 0056); 4) ліміти AI за планом (_shared/config.ts);
-//   5) Умови: розділ про підписку; 6) PREMIUM.enabled = true.
+// Готово (2026-11-30): нативний модуль StoreKit 2 (native/ios/App/App/SpeakavoPurchases.swift), функція iap — перевірка підпису Apple
+// й сповіщення App Store → subscriptions / ai_extra (міграція 0060), ліміти за рівнем (_shared/config.ts). Опис — docs/ops/iap.md.
+// Лишилось: власник — продукти в App Store Connect з цими id, URL сповіщень; Умови: розділ про підписку; PREMIUM.enabled = true.
 import { getSupa, user, onAuth } from './supa.js';
+import { ai } from './ai.js';
 
 export const PREMIUM = {
   enabled: false,           // доки false — сторінку бачать лише адміністратори (перевірка вигляду)
@@ -20,6 +20,8 @@ export const PREMIUM = {
     { id: `com.speakavo.app.${t}.monthly`, tier: t, period: 'month' },
     ...(t === 'plus' ? [] : [{ id: `com.speakavo.app.${t}.yearly`, tier: t, period: 'year' }]),
   ]),
+  // разова покупка: +30 хв живої розмови до кінця поточного місяця (сервер: EXTRA_PRODUCTS у _shared/config.ts)
+  voice30: 'com.speakavo.app.voice30',
   manageUrl: 'https://apps.apple.com/account/subscriptions',
 };
 
@@ -34,28 +36,84 @@ export async function storePrices() {
   if (!p) return {};
   try {
     const r = await p.getProducts({ ids: PREMIUM.products.map(x => x.id) });
-    return Object.fromEntries((r?.products || []).map(x => [x.id, { price: x.displayPrice, trial: x.trial || null }]));
+    return Object.fromEntries((r?.products || []).map(x => [x.id, { price: x.displayPrice, trial: x.trial || null, trialDays: x.trialDays || 0 }]));
   } catch { return {}; }
 }
 
-/** Купити: StoreKit → підписана транзакція → сервер перевіряє й записує subscriptions. Повертає true, якщо Premium активний */
+// Відповіді сервера, після яких транзакцію можна завершити: сервер її ніколи не прийме (чужа, не наш застосунок, підробка)
+const FINAL = new Set(['bad_jws', 'bad_bundle', 'bad_environment', 'unknown_product', 'other_account', 'bad_tx', 'no_user', 'bad_request']);
+/** Підписана транзакція з пристрою → сервер (iap verify перевіряє підпис Apple і записує рівень). Завершити в StoreKit — лише коли
+ *  сервер прийняв або остаточно відхилив; збій мережі — лишається незавершеною, StoreKit віддасть її знову. true — прийнято */
+async function deliver(t) {
+  const p = iap();
+  if (!p || !t?.jws || !user()) return false;
+  const finish = () => (t.transactionId ? p.finish({ transactionId: String(t.transactionId) }).catch(() => {}) : null);
+  try {
+    await ai('iap', 'verify', { jws: t.jws }, { noConsent: true });   // покупка — не AI: згода на AI не потрібна
+    planCache = null; tierCache = null;
+    await finish();
+    return true;
+  } catch (e) {
+    if (FINAL.has(e?.code)) await finish();
+    return false;
+  }
+}
+/** Незавершені транзакції (покупка без мережі, «Запитати дозвіл», продовження) — на сервер */
+async function flushPending() {
+  const p = iap();
+  if (!p || !user()) return;
+  try { for (const t of (await p.pending())?.transactions || []) await deliver(t); } catch { /* наступного разу */ }
+}
+let listening = false;
+/** Слухач StoreKit (продовження, покупка на іншому пристрої, повернення) і доставка незавершених; викликається при завантаженні модуля й після входу */
+export function initPurchases() {
+  const p = iap();
+  if (!p || !isNative()) return;
+  if (!listening) {
+    listening = true;
+    try { p.addListener('transaction', (t) => { deliver(t); }); } catch { listening = false; }
+  }
+  flushPending();
+}
+
+/** Купити: StoreKit → підписана транзакція → сервер перевіряє й записує subscriptions. Повертає true, якщо рівень активний.
+ *  Скасування й «Запитати дозвіл» (Ask to Buy) — false без помилки; покупка після дозволу прийде подією transaction */
 export async function buy(productId) {
   const p = iap();
   if (!p) throw new Error('unavailable');
-  await p.purchase({ id: productId, appAccountToken: user()?.id });
+  if (!user()) throw new Error('need_login');
+  let r;
+  try { r = await p.purchase({ id: productId, appAccountToken: user().id }); }
+  catch (e) { if (e?.code === 'cancelled') return false; throw e; }
+  if (!r?.jws) return false;
+  await deliver(r);
   return (await myPlan({ force: true })) === 'premium';
 }
 
-/** Відновити покупки (Apple 3.1.1 — обов'язкова кнопка) */
+/** Відновити покупки (Apple 3.1.1 — обов'язкова кнопка): AppStore.sync → чинні підписки → сервер */
 export async function restore() {
   const p = iap();
   if (!p) throw new Error('unavailable');
-  await p.restore();
+  const r = await p.restore();
+  for (const t of r?.transactions || []) await deliver(t);
+  await flushPending();
   return (await myPlan({ force: true })) === 'premium';
 }
 
 let planCache = null;
-onAuth(() => { planCache = null; });   // інший акаунт у тій самій вкладці — план питаємо заново
+let tierCache = null;
+onAuth(() => { planCache = null; tierCache = null; initPurchases(); });   // інший акаунт — план питаємо заново; незавершені покупки — на сервер
+/** Рівень учня: 'free' | 'trial' | 'plus' | 'premium' | 'max' (SQL my_tier, міграція 0060; пожиттєвий — не нижче premium) */
+export async function myTier({ force = false } = {}) {
+  if (!user()) return 'free';
+  if (tierCache && !force) return tierCache;
+  try {
+    const { data, error } = await (await getSupa()).rpc('my_tier');
+    if (error) throw error;
+    tierCache = ['trial', 'plus', 'premium', 'max'].includes(data) ? data : 'free';
+  } catch { tierCache = tierCache || 'free'; }
+  return tierCache;
+}
 /** План учня з сервера: 'premium' | 'free' (без входу — 'free') */
 export async function myPlan({ force = false } = {}) {
   if (!user()) return 'free';
@@ -68,10 +126,10 @@ export async function myPlan({ force = false } = {}) {
   return planCache;
 }
 
-/** Дата закінчення поточного періоду (для «Premium активний до …») */
+/** Дата закінчення поточного періоду (для «Premium активний до …»); lifetime — пожиттєвий Premium перших учнів, trial — пробний період */
 export async function mySubscription() {
   if (!user()) return null;
-  const { data } = await (await getSupa()).from('subscriptions').select('product_id,status,expires_at').maybeSingle();
+  const { data } = await (await getSupa()).from('subscriptions').select('product_id,status,expires_at,lifetime,trial').maybeSingle();
   return data || null;
 }
 
@@ -80,3 +138,6 @@ export function tierOf(productId) {
   const p = String(productId || '');
   return /\.max(\.|$)/.test(p) ? 'max' : /\.plus(\.|$)/.test(p) ? 'plus' : 'premium';
 }
+
+// покупки, що чекають на сервер (без мережі, продовження) — щойно модуль завантажено
+setTimeout(initPurchases, 0);
