@@ -1,0 +1,86 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><title>Speakavo — App Store Connect: підписки</title><style>
+@font-face{font-family:Onest;font-weight:400;src:url(../../fonts/onest-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:Onest;font-weight:400;src:url(../../fonts/onest-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Onest;font-weight:600;src:url(../../fonts/onest-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:Onest;font-weight:600;src:url(../../fonts/onest-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Head;src:url(../../fonts/days-one-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-04FF}
+@font-face{font-family:Head;src:url(../../fonts/days-one-latin-400-normal.woff2) format('woff2')}
+@page{size:A4;margin:16mm 15mm 16mm 15mm}
+:root{--ink:#0F1A2E;--dim:#55617A;--acc:#1E40AF;--line:#DCE1EA;--tile:#F1F4F9;--red:#B42318;--redbg:#FDECEA;--amb:#8A5A00;--ambbg:#FFF4DB;--grn:#11683A;--grnbg:#E6F5EC}
+*{box-sizing:border-box}
+body{font-family:Onest,sans-serif;color:var(--ink);font-size:10pt;line-height:1.45;margin:0}
+h1,h2,h3{font-family:Head,Onest,sans-serif;font-weight:400;letter-spacing:.01em}
+h1{font-size:22pt;margin:0 0 4mm;color:var(--acc)}
+h2{font-size:14pt;margin:8mm 0 3mm;padding-bottom:1.5mm;border-bottom:2px solid var(--acc);break-after:avoid}
+h3{font-size:11pt;margin:5mm 0 2mm;break-after:avoid}
+p{margin:0 0 2mm}
+.sub{color:var(--dim);font-size:10.5pt;margin-bottom:6mm}
+.box{border-radius:3mm;padding:3mm 4mm;margin:2mm 0 3mm;break-inside:avoid}
+.red{background:var(--redbg);border-left:3px solid var(--red)}
+.amb{background:var(--ambbg);border-left:3px solid var(--amb)}
+.grn{background:var(--grnbg);border-left:3px solid var(--grn)}
+.tile{background:var(--tile)}
+.box b.t{display:block;margin-bottom:1mm}
+table{width:100%;border-collapse:collapse;margin:2mm 0 4mm;font-size:9pt;break-inside:auto}
+tr{break-inside:avoid}
+th{text-align:left;background:var(--tile);font-weight:600;padding:1.6mm 2mm;border-bottom:1px solid var(--line)}
+td{padding:1.6mm 2mm;border-bottom:1px solid var(--line);vertical-align:top}
+.pill{display:inline-block;font-size:7.5pt;font-weight:600;padding:.3mm 1.8mm;border-radius:2mm;white-space:nowrap}
+.p-no{background:var(--redbg);color:var(--red)}
+.p-part{background:var(--ambbg);color:var(--amb)}
+.p-ok{background:var(--grnbg);color:var(--grn)}
+.p-me{background:#E3E9FB;color:var(--acc)}
+.p-you{background:#F3E8FF;color:#6B21A8}
+ul{margin:0 0 2mm;padding-left:5mm}
+li{margin:.6mm 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.small{font-size:8.5pt;color:var(--dim)}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm;margin:3mm 0 5mm}
+.kpi div{background:var(--tile);border-radius:3mm;padding:3mm}
+.kpi b{font-family:Head,Onest;font-weight:400;font-size:15pt;color:var(--acc);display:block}
+.kpi span{font-size:8.5pt;color:var(--dim)}
+.pb{break-before:page}
+code{font-family:Onest;background:var(--tile);padding:0 1mm;border-radius:1mm;font-size:9pt}
+.step{display:grid;grid-template-columns:8mm 1fr;gap:2mm;margin:2.5mm 0;break-inside:avoid}
+.step .n{font-family:Head,Onest;background:var(--acc);color:#fff;border-radius:50%;width:7mm;height:7mm;display:flex;align-items:center;justify-content:center;font-size:9.5pt}
+.path{font-weight:600}
+.copy{background:#E3E9FB;color:var(--acc);font-weight:600;padding:0 1.2mm;border-radius:1mm}
+</style></head><body>
+<h1>App Store Connect: підписки Speakavo</h1>
+<p class="sub">Покрокова інструкція для розробника · 30.11.2026 · за ціновою політикою ред. 3.1. Назви пунктів у панелі Apple можуть трохи відрізнятися — шукайте за змістом. Час: ≈ 1,5–2 год (крім очікування Apple).</p>
+
+<h2>Етап 1. Акаунт і договори (один раз)</h2>
+<div class="step"><div class="n">1</div><div><b>Apple Developer Program</b> — developer.apple.com → Enroll → <b>Individual</b> на розробника, $99/рік. Apple ID з двофакторним входом.</div></div>
+<div class="step"><div class="n">2</div><div><b>Договір Paid Apps</b> — App Store Connect → «Business» (Agreements, Tax, and Banking) → Paid Apps → прийняти.</div></div>
+<div class="step"><div class="n">3</div><div><b>Банк</b> — рахунок розробника (IBAN; USD чи EUR — уточнити в банку, чи приймає виплати Apple). <b>Податкова форма</b> — W-8BEN (фізична особа поза США; договір про уникнення подвійного оподаткування Україна–США).</div></div>
+<div class="step"><div class="n">4</div><div><b>App Store Small Business Program</b> — developer.apple.com/app-store/small-business-program → Enroll (комісія 15% замість 30%). Подати одразу після договору Paid Apps.</div></div>
+<div class="step"><div class="n">5</div><div><b>ФОП 3-ї групи</b> — до першої підписки (бухгалтер). У даних трейдера ЄС (DSA) — адреса, службовий номер (eSIM), support@speakavo.com.</div></div>
+
+<h2>Етап 2. Застосунок</h2>
+<div class="step"><div class="n">6</div><div>Apps → «+» → New App: платформа iOS, назва <b>Speakavo</b>, мова за замовчуванням — англійська або українська, Bundle ID <code>com.speakavo.app</code>, SKU <code>speakavo-ios</code>. Тексти й скріншоти 7 мовами — <code>docs/appstore/</code>.</div></div>
+<div class="step"><div class="n">7</div><div>Pricing and Availability: застосунок — <b>безкоштовний</b>; країни — усі, <b>крім</b> Росії, Білорусі, Великої Британії, Швейцарії.</div></div>
+
+<h2>Етап 3. Група підписок і продукти</h2>
+<div class="step"><div class="n">8</div><div>Monetization → Subscriptions → «Create» група <b>Speakavo</b>. Порядок рівнів (зверху — найвищий): <b>1 — Max, 2 — Premium, 3 — Plus</b>. Тоді перехід вище Apple сам перерахує й зробить одразу, нижче — з наступного періоду.</div></div>
+<table>
+<tr><th>Product ID</th><th>Рівень</th><th>Тривалість</th><th>Reference name</th></tr>
+<tr><td><code>com.speakavo.app.max.monthly</code></td><td>1</td><td>1 місяць</td><td>Max monthly</td></tr>
+<tr><td><code>com.speakavo.app.max.yearly</code></td><td>1</td><td>1 рік</td><td>Max yearly</td></tr>
+<tr><td><code>com.speakavo.app.premium.monthly</code></td><td>2</td><td>1 місяць</td><td>Premium monthly</td></tr>
+<tr><td><code>com.speakavo.app.premium.yearly</code></td><td>2</td><td>1 рік</td><td>Premium yearly</td></tr>
+<tr><td><code>com.speakavo.app.plus.monthly</code></td><td>3</td><td>1 місяць</td><td>Plus monthly</td></tr>
+</table>
+<p>Ідентифікатори — <b>точно такі</b>: застосунок і сервер знають саме їх.</p>
+<div class="step"><div class="n">9</div><div><b>Ціни</b> — для кожного продукту: Subscription Prices → базова країна (наприклад, США) → потім «Edit» окремих країн за таблицею з <code>pricing-policy.pdf</code> (розділи 2 і 3): США, Канада, Австралія, Захід ЄС, Польща, Південь і схід ЄС, Україна, Туреччина, Бразилія, Мексика, інша Латинська Америка. Решта країн — автоматично від базової.</div></div>
+<div class="step"><div class="n">10</div><div><b>Пробний період</b> — для Premium (місяць і рік) і Max: Subscription Prices → Introductory Offers → «Free», 1 тиждень, для нових підписників, усі країни.</div></div>
+<div class="step"><div class="n">11</div><div><b>Додаткові хвилини</b> — In-App Purchases → «+» → <b>Consumable</b>: <code>com.speakavo.app.voice30</code>, ціна ≈ €3,99 (Україна ≈ ₴149 — не нижче).</div></div>
+<div class="step"><div class="n">12</div><div><b>Назви й описи</b> 7 мовами (Localization у кожному продукті) — нижче. Для групи підписок: назва «Speakavo».</div></div>
+<table style="font-size:8pt"><tr><th>Мова</th><th>Plus</th><th>Premium</th><th>Max</th><th>+30 хв</th></tr><tr><td>uk</td><td>Speakavo Plus<br><small>Для старту: вчитель і трохи живих розмов</small></td><td>Speakavo Premium<br><small>Щоденна практика з AI-вчителем</small></td><td>Speakavo Max<br><small>Найбільше живих розмов щомісяця</small></td><td>+30 хв розмови<br><small>Ще 30 хвилин живої розмови</small></td></tr><tr><td>en</td><td>Speakavo Plus<br><small>To get started: tutor and some live talks</small></td><td>Speakavo Premium<br><small>Daily practice with your AI teacher</small></td><td>Speakavo Max<br><small>The most live conversations each month</small></td><td>+30 min conversation<br><small>30 more minutes of live conversation</small></td></tr><tr><td>es</td><td>Speakavo Plus<br><small>Para empezar: profesor y algo de conversación</small></td><td>Speakavo Premium<br><small>Práctica diaria con tu profesor de IA</small></td><td>Speakavo Max<br><small>El máximo de conversaciones al mes</small></td><td>+30 min de conversación<br><small>30 minutos más de conversación</small></td></tr><tr><td>pt</td><td>Speakavo Plus<br><small>Para começar: professor e algumas conversas</small></td><td>Speakavo Premium<br><small>Prática diária com seu professor de IA</small></td><td>Speakavo Max<br><small>O máximo de conversas por mês</small></td><td>+30 min de conversa<br><small>Mais 30 minutos de conversa ao vivo</small></td></tr><tr><td>tr</td><td>Speakavo Plus<br><small>Başlangıç için: öğretmen ve biraz sohbet</small></td><td>Speakavo Premium<br><small>Yapay zekâ öğretmenle günlük pratik</small></td><td>Speakavo Max<br><small>Her ay en çok canlı sohbet</small></td><td>+30 dk sohbet<br><small>30 dakika daha canlı sohbet</small></td></tr><tr><td>pl</td><td>Speakavo Plus<br><small>Na początek: nauczyciel i trochę rozmów</small></td><td>Speakavo Premium<br><small>Codzienna praktyka z nauczycielem AI</small></td><td>Speakavo Max<br><small>Najwięcej rozmów co miesiąc</small></td><td>+30 min rozmowy<br><small>Jeszcze 30 minut rozmowy na żywo</small></td></tr><tr><td>ru</td><td>Speakavo Plus<br><small>Для старта: учитель и немного разговоров</small></td><td>Speakavo Premium<br><small>Ежедневная практика с AI-учителем</small></td><td>Speakavo Max<br><small>Больше всего живых разговоров</small></td><td>+30 мин разговора<br><small>Ещё 30 минут живого разговора</small></td></tr></table>
+
+<h2>Етап 4. Сервер і перевірка</h2>
+<div class="step"><div class="n">13</div><div><b>Сповіщення Apple про підписки</b> (App Store Server Notifications, <b>Version 2</b>) — App Information → App Store Server Notifications: Production і Sandbox URL — з <code>docs/ops/iap.md</code> (адреса функції <code>iap</code> на сервері Speakavo).</div></div>
+<div class="step"><div class="n">14</div><div><b>Тестовий покупець</b> — Users and Access → Sandbox → «+» тестер (нова пошта). На iPhone: Settings → App Store → Sandbox Account.</div></div>
+<div class="step"><div class="n">15</div><div><b>TestFlight</b>: зібрати застосунок (Claude — через GitHub Actions після ключа API), купити Plus → перейти на Premium → Max → скасувати → «Відновити покупки». Шкала «Сили вчителя» має змінюватися.</div></div>
+<div class="step"><div class="n">16</div><div>Перед «Submit for Review»: скріншот екрана підписки для кожного продукту (Review Information), демо-акаунт (<code>docs/appstore/</code>), Claude вмикає <code>PREMIUM.enabled</code> і публікує Умови з розділом про підписку.</div></div>
+<div class="box amb"><b class="t">Що надіслати Claude</b>Нічого з паролів. Лише: «договір Paid Apps прийнято», «продукти створено», «Sandbox-тестер є» — далі Claude робить решту. Ключ API App Store Connect (.p8) — через захищену форму, коли попросить.</div>
+</body></html>
