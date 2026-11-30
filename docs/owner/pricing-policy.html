@@ -1,0 +1,125 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><title>Speakavo — цінова політика (проєкт)</title><style>
+@font-face{font-family:Onest;font-weight:400;src:url(../../fonts/onest-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:Onest;font-weight:400;src:url(../../fonts/onest-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Onest;font-weight:600;src:url(../../fonts/onest-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:Onest;font-weight:600;src:url(../../fonts/onest-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Head;src:url(../../fonts/days-one-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-04FF}
+@font-face{font-family:Head;src:url(../../fonts/days-one-latin-400-normal.woff2) format('woff2')}
+@page{size:A4;margin:16mm 15mm 16mm 15mm}
+:root{--ink:#0F1A2E;--dim:#55617A;--acc:#1E40AF;--line:#DCE1EA;--tile:#F1F4F9;--red:#B42318;--redbg:#FDECEA;--amb:#8A5A00;--ambbg:#FFF4DB;--grn:#11683A;--grnbg:#E6F5EC}
+*{box-sizing:border-box}
+body{font-family:Onest,sans-serif;color:var(--ink);font-size:10pt;line-height:1.45;margin:0}
+h1,h2,h3{font-family:Head,Onest,sans-serif;font-weight:400;letter-spacing:.01em}
+h1{font-size:22pt;margin:0 0 4mm;color:var(--acc)}
+h2{font-size:14pt;margin:8mm 0 3mm;padding-bottom:1.5mm;border-bottom:2px solid var(--acc);break-after:avoid}
+h3{font-size:11pt;margin:5mm 0 2mm;break-after:avoid}
+p{margin:0 0 2mm}
+.sub{color:var(--dim);font-size:10.5pt;margin-bottom:6mm}
+.box{border-radius:3mm;padding:3mm 4mm;margin:2mm 0 3mm;break-inside:avoid}
+.red{background:var(--redbg);border-left:3px solid var(--red)}
+.amb{background:var(--ambbg);border-left:3px solid var(--amb)}
+.grn{background:var(--grnbg);border-left:3px solid var(--grn)}
+.tile{background:var(--tile)}
+.box b.t{display:block;margin-bottom:1mm}
+table{width:100%;border-collapse:collapse;margin:2mm 0 4mm;font-size:9pt;break-inside:auto}
+tr{break-inside:avoid}
+th{text-align:left;background:var(--tile);font-weight:600;padding:1.6mm 2mm;border-bottom:1px solid var(--line)}
+td{padding:1.6mm 2mm;border-bottom:1px solid var(--line);vertical-align:top}
+.pill{display:inline-block;font-size:7.5pt;font-weight:600;padding:.3mm 1.8mm;border-radius:2mm;white-space:nowrap}
+.p-no{background:var(--redbg);color:var(--red)}
+.p-part{background:var(--ambbg);color:var(--amb)}
+.p-ok{background:var(--grnbg);color:var(--grn)}
+.p-me{background:#E3E9FB;color:var(--acc)}
+.p-you{background:#F3E8FF;color:#6B21A8}
+ul{margin:0 0 2mm;padding-left:5mm}
+li{margin:.6mm 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.small{font-size:8.5pt;color:var(--dim)}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm;margin:3mm 0 5mm}
+.kpi div{background:var(--tile);border-radius:3mm;padding:3mm}
+.kpi b{font-family:Head,Onest;font-weight:400;font-size:15pt;color:var(--acc);display:block}
+.kpi span{font-size:8.5pt;color:var(--dim)}
+.pb{break-before:page}
+code{font-family:Onest;background:var(--tile);padding:0 1mm;border-radius:1mm;font-size:9pt}
+.step{display:grid;grid-template-columns:8mm 1fr;gap:2mm;margin:2.5mm 0;break-inside:avoid}
+.step .n{font-family:Head,Onest;background:var(--acc);color:#fff;border-radius:50%;width:7mm;height:7mm;display:flex;align-items:center;justify-content:center;font-size:9.5pt}
+.path{font-weight:600}
+.copy{background:#E3E9FB;color:var(--acc);font-weight:600;padding:0 1.2mm;border-radius:1mm}
+.num td{text-align:right}.num td:first-child{text-align:left}
+.ok{color:var(--grn);font-weight:600}.no{color:var(--red);font-weight:600}
+</style></head><body>
+<h1>Цінова політика Speakavo</h1>
+<p class="sub">Проєкт для розгляду й узгодження · 30.11.2026 · зведено з вашого документа (GPT), розрахунку собівартості AI (<code>docs/ops/gemini-cost.md</code>) і ваших рішень від 30.11.</p>
+
+<div class="box grn"><b class="t">Ваші рішення, на яких побудовано політику</b>
+1) Підписка з автопродовженням — одразу, щоб не втрачати людей. 2) Ціни — різні для різних країн. 3) Пробний період — AI мінімальний, майже без витрат. 4) Ліміти AI у Premium — такі, щоб чистий прибуток був не менше 40–50% від ціни.</div>
+
+<h2>1. Модель</h2>
+<table>
+<tr><th>Рівень</th><th>Що отримує учень</th><th>AI</th></tr>
+<tr><td><b>Безкоштовно</b></td><td>Увесь курс без AI: картки, граматика, читання, аудіювання, ігри, тести, прогрес. Назавжди.</td><td>3 короткі AI-дії на день (прості моделі), без голосу</td></tr>
+<tr><td><b>Пробний період 7 днів</b></td><td>Усе Premium, крім обсягу AI. Через App Store (Apple вимагає спосіб оплати; списання — лише якщо не скасувати до кінця 7 днів).</td><td>≈ 5 хв розмови голосом за тиждень + 5 AI-дій на день; без сильних моделей. Собівартість ≈ €0,2 на людину</td></tr>
+<tr><td><b>Premium</b></td><td>AI-вчитель голосом і в чаті, підсумки з оцінкою рівня, AI-аналіз і план, перевірка письма, «Слухати в дорозі» з озвучкою перекладу.</td><td>Місячний бюджет AI за ціновою групою (розділ 3). Учень цифр не бачить — лише «вчитель відпочиває» (рішення 2026-11-28)</td></tr>
+<tr><td><b>Додатково (за бажанням)</b></td><td>+30 хв розмови з вчителем — разова покупка для дуже активних.</td><td>€3,99 → маржа ≈ 44%</td></tr>
+</table>
+<p>Підписка: щомісяця або щороку, автопродовження, скасувати можна будь-коли в налаштуваннях Apple. Перед покупкою — ціна, період, автопродовження, як скасувати (екран уже є, <code>#/premium</code>). Після закінчення підписки прогрес, слова й історія лишаються — вимикаються лише Premium-можливості.</p>
+
+<h2>2. Ціни за країнами (пропозиція)</h2>
+<table class="num">
+<tr><th>Група</th><th>Країни</th><th>Місяць</th><th>Рік</th><th>Знижка за рік</th></tr>
+<tr><td><b>A</b></td><td>Німеччина, Франція, Нідерланди, Австрія, Бельгія, Ірландія, Скандинавія, Люксембург</td><td>€12,99</td><td>€99,99</td><td>−36%</td></tr>
+<tr><td><b>B</b></td><td>Польща (39,99 zł / 279,99 zł), Іспанія, Португалія, Італія, Чехія, Словаччина, Балтія, Словенія, Хорватія, Греція, Угорщина, Румунія, Болгарія</td><td>€8,99</td><td>€69,99</td><td>−35%</td></tr>
+<tr><td><b>C</b></td><td>Україна</td><td>₴299</td><td>₴2 190</td><td>−39%</td></tr>
+<tr><td>пізніше</td><td>Туреччина, Бразилія, США та інші (після рішення R3)</td><td colspan="3">ціни визначимо при відкритті ринку за тією ж формулою</td></tr>
+</table>
+<p class="small">Велика Британія й Швейцарія — поки ні (рішення 29.11). Росія й Білорусь — ніколи. Ціни в App Store задаються окремо для кожної країни; кінцеві суми підженемо під сітку цін Apple.</p>
+
+<h2>3. Ліміти AI так, щоб чисто лишалось ≥ 40% від ціни</h2>
+<p>Ліміт розраховано на <b>найгірший випадок</b> — учня, що вичерпує весь бюджет: навіть тоді лишається 40% ціни. Учень, що використовує половину бюджету (типово), дає ≈ 53–54%. Розрахунок: ціна → мінус VAT країни (Apple сама сплачує) → мінус комісія Apple 15% → мінус податок 5% (ФОП 3 гр.) → мінус AI. Голос ≈ $0,033/хв — 65–80% усіх витрат.</p>
+<table class="num">
+<tr><th>План</th><th>Ціна</th><th>Від Apple нам</th><th>Бюджет AI на місяць</th><th>≈ голосу на місяць</th><th>Маржа: макс / типово</th></tr>
+<tr><td>A · місяць</td><td>€12,99</td><td>€9,20</td><td>€3,55</td><td>≈ 100 хв</td><td>40% / 54%</td></tr>
+<tr><td>A · рік</td><td>€99,99</td><td>€70,83</td><td>€2,27</td><td>≈ 60 хв</td><td>40% / 54%</td></tr>
+<tr><td>B · місяць</td><td>€8,99</td><td>€6,26</td><td>€2,35</td><td>≈ 60 хв</td><td>40% / 53%</td></tr>
+<tr><td>B · рік</td><td>€69,99</td><td>€48,76</td><td>€1,53</td><td>≈ 35 хв</td><td>40% / 53%</td></tr>
+<tr><td>C · місяць</td><td>₴299</td><td>≈ €4,71</td><td>€1,81</td><td>≈ 45 хв</td><td>40% / 54%</td></tr>
+<tr><td>C · рік</td><td>₴2 190</td><td>≈ €34,47</td><td>€1,11</td><td>≈ 20 хв</td><td>40% / 54%</td></tr>
+</table>
+<p class="small">Текстовий AI (чат, виправлення, підсумки, аналіз, письмо) — у межах того самого бюджету, ≈ €0,5/міс у типового учня. Бюджет — на сервері (уже є механізм місячного бюджету на учня); ставимо його за планом і ціновою групою. Ціль 50% замість 40% — бюджет AI менший приблизно на третину (група A: ≈ 55 хв замість 100).</p>
+
+<div class="box red"><b class="t">Головна умова: ФОП 3-ї групи (5%), а не фізособа без ФОП (≈ 23%)</b>
+Без ФОП податок ПДФО 18% + військовий збір 5% береться з <b>усього доходу від Apple</b>. Тоді для 40% у групі A лишається ≈ 44 хв голосу, у групі C — ≈ 3 хв, а 50% майже неможливі за будь-якого ліміту. ФОП 3-ї групи: 5% з доходу + ЄСВ ≈ €40/міс. Це змінює рішення R1 (розробник — фізособа без ФОП) — <b>потрібне ваше рішення і консультація бухгалтера</b> до першої платної підписки. Ще: участь розробника в Apple Small Business Program (комісія 15% замість 30% у перший рік підписки) — подати заявку разом з реєстрацією Apple Developer.</div>
+
+<h2>4. Що потрібно для цілі €1 000 на місяць</h2>
+<table class="num">
+<tr><th>Показник</th><th>Оцінка</th></tr>
+<tr><td>Постійні витрати (Supabase Pro, Apple, домен, пошта, ЄСВ ФОП)</td><td>≈ €75–85 / міс</td></tr>
+<tr><td>Чисто з одного підписника за місяць (типово, змішано A/B/C, місяць і рік)</td><td>≈ €4,5–5,5</td></tr>
+<tr><td>Беззбитковість</td><td>≈ 15–20 підписників</td></tr>
+<tr><td><b>€1 000 чистими на місяць</b></td><td><b>≈ 200–250 активних підписників</b></td></tr>
+<tr><td>Пробних періодів на місяць для цього (конверсія 5–10%, відтік ≈ 8%/міс)</td><td>≈ 250–500</td></tr>
+<tr><td>Витрати на пробні періоди (≈ €0,2 кожен)</td><td>≈ €50–100 / міс</td></tr>
+</table>
+<p class="small">Це оцінка, не гарантія. За 6 місяців — реально лише з маркетингом (зараз 6–8 знайомих). Перевіряти щомісяця: пробні → покупки, відтік, собівартість AI на підписника, частку річних.</p>
+
+<h2>5. Що зробить Claude після узгодження</h2>
+<ul>
+<li>Плани й ліміти на сервері: безкоштовно / пробний / Premium за групою A, B, C; учням — без цифр.</li>
+<li>Покупка в iPhone (StoreKit 2), перевірка покупок на сервері (App Store Server API й сповіщення Apple), відновлення покупок, нагадування в день закінчення пробного.</li>
+<li>Екран Premium з цінами з App Store мовою й валютою учня; продукти й ціни за країнами — інструкція для App Store Connect (PDF).</li>
+<li>Умови й Політика: розділ про підписку (7 мов); перерахунок <code>gemini-cost.md</code>.</li>
+</ul>
+
+<h2>6. На узгодження</h2>
+<table>
+<tr><th>№</th><th>Питання</th><th>Пропозиція</th><th>Ваше рішення</th></tr>
+<tr><td>1</td><td>Ціни групи A / B / C</td><td>€12,99 · €99,99 / €8,99 · €69,99 (PL 39,99 · 279,99 zł) / ₴299 · ₴2 190</td><td>☐</td></tr>
+<tr><td>2</td><td>Ціль маржі</td><td>40% у найгіршому випадку (типово ≈ 54%)</td><td>☐ 40% ☐ 50%</td></tr>
+<tr><td>3</td><td>Пробний період</td><td>7 днів через App Store, ≈ 5 хв голосу за тиждень</td><td>☐</td></tr>
+<tr><td>4</td><td>Безкоштовний рівень</td><td>Курс без AI + 3 короткі AI-дії на день</td><td>☐</td></tr>
+<tr><td>5</td><td>Пакет «+30 хв розмови»</td><td>€3,99, разова покупка</td><td>☐ так ☐ ні</td></tr>
+<tr><td>6</td><td>Податки розробника</td><td>ФОП 3-ї групи до першої підписки (змінює R1)</td><td>☐</td></tr>
+<tr><td>7</td><td>Країни старту (R3)</td><td>ЄС (A, B) + Україна; інші — пізніше</td><td>☐</td></tr>
+</table>
+<div class="box tile"><b class="t">Застереження</b>Курси валют, VAT і податки — орієнтовні (перевірити з бухгалтером). Собівартість AI — за реальним споживанням 30 днів і цінами Gemini на 28.11. Claude — не юрист і не бухгалтер.</div>
+</body></html>
