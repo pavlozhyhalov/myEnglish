@@ -80,20 +80,28 @@ export default function premium(view) {
   function paintOffer(prices, startTier = 'premium') {
     let tier = startTier, period = 'year';   // за замовчуванням — Premium на рік
     const ready = canBuy() && Object.keys(prices).length > 0;
-    const pid = () => PREMIUM.products.find(p => p.tier === tier && p.period === period).id;
+    const prod = (t, per) => PREMIUM.products.find(p => p.tier === t && p.period === per);
+    const pid = () => (prod(tier, period) || prod(tier, 'month')).id;
     const tiersBox = h('div.tx-rows.pm-tiers');
     const paintTiers = () => tiersBox.replaceChildren(...PREMIUM.tiers.map(x => {
-      const pr = prices[PREMIUM.products.find(p => p.tier === x.id && p.period === period).id];
-      const on = x.id === tier;
+      const pp = prod(x.id, period);
+      const pr = pp ? prices[pp.id] : null;
+      const on = x.id === tier && !!pp;
       return txRow({
         icon: on ? 'check-circle' : 'circle-half', on, label: x.name,
-        sub: [x.tag, pr ? pr.price : null].filter(Boolean).join(' · '),
+        // Plus — лише помісячно: у «Рік» видно, але вибір перемикає на «Місяць»
+        sub: [x.tag, pp ? (pr ? pr.price : null) : t('Лише помісячно')].filter(Boolean).join(' · '),
         end: h('span.pm-end', x.popular ? txPill('Найчастіше обирають', 'accent') : null, powerBar(x.power, `${x.name}: ${x.tag}`)),
         chevron: false, cls: 'pm-tier',
-        onclick: () => { tier = x.id; paintTiers(); },
+        onclick: () => { tier = x.id; if (!pp) { period = 'month'; periodSeg.querySelector('[data-v="month"]')?.click(); } paintTiers(); },
         attrs: { 'aria-pressed': String(on) },
       });
     }));
+    const periodSeg = seg([['month', 'Місяць'], ['year', 'Рік · вигідніше']], period, (v) => {
+      period = v;
+      if (!prod(tier, period)) tier = 'premium';   // у «Рік» немає Plus — найближчий рівень з річною
+      paintTiers();
+    });
     paintTiers();
 
     let busy = false;
@@ -114,7 +122,7 @@ export default function premium(view) {
     view.replaceChildren(h('div.stack-lg.pm',
       txResult({ icon: 'star', tone: 'accent', label: 'Premium', title: 'Більше практики з AI-вчителем', sub: 'Курс без AI лишається безкоштовним' }),
       txGroup('Скільки сил у вчителя', [
-        seg([['month', 'Місяць'], ['year', 'Рік · вигідніше']], period, (v) => { period = v; paintTiers(); }),
+        periodSeg,
         tiersBox,
         h('p.xs.dim', 'Можливості в усіх рівнях однакові — різниця лише в тому, скільки вчитель встигає за місяць.')]),
       txGroup('Що входить у кожен рівень', featureList()),

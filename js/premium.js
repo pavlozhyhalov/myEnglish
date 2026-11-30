@@ -15,9 +15,10 @@ export const PREMIUM = {
     { id: 'premium', name: 'Premium', tag: 'Щоденна практика', power: 4, popular: true },
     { id: 'max', name: 'Max', tag: 'Найбільше розмов', power: 10 },
   ],
+  // Plus — лише помісячно (2026-11-30, власник: «як вважаєш краще»): річна вигода тягне до Premium, а не закріплює на найменшому рівні
   products: ['plus', 'premium', 'max'].flatMap(t => [
     { id: `com.speakavo.app.${t}.monthly`, tier: t, period: 'month' },
-    { id: `com.speakavo.app.${t}.yearly`, tier: t, period: 'year' },
+    ...(t === 'plus' ? [] : [{ id: `com.speakavo.app.${t}.yearly`, tier: t, period: 'year' }]),
   ]),
   manageUrl: 'https://apps.apple.com/account/subscriptions',
 };
