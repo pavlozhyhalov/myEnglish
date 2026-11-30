@@ -1,6 +1,6 @@
 import { createClient, type SupabaseClient, type User } from 'npm:@supabase/supabase-js@2.118.0';
 import { HttpError } from './http.ts';
-import { LIMITS, PLANS, planOfProduct, type Plan } from './config.ts';
+import { LIMITS, PLANS, planOfRow, type Plan } from './config.ts';
 import { setRequestUser, VOICE_MICROS_PER_SEC } from './meter.ts';
 
 export type Ctx = { user: User; db: SupabaseClient; admin: SupabaseClient };
@@ -62,18 +62,40 @@ export async function monthUsage(ctx: Ctx) {
   const voice = Number(d.voice_billed) || 0;
   return { usd: ((Number(d.cost_micros) || 0) + voice * VOICE_MICROS_PER_SEC) / 1e6, voiceMin: voice / 60 };
 }
-/** Рівень учня за активною підпискою (міграції 0056, 0058, 0059); один запит на виклик функції. Збій запиту — premium
- *  (зараз усі учні — перші, з пожиттєвим Premium; краще не замкнути людей через збій обліку) */
+/** Рівень учня за підпискою (міграції 0056, 0058, 0059, 0060; правило — planOfRow, дзеркало SQL my_tier); один запит на виклик функції.
+ *  Збій запиту — premium (зараз усі учні — перші, з пожиттєвим Premium; краще не замкнути людей через збій обліку) */
 export async function planOf(ctx: Ctx): Promise<Plan> {
   const c = ctx as Ctx & { __plan?: Plan };
   if (c.__plan) return c.__plan;
-  const { data, error } = await ctx.admin.from('subscriptions').select('product_id,status,expires_at').eq('user_id', ctx.user.id).maybeSingle();
+  const { data, error } = await ctx.admin.from('subscriptions').select('product_id,status,expires_at,lifetime,trial').eq('user_id', ctx.user.id).maybeSingle();
   if (error) { console.error('plan', error.message); return (c.__plan = 'premium'); }
-  const active = data && ['active', 'grace'].includes(data.status) && (!data.expires_at || Date.parse(data.expires_at) > Date.now());
-  return (c.__plan = active ? planOfProduct(data.product_id) : 'free');
+  return (c.__plan = planOfRow(data));
 }
-/** Місячні межі рівня */
-export async function planLimits(ctx: Ctx) { return PLANS[await planOf(ctx)]; }
+/** Доплачені хвилини живої розмови цього місяця (разова покупка «+30 хв», таблиця ai_extra, міграція 0060). Збій — 0 */
+export async function extraMinutes(ctx: Ctx): Promise<number> {
+  const c = ctx as Ctx & { __extra?: number };
+  if (c.__extra !== undefined) return c.__extra;
+  const month = warsawDay().slice(0, 8) + '01';
+  const { data, error } = await ctx.admin.from('ai_extra').select('voice_minutes').eq('user_id', ctx.user.id).eq('month', month).is('revoked_at', null);
+  if (error) { console.error('extra', error.message); return (c.__extra = 0); }
+  return (c.__extra = (data || []).reduce((s: number, r: { voice_minutes: number }) => s + (Number(r.voice_minutes) || 0), 0));
+}
+/** Місячні межі рівня + доплачені хвилини (бюджет зростає на їхню вартість за тарифом голосу meter.ts) */
+export async function planLimits(ctx: Ctx) {
+  const base = PLANS[await planOf(ctx)];
+  const extra = await extraMinutes(ctx);
+  if (!extra) return base;
+  return { ...base, monthUsd: base.monthUsd + extra * 60 * VOICE_MICROS_PER_SEC / 1e6, voiceMonthMinutes: base.voiceMonthMinutes + extra,
+    liveTokens: base.liveTokens === undefined ? undefined : Math.max(base.liveTokens, 6) };
+}
+/** Скільки секунд живої розмови лишилось у місяці (адміністратори й збій обліку — без обмеження) — щоб токен Live не був довшим */
+export async function monthVoiceLeft(ctx: Ctx): Promise<number> {
+  if (isAdmin(ctx.user)) return Infinity;
+  const m = await monthUsage(ctx);
+  if (!m) return Infinity;
+  const lim = await planLimits(ctx);
+  return Math.max(0, Math.round((lim.voiceMonthMinutes - m.voiceMin) * 60));
+}
 
 export function monthOver(m: { usd: number; voiceMin: number } | null, kind: 'text' | 'tts' | 'live', lim = PLANS.premium) {
   if (!m) return false;

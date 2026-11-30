@@ -1,7 +1,7 @@
 // Edge Function `live-token`: ефемерний токен Gemini Live.
 // Модель, модальність, системний промпт, голос і транскрипція заблоковані в токені.
 import { handler, json, HttpError } from '../_shared/http.ts';
-import { authenticate, usage, charge, isAdmin } from '../_shared/auth.ts';
+import { authenticate, usage, charge, isAdmin, monthVoiceLeft } from '../_shared/auth.ts';
 import { createLiveToken } from '../_shared/gemini.ts';
 import { LIVE_MODELS, LIVE_VOICES, LIMITS } from '../_shared/config.ts';
 import { loadStudent, modePrompt, type Scenario } from '../_shared/prompts.ts';
@@ -17,7 +17,9 @@ Deno.serve(handler(async (req) => {
   await charge(ctx, 'live');
   // резерв часу (2026-11-28, міграція 0042): токен відкриває сесії не довше LIMITS.liveTokenMinutes, і за день видається
   // не більше ніж на liveIssueFactor × денного ліміту голосу + 30 хв — навіть змінений клієнт, що не звітує час, не говорить безкінечно
-  const minutes = Math.max(3, Math.min(LIMITS.liveTokenMinutes, Math.ceil(left / 60) + 2));
+  // і не довше за залишок місячних хвилин рівня (2026-11-30: пробний рівень — ≈5 хв, токен на 15 хв перевищив би їх утричі)
+  const monthLeft = await monthVoiceLeft(ctx);
+  const minutes = Math.max(2, Math.min(LIMITS.liveTokenMinutes, Math.ceil(left / 60) + 2, Math.ceil(monthLeft / 60) + 1));
   const { data: issued, error: issueErr } = await ctx.admin.rpc('charge_live_issue', { p_user: ctx.user.id, p_sec: minutes * 60, p_cap: LIMITS.voiceSeconds * LIMITS.liveIssueFactor + 1800 });
   if (issueErr) console.error('live issue', issueErr.message);
   else if (issued !== true) throw new HttpError(429, 'quota');

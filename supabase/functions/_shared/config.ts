@@ -56,9 +56,12 @@ export const LIMITS = {
 /** Рівні (власник 2026-11-30: «не треба переставляти — давай лімітами показувати»): можливості однакові в усіх платних рівнях,
  *  різниця — лише місячні «сили вчителя» (жива розмова + текстовий AI; однаково для всіх країн). Перші учні й службові акаунти — premium.
  *  Безкоштовно: курс без AI + кілька коротких AI-дій на день, без живої розмови. */
-export type Plan = 'free' | 'plus' | 'premium' | 'max';
+export type Plan = 'free' | 'trial' | 'plus' | 'premium' | 'max';
 export const PLANS: Record<Plan, { monthUsd: number; voiceMonthMinutes: number; textCalls?: number; ttsCalls?: number; liveTokens?: number }> = {
   free: { monthUsd: 0.15, voiceMonthMinutes: 0, textCalls: 3, ttsCalls: 10, liveTokens: 0 },
+  // пробні 7 днів (вступна пропозиція App Store; власник 2026-11-30: «ліміти ШІ на пробний період дуже низькі»):
+  // ≈5 хв живої розмови за пробний тиждень і 5 AI-дій на день
+  trial: { monthUsd: Number(env('TRIAL_MONTH_USD')) || 0.25, voiceMonthMinutes: Number(env('TRIAL_VOICE_MINUTES')) || 5, textCalls: 5, ttsCalls: 10, liveTokens: 4 },
   plus: { monthUsd: Number(env('PLUS_MONTH_USD')) || 1.6, voiceMonthMinutes: Number(env('PLUS_VOICE_MONTH_MINUTES')) || 30 },
   premium: { monthUsd: Number(env('PREMIUM_MONTH_USD')) || 5.5, voiceMonthMinutes: Number(env('PREMIUM_VOICE_MONTH_MINUTES')) || 120 },
   max: { monthUsd: Number(env('MAX_MONTH_USD')) || 11, voiceMonthMinutes: Number(env('MAX_VOICE_MONTH_MINUTES')) || 300 },
@@ -70,4 +73,26 @@ export function planOfProduct(productId: string): Plan {
   if (/\.plus(\.|$)/.test(p)) return 'plus';
   return 'premium';   // premium.*, founder_lifetime, internal_premium
 }
+/** Рядок subscriptions → рівень (дзеркало SQL my_tier, міграція 0060). Пожиттєвий (lifetime) — не нижче Premium;
+ *  пробний період (trial) — 'trial', крім пожиттєвих (у них Premium); Max у пробному — теж 'trial' (сили пробного однакові). */
+export type SubRow = { product_id: string; status: string; expires_at: string | null; lifetime?: boolean | null; trial?: boolean | null };
+export function planOfRow(row: SubRow | null | undefined, now = Date.now()): Plan {
+  if (!row) return 'free';
+  const active = ['active', 'grace'].includes(row.status) && (!row.expires_at || Date.parse(row.expires_at) > now);
+  const store = String(row.product_id || '').startsWith('com.speakavo.app.');
+  if (active && store) {
+    const tier = planOfProduct(row.product_id);
+    if (tier === 'max' && !row.trial) return 'max';
+    if (row.lifetime) return 'premium';
+    if (row.trial) return 'trial';
+    return tier;
+  }
+  if (active) return 'premium';   // founder_lifetime, internal_premium
+  return row.lifetime ? 'premium' : 'free';
+}
+/** Разові покупки: хвилини живої розмови до кінця місяця покупки */
+export const EXTRA_PRODUCTS: Record<string, number> = { 'com.speakavo.app.voice30': 30 };
+/** Підписки App Store (одна група: Max > Premium > Plus; Plus — лише помісячно) */
+export const SUB_PRODUCTS = ['com.speakavo.app.plus.monthly', 'com.speakavo.app.premium.monthly', 'com.speakavo.app.premium.yearly', 'com.speakavo.app.max.monthly', 'com.speakavo.app.max.yearly'];
+export const BUNDLE_ID = 'com.speakavo.app';
 export const LIVE_VOICES = ['Puck', 'Charon', 'Kore', 'Fenrir', 'Aoede', 'Leda', 'Orus', 'Zephyr'];
