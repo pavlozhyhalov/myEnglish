@@ -555,7 +555,7 @@ function chatUI(view, row, { scenario, ask, topic, resumed } = {}) {
   const coarse = matchMedia('(pointer: coarse)').matches;
   const PH = coach ? 'Запитайте про свої результати…' : 'Напишіть англійською…';
   const list = h('div.chat', { 'aria-live': 'polite', 'aria-relevant': 'additions' });
-  const ta = h('textarea', { rows: 1, placeholder: PH, 'aria-label': 'Повідомлення', enterkeyhint: coarse ? 'enter' : 'send' });
+  const ta = h('textarea', { rows: 1, placeholder: PH, 'aria-label': 'Ваше повідомлення', enterkeyhint: coarse ? 'enter' : 'send' });
   // поки вчитель відповідає, кнопка стає «Зупинити»: відповідь можна перервати й одразу написати нову (інакше ввід «зависав»)
   let current = null;
   const sendBtn = h('button.icon-btn.soft', { type: 'button', 'aria-label': 'Надіслати', onclick: () => (busy && current ? current.abort('stop') : send()) }, ic('paper-plane-right', { fill: true }));

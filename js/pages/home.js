@@ -279,8 +279,10 @@ function levelGroup(view, gIdx, lvl) {
     suggest.hidden = false;
   };
   levelProgress(gIdx, lvl).then(lp => {
+    // ще нічого не опановано — без «0%» і «0/23»: лише назва рівня (порожні стани без нулів)
+    if (!lp.grammar.done && !lp.words.done) { lpPct.remove(); lpBar.remove(); lpInfo.remove(); return; }
     lpInfo.textContent = `Уроки ${lp.grammar.done}/${lp.grammar.total} · слова ${lp.words.done}/${lp.words.total}${!lp.ready && lvl !== nxt ? ` · ≈ ${levelPlan(lp).weeks} тиж.` : ''}`;
-    lpPct.textContent = `${lp.pct}%`;
+    lpPct.textContent = lp.pct ? `${lp.pct}%` : '<1%';
     lpBar.firstChild.style.width = `${lp.pct}%`;
     lpBar.setAttribute('aria-valuenow', String(lp.pct));
     if (lp.ready) { why.ready = true; drawSuggest(); }

@@ -140,7 +140,8 @@ function overview(view) {
   const logged = !!user();
   const hist = history();
   const last = drills().slice(-1)[0];
-  const steps = ROUNDS.map(x => nSec(x.sec)).join(' → ');
+  // «60 → 45 → 30 с» — одним рядком-шаблоном («Одна тема — три раунди: … с»), щоб одиниця перекладалась (pl лишало «60 с → 45 с»)
+  const steps = `Одна тема — три раунди: ${ROUNDS.map(x => x.sec).join(' → ')} с`;
   // одна головна дія (4-3-2) → прогрес → «Замість uh» → поради згорнуті
   const tips = h('ul.fl-tips', { id: 'fl-tips', hidden: true },
     h('li', 'Не шукайте ідеальне слово — кажіть простіше й рухайтеся далі.'),
@@ -152,7 +153,7 @@ function overview(view) {
     onclick: () => { tips.hidden = !tips.hidden; tipsRow.setAttribute('aria-expanded', String(!tips.hidden)); } });
   view.replaceChildren(h('div.stack-lg.fl',
     logged
-      ? txPrimary({ icon: 'timer', label: 'Почати 4-3-2', sub: `Одна тема · ${steps}`, href: '#/fluency/432', attrs: { 'aria-label': `Почати 4-3-2. Одна тема — три раунди: ${ROUNDS.map(x => nSec(x.sec)).join(', ')}` } })
+      ? txPrimary({ icon: 'timer', label: 'Почати 4-3-2', sub: steps, href: '#/fluency/432' })
       : txLogin('Запис мовлення — після входу', 'AI порахує «uh» і повтори'),
     hist.length ? progressCard(hist) : null,
     txGroup('Замість «uh»', [

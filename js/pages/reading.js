@@ -118,7 +118,7 @@ export default async function reading(view, r) {
     const sel = levelPick('reading');
     const { items, fallback } = filterByLevel(list, sel);
     const read = items.filter(t => progressOf(t.id)).length;
-    label.textContent = items.length ? `Тексти · прочитано ${read} з ${items.length}` : 'Тексти';
+    label.textContent = items.length && read ? `Тексти · прочитано ${read} з ${items.length}` : 'Тексти';   // «прочитано 0 з 12» не показуємо
     const tag = sel === 'all' || !!fallback;
     const sorted = byFit(items);
     const rest = sorted.filter(t => t !== day);   // текст дня — головна дія вгорі

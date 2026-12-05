@@ -48,11 +48,13 @@ export default async function cards(view, r) {
       toggle(d.enabled, (v) => { srs.setDeckEnabled(d, v); d.enabled = v; el.classList.toggle('off', !v); }, `Колода ${d.name}`));
     return el;
   };
-  const kpis = txKpis([
-    { value: c.fresh, label: 'нові', tone: 'good' },
-    { value: c.due, label: 'до повтору', tone: c.due ? 'warn' : '' },
-    { value: c.learned, label: 'вивчені' },
-  ]);
+  // нульові лічильники не показуємо (порожні стани без нулів); кількість плиток — за ненульовими
+  const kItems = [
+    c.fresh ? { value: c.fresh, label: 'нові', tone: 'good' } : null,
+    c.due ? { value: c.due, label: 'до повтору', tone: 'warn' } : null,
+    c.learned ? { value: c.learned, label: 'вивчені' } : null,
+  ].filter(Boolean);
+  const kpis = kItems.length ? txKpis(kItems, kItems.length === 2 ? 2 : 3) : null;
   // колоди: на виду — мого рівня (до 6) і «Мої слова»; решта — під «Усі колоди»
   const general = byFit(decks.filter(d => d.group === 'general'));
   const mine = general.filter(d => d.level === lv).slice(0, 6);

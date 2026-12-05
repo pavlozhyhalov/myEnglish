@@ -211,7 +211,7 @@ export function chatRoom(view, roomId) {
   const strip = h('div.ch-strip');
   const olderBtn = h('button.btn.sm.soft.ch-older', { type: 'button', hidden: true, onclick: older }, 'Показати раніші');
   const list = h('div.ch-msgs', { role: 'log', 'aria-live': 'polite', 'aria-relevant': 'additions' });
-  const ta = h('textarea', { rows: 1, maxlength: 1000, placeholder: 'Англійською…', 'aria-label': 'Повідомлення', enterkeyhint: 'send', autocapitalize: 'sentences' });
+  const ta = h('textarea', { rows: 1, maxlength: 1000, placeholder: 'Англійською…', 'aria-label': 'Ваше повідомлення', enterkeyhint: 'send', autocapitalize: 'sentences' });
   const sendBtn = h('button.icon-btn.send', { type: 'button', 'aria-label': 'Надіслати' }, ic('paper-plane-right', { fill: true }));
   const micBtn = chat.canVoice() ? h('button.icon-btn', { type: 'button', 'aria-label': 'Записати голосове' }, ic('microphone')) : null;
   const composer = h('div.composer', micBtn, ta, sendBtn);

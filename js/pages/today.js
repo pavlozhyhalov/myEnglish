@@ -86,7 +86,9 @@ function render(view, plan) {
   const leftMin = Math.max(0, Math.ceil(plan.totalMin - plan.doneMin));
   const label = plan.allDone || goalOnly
     ? h('span.td-ring-label', ic('check', { size: 36 }), h('span.sr-only', 'Виконано'))
-    : h('span.td-ring-label', h('b.num', `${pct}%`), h('span.xs', `${Math.round(plan.doneMin)} з ${Math.round(plan.totalMin)} хв`));
+    : pct || plan.doneMin >= 0.5 ? h('span.td-ring-label', h('b.num', `${pct}%`), h('span.xs', `${Math.round(plan.doneMin)} з ${Math.round(plan.totalMin)} хв`))
+    // на старті дня — довжина плану замість «0% · 0 з 11 хв»
+    : h('span.td-ring-label', h('b.num', String(Math.round(plan.totalMin))), h('span.xs', 'хв на сьогодні'));
 
   const summary = h('section.tx.td-summary.td-static' + (plan.allDone || goalOnly ? '.is-done' : ''),
     planRing(pct, { size: innerWidth < 360 ? 92 : 116, stroke: innerWidth < 360 ? 9 : 10, label, done: plan.allDone || goalOnly }),

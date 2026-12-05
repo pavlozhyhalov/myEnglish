@@ -68,22 +68,23 @@ export default async function progressPage(view) {
     // «Аналіз» і «Звіт» — вкладки над сторінкою (js/ui/subnav.js)
     fresh ? null : weeklyCard(),
 
-    txGroup(`Рівень ${lvLabel(lvl)} · ${LEVEL_NAME[lvl]}`, [
+    // до першого заняття — лише один стан вище: без «Опановано 0%», «0/23», «пройдено 0 з 99» і «Детальніше» з нулями
+    fresh ? null : txGroup(`Рівень ${lvLabel(lvl)} · ${LEVEL_NAME[lvl]}`, [
       card(
         h('div.row', h('div.level-badge' + (lvl === 'A0' ? '.lv-pre' : ''), lvLabel(lvl)), h('div.grow', h('div.pg-strong', `Опановано ${lp.pct}%`), h('div.xs.dim', `перехід від ${READY_PCT}% · уроки й слова рівня ${lvLabel(lvl)}`))),
         bar(lp.pct, 'Опанування рівня')),
-      txKpis([{ value: `${lp.grammar.done}/${lp.grammar.total}`, label: `уроків граматики ${lvLabel(lvl)}` }, { value: `${lp.words.done}/${lp.words.total}`, label: `слів ${lvLabel(lvl)} закріплено` }], 2),
+      !lp.grammar.done && !lp.words.done ? null : txKpis([{ value: `${lp.grammar.done}/${lp.grammar.total}`, label: `уроків граматики ${lvLabel(lvl)}` }, { value: `${lp.words.done}/${lp.words.total}`, label: `слів ${lvLabel(lvl)} закріплено` }], 2),
       lp.ready ? txPrimary({ icon: 'seal-check', label: `Іспит рівня ${lvLabel(lvl)}`, sub: `склали — переходите на ${nextLevel()}`, href: '#/tests/level' })
         : ((pl) => tx({ wide: true, icon: 'calendar-blank', label: `План ${lvLabel(lvl)}: ≈ ${pl.weeks} ${plural(pl.weeks, 'тиждень', 'тижні', 'тижнів')} · іспит ~${pl.dateText}`,
           sub: `лишилось ${pl.lessonsLeft} ${plural(pl.lessonsLeft, 'урок', 'уроки', 'уроків')} і ${pl.wordsLeft} ${plural(pl.wordsLeft, 'слово', 'слова', 'слів')} · темп: ${pl.lessonsPerWeek} ${plural(pl.lessonsPerWeek, 'урок', 'уроки', 'уроків')} на тиждень, ${pl.perDay} нових слів на день`,
           href: '#/tests/level', end: h('span.tx-pill.accent', 'Іспит') }))(levelPlan(lp))]),
 
-    txGroup('Слова й граматика', [
-      fresh || !c.total ? null : txKpis([{ value: c.learned, label: 'слів вивчено', tone: c.learned ? 'good' : '' }, { value: c.total, label: 'у роботі' }, { value: c.due, label: 'до повтору зараз', tone: c.due ? 'warn' : '', href: c.due ? '#/cards/review' : null }]),
-      tx({ wide: true, icon: 'puzzle-piece', label: 'Уроки граматики', sub: `пройдено ${done} з ${gIdx.length}`, href: '#/grammar', cls: 'pg-gram', extra: txBar(gIdx.length ? done / gIdx.length : 0) })]),
+    fresh ? null : txGroup('Слова й граматика', [
+      !c.total ? null : txKpis([{ value: c.learned, label: 'слів вивчено', tone: c.learned ? 'good' : '' }, { value: c.total, label: 'у роботі' }, { value: c.due, label: 'до повтору зараз', tone: c.due ? 'warn' : '', href: c.due ? '#/cards/review' : null }]),
+      tx({ wide: true, icon: 'puzzle-piece', label: 'Уроки граматики', sub: done ? `пройдено ${done} з ${gIdx.length}` : `${gIdx.length} ${plural(gIdx.length, 'урок', 'уроки', 'уроків')}`, href: '#/grammar', cls: 'pg-gram', extra: done ? txBar(gIdx.length ? done / gIdx.length : 0) : null })]),
 
-    txGroup('Детальніше', h('div.pg-folds',
-      fresh ? null : pdfRowLater(),
+    fresh ? null : txGroup('Детальніше', h('div.pg-folds',
+      pdfRowLater(),
       fold({ icon: 'clock', label: 'Хвилини за 30 днів', sub: `у середньому ${fmtMin(avg)} за активний день · мета ${store.settings().dailyGoal} хв` },
         days.some(d => d.seconds) ? card(
           h('div.bars', { role: 'img', 'aria-label': 'Хвилини практики по днях' }, days.map(d => h('i' + (d.seconds ? '' : '.zero'), { style: { height: `${Math.max(2, d.seconds / maxSec * 100)}%` }, title: `${dayLbl(d)}: ${fmtMin(d.seconds)}` }))),

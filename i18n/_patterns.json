@@ -2030,13 +2030,8 @@
   "file": "js/pages/fluency.js"
  },
  {
-  "re": "^Одна тема · (.+?)$",
-  "src": "Одна тема · ${steps}",
-  "file": "js/pages/fluency.js"
- },
- {
-  "re": "^Почати 4-3-2\\. Одна тема — три раунди: (.+?)$",
-  "src": "Почати 4-3-2. Одна тема — три раунди: ${ROUNDS.map(x => nSec(x.sec)).join(', ')}",
+  "re": "^Одна тема — три раунди: (.+?) с$",
+  "src": "Одна тема — три раунди: ${ROUNDS.map(x => x.sec).join(' → ')} с",
   "file": "js/pages/fluency.js"
  },
  {
@@ -2092,11 +2087,6 @@
  {
   "re": "^Ще теми · (.+?)$",
   "src": "Ще теми · ${topics.length - shown.length}",
-  "file": "js/pages/fluency.js"
- },
- {
-  "re": "^Одна тема — три раунди: (.+?) с$",
-  "src": "Одна тема — три раунди: ${ROUNDS.map(x => x.sec).join(' → ')} с",
   "file": "js/pages/fluency.js"
  },
  {
