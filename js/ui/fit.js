@@ -1,7 +1,7 @@
 // Слова в плитках не рвуться посередині (власник 2026-11-16: «Знайомств-о», «Телефонни-й» — некрасиво).
 // Підписи плиток мають overflow-wrap: normal (css/tiles.css): довге слово, що не вміщається, вилазить за межу —
 // тоді тут шрифт зменшується по 0,5 px до 75% (не менше 11 px); якщо й так не вміщається — лише тоді дозволяємо перенос (.fit-break).
-const SEL = '.tx-l, .tx-s, .hm-st-t, .wf-label, .gx-res-t';
+const SEL = '.tx-l, .tx-s, .hm-st-t, .wf-label, .gx-res-t, .app-header .title';
 const MIN_PX = 11;
 
 function fitOne(el) {
