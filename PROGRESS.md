@@ -8,8 +8,17 @@
 - [x] Бокове меню: квадратик іконки без білого фону (`css/components.css`)
 - [ ] G1 · Словник Pre-A1 до ≈ 750 (агент «a0-words»): `data/decks/a0-*`, `data/l10n/*/decks/*`
 - [ ] G2 · Граматика Pre-A1 до ≈ 38 уроків (агент «a0-grammar»): `data/grammar/a0-*`, `data/grammar/index.json`, `data/l10n/*/grammar/*`
+  - [ ] G2.1 25 нових уроків `a0-*` (u1–u10 за планом), поле `courseUnit` (id розділу) — у файлах і index.json; порядок A0 за розділами
+  - [ ] G2.2 `check-guide.js` без помилок
+  - [ ] G2.3 Переклади нових уроків і index: es, pt, tr, pl, ru, en (`check-i18n` — зміст граматики повний)
 - [ ] G3 · Практика Pre-A1 (агент «a0-practice»): читання, діалоги, диктант, сценарії, письмо, вимова + поле `unit`
 - [ ] G4 · Курс у застосунку (агент «a0-course»): `data/course/a0.json`, сторінка курсу, «Мій день» для A0, тести розділів, «Готові до A1?»
 - [ ] Q · Аудит дизайну й багів усього застосунку (агент «audit»): звіт + виправлення CSS
 - [ ] S · App Store: тексти магазину й нотатки для перевірки під нові можливості, анкета приватності, скріншоти (агент «appstore»)
+  - [ ] S1 · `docs/appstore/listing.md` — 7 мов: перегляд без входу, Pre-A1 з нуля, вчитель, Plus/Premium/Max, рядки Apple про підписку, Умови й Політика; ліміти довжини
+  - [ ] S2 · `docs/appstore/review-notes.md` — нотатки для App Review (демо-акаунт без пароля, AI, мікрофон, 18+, підписки, видалення)
+  - [ ] S3 · `docs/appstore/privacy-answers.md` + `PrivacyInfo.xcprivacy` (покупки, діагностика, push) + перевірка InfoPlist.strings 7 мов
+  - [ ] S4 · Вік 18+ і шифрування — у `connect.md` (звірити з рішеннями, країни, SKU)
+  - [ ] S5 · Скріншоти 1320×2868 (6.9") — `scripts/appstore-screens.mjs`, uk і en, далі решта мов
+  - [ ] S6 · `docs/owner/appstore-submit.html` + `.pdf` — чекліст власника перед поданням
 - [ ] I · Інтеграція: переклади, Kokoro, bump, тести, рецензент, публікація, CONTEXT
