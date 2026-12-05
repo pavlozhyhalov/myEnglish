@@ -33,6 +33,6 @@
   - [x] S2 · `docs/appstore/review-notes.md` — нотатки для App Review (демо-акаунт без пароля, AI, мікрофон, 18+, підписки, видалення)
   - [x] S3 · `docs/appstore/privacy-answers.md` + `PrivacyInfo.xcprivacy` (покупки, діагностика, push) + перевірка InfoPlist.strings 7 мов
   - [x] S4 · Вік 18+ і шифрування — у `connect.md` (звірити з рішеннями, країни, SKU)
-  - [ ] S5 · Скріншоти 1320×2868 (6.9") — `scripts/appstore-screens.mjs`, uk і en, далі решта мов
+  - [x] S5 · Скріншоти 1320×2868 (6.9") — `scripts/appstore-screens.mjs`, uk і en, далі решта мов
   - [ ] S6 · `docs/owner/appstore-submit.html` + `.pdf` — чекліст власника перед поданням
 - [ ] I · Інтеграція: переклади, Kokoro, bump, тести, рецензент, публікація, CONTEXT
