@@ -626,3 +626,7 @@ body.has-subnav main#view{padding-top:calc(var(--header-h) + var(--safe-t) + 60p
 .pm-end{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none}
 .pm-tier .tx-pill{font-size:11px}
 @media (max-width:360px){.pm-power i{width:4px;height:14px}.pm-power{gap:2px}.pm-tier .tx-pill{display:none}}
+/* Бокове меню: квадратик іконки без власного фону й тіні — не вибивається з плитки (власник 2026-12-05: «емодзі має свій фон (білий) і він вибивається») */
+.drawer .tn-ico,:root[data-theme="dark"] .drawer .tn-ico{background:transparent;box-shadow:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .drawer .tn-ico{background:transparent;box-shadow:none}}
+.drawer .tile-nav[aria-current="page"] .tn-ico{background:var(--accent-grad);box-shadow:var(--accent-glow)}
