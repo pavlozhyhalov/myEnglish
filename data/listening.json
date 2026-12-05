@@ -2,153 +2,627 @@
  "dictation": [
   {
    "level": "A0",
+   "unit": "u2-hello",
    "text": "Hello, my name is Anna.",
    "uk": "Привіт, мене звати Анна."
   },
   {
    "level": "A0",
+   "unit": "u2-hello",
    "text": "I am from Lviv.",
    "uk": "Я зі Львова."
   },
   {
    "level": "A0",
+   "unit": "u4-family",
    "text": "This is my sister.",
    "uk": "Це моя сестра."
   },
   {
    "level": "A0",
+   "unit": "u4-family",
    "text": "He is a doctor.",
    "uk": "Він лікар."
   },
   {
    "level": "A0",
+   "unit": "u4-family",
    "text": "I have a dog.",
    "uk": "У мене є собака."
   },
   {
    "level": "A0",
+   "unit": "u5-home",
    "text": "The car is red.",
    "uk": "Машина червона."
   },
   {
    "level": "A0",
+   "unit": "u6-food",
    "text": "I like tea.",
    "uk": "Я люблю чай."
   },
   {
    "level": "A0",
+   "unit": "u5-home",
    "text": "We are at home.",
    "uk": "Ми вдома."
   },
   {
    "level": "A0",
+   "unit": "u8-city",
    "text": "It is a big city.",
    "uk": "Це велике місто."
   },
   {
    "level": "A0",
+   "unit": "u1-sounds",
    "text": "Thank you very much.",
    "uk": "Дуже дякую."
   },
   {
    "level": "A0",
+   "unit": "u2-hello",
    "text": "How are you?",
    "uk": "Як справи?"
   },
   {
    "level": "A0",
+   "unit": "u2-hello",
    "text": "I am fine, thanks.",
    "uk": "У мене все добре, дякую."
   },
   {
    "level": "A0",
+   "unit": "u8-city",
    "text": "Where is the bank?",
    "uk": "Де банк?"
   },
   {
    "level": "A0",
+   "unit": "u5-home",
    "text": "The book is on the table.",
    "uk": "Книжка на столі."
   },
   {
    "level": "A0",
+   "unit": "u5-home",
    "text": "My phone is new.",
    "uk": "Мій телефон новий."
   },
   {
    "level": "A0",
+   "unit": "u4-family",
    "text": "She has two children.",
    "uk": "У неї двоє дітей."
   },
   {
    "level": "A0",
+   "unit": "u3-numbers",
    "text": "I am twenty-five.",
    "uk": "Мені двадцять п'ять."
   },
   {
    "level": "A0",
+   "unit": "u9-free-time",
    "text": "It is cold today.",
    "uk": "Сьогодні холодно."
   },
   {
    "level": "A0",
+   "unit": "u6-food",
    "text": "A coffee, please.",
    "uk": "Каву, будь ласка."
   },
   {
    "level": "A0",
+   "unit": "u8-city",
    "text": "The shop is open.",
    "uk": "Магазин відчинений."
   },
   {
    "level": "A0",
+   "unit": "u5-home",
    "text": "Is this your bag?",
    "uk": "Це твоя сумка?"
   },
   {
    "level": "A0",
+   "unit": "u1-sounds",
    "text": "Sorry, I don't know.",
    "uk": "Вибачте, я не знаю."
   },
   {
    "level": "A0",
+   "unit": "u5-home",
    "text": "My flat is small.",
    "uk": "Моя квартира маленька."
   },
   {
    "level": "A0",
+   "unit": "u7-day",
    "text": "We eat at seven.",
    "uk": "Ми їмо о сьомій."
   },
   {
    "level": "A0",
+   "unit": "u8-city",
    "text": "Can you help me?",
    "uk": "Ви можете мені допомогти?"
   },
   {
    "level": "A0",
+   "unit": "u9-free-time",
    "text": "I can swim.",
    "uk": "Я вмію плавати."
   },
   {
    "level": "A0",
+   "unit": "u5-home",
    "text": "There is a cat in the garden.",
    "uk": "У саду кіт."
   },
   {
    "level": "A0",
+   "unit": "u7-day",
    "text": "Good night!",
    "uk": "На добраніч!"
   },
   {
    "level": "A0",
+   "unit": "u2-hello",
    "text": "See you tomorrow.",
    "uk": "До завтра."
   },
   {
    "level": "A0",
+   "unit": "u2-hello",
    "text": "I live in Kyiv.",
    "uk": "Я живу в Києві."
+  },
+  {
+   "level": "A0",
+   "unit": "u1-sounds",
+   "text": "Open your book, please.",
+   "uk": "Відкрийте книжку, будь ласка."
+  },
+  {
+   "level": "A0",
+   "unit": "u1-sounds",
+   "text": "Listen and repeat.",
+   "uk": "Слухайте й повторюйте."
+  },
+  {
+   "level": "A0",
+   "unit": "u1-sounds",
+   "text": "Can you spell your name?",
+   "uk": "Можете сказати своє ім'я по буквах?"
+  },
+  {
+   "level": "A0",
+   "unit": "u1-sounds",
+   "text": "How do you say this in English?",
+   "uk": "Як це сказати англійською?"
+  },
+  {
+   "level": "A0",
+   "unit": "u1-sounds",
+   "text": "I don't understand.",
+   "uk": "Я не розумію."
+  },
+  {
+   "level": "A0",
+   "unit": "u1-sounds",
+   "text": "Please speak slowly.",
+   "uk": "Говоріть повільно, будь ласка."
+  },
+  {
+   "level": "A0",
+   "unit": "u1-sounds",
+   "text": "Excuse me, can you repeat that?",
+   "uk": "Перепрошую, можете повторити?"
+  },
+  {
+   "level": "A0",
+   "unit": "u1-sounds",
+   "text": "This is a pen.",
+   "uk": "Це ручка."
+  },
+  {
+   "level": "A0",
+   "unit": "u1-sounds",
+   "text": "Good morning, everyone!",
+   "uk": "Доброго ранку всім!"
+  },
+  {
+   "level": "A0",
+   "unit": "u2-hello",
+   "text": "Nice to meet you.",
+   "uk": "Приємно познайомитися."
+  },
+  {
+   "level": "A0",
+   "unit": "u2-hello",
+   "text": "Where are you from?",
+   "uk": "Звідки ви?"
+  },
+  {
+   "level": "A0",
+   "unit": "u2-hello",
+   "text": "She is from Poland.",
+   "uk": "Вона з Польщі."
+  },
+  {
+   "level": "A0",
+   "unit": "u2-hello",
+   "text": "We are Ukrainian.",
+   "uk": "Ми українці."
+  },
+  {
+   "level": "A0",
+   "unit": "u3-numbers",
+   "text": "How old are you?",
+   "uk": "Скільки вам років?"
+  },
+  {
+   "level": "A0",
+   "unit": "u3-numbers",
+   "text": "My son is eleven.",
+   "uk": "Моєму синові одинадцять."
+  },
+  {
+   "level": "A0",
+   "unit": "u3-numbers",
+   "text": "It is fifteen pounds.",
+   "uk": "Це коштує п'ятнадцять фунтів."
+  },
+  {
+   "level": "A0",
+   "unit": "u3-numbers",
+   "text": "How much is this bag?",
+   "uk": "Скільки коштує ця сумка?"
+  },
+  {
+   "level": "A0",
+   "unit": "u3-numbers",
+   "text": "What is your phone number?",
+   "uk": "Який у вас номер телефону?"
+  },
+  {
+   "level": "A0",
+   "unit": "u3-numbers",
+   "text": "There are twenty people here.",
+   "uk": "Тут двадцять людей."
+  },
+  {
+   "level": "A0",
+   "unit": "u3-numbers",
+   "text": "The ticket is six pounds fifty.",
+   "uk": "Квиток коштує шість фунтів п'ятдесят."
+  },
+  {
+   "level": "A0",
+   "unit": "u3-numbers",
+   "text": "I have three brothers.",
+   "uk": "У мене три брати."
+  },
+  {
+   "level": "A0",
+   "unit": "u3-numbers",
+   "text": "My grandmother is ninety.",
+   "uk": "Моїй бабусі дев'яносто."
+  },
+  {
+   "level": "A0",
+   "unit": "u3-numbers",
+   "text": "Our flat is number one hundred.",
+   "uk": "Наша квартира — номер сто."
+  },
+  {
+   "level": "A0",
+   "unit": "u4-family",
+   "text": "My mother is a teacher.",
+   "uk": "Моя мама — вчителька."
+  },
+  {
+   "level": "A0",
+   "unit": "u4-family",
+   "text": "Is he your brother?",
+   "uk": "Він твій брат?"
+  },
+  {
+   "level": "A0",
+   "unit": "u4-family",
+   "text": "No, he isn't. He is my friend.",
+   "uk": "Ні. Він мій друг."
+  },
+  {
+   "level": "A0",
+   "unit": "u4-family",
+   "text": "Tom's sister is tall.",
+   "uk": "Сестра Тома висока."
+  },
+  {
+   "level": "A0",
+   "unit": "u4-family",
+   "text": "My parents live in Poltava.",
+   "uk": "Мої батьки живуть у Полтаві."
+  },
+  {
+   "level": "A0",
+   "unit": "u4-family",
+   "text": "She has blue eyes.",
+   "uk": "У неї блакитні очі."
+  },
+  {
+   "level": "A0",
+   "unit": "u5-home",
+   "text": "There are two bedrooms.",
+   "uk": "Тут дві спальні."
+  },
+  {
+   "level": "A0",
+   "unit": "u5-home",
+   "text": "Are these your keys?",
+   "uk": "Це твої ключі?"
+  },
+  {
+   "level": "A0",
+   "unit": "u5-home",
+   "text": "The cat is under the chair.",
+   "uk": "Кіт під стільцем."
+  },
+  {
+   "level": "A0",
+   "unit": "u6-food",
+   "text": "I'd like a cup of tea, please.",
+   "uk": "Я б хотів (хотіла) чашку чаю, будь ласка."
+  },
+  {
+   "level": "A0",
+   "unit": "u6-food",
+   "text": "Do you have any milk?",
+   "uk": "У вас є молоко?"
+  },
+  {
+   "level": "A0",
+   "unit": "u6-food",
+   "text": "We need some bread.",
+   "uk": "Нам треба хліба."
+  },
+  {
+   "level": "A0",
+   "unit": "u6-food",
+   "text": "I don't eat meat.",
+   "uk": "Я не їм м'яса."
+  },
+  {
+   "level": "A0",
+   "unit": "u6-food",
+   "text": "Can I have the bill, please?",
+   "uk": "Можна рахунок, будь ласка?"
+  },
+  {
+   "level": "A0",
+   "unit": "u6-food",
+   "text": "The soup is hot.",
+   "uk": "Суп гарячий."
+  },
+  {
+   "level": "A0",
+   "unit": "u6-food",
+   "text": "I love borscht.",
+   "uk": "Я дуже люблю борщ."
+  },
+  {
+   "level": "A0",
+   "unit": "u6-food",
+   "text": "Apples are good for you.",
+   "uk": "Яблука корисні."
+  },
+  {
+   "level": "A0",
+   "unit": "u6-food",
+   "text": "Water, please. No ice.",
+   "uk": "Воду, будь ласка. Без льоду."
+  },
+  {
+   "level": "A0",
+   "unit": "u7-day",
+   "text": "I get up at seven o'clock.",
+   "uk": "Я встаю о сьомій."
+  },
+  {
+   "level": "A0",
+   "unit": "u7-day",
+   "text": "She works in an office.",
+   "uk": "Вона працює в офісі."
+  },
+  {
+   "level": "A0",
+   "unit": "u7-day",
+   "text": "He doesn't like Mondays.",
+   "uk": "Він не любить понеділки."
+  },
+  {
+   "level": "A0",
+   "unit": "u7-day",
+   "text": "Do you work on Saturday?",
+   "uk": "Ти працюєш у суботу?"
+  },
+  {
+   "level": "A0",
+   "unit": "u7-day",
+   "text": "It's half past eight.",
+   "uk": "Зараз пів на дев'яту."
+  },
+  {
+   "level": "A0",
+   "unit": "u7-day",
+   "text": "We have lunch at one.",
+   "uk": "Ми обідаємо о першій."
+  },
+  {
+   "level": "A0",
+   "unit": "u7-day",
+   "text": "My husband cooks dinner.",
+   "uk": "Мій чоловік готує вечерю."
+  },
+  {
+   "level": "A0",
+   "unit": "u7-day",
+   "text": "What time is it?",
+   "uk": "Котра година?"
+  },
+  {
+   "level": "A0",
+   "unit": "u7-day",
+   "text": "I go to bed at eleven.",
+   "uk": "Я лягаю спати об одинадцятій."
+  },
+  {
+   "level": "A0",
+   "unit": "u8-city",
+   "text": "Go straight on.",
+   "uk": "Ідіть прямо."
+  },
+  {
+   "level": "A0",
+   "unit": "u8-city",
+   "text": "Turn left at the bank.",
+   "uk": "Біля банку поверніть ліворуч."
+  },
+  {
+   "level": "A0",
+   "unit": "u8-city",
+   "text": "The station is opposite the park.",
+   "uk": "Вокзал навпроти парку."
+  },
+  {
+   "level": "A0",
+   "unit": "u8-city",
+   "text": "Is it far?",
+   "uk": "Це далеко?"
+  },
+  {
+   "level": "A0",
+   "unit": "u8-city",
+   "text": "I go to work by bus.",
+   "uk": "Я їжджу на роботу автобусом."
+  },
+  {
+   "level": "A0",
+   "unit": "u8-city",
+   "text": "The museum is next to the hotel.",
+   "uk": "Музей поруч з готелем."
+  },
+  {
+   "level": "A0",
+   "unit": "u9-free-time",
+   "text": "It's sunny today.",
+   "uk": "Сьогодні сонячно."
+  },
+  {
+   "level": "A0",
+   "unit": "u9-free-time",
+   "text": "It's raining again.",
+   "uk": "Знову дощ."
+  },
+  {
+   "level": "A0",
+   "unit": "u9-free-time",
+   "text": "I like reading.",
+   "uk": "Я люблю читати."
+  },
+  {
+   "level": "A0",
+   "unit": "u9-free-time",
+   "text": "Can you play the guitar?",
+   "uk": "Ти вмієш грати на гітарі?"
+  },
+  {
+   "level": "A0",
+   "unit": "u9-free-time",
+   "text": "She never watches TV.",
+   "uk": "Вона ніколи не дивиться телевізор."
+  },
+  {
+   "level": "A0",
+   "unit": "u9-free-time",
+   "text": "I always wear a hat in winter.",
+   "uk": "Узимку я завжди ношу шапку."
+  },
+  {
+   "level": "A0",
+   "unit": "u9-free-time",
+   "text": "My birthday is in May.",
+   "uk": "Мій день народження в травні."
+  },
+  {
+   "level": "A0",
+   "unit": "u9-free-time",
+   "text": "We often go to the park.",
+   "uk": "Ми часто ходимо в парк."
+  },
+  {
+   "level": "A0",
+   "unit": "u10-ready",
+   "text": "I was at home yesterday.",
+   "uk": "Учора я був (була) вдома."
+  },
+  {
+   "level": "A0",
+   "unit": "u10-ready",
+   "text": "They were in Lviv last week.",
+   "uk": "Минулого тижня вони були у Львові."
+  },
+  {
+   "level": "A0",
+   "unit": "u10-ready",
+   "text": "The film was very good.",
+   "uk": "Фільм був дуже гарний."
+  },
+  {
+   "level": "A0",
+   "unit": "u10-ready",
+   "text": "Were you at work on Monday?",
+   "uk": "Ти був (була) на роботі в понеділок?"
+  },
+  {
+   "level": "A0",
+   "unit": "u10-ready",
+   "text": "I'm going to learn English.",
+   "uk": "Я збираюся вчити англійську."
+  },
+  {
+   "level": "A0",
+   "unit": "u10-ready",
+   "text": "We're going to visit London.",
+   "uk": "Ми збираємося поїхати в Лондон."
+  },
+  {
+   "level": "A0",
+   "unit": "u10-ready",
+   "text": "My name is Taras and I'm a driver.",
+   "uk": "Мене звати Тарас, я водій."
+  },
+  {
+   "level": "A0",
+   "unit": "u10-ready",
+   "text": "I live in a small flat with my wife.",
+   "uk": "Я живу в невеликій квартирі з дружиною."
+  },
+  {
+   "level": "A0",
+   "unit": "u10-ready",
+   "text": "I like my job, but it's hard.",
+   "uk": "Мені подобається моя робота, але вона важка."
+  },
+  {
+   "level": "A0",
+   "unit": "u10-ready",
+   "text": "See you next week!",
+   "uk": "До наступного тижня!"
   },
   {
    "level": "A2",
@@ -4434,6 +4908,7 @@
   {
    "title": "Привіт! Як справи?",
    "level": "A0",
+   "unit": "u2-hello",
    "emoji": "wave",
    "speakers": [
     "Emma",
@@ -4504,6 +4979,7 @@
   {
    "title": "Як тебе звати?",
    "level": "A0",
+   "unit": "u2-hello",
    "emoji": "handshake",
    "speakers": [
     "Taras",
@@ -4577,6 +5053,7 @@
   {
    "title": "Замовляю каву",
    "level": "A0",
+   "unit": "u6-food",
    "emoji": "coffee",
    "speakers": [
     "Barista",
@@ -4651,6 +5128,7 @@
   {
    "title": "Скільки це коштує?",
    "level": "A0",
+   "unit": "u3-numbers",
    "emoji": "shop",
    "speakers": [
     "Assistant",
@@ -4721,6 +5199,7 @@
   {
    "title": "Де тут банк?",
    "level": "A0",
+   "unit": "u8-city",
    "emoji": "city",
    "speakers": [
     "Oliver",
@@ -4786,6 +5265,7 @@
   {
    "title": "Котра година?",
    "level": "A0",
+   "unit": "u7-day",
    "emoji": "clock",
    "speakers": [
     "Anna",
@@ -4852,6 +5332,7 @@
   {
    "title": "Номер телефону",
    "level": "A0",
+   "unit": "u3-numbers",
    "emoji": "phone",
    "speakers": [
     "Oksana",
@@ -4922,6 +5403,7 @@
   {
    "title": "Готель: у мене бронь",
    "level": "A0",
+   "unit": "u10-ready",
    "emoji": "key",
    "speakers": [
     "Receptionist",
@@ -4995,6 +5477,7 @@
   {
    "title": "Дзвінок подрузі",
    "level": "A0",
+   "unit": "u6-food",
    "emoji": "phone",
    "speakers": [
     "Anna",
@@ -5064,6 +5547,7 @@
   {
    "title": "Квиток на потяг",
    "level": "A0",
+   "unit": "u8-city",
    "emoji": "plane",
    "speakers": [
     "Clerk",
@@ -5128,6 +5612,1050 @@
      ],
      "answer": 2,
      "explanation_uk": "Quarter past nine — чверть на десяту (9:15)."
+    }
+   ]
+  },
+  {
+   "title": "Як це пишеться?",
+   "level": "A0",
+   "unit": "u1-sounds",
+   "emoji": "abc",
+   "speakers": [
+    "Teacher",
+    "Oksana"
+   ],
+   "lines": [
+    {
+     "speaker": 0,
+     "text": "Hello! What's your name?"
+    },
+    {
+     "speaker": 1,
+     "text": "My name is Oksana."
+    },
+    {
+     "speaker": 0,
+     "text": "How do you spell that?"
+    },
+    {
+     "speaker": 1,
+     "text": "O-K-S-A-N-A."
+    },
+    {
+     "speaker": 0,
+     "text": "Thank you. And your surname?"
+    },
+    {
+     "speaker": 1,
+     "text": "Shevchuk. S-H-E-V-C-H-U-K."
+    },
+    {
+     "speaker": 0,
+     "text": "Great. Welcome to the class, Oksana!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "What is the woman's name?",
+     "options": [
+      "Oksana",
+      "Olena",
+      "Anna"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How do you spell her surname?",
+     "options": [
+      "S-E-V-C-U-K",
+      "S-H-E-V-C-H-U-K",
+      "C-H-E-V-S-U-K"
+     ],
+     "answer": 1,
+     "explanation_uk": "How do you spell that? — як це пишеться (по буквах)?"
+    },
+    {
+     "q": "Where is Oksana?",
+     "options": [
+      "In a shop",
+      "In a class",
+      "At home"
+     ],
+     "answer": 1,
+     "explanation_uk": "Welcome to the class — ласкаво просимо до класу (групи)."
+    }
+   ]
+  },
+  {
+   "title": "Повторіть, будь ласка",
+   "level": "A0",
+   "unit": "u1-sounds",
+   "emoji": "gradcap",
+   "speakers": [
+    "Teacher",
+    "Tom"
+   ],
+   "lines": [
+    {
+     "speaker": 0,
+     "text": "Good morning, Tom. Open your book, please."
+    },
+    {
+     "speaker": 1,
+     "text": "Sorry, what page?"
+    },
+    {
+     "speaker": 0,
+     "text": "Page ten. Listen and repeat: apple."
+    },
+    {
+     "speaker": 1,
+     "text": "Apple."
+    },
+    {
+     "speaker": 0,
+     "text": "Good! Now: orange."
+    },
+    {
+     "speaker": 1,
+     "text": "Sorry, can you say that again, please?"
+    },
+    {
+     "speaker": 0,
+     "text": "Orange. O-R-A-N-G-E."
+    },
+    {
+     "speaker": 1,
+     "text": "Orange. Thank you!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "What page is it?",
+     "options": [
+      "Page two",
+      "Page ten",
+      "Page twelve"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What is the first word?",
+     "options": [
+      "Apple",
+      "Orange",
+      "Book"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does Tom ask?",
+     "options": [
+      "Can you say that again?",
+      "What time is it?",
+      "Where is the book?"
+     ],
+     "answer": 0,
+     "explanation_uk": "Can you say that again, please? — можете повторити, будь ласка?"
+    }
+   ]
+  },
+  {
+   "title": "Це моя родина",
+   "level": "A0",
+   "unit": "u4-family",
+   "emoji": "users-three",
+   "speakers": [
+    "Emma",
+    "Taras"
+   ],
+   "lines": [
+    {
+     "speaker": 0,
+     "text": "Is this your family, Taras?"
+    },
+    {
+     "speaker": 1,
+     "text": "Yes, it is. This is my wife, Olena."
+    },
+    {
+     "speaker": 0,
+     "text": "She's beautiful! And who's this?"
+    },
+    {
+     "speaker": 1,
+     "text": "That's my son, Ivan. He's ten."
+    },
+    {
+     "speaker": 0,
+     "text": "And the girl?"
+    },
+    {
+     "speaker": 1,
+     "text": "That's my daughter, Sofia. She's six."
+    },
+    {
+     "speaker": 0,
+     "text": "What a lovely family!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "Who is Olena?",
+     "options": [
+      "Taras's sister",
+      "Taras's wife",
+      "Taras's mum"
+     ],
+     "answer": 1,
+     "explanation_uk": "This is my wife — це моя дружина."
+    },
+    {
+     "q": "How old is Ivan?",
+     "options": [
+      "Six",
+      "Ten",
+      "Two"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Sofia is Taras's…",
+     "options": [
+      "daughter",
+      "sister",
+      "wife"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "title": "Це твій брат?",
+   "level": "A0",
+   "unit": "u4-family",
+   "emoji": "users",
+   "speakers": [
+    "Anna",
+    "Oliver"
+   ],
+   "lines": [
+    {
+     "speaker": 0,
+     "text": "Is that your brother, Oliver?"
+    },
+    {
+     "speaker": 1,
+     "text": "No, he isn't. He's my cousin, Mark."
+    },
+    {
+     "speaker": 0,
+     "text": "Is he a student?"
+    },
+    {
+     "speaker": 1,
+     "text": "No, he isn't. He's a doctor."
+    },
+    {
+     "speaker": 0,
+     "text": "Is he married?"
+    },
+    {
+     "speaker": 1,
+     "text": "Yes, he is. His wife's name is Kate."
+    }
+   ],
+   "questions": [
+    {
+     "q": "Who is Mark?",
+     "options": [
+      "Oliver's brother",
+      "Oliver's cousin",
+      "Oliver's friend"
+     ],
+     "answer": 1,
+     "explanation_uk": "He's my cousin — він мій двоюрідний брат."
+    },
+    {
+     "q": "What is Mark's job?",
+     "options": [
+      "Student",
+      "Doctor",
+      "Teacher"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Is Mark married?",
+     "options": [
+      "Yes",
+      "No",
+      "We don't know"
+     ],
+     "answer": 0,
+     "explanation_uk": "Yes, he is. His wife's name is Kate — так, у нього є дружина, Кейт."
+    }
+   ]
+  },
+  {
+   "title": "Яка вона?",
+   "level": "A0",
+   "unit": "u4-family",
+   "emoji": "chalkboard-teacher",
+   "speakers": [
+    "Lucy",
+    "Sam"
+   ],
+   "lines": [
+    {
+     "speaker": 0,
+     "text": "Who's your new teacher, Sam?"
+    },
+    {
+     "speaker": 1,
+     "text": "Her name is Mrs Clark."
+    },
+    {
+     "speaker": 0,
+     "text": "What's she like?"
+    },
+    {
+     "speaker": 1,
+     "text": "She's very kind and funny."
+    },
+    {
+     "speaker": 0,
+     "text": "Is she old?"
+    },
+    {
+     "speaker": 1,
+     "text": "No, she isn't. She's about thirty. She's tall, with short dark hair."
+    },
+    {
+     "speaker": 0,
+     "text": "She sounds nice!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "Mrs Clark is…",
+     "options": [
+      "kind and funny",
+      "quiet and sad",
+      "old and tired"
+     ],
+     "answer": 0,
+     "explanation_uk": "What's she like? — яка вона (за характером)?"
+    },
+    {
+     "q": "How old is Mrs Clark?",
+     "options": [
+      "About twenty",
+      "About thirty",
+      "About sixty"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Her hair is…",
+     "options": [
+      "long and red",
+      "short and dark",
+      "blonde"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "title": "Де мій телефон?",
+   "level": "A0",
+   "unit": "u5-home",
+   "emoji": "phone",
+   "speakers": [
+    "Sophie",
+    "Jack"
+   ],
+   "lines": [
+    {
+     "speaker": 0,
+     "text": "Jack, where's my phone?"
+    },
+    {
+     "speaker": 1,
+     "text": "Is it on the table?"
+    },
+    {
+     "speaker": 0,
+     "text": "No, it isn't."
+    },
+    {
+     "speaker": 1,
+     "text": "Is it in your bag?"
+    },
+    {
+     "speaker": 0,
+     "text": "No… Oh, wait! It's under the newspaper."
+    },
+    {
+     "speaker": 1,
+     "text": "Ha! Under the newspaper, on the sofa."
+    },
+    {
+     "speaker": 0,
+     "text": "Thanks, Jack!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "What is Sophie looking for?",
+     "options": [
+      "Her bag",
+      "Her phone",
+      "Her keys"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Is the phone on the table?",
+     "options": [
+      "Yes, it is",
+      "No, it isn't",
+      "We don't know"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Where is the phone?",
+     "options": [
+      "In her bag",
+      "Under the newspaper",
+      "In the kitchen"
+     ],
+     "answer": 1,
+     "explanation_uk": "under the newspaper — під газетою (на дивані)."
+    }
+   ]
+  },
+  {
+   "title": "Квартира в оренду",
+   "level": "A0",
+   "unit": "u5-home",
+   "emoji": "house",
+   "speakers": [
+    "Agent",
+    "Daniel"
+   ],
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "Hello. I'm calling about the flat on Park Road."
+    },
+    {
+     "speaker": 0,
+     "text": "Yes! It's a nice flat. There are two bedrooms."
+    },
+    {
+     "speaker": 1,
+     "text": "Is there a balcony?"
+    },
+    {
+     "speaker": 0,
+     "text": "Yes, there is. And there's a big kitchen."
+    },
+    {
+     "speaker": 1,
+     "text": "How much is it?"
+    },
+    {
+     "speaker": 0,
+     "text": "Nine hundred pounds a month."
+    },
+    {
+     "speaker": 1,
+     "text": "OK. Can I see it on Saturday?"
+    },
+    {
+     "speaker": 0,
+     "text": "Of course. At ten o'clock?"
+    }
+   ],
+   "questions": [
+    {
+     "q": "How many bedrooms are there?",
+     "options": [
+      "One",
+      "Two",
+      "Three"
+     ],
+     "answer": 1,
+     "explanation_uk": "There are two bedrooms — там дві спальні."
+    },
+    {
+     "q": "Is there a balcony?",
+     "options": [
+      "Yes, there is",
+      "No, there isn't",
+      "We don't know"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How much is the flat?",
+     "options": [
+      "Nine pounds a day",
+      "Ninety pounds a week",
+      "Nine hundred pounds a month"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "title": "Це твоє?",
+   "level": "A0",
+   "unit": "u5-home",
+   "emoji": "key",
+   "speakers": [
+    "Mia",
+    "Leo"
+   ],
+   "lines": [
+    {
+     "speaker": 0,
+     "text": "Leo, are these your shoes?"
+    },
+    {
+     "speaker": 1,
+     "text": "No, they aren't. Those are my shoes, by the door."
+    },
+    {
+     "speaker": 0,
+     "text": "And this bag? Is it yours?"
+    },
+    {
+     "speaker": 1,
+     "text": "Yes, it is. Thanks!"
+    },
+    {
+     "speaker": 0,
+     "text": "What's that on the chair?"
+    },
+    {
+     "speaker": 1,
+     "text": "That's my new jacket. Do you like it?"
+    },
+    {
+     "speaker": 0,
+     "text": "Yes, it's nice!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "Where are Leo's shoes?",
+     "options": [
+      "By the door",
+      "Under the bed",
+      "On the chair"
+     ],
+     "answer": 0,
+     "explanation_uk": "these — ці (поруч), those — ті (далі)."
+    },
+    {
+     "q": "Is the bag Leo's?",
+     "options": [
+      "Yes, it is",
+      "No, it isn't",
+      "We don't know"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What is on the chair?",
+     "options": [
+      "A bag",
+      "Some shoes",
+      "A new jacket"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "title": "Коли ти встаєш?",
+   "level": "A0",
+   "unit": "u7-day",
+   "emoji": "clock",
+   "speakers": [
+    "Kate",
+    "Ben"
+   ],
+   "lines": [
+    {
+     "speaker": 0,
+     "text": "What time do you get up, Ben?"
+    },
+    {
+     "speaker": 1,
+     "text": "I get up at seven. And you?"
+    },
+    {
+     "speaker": 0,
+     "text": "At six. I go to the gym before work."
+    },
+    {
+     "speaker": 1,
+     "text": "Wow! Do you have breakfast?"
+    },
+    {
+     "speaker": 0,
+     "text": "Yes, I do. After the gym, at half past seven."
+    },
+    {
+     "speaker": 1,
+     "text": "I don't have breakfast. I just have coffee."
+    }
+   ],
+   "questions": [
+    {
+     "q": "When does Ben get up?",
+     "options": [
+      "At six",
+      "At seven",
+      "At half past seven"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Where does Kate go before work?",
+     "options": [
+      "To the gym",
+      "To the shop",
+      "To a café"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Does Ben have breakfast?",
+     "options": [
+      "Yes, at eight",
+      "No, just coffee",
+      "Yes, eggs and toast"
+     ],
+     "answer": 1,
+     "explanation_uk": "I don't have breakfast — я не снідаю."
+    }
+   ]
+  },
+  {
+   "title": "Зустріч о пів на сьому",
+   "level": "A0",
+   "unit": "u7-day",
+   "emoji": "calendar",
+   "speakers": [
+    "Iryna",
+    "Sam"
+   ],
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "Are you free on Friday?"
+    },
+    {
+     "speaker": 0,
+     "text": "Yes, I am. Why?"
+    },
+    {
+     "speaker": 1,
+     "text": "Let's go to the cinema. The film is at seven."
+    },
+    {
+     "speaker": 0,
+     "text": "Great! Where do we meet?"
+    },
+    {
+     "speaker": 1,
+     "text": "At the café next to the cinema. At half past six?"
+    },
+    {
+     "speaker": 0,
+     "text": "OK. Half past six. See you on Friday!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "What day do they meet?",
+     "options": [
+      "Thursday",
+      "Friday",
+      "Saturday"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What time is the film?",
+     "options": [
+      "At six",
+      "At half past six",
+      "At seven"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Where do they meet?",
+     "options": [
+      "At the café next to the cinema",
+      "At home",
+      "At the station"
+     ],
+     "answer": 0,
+     "explanation_uk": "half past six — пів на сьому (6:30)."
+    }
+   ]
+  },
+  {
+   "title": "Автобус до центру",
+   "level": "A0",
+   "unit": "u8-city",
+   "emoji": "city",
+   "speakers": [
+    "Oliver",
+    "Driver"
+   ],
+   "lines": [
+    {
+     "speaker": 0,
+     "text": "Excuse me, does this bus go to the city centre?"
+    },
+    {
+     "speaker": 1,
+     "text": "Yes, it does."
+    },
+    {
+     "speaker": 0,
+     "text": "How much is a ticket?"
+    },
+    {
+     "speaker": 1,
+     "text": "Two pounds."
+    },
+    {
+     "speaker": 0,
+     "text": "Here you are. Where do I get off?"
+    },
+    {
+     "speaker": 1,
+     "text": "At the fourth stop."
+    },
+    {
+     "speaker": 0,
+     "text": "Thank you!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "Where does Oliver want to go?",
+     "options": [
+      "To the airport",
+      "To the city centre",
+      "To the station"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How much is a ticket?",
+     "options": [
+      "Two pounds",
+      "Four pounds",
+      "Ten pounds"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Where does Oliver get off?",
+     "options": [
+      "At the second stop",
+      "At the fourth stop",
+      "At the last stop"
+     ],
+     "answer": 1,
+     "explanation_uk": "Where do I get off? — де мені виходити?"
+    }
+   ]
+  },
+  {
+   "title": "Що ти любиш робити?",
+   "level": "A0",
+   "unit": "u9-free-time",
+   "emoji": "star",
+   "speakers": [
+    "Sofia",
+    "Mark"
+   ],
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "What do you like doing at the weekend, Sofia?"
+    },
+    {
+     "speaker": 0,
+     "text": "I like reading and cooking. And you?"
+    },
+    {
+     "speaker": 1,
+     "text": "I love football. I play every Saturday."
+    },
+    {
+     "speaker": 0,
+     "text": "Can you swim?"
+    },
+    {
+     "speaker": 1,
+     "text": "Yes, I can, but not very well."
+    },
+    {
+     "speaker": 0,
+     "text": "Me too! Let's go to the pool on Sunday."
+    },
+    {
+     "speaker": 1,
+     "text": "Good idea!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "What does Sofia like doing?",
+     "options": [
+      "Reading and cooking",
+      "Playing football",
+      "Running"
+     ],
+     "answer": 0,
+     "explanation_uk": "I like reading — я люблю читати (like + -ing)."
+    },
+    {
+     "q": "When does Mark play football?",
+     "options": [
+      "Every Sunday",
+      "Every Saturday",
+      "Every day"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Where are they going on Sunday?",
+     "options": [
+      "To the pool",
+      "To the cinema",
+      "To the park"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "title": "Яка там погода?",
+   "level": "A0",
+   "unit": "u9-free-time",
+   "emoji": "sun",
+   "speakers": [
+    "Emma",
+    "Oksana"
+   ],
+   "lines": [
+    {
+     "speaker": 0,
+     "text": "Hi, Oksana! How's the weather in Kyiv?"
+    },
+    {
+     "speaker": 1,
+     "text": "It's very cold. It's snowing! And in London?"
+    },
+    {
+     "speaker": 0,
+     "text": "It's not cold, but it's raining. Again!"
+    },
+    {
+     "speaker": 1,
+     "text": "Ha-ha! Typical London."
+    },
+    {
+     "speaker": 0,
+     "text": "Is it sunny in Kyiv in summer?"
+    },
+    {
+     "speaker": 1,
+     "text": "Yes, it's hot and sunny. Come in July!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "What's the weather like in Kyiv?",
+     "options": [
+      "Hot and sunny",
+      "Cold and snowy",
+      "Rainy"
+     ],
+     "answer": 1,
+     "explanation_uk": "It's snowing — іде сніг."
+    },
+    {
+     "q": "What's the weather like in London?",
+     "options": [
+      "It's raining",
+      "It's snowing",
+      "It's hot"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "When does Oksana say to come?",
+     "options": [
+      "In July",
+      "In January",
+      "In winter"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "title": "У магазині одягу",
+   "level": "A0",
+   "unit": "u9-free-time",
+   "emoji": "shop",
+   "speakers": [
+    "Assistant",
+    "Anna"
+   ],
+   "lines": [
+    {
+     "speaker": 0,
+     "text": "Can I help you?"
+    },
+    {
+     "speaker": 1,
+     "text": "Yes, please. I'm looking for a warm jumper."
+    },
+    {
+     "speaker": 0,
+     "text": "What colour?"
+    },
+    {
+     "speaker": 1,
+     "text": "Blue or green."
+    },
+    {
+     "speaker": 0,
+     "text": "This blue one is nice. What size are you?"
+    },
+    {
+     "speaker": 1,
+     "text": "Medium. Can I try it on?"
+    },
+    {
+     "speaker": 0,
+     "text": "Of course. The changing room is over there."
+    }
+   ],
+   "questions": [
+    {
+     "q": "What does Anna want?",
+     "options": [
+      "A jumper",
+      "A coat",
+      "A T-shirt"
+     ],
+     "answer": 0,
+     "explanation_uk": "jumper — светр (британське слово; американці кажуть sweater)."
+    },
+    {
+     "q": "What size is Anna?",
+     "options": [
+      "Small",
+      "Medium",
+      "Large"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Where can Anna try it on?",
+     "options": [
+      "In the changing room",
+      "At home",
+      "By the door"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "title": "Як минули вихідні?",
+   "level": "A0",
+   "unit": "u10-ready",
+   "emoji": "sparkles",
+   "speakers": [
+    "Tom",
+    "Lucy"
+   ],
+   "lines": [
+    {
+     "speaker": 0,
+     "text": "Hi, Lucy! How was your weekend?"
+    },
+    {
+     "speaker": 1,
+     "text": "It was great, thanks! I was in Brighton."
+    },
+    {
+     "speaker": 0,
+     "text": "Nice! Was the weather good?"
+    },
+    {
+     "speaker": 1,
+     "text": "Yes, it was sunny. And you?"
+    },
+    {
+     "speaker": 0,
+     "text": "I was at home. I was tired."
+    },
+    {
+     "speaker": 1,
+     "text": "Next weekend, let's go to the sea together!"
+    },
+    {
+     "speaker": 0,
+     "text": "Good idea!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "Where was Lucy?",
+     "options": [
+      "In London",
+      "In Brighton",
+      "At home"
+     ],
+     "answer": 1,
+     "explanation_uk": "I was in Brighton — я була в Брайтоні (was — минулий час від am/is)."
+    },
+    {
+     "q": "How was the weather?",
+     "options": [
+      "Sunny",
+      "Rainy",
+      "Cold"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Where was Tom?",
+     "options": [
+      "At the sea",
+      "At home",
+      "At work"
+     ],
+     "answer": 1
     }
    ]
   }
