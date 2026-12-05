@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Speakavo — подання в App Store: покроково</title>
+<style>
+@font-face{font-family:Onest;font-weight:400;src:url(../../fonts/onest-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:Onest;font-weight:400;src:url(../../fonts/onest-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Onest;font-weight:600;src:url(../../fonts/onest-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:Onest;font-weight:600;src:url(../../fonts/onest-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Head;src:url(../../fonts/days-one-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-04FF}
+@font-face{font-family:Head;src:url(../../fonts/days-one-latin-400-normal.woff2) format('woff2')}
+@page{size:A4;margin:16mm 15mm 16mm 15mm}
+:root{--ink:#0F1A2E;--dim:#55617A;--acc:#1E40AF;--line:#DCE1EA;--tile:#F1F4F9;--red:#B42318;--redbg:#FDECEA;--amb:#8A5A00;--ambbg:#FFF4DB;--grn:#11683A;--grnbg:#E6F5EC}
+*{box-sizing:border-box}
+body{font-family:Onest,sans-serif;color:var(--ink);font-size:10pt;line-height:1.45;margin:0}
+h1,h2,h3{font-family:Head,Onest,sans-serif;font-weight:400;letter-spacing:.01em}
+h1{font-size:22pt;margin:0 0 4mm;color:var(--acc)}
+h2{font-size:14pt;margin:8mm 0 3mm;padding-bottom:1.5mm;border-bottom:2px solid var(--acc);break-after:avoid}
+h3{font-size:11pt;margin:5mm 0 2mm;break-after:avoid}
+p{margin:0 0 2mm}
+.sub{color:var(--dim);font-size:10.5pt;margin-bottom:6mm}
+.box{border-radius:3mm;padding:3mm 4mm;margin:2mm 0 3mm;break-inside:avoid}
+.red{background:var(--redbg);border-left:3px solid var(--red)}
+.amb{background:var(--ambbg);border-left:3px solid var(--amb)}
+.grn{background:var(--grnbg);border-left:3px solid var(--grn)}
+.tile{background:var(--tile)}
+.box b.t{display:block;margin-bottom:1mm}
+table{width:100%;border-collapse:collapse;margin:2mm 0 4mm;font-size:9pt;break-inside:auto}
+tr{break-inside:avoid}
+th{text-align:left;background:var(--tile);font-weight:600;padding:1.6mm 2mm;border-bottom:1px solid var(--line)}
+td{padding:1.6mm 2mm;border-bottom:1px solid var(--line);vertical-align:top}
+.pill{display:inline-block;font-size:7.5pt;font-weight:600;padding:.3mm 1.8mm;border-radius:2mm;white-space:nowrap}
+.p-no{background:var(--redbg);color:var(--red)}
+.p-part{background:var(--ambbg);color:var(--amb)}
+.p-ok{background:var(--grnbg);color:var(--grn)}
+.p-me{background:#E3E9FB;color:var(--acc)}
+.p-you{background:#F3E8FF;color:#6B21A8}
+ul{margin:0 0 2mm;padding-left:5mm}
+li{margin:.6mm 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.small{font-size:8.5pt;color:var(--dim)}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm;margin:3mm 0 5mm}
+.kpi div{background:var(--tile);border-radius:3mm;padding:3mm}
+.kpi b{font-family:Head,Onest;font-weight:400;font-size:15pt;color:var(--acc);display:block}
+.kpi span{font-size:8.5pt;color:var(--dim)}
+.pb{break-before:page}
+code{font-family:Onest;background:var(--tile);padding:0 1mm;border-radius:1mm;font-size:9pt}
+.step{display:grid;grid-template-columns:8mm 1fr;gap:2mm;margin:2.5mm 0;break-inside:avoid}
+.step .n{font-family:Head,Onest;background:var(--acc);color:#fff;border-radius:50%;width:7mm;height:7mm;display:flex;align-items:center;justify-content:center;font-size:9.5pt}
+.path{font-weight:600}
+.copy{background:#E3E9FB;color:var(--acc);font-weight:600;padding:0 1.2mm;border-radius:1mm}
+</style>
+<body>
+<h1>Подання в App Store: покроково</h1>
+<div class="sub">Стан на 05.12.2026. Усе, що могли, підготовлено в репозиторії; лишились дії, які робить лише власник акаунта Apple. Робіть по порядку; після кожного етапу напишіть Claude слово з рамки «Далі». Паролі й ключі в чат не пишіть.</div>
+<div class="kpi"><div><b>A</b><span>Гроші й договори · ≈ 1 день (Apple перевіряє)</span></div><div><b>B</b><span>App Store Connect · ≈ 1,5 год</span></div><div><b>C</b><span>TestFlight · ≈ 1 год</span></div><div><b>D</b><span>Подання · ≈ 30 хв + 1–3 дні перевірки</span></div></div>
+<div class="box grn"><b class="t">Уже готово Claude (05.12)</b>
+<ul>
+<li>Тексти сторінки 7 мовами під поточний продукт: перегляд без входу, курс з нуля до A1, AI-вчитель, Plus / Premium / Max, обов'язкові рядки Apple про автопродовження й посилання на Умови й Політику — <code>docs/appstore/listing.md</code> (ліміти перевірено: <code>node scripts/appstore-listing-check.mjs</code>).</li>
+<li>Нотатки для перевірки Apple англійською й відповіді на типові відмови — <code>docs/appstore/review-notes.md</code>.</li>
+<li>Анкета приватності («етикетка»), 13 типів даних, без трекінгу — <code>docs/appstore/privacy-answers.md</code>; маніфест iPhone <code>PrivacyInfo.xcprivacy</code> доповнено (покупки, токен сповіщень, діагностика).</li>
+<li>Дозвіл мікрофона 7 мовами — і для голосових у чатах. Шифрування: «лише звичайне HTTPS» уже в <code>Info.plist</code>.</li>
+<li>Вік 18+, країни, статус трейдера, SKU — <code>docs/appstore/connect.md</code>.</li>
+<li>Нові скріншоти 1320×2868 (iPhone 6,9″) 7 мовами з назвою Speakavo — <code>docs/appstore/screens/</code>.</li>
+<li>Покупки: StoreKit 2, перевірка на сервері, сповіщення Apple — <code>docs/ops/iap.md</code>.</li>
+</ul></div>
+
+<h2>A. Гроші й договори (до App Store Connect)</h2>
+<div class="step"><div class="n">1</div><div><b>Apple Developer Program</b> на розробника (фізична особа з <code>js/legal.js</code>), $99/рік, Apple ID з двофакторним входом. Деталі — <b>appstore-subscriptions.pdf</b>, етап 1.</div></div>
+<div class="step"><div class="n">2</div><div><b>Paid Apps Agreement</b>, податкова форма W-8BEN, банк; одразу — <b>Small Business Program</b> (комісія 15%).</div></div>
+<div class="step"><div class="n">3</div><div><b>ФОП 3-ї групи</b> — до першої підписки (бухгалтер).</div></div>
+<div class="step"><div class="n">4</div><div><b>Платний Gemini</b>: оплата в Google AI Studio / Cloud з бюджетом-тривогою + Data Processing Addendum (<code>docs/legal/processors.md</code>). Без цього для ЄС не можна, і реєстрація лишається закритою (R4).</div></div>
+<div class="step"><div class="n">5</div><div><b>Пошта акаунта з DPA</b> замість звичайного Gmail (Brevo безкоштовно / Cloudflare ≈ $5 / Workspace ≈ $7) — до відкриття реєстрації.</div></div>
+<div class="step"><div class="n">6</div><div><b>Підписи</b>: доручення представника в ЄС (<b>eu-representative.pdf</b>) і договір передачі прав (<b>ip-transfer.pdf</b>).</div></div>
+<div class="box tile"><b class="t">Далі</b>Напишіть Claude: <b>«договір Paid Apps прийнято»</b> і <b>«Gemini платний»</b>. Claude відкриє реєстрацію (<code>#/admin</code> → «Модерація») і перевірить ліміти.</div>
+
+<h2>B. App Store Connect</h2>
+<div class="step"><div class="n">7</div><div><b>Identifiers</b>: Bundle ID <span class="copy">com.speakavo.app</span> з галочками Push Notifications і In-App Purchase. <b>Keys</b>: ключ APNs (.p8) і ключ App Store Connect API (роль App Manager) — <code>connect.md</code>, розділи 7–7a.</div></div>
+<div class="step"><div class="n">8</div><div><b>New App</b>: назва <span class="copy">Speakavo: AI English Tutor</span>, мова English (U.S.), SKU <span class="copy">speakavo-ios</span>.</div></div>
+<div class="step"><div class="n">9</div><div><b>App Information</b>: категорії Education / Reference, Privacy Policy <span class="copy">https://speakavo.com/#/about/privacy</span>, Support <span class="copy">https://speakavo.com/support.html</span>, Copyright <span class="copy">2026 + ім'я розробника</span>, Content Rights — Yes. URL сповіщень про підписки (Version 2) — <code>connect.md</code>, розділ 2.</div></div>
+<div class="step"><div class="n">10</div><div><b>Підписки й «+30 хв»</b> — повністю за <b>appstore-subscriptions.pdf</b> (етапи 3–4: група, 5 продуктів, ціни, пробний тиждень, назви 7 мовами, Sandbox-тестер).</div></div>
+<div class="step"><div class="n">11</div><div><b>Pricing and Availability</b>: Free; усі країни, <b>крім</b> Росії, Білорусі, Великої Британії, Швейцарії й материкового Китаю. Обережніше — лише ЄС/ЄЕЗ + Україна (R3, ваше рішення). DSA: <b>«I'm a trader»</b> — адреса, службовий номер (eSIM), <span class="copy">support@speakavo.com</span>.</div></div>
+<div class="step"><div class="n">12</div><div><b>App Privacy</b>: відповіді з <code>privacy-answers.md</code> (усі типи — Linked: Yes, Tracking: No, App Functionality).</div></div>
+<div class="step"><div class="n">13</div><div><b>Age Rating</b>: анкета з <code>connect.md</code>, розділ 5 → вибрати вищий вік <b>18+</b>.</div></div>
+<div class="step"><div class="n">14</div><div><b>Сторінка 7 мовами</b> (English U.S., Ukrainian, Spanish Spain + Mexico, Portuguese Brazil, Turkish, Polish, Russian): назва, підзаголовок, ключові слова, рекламний текст, опис — копіювати з <code>listing.md</code>. Скріншоти iPhone 6,9″ — <code>screens/&lt;мова&gt;-*.jpg</code> (pt → Portuguese Brazil; es — для обох іспанських). Розміри 6,5″ не потрібні — Apple масштабує 6,9″.</div></div>
+<div class="box tile"><b class="t">Далі</b>Передайте ключі (.p8) через захищену форму, коли Claude попросить, і напишіть <b>«продукти створено»</b>. Claude додасть секрети збірки й сповіщень, запустить збірку в TestFlight.</div>
+
+<h2>C. TestFlight на вашому iPhone</h2>
+<div class="box amb"><b class="t">Що робить Claude перед цим</b>Публікує Умови з розділом про підписку (одна повторна згода), вмикає Premium (<code>PREMIUM.enabled</code>, рядок Premium у налаштуваннях для всіх), збирає нову версію.</div>
+<table><tr><th>Перевірити</th><th>Як</th><th></th></tr>
+<tr><td>Вхід демо-акаунтом</td><td><code>appreview.demo@myenglish.app</code> — пароль лише у вас; переконайтеся, що він дійсний</td><td>☐</td></tr>
+<tr><td>Перегляд без входу</td><td>вийти → плашка «Режим перегляду», дія просить увійти</td><td>☐</td></tr>
+<tr><td>Згода на AI і чат з вчителем</td><td>Вчитель → Вільна розмова; біля відповіді — позначка AI</td><td>☐</td></tr>
+<tr><td>Голос</td><td>Вчитель → Розмова голосом → «Почати розмову»; дозвіл мікрофона — лише після дотику</td><td>☐</td></tr>
+<tr><td>Курс з нуля</td><td>меню → Курс Pre-A1 → перше заняття</td><td>☐</td></tr>
+<tr><td>Покупка в Sandbox</td><td>Settings → App Store → Sandbox Account; Premium → оформити → «Сили вчителя» змінилась</td><td>☐</td></tr>
+<tr><td>Відновлення</td><td>«Відновити покупки» на екрані Premium</td><td>☐</td></tr>
+<tr><td>Чат і скарга</td><td>Друзі → Чати → Oliver → утримати повідомлення → Поскаржитися; Заблокувати</td><td>☐</td></tr>
+<tr><td>Видалення акаунта</td><td>тестовим акаунтом: Налаштування → Дані → Акаунт → Керувати → Видалити акаунт</td><td>☐</td></tr>
+<tr><td>«У дорозі» з заблокованим екраном</td><td>звук не зупиняється</td><td>☐</td></tr></table>
+<div class="box tile"><b class="t">Далі</b>Напишіть Claude <b>«TestFlight перевірено»</b> або скріншот того, що не так.</div>
+
+<h2>D. Подання</h2>
+<div class="step"><div class="n">15</div><div>Версія 1.0 → вибрати збірку з TestFlight. <b>Export Compliance</b> не спитає (у збірці вже «лише звичайне шифрування»); якщо спитає — «exempt / No».</div></div>
+<div class="step"><div class="n">16</div><div><b>App Review Information</b>: Sign-in required — Yes; логін <span class="copy">appreview.demo@myenglish.app</span>; пароль — <b>вписати самостійно</b>; Notes — англійський блок з <code>review-notes.md</code> дослівно; контакт — ваш (бачить лише Apple).</div></div>
+<div class="step"><div class="n">17</div><div>Для кожної підписки й «+30 хв» — Review Screenshot: <code>screens/en-premium.jpg</code>; додати їх до цієї версії («In-App Purchases and Subscriptions» на сторінці версії) — інакше Apple не перевірить їх разом із застосунком.</div></div>
+<div class="step"><div class="n">18</div><div>Version Release: <b>Manually release</b> (ви вирішуєте день запуску). <b>Submit for Review</b>.</div></div>
+<div class="box red"><b class="t">Якщо відмовлять</b>Перешліть Claude текст з Resolution Center — відповіді на типові пункти (2.1, 3.1.2, 4.2, 5.1.1, 5.1.2, 1.2) уже в <code>review-notes.md</code>.</div>
+<div class="box tile"><b class="t">У день запуску (Claude)</b>Push і дзвіночок першим учням про пожиттєвий Premium (<code>docs/legal/subscription-launch-draft.md</code>), оновити Політику (Apple — продавець) і реєстр обробки.</div>
+<p class="small">Підтримка для учнів: support@speakavo.com · speakavo.com/support.html. Особисті дані власника — ніде на сторінці магазину.</p>
+</body></html>
