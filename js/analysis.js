@@ -475,7 +475,7 @@ export function insight(section, A) {
       if (down.length) parts.push(`Просіло: ${down.join(', ')}.`);
       if (weakest && rk(weakest[1].now) < rk(s.current)) parts.push(`Найслабший критерій — ${CRIT_UK[weakest[0]].toLowerCase()} (${weakest[1].now}).`);
       if (s.enough < 4) parts.push('Оцінка попередня: для тренду потрібно щонайменше 4 розмови.');
-      return parts.join(' ');
+      return parts;
     }
     case 'writing': {
       const w = A.writing;
@@ -484,7 +484,7 @@ export function insight(section, A) {
       if (w.errPer100 != null) parts.push(`У щоденнику в середньому ${String(w.errPer100).replace('.', ',')} ${pluralF(w.errPer100, 'помилка', 'помилки', 'помилок', 'помилки')} на 100 слів${w.errPer100Prev != null ? (w.errPer100 < w.errPer100Prev ? ` — менше, ніж раніше (${String(w.errPer100Prev).replace('.', ',')})` : w.errPer100 > w.errPer100Prev ? ` — більше, ніж раніше (${String(w.errPer100Prev).replace('.', ',')})` : '') : ''}.`);
       else if (w.diary) parts.push(`Записів у щоденнику: ${w.diary} — замало тексту, щоб рахувати помилки на 100 слів.`);
       if (w.scores) { const lo = Object.entries(w.scores).sort((a, b) => a[1] - b[1])[0]; parts.push(`У перевірених текстах найнижча оцінка — ${({ grammar: 'граматика', vocabulary: 'лексика', tone: 'тон', structure: 'структура' })[lo[0]]} (${String(lo[1]).replace('.', ',')}/10).`); }
-      return parts.join(' ');
+      return parts;
     }
     case 'vocabulary': {
       const v = A.vocab;
@@ -494,7 +494,7 @@ export function insight(section, A) {
         parts.push(`Утримання за 30 днів — ${v.ret.pct}%${v.ret.pct < 80 ? ': забуваєте забагато — менше нових слів і щоденні повтори' : v.ret.pct > 95 ? ': можна додавати більше нових слів' : ' — у нормі'}.`);
       } else parts.push(`Для оцінки утримання замало повторів (${v.ret.n} з потрібних 20).`);
       if (v.due > 30) parts.push(`Накопичилось ${v.due} повторів — почніть із них.`);
-      return parts.join(' ');
+      return parts;
     }
     case 'grammar': {
       const g = A.grammar;
@@ -506,7 +506,7 @@ export function insight(section, A) {
       if (gaps.length) parts.push(`Прогалини нижче: ${gaps.map(x => `${lvLabel(x.level)} — ${x.total - x.done}`).join(', ')}.`);
       if (g.low.length) parts.push(`Найслабший урок — «${g.low[0].title}» (${g.low[0].best}%).`);
       if (g.due.length) parts.push(`На повторення: ${g.due.length}.`);
-      return parts.join(' ');
+      return parts;
     }
     case 'mistakes': {
       const m = A.mistakes;
@@ -521,14 +521,14 @@ export function insight(section, A) {
       }
       if (m.recurring.length) parts.push(`Повторюються ${m.recurring.length} ${plural(m.recurring.length, 'помилка', 'помилки', 'помилок')} (3+ рази).`);
       parts.push(`Виправлено ${m.resolvedPct}% (${m.resolved} з ${m.total}).`);
-      return parts.join(' ');
+      return parts;
     }
     case 'speech': {
       const sp = A.speech;
       if (!sp?.n) return 'Поговоріть із вчителем голосом 2–3 рази — тут з\'явиться ваш темп мовлення, довжина реплік і плавність.';
       if (sp.n < 2) return `Є одна виміряна голосова розмова: ${sp.latest.wpm ?? '—'} слів/хв. Поговоріть голосом ще 1–2 рази, щоб побачити динаміку.`;
       const ls = speechLines(sp.first, sp.latest);
-      return [`Порівняння: ${sp.firstN === 1 ? 'перша розмова' : `перші ${sp.firstN} розмови`} проти останньої.`, ...ls.slice(0, 2)].join(' ');
+      return [`Порівняння: ${sp.firstN === 1 ? 'перша розмова' : `перші ${sp.firstN} розмови`} проти останньої.`, ...ls.slice(0, 2)];
     }
     case 'habits': {
       const hb = A.habits;
@@ -537,7 +537,7 @@ export function insight(section, A) {
       const parts = [`Останні 7 днів — ${cur} хв${prev || cur ? (cur > prev ? `, більше ніж тижнем раніше (${prev})` : cur < prev ? `, менше ніж тижнем раніше (${prev})` : '') : ''}; у середньому ${String(hb.activePerWeek).replace('.', ',')} ${pluralF(hb.activePerWeek, 'активний день', 'активні дні', 'активних днів', 'активного дня')} на тиждень.`];
       if (hb.activePerWeek < 4) parts.push('Для стабільного прогресу потрібно 5+ днів на тиждень — регулярність важливіша за тривалість.');
       if (hb.best) parts.push(`Найчастіше ви вчитеся ${({ morning: 'вранці', day: 'вдень', evening: 'ввечері', night: 'вночі' })[hb.best]}.`);
-      return parts.join(' ');
+      return parts;
     }
     default: return '';
   }

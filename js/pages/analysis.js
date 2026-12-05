@@ -48,7 +48,8 @@ export default async function analysisPage(view) {
 function section(id, title, icon, A, body, sub = '', coach = id) {
   const text = insight(id, A);
   return fold({ icon, label: title, sub },
-    text ? h('p.an-insight', ic('lightbulb', { size: 18 }), h('span', text)) : null,
+    // кожне речення — окремим вузлом: перекладач DOM зіставляє цілі речення-шаблони, а не склеєний абзац
+    text?.length ? h('p.an-insight', ic('lightbulb', { size: 18 }), h('span', [].concat(text).map((x, i) => [i ? ' ' : '', h('span', x)]))) : null,
     body,
     askRow(coachHref(coach), `Запитати вчителя про розділ «${title}»`));
 }

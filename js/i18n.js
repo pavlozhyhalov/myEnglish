@@ -142,6 +142,16 @@ export function t(s) {
 }
 function tr(core) {
   let out = one(core);
+  // «Питання: допоміжне дієслово й порядок · 2», «40 · до повтору й ті, що вчите» — спершу ділимо лише за « · »:
+  // частина може бути цілим ключем із «: » чи «, » усередині, який дрібніший поділ нижче розірвав би
+  let coarse = null;
+  if (out == null && core.includes(' · ')) {
+    const parts = core.split(' · ');
+    let hit = 0, miss = 0;
+    const res = parts.map(p => { const c = p.trim(); if (!c || !CYR.test(c)) return p; const v = tr(c); if (v != null) { hit++; return p.replace(c, v); } miss++; return p; });
+    if (hit && !miss) out = res.join(' · ');
+    else if (hit) coarse = res.join(' · ');   // частково — лише якщо дрібніший поділ нижче не дасть нічого
+  }
   // рядок, складений у коді з частин (`${a} · ${b}`, `${S.x}: ${n}`) — перекладаємо частини окремо
   if (out == null && /( · |: |, | — )/.test(core)) {
     const parts = core.split(/( · |: |, | — )/);
@@ -156,6 +166,7 @@ function tr(core) {
     });
     if (hit) out = res.join('');
   }
+  if (out == null && coarse != null) out = coarse;
   // «7 рядків», «~5 год» — число окремим виразом, слово — plural(n, …) у коді
   if (out == null) {
     const m = core.match(/^([~≈+−-]?\d[\d\s\u00a0.,–-]*)\s*(\S.*)$/u);
