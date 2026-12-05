@@ -5,6 +5,7 @@
   "emoji": "wave",
   "group": "general",
   "level": "A0",
+  "unit": "u2-hello",
   "desc": "Вітання, так і ні, дякую, я — ти — ми",
   "count": 29,
   "withEx": 29
@@ -15,6 +16,7 @@
   "emoji": "chart",
   "group": "general",
   "level": "A0",
+  "unit": "u3-numbers",
   "desc": "Від 0 до 100, перший, другий, третій",
   "count": 32,
   "withEx": 32
@@ -25,6 +27,7 @@
   "emoji": "star",
   "group": "general",
   "level": "A0",
+  "unit": "u5-home",
   "desc": "Основні кольори, коло, квадрат, трикутник",
   "count": 23,
   "withEx": 23
@@ -35,6 +38,7 @@
   "emoji": "theater",
   "group": "general",
   "level": "A0",
+  "unit": "u4-family",
   "desc": "Мама, тато, діти, бабуся й дідусь",
   "count": 25,
   "withEx": 25
@@ -45,6 +49,7 @@
   "emoji": "muscle",
   "group": "general",
   "level": "A0",
+  "unit": "u4-family",
   "desc": "Частини тіла, «болить», у лікаря",
   "count": 22,
   "withEx": 22
@@ -55,6 +60,7 @@
   "emoji": "food",
   "group": "general",
   "level": "A0",
+  "unit": "u6-food",
   "desc": "Вода, хліб, сніданок, обід, вечеря",
   "count": 25,
   "withEx": 25
@@ -65,6 +71,7 @@
   "emoji": "house",
   "group": "general",
   "level": "A0",
+  "unit": "u5-home",
   "desc": "Кімнати, меблі, речі вдома",
   "count": 24,
   "withEx": 24
@@ -75,6 +82,7 @@
   "emoji": "shop",
   "group": "general",
   "level": "A0",
+  "unit": "u9-free-time",
   "desc": "Що ми носимо щодня",
   "count": 22,
   "withEx": 22
@@ -85,6 +93,7 @@
   "emoji": "calendar",
   "group": "general",
   "level": "A0",
+  "unit": "u7-day",
   "desc": "Дні тижня, сьогодні й завтра, котра година",
   "count": 23,
   "withEx": 23
@@ -95,6 +104,7 @@
   "emoji": "sun",
   "group": "general",
   "level": "A0",
+  "unit": "u9-free-time",
   "desc": "Місяці, пори року, дата, день народження",
   "count": 20,
   "withEx": 20
@@ -105,6 +115,7 @@
   "emoji": "city",
   "group": "general",
   "level": "A0",
+  "unit": "u8-city",
   "desc": "Вулиця, автобус, вокзал, ліворуч і праворуч",
   "count": 25,
   "withEx": 25
@@ -115,6 +126,7 @@
   "emoji": "briefcase",
   "group": "general",
   "level": "A0",
+  "unit": "u8-city",
   "desc": "Лікар, учитель, школа, лікарня, пошта",
   "count": 23,
   "withEx": 23
@@ -125,6 +137,7 @@
   "emoji": "bulb",
   "group": "general",
   "level": "A0",
+  "unit": "u7-day",
   "desc": "Бути, мати, іти, хотіти, могти…",
   "count": 26,
   "withEx": 26
@@ -135,6 +148,7 @@
   "emoji": "sparkles",
   "group": "general",
   "level": "A0",
+  "unit": "u4-family",
   "desc": "Великий і малий, гарячий і холодний",
   "count": 27,
   "withEx": 27
@@ -145,6 +159,7 @@
   "emoji": "bank",
   "group": "general",
   "level": "A0",
+  "unit": "u3-numbers",
   "desc": "Ціна, готівка й картка, чек, решта",
   "count": 24,
   "withEx": 24
@@ -155,9 +170,109 @@
   "emoji": "speech",
   "group": "general",
   "level": "A0",
+  "unit": "u10-ready",
   "desc": "Готові фрази: знайомство, дорога, магазин, лікар",
   "count": 45,
   "withEx": 45
+ },
+ {
+  "id": "a0-classroom-words",
+  "name": "Слова на уроці",
+  "emoji": "writing",
+  "group": "general",
+  "level": "A0",
+  "unit": "u1-sounds",
+  "desc": "Книжка, ручка, слово, буква, питання й відповідь",
+  "count": 32,
+  "withEx": 32
+ },
+ {
+  "id": "a0-countries",
+  "name": "Країни й мови",
+  "emoji": "translate",
+  "group": "general",
+  "level": "A0",
+  "unit": "u2-hello",
+  "desc": "Україна, Британія, національність, мова",
+  "count": 30,
+  "withEx": 30
+ },
+ {
+  "id": "a0-people",
+  "name": "Люди: вигляд і характер",
+  "emoji": "smiley",
+  "group": "general",
+  "level": "A0",
+  "unit": "u4-family",
+  "desc": "Сусід, колега, добрий, кумедний, одружений",
+  "count": 29,
+  "withEx": 29
+ },
+ {
+  "id": "a0-things",
+  "name": "Речі довкола",
+  "emoji": "package",
+  "group": "general",
+  "level": "A0",
+  "unit": "u5-home",
+  "desc": "Гаманець, парасолька, лампа, тарілка, рушник",
+  "count": 29,
+  "withEx": 29
+ },
+ {
+  "id": "a0-cafe",
+  "name": "У кафе",
+  "emoji": "coffee",
+  "group": "general",
+  "level": "A0",
+  "unit": "u6-food",
+  "desc": "Меню, замовлення, з собою, рахунок",
+  "count": 31,
+  "withEx": 31
+ },
+ {
+  "id": "a0-daily-routine",
+  "name": "Розпорядок дня",
+  "emoji": "clock",
+  "group": "general",
+  "level": "A0",
+  "unit": "u7-day",
+  "desc": "Прокидаюся, снідаю, на роботу, завжди й іноді",
+  "count": 30,
+  "withEx": 30
+ },
+ {
+  "id": "a0-directions",
+  "name": "Як пройти",
+  "emoji": "flag",
+  "group": "general",
+  "level": "A0",
+  "unit": "u8-city",
+  "desc": "Поверніть, поруч, навпроти, на розі, нагорі",
+  "count": 30,
+  "withEx": 30
+ },
+ {
+  "id": "a0-weather-seasons",
+  "name": "Погода й природа",
+  "emoji": "sun-horizon",
+  "group": "general",
+  "level": "A0",
+  "unit": "u9-free-time",
+  "desc": "Сонячно, дощ, сніг, градуси, море й гори",
+  "count": 28,
+  "withEx": 28
+ },
+ {
+  "id": "a0-hobbies",
+  "name": "Вільний час",
+  "emoji": "game-controller",
+  "group": "general",
+  "level": "A0",
+  "unit": "u9-free-time",
+  "desc": "Музика, спорт, кіно, гуляти, подорожувати",
+  "count": 30,
+  "withEx": 30
  },
  {
   "id": "basics",

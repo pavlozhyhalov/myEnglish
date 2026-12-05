@@ -7,7 +7,7 @@
 План курсу — `docs/plans/pre-a1-course.md`. Супервайзер: інтеграція, переклади інтерфейсу, озвучка Kokoro одним прогоном, bump, тести, рецензент, публікація.
 - [x] Бокове меню: квадратик іконки без білого фону (`css/components.css`)
 - [ ] G1 · Словник Pre-A1 до ≈ 750 (агент «a0-words»): `data/decks/a0-*`, `data/l10n/*/decks/*`
-  - [ ] 9 нових колод (classroom-words, countries, people, things, cafe, daily-routine, directions, weather-seasons, hobbies) + записи в `data/decks/index.json` з `unit`
+  - [x] 9 нових колод (classroom-words, countries, people, things, cafe, daily-routine, directions, weather-seasons, hobbies) + записи в `data/decks/index.json` з `unit`
   - [ ] Доповнення наявних A0-колод (без зміни `en`), `unit` у всіх A0-записах індексу
   - [ ] Ключі `data/l10n/_keys/decks/a0-*` + `index.json`; переклади es, pt, tr, pl, ru, en; `check-i18n` — зміст без прогалин
 - [ ] G2 · Граматика Pre-A1 до ≈ 38 уроків (агент «a0-grammar»): `data/grammar/a0-*`, `data/grammar/index.json`, `data/l10n/*/grammar/*`

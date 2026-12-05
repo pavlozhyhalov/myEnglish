@@ -1,0 +1,237 @@
+{
+ "id": "a0-people",
+ "cards": [
+  {
+   "en": "person",
+   "uk": "людина (мн. people)",
+   "ipa": "/ˈpɜːsn/",
+   "pos": "noun",
+   "ex": "She's a very nice person.",
+   "exUk": "Вона дуже приємна людина."
+  },
+  {
+   "en": "neighbour",
+   "uk": "сусід, сусідка",
+   "ipa": "/ˈneɪbə/",
+   "pos": "noun",
+   "ex": "Our neighbour is very kind.",
+   "exUk": "Наш сусід дуже добрий."
+  },
+  {
+   "en": "colleague",
+   "uk": "колега",
+   "ipa": "/ˈkɒliːɡ/",
+   "pos": "noun",
+   "ex": "This is my colleague, Taras.",
+   "exUk": "Це мій колега Тарас."
+  },
+  {
+   "en": "boyfriend",
+   "uk": "хлопець (у парі)",
+   "ipa": "/ˈbɔɪfrend/",
+   "pos": "noun",
+   "ex": "Emma's boyfriend is a doctor.",
+   "exUk": "Хлопець Емми — лікар."
+  },
+  {
+   "en": "girlfriend",
+   "uk": "дівчина (у парі)",
+   "ipa": "/ˈɡɜːlfrend/",
+   "pos": "noun",
+   "ex": "Oliver's girlfriend is Italian.",
+   "exUk": "Дівчина Олівера — італійка."
+  },
+  {
+   "en": "partner",
+   "uk": "партнер, партнерка (чоловік чи дружина)",
+   "ipa": "/ˈpɑːtnə/",
+   "pos": "noun",
+   "ex": "This is my partner, Sam.",
+   "exUk": "Це мій партнер Сем."
+  },
+  {
+   "en": "adult",
+   "uk": "дорослий",
+   "ipa": "/ˈædʌlt/",
+   "pos": "noun",
+   "ex": "One adult ticket, please.",
+   "exUk": "Один дорослий квиток, будь ласка."
+  },
+  {
+   "en": "teenager",
+   "uk": "підліток",
+   "ipa": "/ˈtiːneɪdʒə/",
+   "pos": "noun",
+   "ex": "My son is a teenager.",
+   "exUk": "Мій син — підліток."
+  },
+  {
+   "en": "slim",
+   "uk": "стрункий",
+   "ipa": "/slɪm/",
+   "pos": "adj",
+   "ex": "She's tall and slim.",
+   "exUk": "Вона висока й струнка."
+  },
+  {
+   "en": "strong",
+   "uk": "сильний",
+   "ipa": "/strɒŋ/",
+   "pos": "adj",
+   "ex": "My dad is very strong.",
+   "exUk": "Мій тато дуже сильний."
+  },
+  {
+   "en": "pretty",
+   "uk": "гарненька, вродлива",
+   "ipa": "/ˈprɪti/",
+   "pos": "adj",
+   "ex": "Your daughter is very pretty.",
+   "exUk": "Ваша донька дуже гарненька."
+  },
+  {
+   "en": "handsome",
+   "uk": "вродливий (про чоловіка)",
+   "ipa": "/ˈhænsəm/",
+   "pos": "adj",
+   "ex": "Her husband is very handsome.",
+   "exUk": "Її чоловік дуже вродливий."
+  },
+  {
+   "en": "blond",
+   "uk": "світлий (про волосся), білявий",
+   "ipa": "/blɒnd/",
+   "pos": "adj",
+   "ex": "Emma has blond hair.",
+   "exUk": "В Емми світле волосся."
+  },
+  {
+   "en": "curly",
+   "uk": "кучерявий",
+   "ipa": "/ˈkɜːli/",
+   "pos": "adj",
+   "ex": "Taras has curly hair.",
+   "exUk": "У Тараса кучеряве волосся."
+  },
+  {
+   "en": "beard",
+   "uk": "борода",
+   "ipa": "/bɪəd/",
+   "pos": "noun",
+   "ex": "My grandad has a white beard.",
+   "exUk": "У мого дідуся біла борода."
+  },
+  {
+   "en": "kind",
+   "uk": "добрий",
+   "ipa": "/kaɪnd/",
+   "pos": "adj",
+   "ex": "Our teacher is very kind.",
+   "exUk": "Наша вчителька дуже добра."
+  },
+  {
+   "en": "friendly",
+   "uk": "привітний, доброзичливий",
+   "ipa": "/ˈfrendli/",
+   "pos": "adj",
+   "ex": "People here are very friendly.",
+   "exUk": "Люди тут дуже привітні."
+  },
+  {
+   "en": "funny",
+   "uk": "смішний, кумедний",
+   "ipa": "/ˈfʌni/",
+   "pos": "adj",
+   "ex": "My brother is very funny.",
+   "exUk": "Мій брат дуже кумедний."
+  },
+  {
+   "en": "clever",
+   "uk": "розумний",
+   "ipa": "/ˈklevə/",
+   "pos": "adj",
+   "ex": "She's a clever girl.",
+   "exUk": "Вона розумна дівчинка."
+  },
+  {
+   "en": "quiet",
+   "uk": "тихий, спокійний",
+   "ipa": "/ˈkwaɪət/",
+   "pos": "adj",
+   "ex": "He's a quiet man.",
+   "exUk": "Він тихий чоловік."
+  },
+  {
+   "en": "shy",
+   "uk": "сором'язливий",
+   "ipa": "/ʃaɪ/",
+   "pos": "adj",
+   "ex": "I'm a bit shy.",
+   "exUk": "Я трохи сором'язливий."
+  },
+  {
+   "en": "lazy",
+   "uk": "лінивий",
+   "ipa": "/ˈleɪzi/",
+   "pos": "adj",
+   "ex": "My cat is very lazy.",
+   "exUk": "Мій кіт дуже лінивий."
+  },
+  {
+   "en": "polite",
+   "uk": "ввічливий",
+   "ipa": "/pəˈlaɪt/",
+   "pos": "adj",
+   "ex": "Please be polite.",
+   "exUk": "Будь ласка, будьте ввічливі."
+  },
+  {
+   "en": "married",
+   "uk": "одружений, заміжня",
+   "ipa": "/ˈmærid/",
+   "pos": "adj",
+   "ex": "Are you married?",
+   "exUk": "Ви одружені?"
+  },
+  {
+   "en": "single",
+   "uk": "неодружений, незаміжня",
+   "ipa": "/ˈsɪŋɡl/",
+   "pos": "adj",
+   "ex": "My sister is single.",
+   "exUk": "Моя сестра незаміжня."
+  },
+  {
+   "en": "to look like",
+   "uk": "бути схожим на",
+   "ipa": "/lʊk laɪk/",
+   "pos": "verb",
+   "ex": "You look like your mum.",
+   "exUk": "Ти схожий на маму."
+  },
+  {
+   "en": "smile",
+   "uk": "усмішка",
+   "ipa": "/smaɪl/",
+   "pos": "noun",
+   "ex": "Oksana has a lovely smile.",
+   "exUk": "В Оксани чудова усмішка."
+  },
+  {
+   "en": "age",
+   "uk": "вік",
+   "ipa": "/eɪdʒ/",
+   "pos": "noun",
+   "ex": "Write your name and age, please.",
+   "exUk": "Напишіть своє ім'я та вік, будь ласка."
+  },
+  {
+   "en": "angry",
+   "uk": "сердитий, злий",
+   "ipa": "/ˈæŋɡri/",
+   "pos": "adj",
+   "ex": "Why are you angry?",
+   "exUk": "Чому ти сердишся?"
+  }
+ ]
+}

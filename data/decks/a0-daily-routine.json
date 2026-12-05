@@ -1,0 +1,245 @@
+{
+ "id": "a0-daily-routine",
+ "cards": [
+  {
+   "en": "to wake up",
+   "uk": "прокидатися",
+   "ipa": "/weɪk ˈʌp/",
+   "pos": "verb",
+   "ex": "I wake up at seven.",
+   "exUk": "Я прокидаюся о сьомій."
+  },
+  {
+   "en": "to get up",
+   "uk": "вставати",
+   "ipa": "/ɡet ˈʌp/",
+   "pos": "verb",
+   "ex": "I get up at half past seven.",
+   "exUk": "Я встаю о пів на восьму."
+  },
+  {
+   "en": "to have a shower",
+   "uk": "приймати душ",
+   "ipa": "/hæv ə ˈʃaʊə/",
+   "pos": "verb",
+   "ex": "I have a shower in the morning.",
+   "exUk": "Я приймаю душ уранці."
+  },
+  {
+   "en": "to brush your teeth",
+   "uk": "чистити зуби",
+   "ipa": "/brʌʃ jɔː ˈtiːθ/",
+   "pos": "verb",
+   "ex": "Brush your teeth before bed.",
+   "exUk": "Почисть зуби перед сном."
+  },
+  {
+   "en": "to get dressed",
+   "uk": "одягатися",
+   "ipa": "/ɡet ˈdrest/",
+   "pos": "verb",
+   "ex": "I get dressed and have breakfast.",
+   "exUk": "Я одягаюся і снідаю."
+  },
+  {
+   "en": "to have breakfast",
+   "uk": "снідати",
+   "ipa": "/hæv ˈbrekfəst/",
+   "pos": "verb",
+   "ex": "We have breakfast at eight.",
+   "exUk": "Ми снідаємо о восьмій."
+  },
+  {
+   "en": "to go to work",
+   "uk": "ходити (їздити) на роботу",
+   "ipa": "/ɡəʊ tə ˈwɜːk/",
+   "pos": "verb",
+   "ex": "Taras goes to work by bus.",
+   "exUk": "Тарас їздить на роботу автобусом."
+  },
+  {
+   "en": "to start",
+   "uk": "починати(ся)",
+   "ipa": "/stɑːt/",
+   "pos": "verb",
+   "ex": "Work starts at nine.",
+   "exUk": "Робота починається о дев'ятій."
+  },
+  {
+   "en": "to finish",
+   "uk": "закінчувати(ся)",
+   "ipa": "/ˈfɪnɪʃ/",
+   "pos": "verb",
+   "ex": "I finish work at six.",
+   "exUk": "Я закінчую роботу о шостій."
+  },
+  {
+   "en": "to have lunch",
+   "uk": "обідати",
+   "ipa": "/hæv ˈlʌntʃ/",
+   "pos": "verb",
+   "ex": "We have lunch at one.",
+   "exUk": "Ми обідаємо о першій."
+  },
+  {
+   "en": "to come home",
+   "uk": "приходити додому",
+   "ipa": "/kʌm ˈhəʊm/",
+   "pos": "verb",
+   "ex": "Mum comes home at six.",
+   "exUk": "Мама приходить додому о шостій."
+  },
+  {
+   "en": "to cook",
+   "uk": "готувати (їжу)",
+   "ipa": "/kʊk/",
+   "pos": "verb",
+   "ex": "Oksana cooks borshch on Sundays.",
+   "exUk": "Оксана варить борщ по неділях."
+  },
+  {
+   "en": "to have dinner",
+   "uk": "вечеряти",
+   "ipa": "/hæv ˈdɪnə/",
+   "pos": "verb",
+   "ex": "We have dinner at seven.",
+   "exUk": "Ми вечеряємо о сьомій."
+  },
+  {
+   "en": "to wash",
+   "uk": "мити, прати",
+   "ipa": "/wɒʃ/",
+   "pos": "verb",
+   "ex": "I wash the dishes after dinner.",
+   "exUk": "Я мию посуд після вечері."
+  },
+  {
+   "en": "to clean",
+   "uk": "прибирати, чистити",
+   "ipa": "/kliːn/",
+   "pos": "verb",
+   "ex": "We clean the flat on Saturday.",
+   "exUk": "Ми прибираємо квартиру в суботу."
+  },
+  {
+   "en": "to watch TV",
+   "uk": "дивитися телевізор",
+   "ipa": "/wɒtʃ ˌtiː ˈviː/",
+   "pos": "verb",
+   "ex": "Grandma watches TV in the evening.",
+   "exUk": "Бабуся ввечері дивиться телевізор."
+  },
+  {
+   "en": "to relax",
+   "uk": "відпочивати, розслаблятися",
+   "ipa": "/rɪˈlæks/",
+   "pos": "verb",
+   "ex": "On Sunday I relax at home.",
+   "exUk": "У неділю я відпочиваю вдома."
+  },
+  {
+   "en": "to go to bed",
+   "uk": "лягати спати",
+   "ipa": "/ɡəʊ tə ˈbed/",
+   "pos": "verb",
+   "ex": "I go to bed at eleven.",
+   "exUk": "Я лягаю спати об одинадцятій."
+  },
+  {
+   "en": "to go shopping",
+   "uk": "ходити по магазинах",
+   "ipa": "/ɡəʊ ˈʃɒpɪŋ/",
+   "pos": "verb",
+   "ex": "We go shopping on Saturday.",
+   "exUk": "У суботу ми ходимо по магазинах."
+  },
+  {
+   "en": "always",
+   "uk": "завжди",
+   "ipa": "/ˈɔːlweɪz/",
+   "pos": "adv",
+   "ex": "I always have coffee in the morning.",
+   "exUk": "Я завжди п'ю каву вранці."
+  },
+  {
+   "en": "usually",
+   "uk": "зазвичай",
+   "ipa": "/ˈjuːʒuəli/",
+   "pos": "adv",
+   "ex": "I usually walk to work.",
+   "exUk": "Я зазвичай ходжу на роботу пішки."
+  },
+  {
+   "en": "often",
+   "uk": "часто",
+   "ipa": "/ˈɒfn/",
+   "pos": "adv",
+   "ex": "We often eat fish.",
+   "exUk": "Ми часто їмо рибу."
+  },
+  {
+   "en": "sometimes",
+   "uk": "іноді",
+   "ipa": "/ˈsʌmtaɪmz/",
+   "pos": "adv",
+   "ex": "Sometimes I'm late for work.",
+   "exUk": "Іноді я запізнююся на роботу."
+  },
+  {
+   "en": "never",
+   "uk": "ніколи",
+   "ipa": "/ˈnevə/",
+   "pos": "adv",
+   "ex": "I never drink coffee at night.",
+   "exUk": "Я ніколи не п'ю каву ввечері."
+  },
+  {
+   "en": "every day",
+   "uk": "щодня, кожного дня",
+   "ipa": "/ˌevri ˈdeɪ/",
+   "pos": "adv",
+   "ex": "I speak English every day.",
+   "exUk": "Я говорю англійською щодня."
+  },
+  {
+   "en": "early",
+   "uk": "рано",
+   "ipa": "/ˈɜːli/",
+   "pos": "adv",
+   "ex": "I get up early.",
+   "exUk": "Я встаю рано."
+  },
+  {
+   "en": "late",
+   "uk": "пізно",
+   "ipa": "/leɪt/",
+   "pos": "adv",
+   "ex": "I go to bed late.",
+   "exUk": "Я лягаю спати пізно."
+  },
+  {
+   "en": "then",
+   "uk": "потім",
+   "ipa": "/ðen/",
+   "pos": "adv",
+   "ex": "I have a shower, then I have breakfast.",
+   "exUk": "Я приймаю душ, потім снідаю."
+  },
+  {
+   "en": "after",
+   "uk": "після",
+   "ipa": "/ˈɑːftə/",
+   "pos": "prep",
+   "ex": "I watch TV after dinner.",
+   "exUk": "Після вечері я дивлюся телевізор."
+  },
+  {
+   "en": "before",
+   "uk": "перед, до",
+   "ipa": "/bɪˈfɔː/",
+   "pos": "prep",
+   "ex": "I read before bed.",
+   "exUk": "Я читаю перед сном."
+  }
+ ]
+}

@@ -1,0 +1,261 @@
+{
+ "id": "a0-classroom-words",
+ "cards": [
+  {
+   "en": "book",
+   "uk": "книжка, книга",
+   "ipa": "/bʊk/",
+   "pos": "noun",
+   "ex": "Open your book, please.",
+   "exUk": "Відкрийте книжку, будь ласка."
+  },
+  {
+   "en": "pen",
+   "uk": "ручка",
+   "ipa": "/pen/",
+   "pos": "noun",
+   "ex": "Can I have a pen, please?",
+   "exUk": "Можна ручку, будь ласка?"
+  },
+  {
+   "en": "pencil",
+   "uk": "олівець",
+   "ipa": "/ˈpensl/",
+   "pos": "noun",
+   "ex": "This pencil is red.",
+   "exUk": "Цей олівець червоний."
+  },
+  {
+   "en": "notebook",
+   "uk": "зошит, блокнот",
+   "ipa": "/ˈnəʊtbʊk/",
+   "pos": "noun",
+   "ex": "Write the word in your notebook.",
+   "exUk": "Запишіть слово в зошит."
+  },
+  {
+   "en": "page",
+   "uk": "сторінка",
+   "ipa": "/peɪdʒ/",
+   "pos": "noun",
+   "ex": "Look at page ten.",
+   "exUk": "Подивіться на сторінку десять."
+  },
+  {
+   "en": "word",
+   "uk": "слово",
+   "ipa": "/wɜːd/",
+   "pos": "noun",
+   "ex": "This word is new for me.",
+   "exUk": "Це слово для мене нове."
+  },
+  {
+   "en": "letter",
+   "uk": "буква; лист",
+   "ipa": "/ˈletə/",
+   "pos": "noun",
+   "ex": "A is the first letter.",
+   "exUk": "«A» — перша буква."
+  },
+  {
+   "en": "alphabet",
+   "uk": "алфавіт, абетка",
+   "ipa": "/ˈælfəbet/",
+   "pos": "noun",
+   "ex": "The English alphabet has 26 letters.",
+   "exUk": "В англійському алфавіті 26 букв."
+  },
+  {
+   "en": "sentence",
+   "uk": "речення",
+   "ipa": "/ˈsentəns/",
+   "pos": "noun",
+   "ex": "Read the sentence, please.",
+   "exUk": "Прочитайте речення, будь ласка."
+  },
+  {
+   "en": "question",
+   "uk": "питання",
+   "ipa": "/ˈkwestʃən/",
+   "pos": "noun",
+   "ex": "I have a question about this word.",
+   "exUk": "У мене питання щодо цього слова."
+  },
+  {
+   "en": "answer",
+   "uk": "відповідь",
+   "ipa": "/ˈɑːnsə/",
+   "pos": "noun",
+   "ex": "Your answer is correct.",
+   "exUk": "Ваша відповідь правильна."
+  },
+  {
+   "en": "correct",
+   "uk": "правильний",
+   "ipa": "/kəˈrekt/",
+   "pos": "adj",
+   "ex": "Yes, that's correct!",
+   "exUk": "Так, правильно!"
+  },
+  {
+   "en": "wrong",
+   "uk": "неправильний",
+   "ipa": "/rɒŋ/",
+   "pos": "adj",
+   "ex": "Sorry, that's wrong.",
+   "exUk": "Вибачте, це неправильно."
+  },
+  {
+   "en": "lesson",
+   "uk": "урок",
+   "ipa": "/ˈlesn/",
+   "pos": "noun",
+   "ex": "The lesson starts at nine.",
+   "exUk": "Урок починається о дев'ятій."
+  },
+  {
+   "en": "homework",
+   "uk": "домашнє завдання",
+   "ipa": "/ˈhəʊmwɜːk/",
+   "pos": "noun",
+   "ex": "Our homework is on page five.",
+   "exUk": "Наше домашнє завдання на сторінці п'ять."
+  },
+  {
+   "en": "exercise",
+   "uk": "вправа",
+   "ipa": "/ˈeksəsaɪz/",
+   "pos": "noun",
+   "ex": "Do exercise two, please.",
+   "exUk": "Зробіть вправу два, будь ласка."
+  },
+  {
+   "en": "example",
+   "uk": "приклад",
+   "ipa": "/ɪɡˈzɑːmpl/",
+   "pos": "noun",
+   "ex": "Here is an example.",
+   "exUk": "Ось приклад."
+  },
+  {
+   "en": "test",
+   "uk": "тест, контрольна",
+   "ipa": "/test/",
+   "pos": "noun",
+   "ex": "We have a test today.",
+   "exUk": "Сьогодні в нас тест."
+  },
+  {
+   "en": "desk",
+   "uk": "парта, письмовий стіл",
+   "ipa": "/desk/",
+   "pos": "noun",
+   "ex": "My book is on the desk.",
+   "exUk": "Моя книжка на парті."
+  },
+  {
+   "en": "board",
+   "uk": "дошка",
+   "ipa": "/bɔːd/",
+   "pos": "noun",
+   "ex": "Look at the board, please.",
+   "exUk": "Подивіться на дошку, будь ласка."
+  },
+  {
+   "en": "dictionary",
+   "uk": "словник",
+   "ipa": "/ˈdɪkʃənri/",
+   "pos": "noun",
+   "ex": "I have a small dictionary.",
+   "exUk": "У мене є маленький словник."
+  },
+  {
+   "en": "computer",
+   "uk": "комп'ютер",
+   "ipa": "/kəmˈpjuːtə/",
+   "pos": "noun",
+   "ex": "Oksana has a new computer.",
+   "exUk": "В Оксани новий комп'ютер."
+  },
+  {
+   "en": "laptop",
+   "uk": "ноутбук",
+   "ipa": "/ˈlæptɒp/",
+   "pos": "noun",
+   "ex": "My laptop is in my bag.",
+   "exUk": "Мій ноутбук у сумці."
+  },
+  {
+   "en": "to spell",
+   "uk": "називати по буквах",
+   "ipa": "/spel/",
+   "pos": "verb",
+   "ex": "How do you spell your name?",
+   "exUk": "Як пишеться ваше ім'я (по буквах)?"
+  },
+  {
+   "en": "to repeat",
+   "uk": "повторювати",
+   "ipa": "/rɪˈpiːt/",
+   "pos": "verb",
+   "ex": "Repeat after me, please.",
+   "exUk": "Повторюйте за мною, будь ласка."
+  },
+  {
+   "en": "to learn",
+   "uk": "вчити, вивчати",
+   "ipa": "/lɜːn/",
+   "pos": "verb",
+   "ex": "I learn ten new words every day.",
+   "exUk": "Я вчу десять нових слів щодня."
+  },
+  {
+   "en": "to study",
+   "uk": "навчатися, вчитися",
+   "ipa": "/ˈstʌdi/",
+   "pos": "verb",
+   "ex": "Taras studies at university.",
+   "exUk": "Тарас навчається в університеті."
+  },
+  {
+   "en": "to ask",
+   "uk": "запитувати",
+   "ipa": "/ɑːsk/",
+   "pos": "verb",
+   "ex": "Can I ask you something?",
+   "exUk": "Можна вас дещо запитати?"
+  },
+  {
+   "en": "to answer",
+   "uk": "відповідати",
+   "ipa": "/ˈɑːnsə/",
+   "pos": "verb",
+   "ex": "Please answer the question.",
+   "exUk": "Дайте відповідь на питання, будь ласка."
+  },
+  {
+   "en": "to practise",
+   "uk": "тренувати, практикувати",
+   "ipa": "/ˈpræktɪs/",
+   "pos": "verb",
+   "ex": "Let's practise the new words.",
+   "exUk": "Потренуймо нові слова."
+  },
+  {
+   "en": "to translate",
+   "uk": "перекладати",
+   "ipa": "/trænsˈleɪt/",
+   "pos": "verb",
+   "ex": "Can you translate this word?",
+   "exUk": "Можете перекласти це слово?"
+  },
+  {
+   "en": "to mean",
+   "uk": "означати",
+   "ipa": "/miːn/",
+   "pos": "verb",
+   "ex": "What does “flat” mean?",
+   "exUk": "Що означає «flat»?"
+  }
+ ]
+}

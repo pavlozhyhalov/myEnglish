@@ -1,0 +1,245 @@
+{
+ "id": "a0-directions",
+ "cards": [
+  {
+   "en": "to turn",
+   "uk": "повертати",
+   "ipa": "/tɜːn/",
+   "pos": "verb",
+   "ex": "Turn left at the bank.",
+   "exUk": "Біля банку поверніть ліворуч."
+  },
+  {
+   "en": "to cross",
+   "uk": "переходити",
+   "ipa": "/krɒs/",
+   "pos": "verb",
+   "ex": "Cross the road here.",
+   "exUk": "Перейдіть дорогу тут."
+  },
+  {
+   "en": "to walk",
+   "uk": "іти пішки, ходити",
+   "ipa": "/wɔːk/",
+   "pos": "verb",
+   "ex": "It's five minutes. You can walk.",
+   "exUk": "Це п'ять хвилин. Можна пішки."
+  },
+  {
+   "en": "corner",
+   "uk": "ріг, кут",
+   "ipa": "/ˈkɔːnə/",
+   "pos": "noun",
+   "ex": "The café is on the corner.",
+   "exUk": "Кафе на розі."
+  },
+  {
+   "en": "next to",
+   "uk": "поруч із, біля",
+   "ipa": "/ˈnekst tə/",
+   "pos": "prep",
+   "ex": "The bank is next to the hotel.",
+   "exUk": "Банк поруч із готелем."
+  },
+  {
+   "en": "opposite",
+   "uk": "навпроти",
+   "ipa": "/ˈɒpəzɪt/",
+   "pos": "prep",
+   "ex": "The pharmacy is opposite the park.",
+   "exUk": "Аптека навпроти парку."
+  },
+  {
+   "en": "between",
+   "uk": "між",
+   "ipa": "/bɪˈtwiːn/",
+   "pos": "prep",
+   "ex": "The shop is between the bank and the café.",
+   "exUk": "Магазин між банком і кафе."
+  },
+  {
+   "en": "behind",
+   "uk": "за, позаду",
+   "ipa": "/bɪˈhaɪnd/",
+   "pos": "prep",
+   "ex": "The car park is behind the station.",
+   "exUk": "Парковка за вокзалом."
+  },
+  {
+   "en": "in front of",
+   "uk": "перед",
+   "ipa": "/ɪn ˈfrʌnt əv/",
+   "pos": "prep",
+   "ex": "I'm in front of the museum.",
+   "exUk": "Я перед музеєм."
+  },
+  {
+   "en": "traffic lights",
+   "uk": "світлофор",
+   "ipa": "/ˈtræfɪk laɪts/",
+   "pos": "noun",
+   "ex": "Turn right at the traffic lights.",
+   "exUk": "На світлофорі поверніть праворуч."
+  },
+  {
+   "en": "bridge",
+   "uk": "міст",
+   "ipa": "/brɪdʒ/",
+   "pos": "noun",
+   "ex": "Go over the bridge.",
+   "exUk": "Перейдіть через міст."
+  },
+  {
+   "en": "museum",
+   "uk": "музей",
+   "ipa": "/mjuˈziːəm/",
+   "pos": "noun",
+   "ex": "Excuse me, where's the museum?",
+   "exUk": "Перепрошую, де музей?"
+  },
+  {
+   "en": "church",
+   "uk": "церква",
+   "ipa": "/tʃɜːtʃ/",
+   "pos": "noun",
+   "ex": "There's an old church in the centre.",
+   "exUk": "У центрі є стара церква."
+  },
+  {
+   "en": "centre",
+   "uk": "центр",
+   "ipa": "/ˈsentə/",
+   "pos": "noun",
+   "ex": "Our hotel is in the centre.",
+   "exUk": "Наш готель у центрі."
+  },
+  {
+   "en": "car park",
+   "uk": "парковка, стоянка",
+   "ipa": "/ˈkɑː pɑːk/",
+   "pos": "noun",
+   "ex": "Is there a car park near here?",
+   "exUk": "Тут поблизу є парковка?"
+  },
+  {
+   "en": "entrance",
+   "uk": "вхід",
+   "ipa": "/ˈentrəns/",
+   "pos": "noun",
+   "ex": "Where's the entrance?",
+   "exUk": "Де вхід?"
+  },
+  {
+   "en": "exit",
+   "uk": "вихід",
+   "ipa": "/ˈeksɪt/",
+   "pos": "noun",
+   "ex": "The exit is on the right.",
+   "exUk": "Вихід праворуч."
+  },
+  {
+   "en": "lift",
+   "uk": "ліфт",
+   "ipa": "/lɪft/",
+   "pos": "noun",
+   "ex": "Take the lift to the third floor.",
+   "exUk": "Підніміться ліфтом на третій поверх."
+  },
+  {
+   "en": "stairs",
+   "uk": "сходи",
+   "ipa": "/steəz/",
+   "pos": "noun",
+   "ex": "The toilets are up the stairs.",
+   "exUk": "Туалети нагорі, сходами."
+  },
+  {
+   "en": "upstairs",
+   "uk": "нагорі, нагору",
+   "ipa": "/ˌʌpˈsteəz/",
+   "pos": "adv",
+   "ex": "The bedroom is upstairs.",
+   "exUk": "Спальня нагорі."
+  },
+  {
+   "en": "downstairs",
+   "uk": "внизу, униз",
+   "ipa": "/ˌdaʊnˈsteəz/",
+   "pos": "adv",
+   "ex": "The kitchen is downstairs.",
+   "exUk": "Кухня внизу."
+  },
+  {
+   "en": "way",
+   "uk": "дорога, шлях",
+   "ipa": "/weɪ/",
+   "pos": "noun",
+   "ex": "Is this the way to the station?",
+   "exUk": "Це дорога до вокзалу?"
+  },
+  {
+   "en": "along",
+   "uk": "уздовж, по",
+   "ipa": "/əˈlɒŋ/",
+   "pos": "prep",
+   "ex": "Walk along this street.",
+   "exUk": "Ідіть уздовж цієї вулиці."
+  },
+  {
+   "en": "metre",
+   "uk": "метр",
+   "ipa": "/ˈmiːtə/",
+   "pos": "noun",
+   "ex": "It's 200 metres from here.",
+   "exUk": "Це за 200 метрів звідси."
+  },
+  {
+   "en": "kilometre",
+   "uk": "кілометр",
+   "ipa": "/ˈkɪləmiːtə/",
+   "pos": "noun",
+   "ex": "The airport is 30 kilometres from the city.",
+   "exUk": "Аеропорт за 30 кілометрів від міста."
+  },
+  {
+   "en": "to get to",
+   "uk": "дістатися до",
+   "ipa": "/ˈɡet tə/",
+   "pos": "verb",
+   "ex": "How do I get to the station?",
+   "exUk": "Як дістатися до вокзалу?"
+  },
+  {
+   "en": "to find",
+   "uk": "знаходити",
+   "ipa": "/faɪnd/",
+   "pos": "verb",
+   "ex": "I can't find the hotel.",
+   "exUk": "Я не можу знайти готель."
+  },
+  {
+   "en": "to stop",
+   "uk": "зупиняти(ся)",
+   "ipa": "/stɒp/",
+   "pos": "verb",
+   "ex": "Stop here, please.",
+   "exUk": "Зупиніться тут, будь ласка."
+  },
+  {
+   "en": "outside",
+   "uk": "надворі, зовні",
+   "ipa": "/ˌaʊtˈsaɪd/",
+   "pos": "adv",
+   "ex": "The children are playing outside.",
+   "exUk": "Діти граються надворі."
+  },
+  {
+   "en": "inside",
+   "uk": "усередині",
+   "ipa": "/ˌɪnˈsaɪd/",
+   "pos": "adv",
+   "ex": "It's cold. Let's go inside.",
+   "exUk": "Холодно. Ходімо всередину."
+  }
+ ]
+}

@@ -1,0 +1,245 @@
+{
+ "id": "a0-hobbies",
+ "cards": [
+  {
+   "en": "free time",
+   "uk": "вільний час",
+   "ipa": "/ˌfriː ˈtaɪm/",
+   "pos": "noun",
+   "ex": "What do you do in your free time?",
+   "exUk": "Що ви робите у вільний час?"
+  },
+  {
+   "en": "hobby",
+   "uk": "хобі, захоплення",
+   "ipa": "/ˈhɒbi/",
+   "pos": "noun",
+   "ex": "My hobby is cooking.",
+   "exUk": "Моє хобі — готувати."
+  },
+  {
+   "en": "music",
+   "uk": "музика",
+   "ipa": "/ˈmjuːzɪk/",
+   "pos": "noun",
+   "ex": "I listen to music every day.",
+   "exUk": "Я слухаю музику щодня."
+  },
+  {
+   "en": "song",
+   "uk": "пісня",
+   "ipa": "/sɒŋ/",
+   "pos": "noun",
+   "ex": "I like this song.",
+   "exUk": "Мені подобається ця пісня."
+  },
+  {
+   "en": "to sing",
+   "uk": "співати",
+   "ipa": "/sɪŋ/",
+   "pos": "verb",
+   "ex": "Oksana sings very well.",
+   "exUk": "Оксана дуже гарно співає."
+  },
+  {
+   "en": "to dance",
+   "uk": "танцювати",
+   "ipa": "/dɑːns/",
+   "pos": "verb",
+   "ex": "Let's dance!",
+   "exUk": "Потанцюймо!"
+  },
+  {
+   "en": "to play",
+   "uk": "грати, гратися",
+   "ipa": "/pleɪ/",
+   "pos": "verb",
+   "ex": "Do you play tennis?",
+   "exUk": "Ти граєш у теніс?"
+  },
+  {
+   "en": "football",
+   "uk": "футбол",
+   "ipa": "/ˈfʊtbɔːl/",
+   "pos": "noun",
+   "ex": "Taras plays football on Saturdays.",
+   "exUk": "Тарас грає у футбол по суботах."
+  },
+  {
+   "en": "sport",
+   "uk": "спорт; вид спорту",
+   "ipa": "/spɔːt/",
+   "pos": "noun",
+   "ex": "Do you like sport?",
+   "exUk": "Ви любите спорт?"
+  },
+  {
+   "en": "to swim",
+   "uk": "плавати",
+   "ipa": "/swɪm/",
+   "pos": "verb",
+   "ex": "I can swim.",
+   "exUk": "Я вмію плавати."
+  },
+  {
+   "en": "to run",
+   "uk": "бігати, бігти",
+   "ipa": "/rʌn/",
+   "pos": "verb",
+   "ex": "I run in the park in the morning.",
+   "exUk": "Я бігаю в парку вранці."
+  },
+  {
+   "en": "gym",
+   "uk": "спортзал",
+   "ipa": "/dʒɪm/",
+   "pos": "noun",
+   "ex": "I go to the gym twice a week.",
+   "exUk": "Я ходжу в спортзал двічі на тиждень."
+  },
+  {
+   "en": "film",
+   "uk": "фільм",
+   "ipa": "/fɪlm/",
+   "pos": "noun",
+   "ex": "Let's watch a film tonight.",
+   "exUk": "Подивімося сьогодні ввечері фільм."
+  },
+  {
+   "en": "cinema",
+   "uk": "кінотеатр, кіно",
+   "ipa": "/ˈsɪnəmə/",
+   "pos": "noun",
+   "ex": "We go to the cinema on Fridays.",
+   "exUk": "По п'ятницях ми ходимо в кіно."
+  },
+  {
+   "en": "game",
+   "uk": "гра",
+   "ipa": "/ɡeɪm/",
+   "pos": "noun",
+   "ex": "Let's play a game!",
+   "exUk": "Зіграймо в гру!"
+  },
+  {
+   "en": "to go for a walk",
+   "uk": "піти на прогулянку, гуляти",
+   "ipa": "/ɡəʊ fər ə ˈwɔːk/",
+   "pos": "verb",
+   "ex": "Let's go for a walk in the park.",
+   "exUk": "Ходімо погуляємо в парку."
+  },
+  {
+   "en": "to travel",
+   "uk": "подорожувати",
+   "ipa": "/ˈtrævl/",
+   "pos": "verb",
+   "ex": "I love to travel.",
+   "exUk": "Я обожнюю подорожувати."
+  },
+  {
+   "en": "holiday",
+   "uk": "відпустка; канікули; свято",
+   "ipa": "/ˈhɒlədeɪ/",
+   "pos": "noun",
+   "ex": "We're on holiday in Spain.",
+   "exUk": "Ми у відпустці в Іспанії."
+  },
+  {
+   "en": "to take photos",
+   "uk": "фотографувати",
+   "ipa": "/teɪk ˈfəʊtəʊz/",
+   "pos": "verb",
+   "ex": "Emma takes photos of the sea.",
+   "exUk": "Емма фотографує море."
+  },
+  {
+   "en": "to draw",
+   "uk": "малювати",
+   "ipa": "/drɔː/",
+   "pos": "verb",
+   "ex": "My daughter draws very well.",
+   "exUk": "Моя донька дуже гарно малює."
+  },
+  {
+   "en": "guitar",
+   "uk": "гітара",
+   "ipa": "/ɡɪˈtɑː/",
+   "pos": "noun",
+   "ex": "Oliver plays the guitar.",
+   "exUk": "Олівер грає на гітарі."
+  },
+  {
+   "en": "piano",
+   "uk": "піаніно, фортепіано",
+   "ipa": "/piˈænəʊ/",
+   "pos": "noun",
+   "ex": "Can you play the piano?",
+   "exUk": "Ви вмієте грати на піаніно?"
+  },
+  {
+   "en": "favourite",
+   "uk": "улюблений",
+   "ipa": "/ˈfeɪvərɪt/",
+   "pos": "adj",
+   "ex": "What's your favourite film?",
+   "exUk": "Який твій улюблений фільм?"
+  },
+  {
+   "en": "to enjoy",
+   "uk": "отримувати задоволення, любити",
+   "ipa": "/ɪnˈdʒɔɪ/",
+   "pos": "verb",
+   "ex": "I enjoy cooking.",
+   "exUk": "Я люблю готувати."
+  },
+  {
+   "en": "to love",
+   "uk": "любити, кохати, обожнювати",
+   "ipa": "/lʌv/",
+   "pos": "verb",
+   "ex": "I love my family.",
+   "exUk": "Я люблю свою родину."
+  },
+  {
+   "en": "together",
+   "uk": "разом",
+   "ipa": "/təˈɡeðə/",
+   "pos": "adv",
+   "ex": "We cook together at the weekend.",
+   "exUk": "На вихідних ми готуємо разом."
+  },
+  {
+   "en": "party",
+   "uk": "вечірка",
+   "ipa": "/ˈpɑːti/",
+   "pos": "noun",
+   "ex": "Come to my party on Saturday!",
+   "exUk": "Приходь на мою вечірку в суботу!"
+  },
+  {
+   "en": "concert",
+   "uk": "концерт",
+   "ipa": "/ˈkɒnsət/",
+   "pos": "noun",
+   "ex": "The concert starts at eight.",
+   "exUk": "Концерт починається о восьмій."
+  },
+  {
+   "en": "to visit",
+   "uk": "відвідувати, провідувати",
+   "ipa": "/ˈvɪzɪt/",
+   "pos": "verb",
+   "ex": "We visit grandma at the weekend.",
+   "exUk": "На вихідних ми провідуємо бабусю."
+  },
+  {
+   "en": "to ride a bike",
+   "uk": "кататися (їздити) на велосипеді",
+   "ipa": "/raɪd ə ˈbaɪk/",
+   "pos": "verb",
+   "ex": "I ride a bike to work.",
+   "exUk": "Я їжджу на роботу велосипедом."
+  }
+ ]
+}

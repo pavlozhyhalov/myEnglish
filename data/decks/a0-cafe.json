@@ -1,0 +1,263 @@
+{
+ "id": "a0-cafe",
+ "cards": [
+  {
+   "en": "menu",
+   "uk": "меню",
+   "ipa": "/ˈmenjuː/",
+   "pos": "noun",
+   "ex": "Can I see the menu, please?",
+   "exUk": "Можна меню, будь ласка?"
+  },
+  {
+   "en": "A table for two, please.",
+   "uk": "Столик на двох, будь ласка.",
+   "tags": [
+    "phrase",
+    "sit:cafe"
+   ],
+   "ex": "Good evening! A table for two, please.",
+   "exUk": "Добрий вечір! Столик на двох, будь ласка."
+  },
+  {
+   "en": "What would you like?",
+   "uk": "Що бажаєте?",
+   "tags": [
+    "phrase",
+    "sit:cafe"
+   ],
+   "ex": "Hello! What would you like?",
+   "exUk": "Добрий день! Що бажаєте?"
+  },
+  {
+   "en": "to order",
+   "uk": "замовляти",
+   "ipa": "/ˈɔːdə/",
+   "pos": "verb",
+   "ex": "Are you ready to order?",
+   "exUk": "Ви готові замовити?"
+  },
+  {
+   "en": "ready",
+   "uk": "готовий",
+   "ipa": "/ˈredi/",
+   "pos": "adj",
+   "ex": "Dinner is ready!",
+   "exUk": "Вечеря готова!"
+  },
+  {
+   "en": "sandwich",
+   "uk": "сендвіч, бутерброд",
+   "ipa": "/ˈsænwɪtʃ/",
+   "pos": "noun",
+   "ex": "A cheese sandwich, please.",
+   "exUk": "Сендвіч із сиром, будь ласка."
+  },
+  {
+   "en": "pizza",
+   "uk": "піца",
+   "ipa": "/ˈpiːtsə/",
+   "pos": "noun",
+   "ex": "Let's have pizza tonight.",
+   "exUk": "Давай сьогодні ввечері з'їмо піцу."
+  },
+  {
+   "en": "pasta",
+   "uk": "паста, макарони",
+   "ipa": "/ˈpæstə/",
+   "pos": "noun",
+   "ex": "I'd like the pasta, please.",
+   "exUk": "Мені пасту, будь ласка."
+  },
+  {
+   "en": "chips",
+   "uk": "картопля фрі",
+   "ipa": "/tʃɪps/",
+   "pos": "noun",
+   "ex": "Fish and chips, please.",
+   "exUk": "Рибу з картоплею фрі, будь ласка."
+  },
+  {
+   "en": "burger",
+   "uk": "бургер",
+   "ipa": "/ˈbɜːɡə/",
+   "pos": "noun",
+   "ex": "A burger and a cola, please.",
+   "exUk": "Бургер і колу, будь ласка."
+  },
+  {
+   "en": "ice cream",
+   "uk": "морозиво",
+   "ipa": "/ˌaɪs ˈkriːm/",
+   "pos": "noun",
+   "ex": "Chocolate ice cream, please.",
+   "exUk": "Шоколадне морозиво, будь ласка."
+  },
+  {
+   "en": "chocolate",
+   "uk": "шоколад",
+   "ipa": "/ˈtʃɒklət/",
+   "pos": "noun",
+   "ex": "I love chocolate.",
+   "exUk": "Я обожнюю шоколад."
+  },
+  {
+   "en": "dessert",
+   "uk": "десерт",
+   "ipa": "/dɪˈzɜːt/",
+   "pos": "noun",
+   "ex": "What's for dessert?",
+   "exUk": "Що на десерт?"
+  },
+  {
+   "en": "lemonade",
+   "uk": "лимонад",
+   "ipa": "/ˌleməˈneɪd/",
+   "pos": "noun",
+   "ex": "A glass of lemonade, please.",
+   "exUk": "Склянку лимонаду, будь ласка."
+  },
+  {
+   "en": "beer",
+   "uk": "пиво",
+   "ipa": "/bɪə/",
+   "pos": "noun",
+   "ex": "Two beers, please.",
+   "exUk": "Два пива, будь ласка."
+  },
+  {
+   "en": "wine",
+   "uk": "вино",
+   "ipa": "/waɪn/",
+   "pos": "noun",
+   "ex": "A glass of red wine, please.",
+   "exUk": "Келих червоного вина, будь ласка."
+  },
+  {
+   "en": "sparkling water",
+   "uk": "газована вода",
+   "ipa": "/ˌspɑːklɪŋ ˈwɔːtə/",
+   "pos": "noun",
+   "ex": "Still or sparkling water?",
+   "exUk": "Негазована чи газована вода?"
+  },
+  {
+   "en": "to take away",
+   "uk": "брати з собою (їжу, напої)",
+   "ipa": "/teɪk əˈweɪ/",
+   "pos": "verb",
+   "ex": "Two coffees to take away, please.",
+   "exUk": "Дві кави з собою, будь ласка."
+  },
+  {
+   "en": "large",
+   "uk": "великий (розмір)",
+   "ipa": "/lɑːdʒ/",
+   "pos": "adj",
+   "ex": "A large coffee, please.",
+   "exUk": "Велику каву, будь ласка."
+  },
+  {
+   "en": "medium",
+   "uk": "середній (розмір)",
+   "ipa": "/ˈmiːdiəm/",
+   "pos": "adj",
+   "ex": "A medium tea with milk, please.",
+   "exUk": "Середній чай з молоком, будь ласка."
+  },
+  {
+   "en": "tip",
+   "uk": "чайові",
+   "ipa": "/tɪp/",
+   "pos": "noun",
+   "ex": "We always leave a tip.",
+   "exUk": "Ми завжди залишаємо чайові."
+  },
+  {
+   "en": "delicious",
+   "uk": "дуже смачний",
+   "ipa": "/dɪˈlɪʃəs/",
+   "pos": "adj",
+   "ex": "This soup is delicious!",
+   "exUk": "Цей суп дуже смачний!"
+  },
+  {
+   "en": "Anything else?",
+   "uk": "Ще щось?",
+   "tags": [
+    "phrase",
+    "sit:cafe"
+   ],
+   "ex": "Anything else? — No, thank you.",
+   "exUk": "Ще щось? — Ні, дякую."
+  },
+  {
+   "en": "That's all.",
+   "uk": "Це все.",
+   "tags": [
+    "phrase",
+    "sit:cafe"
+   ],
+   "ex": "No, thanks. That's all.",
+   "exUk": "Ні, дякую. Це все."
+  },
+  {
+   "en": "Can we have the bill, please?",
+   "uk": "Можна рахунок, будь ласка?",
+   "tags": [
+    "phrase",
+    "sit:cafe"
+   ],
+   "ex": "Excuse me! Can we have the bill, please?",
+   "exUk": "Перепрошую! Можна рахунок, будь ласка?"
+  },
+  {
+   "en": "with",
+   "uk": "з (разом із)",
+   "ipa": "/wɪð/",
+   "pos": "prep",
+   "ex": "Tea with milk, please.",
+   "exUk": "Чай з молоком, будь ласка."
+  },
+  {
+   "en": "without",
+   "uk": "без",
+   "ipa": "/wɪˈðaʊt/",
+   "pos": "prep",
+   "ex": "Coffee without sugar, please.",
+   "exUk": "Каву без цукру, будь ласка."
+  },
+  {
+   "en": "pancakes",
+   "uk": "млинці",
+   "ipa": "/ˈpænkeɪks/",
+   "pos": "noun",
+   "ex": "We have pancakes for breakfast.",
+   "exUk": "На сніданок у нас млинці."
+  },
+  {
+   "en": "biscuit",
+   "uk": "печиво",
+   "ipa": "/ˈbɪskɪt/",
+   "pos": "noun",
+   "ex": "Tea and a biscuit, please.",
+   "exUk": "Чай і печиво, будь ласка."
+  },
+  {
+   "en": "dumplings",
+   "uk": "вареники, пельмені",
+   "ipa": "/ˈdʌmplɪŋz/",
+   "pos": "noun",
+   "ex": "We have dumplings for dinner.",
+   "exUk": "На вечерю в нас вареники."
+  },
+  {
+   "en": "vegetarian",
+   "uk": "вегетаріанський; вегетаріанець",
+   "ipa": "/ˌvedʒəˈteəriən/",
+   "pos": "adj",
+   "ex": "Do you have vegetarian food?",
+   "exUk": "У вас є вегетаріанська їжа?"
+  }
+ ]
+}

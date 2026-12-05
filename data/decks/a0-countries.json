@@ -1,0 +1,245 @@
+{
+ "id": "a0-countries",
+ "cards": [
+  {
+   "en": "country",
+   "uk": "країна",
+   "ipa": "/ˈkʌntri/",
+   "pos": "noun",
+   "ex": "Canada is a very big country.",
+   "exUk": "Канада — дуже велика країна."
+  },
+  {
+   "en": "Ukraine",
+   "uk": "Україна",
+   "ipa": "/juːˈkreɪn/",
+   "pos": "noun",
+   "ex": "Kyiv is the capital of Ukraine.",
+   "exUk": "Київ — столиця України."
+  },
+  {
+   "en": "Ukrainian",
+   "uk": "український; українець, українка; українська мова",
+   "ipa": "/juːˈkreɪniən/",
+   "pos": "adj",
+   "ex": "We speak Ukrainian at home.",
+   "exUk": "Удома ми говоримо українською."
+  },
+  {
+   "en": "the UK",
+   "uk": "Велика Британія (Сполучене Королівство)",
+   "ipa": "/ðə ˌjuː ˈkeɪ/",
+   "pos": "noun",
+   "ex": "London is in the UK.",
+   "exUk": "Лондон у Великій Британії."
+  },
+  {
+   "en": "British",
+   "uk": "британський; британець, британка",
+   "ipa": "/ˈbrɪtɪʃ/",
+   "pos": "adj",
+   "ex": "Emma is British.",
+   "exUk": "Емма — британка."
+  },
+  {
+   "en": "England",
+   "uk": "Англія",
+   "ipa": "/ˈɪŋɡlənd/",
+   "pos": "noun",
+   "ex": "Oliver lives in England.",
+   "exUk": "Олівер живе в Англії."
+  },
+  {
+   "en": "English",
+   "uk": "англійська мова; англійський",
+   "ipa": "/ˈɪŋɡlɪʃ/",
+   "pos": "adj",
+   "ex": "Do you speak English?",
+   "exUk": "Ви говорите англійською?"
+  },
+  {
+   "en": "the USA",
+   "uk": "США",
+   "ipa": "/ðə ˌjuː es ˈeɪ/",
+   "pos": "noun",
+   "ex": "New York is in the USA.",
+   "exUk": "Нью-Йорк у США."
+  },
+  {
+   "en": "American",
+   "uk": "американський; американець, американка",
+   "ipa": "/əˈmerɪkən/",
+   "pos": "adj",
+   "ex": "He's American.",
+   "exUk": "Він американець."
+  },
+  {
+   "en": "Canada",
+   "uk": "Канада",
+   "ipa": "/ˈkænədə/",
+   "pos": "noun",
+   "ex": "It's very cold in Canada in winter.",
+   "exUk": "Взимку в Канаді дуже холодно."
+  },
+  {
+   "en": "Poland",
+   "uk": "Польща",
+   "ipa": "/ˈpəʊlənd/",
+   "pos": "noun",
+   "ex": "Poland is next to Ukraine.",
+   "exUk": "Польща поруч з Україною."
+  },
+  {
+   "en": "Polish",
+   "uk": "польський; польська мова",
+   "ipa": "/ˈpəʊlɪʃ/",
+   "pos": "adj",
+   "ex": "She speaks Polish.",
+   "exUk": "Вона говорить польською."
+  },
+  {
+   "en": "Germany",
+   "uk": "Німеччина",
+   "ipa": "/ˈdʒɜːməni/",
+   "pos": "noun",
+   "ex": "My sister lives in Germany.",
+   "exUk": "Моя сестра живе в Німеччині."
+  },
+  {
+   "en": "German",
+   "uk": "німецький; німецька мова",
+   "ipa": "/ˈdʒɜːmən/",
+   "pos": "adj",
+   "ex": "Is German difficult?",
+   "exUk": "Німецька складна?"
+  },
+  {
+   "en": "France",
+   "uk": "Франція",
+   "ipa": "/frɑːns/",
+   "pos": "noun",
+   "ex": "Paris is in France.",
+   "exUk": "Париж у Франції."
+  },
+  {
+   "en": "French",
+   "uk": "французький; французька мова",
+   "ipa": "/frentʃ/",
+   "pos": "adj",
+   "ex": "I like French cheese.",
+   "exUk": "Я люблю французький сир."
+  },
+  {
+   "en": "Spain",
+   "uk": "Іспанія",
+   "ipa": "/speɪn/",
+   "pos": "noun",
+   "ex": "It's very hot in Spain in summer.",
+   "exUk": "Влітку в Іспанії дуже спекотно."
+  },
+  {
+   "en": "Spanish",
+   "uk": "іспанський; іспанська мова",
+   "ipa": "/ˈspænɪʃ/",
+   "pos": "adj",
+   "ex": "Do you speak Spanish?",
+   "exUk": "Ви говорите іспанською?"
+  },
+  {
+   "en": "Italy",
+   "uk": "Італія",
+   "ipa": "/ˈɪtəli/",
+   "pos": "noun",
+   "ex": "Rome is in Italy.",
+   "exUk": "Рим в Італії."
+  },
+  {
+   "en": "Italian",
+   "uk": "італійський; італійська мова",
+   "ipa": "/ɪˈtæliən/",
+   "pos": "adj",
+   "ex": "This is an Italian restaurant.",
+   "exUk": "Це італійський ресторан."
+  },
+  {
+   "en": "Turkey",
+   "uk": "Туреччина",
+   "ipa": "/ˈtɜːki/",
+   "pos": "noun",
+   "ex": "Istanbul is in Turkey.",
+   "exUk": "Стамбул у Туреччині."
+  },
+  {
+   "en": "Turkish",
+   "uk": "турецький; турецька мова",
+   "ipa": "/ˈtɜːkɪʃ/",
+   "pos": "adj",
+   "ex": "I like Turkish coffee.",
+   "exUk": "Я люблю турецьку каву."
+  },
+  {
+   "en": "Brazil",
+   "uk": "Бразилія",
+   "ipa": "/brəˈzɪl/",
+   "pos": "noun",
+   "ex": "Brazil is in South America.",
+   "exUk": "Бразилія в Південній Америці."
+  },
+  {
+   "en": "Portuguese",
+   "uk": "португальський; португальська мова",
+   "ipa": "/ˌpɔːtʃʊˈɡiːz/",
+   "pos": "adj",
+   "ex": "In Brazil people speak Portuguese.",
+   "exUk": "У Бразилії говорять португальською."
+  },
+  {
+   "en": "Europe",
+   "uk": "Європа",
+   "ipa": "/ˈjʊərəp/",
+   "pos": "noun",
+   "ex": "Ukraine and Poland are in Europe.",
+   "exUk": "Україна й Польща в Європі."
+  },
+  {
+   "en": "capital",
+   "uk": "столиця",
+   "ipa": "/ˈkæpɪtl/",
+   "pos": "noun",
+   "ex": "London is the capital of the UK.",
+   "exUk": "Лондон — столиця Великої Британії."
+  },
+  {
+   "en": "language",
+   "uk": "мова",
+   "ipa": "/ˈlæŋɡwɪdʒ/",
+   "pos": "noun",
+   "ex": "I speak two languages.",
+   "exUk": "Я говорю двома мовами."
+  },
+  {
+   "en": "nationality",
+   "uk": "громадянство, національність",
+   "ipa": "/ˌnæʃəˈnæləti/",
+   "pos": "noun",
+   "ex": "What's your nationality?",
+   "exUk": "Яке у вас громадянство?"
+  },
+  {
+   "en": "world",
+   "uk": "світ",
+   "ipa": "/wɜːld/",
+   "pos": "noun",
+   "ex": "I want to see the world.",
+   "exUk": "Я хочу побачити світ."
+  },
+  {
+   "en": "abroad",
+   "uk": "за кордоном, за кордон",
+   "ipa": "/əˈbrɔːd/",
+   "pos": "adv",
+   "ex": "My brother works abroad.",
+   "exUk": "Мій брат працює за кордоном."
+  }
+ ]
+}

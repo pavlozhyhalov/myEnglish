@@ -1,0 +1,237 @@
+{
+ "id": "a0-things",
+ "cards": [
+  {
+   "en": "thing",
+   "uk": "річ",
+   "ipa": "/θɪŋ/",
+   "pos": "noun",
+   "ex": "Where are my things?",
+   "exUk": "Де мої речі?"
+  },
+  {
+   "en": "wallet",
+   "uk": "гаманець",
+   "ipa": "/ˈwɒlɪt/",
+   "pos": "noun",
+   "ex": "My wallet is in my bag.",
+   "exUk": "Мій гаманець у сумці."
+  },
+  {
+   "en": "umbrella",
+   "uk": "парасолька",
+   "ipa": "/ʌmˈbrelə/",
+   "pos": "noun",
+   "ex": "I always have an umbrella in my bag.",
+   "exUk": "У мене в сумці завжди є парасолька."
+  },
+  {
+   "en": "box",
+   "uk": "коробка",
+   "ipa": "/bɒks/",
+   "pos": "noun",
+   "ex": "The box is under the bed.",
+   "exUk": "Коробка під ліжком."
+  },
+  {
+   "en": "lamp",
+   "uk": "лампа",
+   "ipa": "/læmp/",
+   "pos": "noun",
+   "ex": "The lamp is on the desk.",
+   "exUk": "Лампа на столі."
+  },
+  {
+   "en": "clock",
+   "uk": "годинник (настінний)",
+   "ipa": "/klɒk/",
+   "pos": "noun",
+   "ex": "The clock is on the wall.",
+   "exUk": "Годинник на стіні."
+  },
+  {
+   "en": "wall",
+   "uk": "стіна",
+   "ipa": "/wɔːl/",
+   "pos": "noun",
+   "ex": "The walls in my room are white.",
+   "exUk": "Стіни в моїй кімнаті білі."
+  },
+  {
+   "en": "picture",
+   "uk": "картина, малюнок",
+   "ipa": "/ˈpɪktʃə/",
+   "pos": "noun",
+   "ex": "I like this picture.",
+   "exUk": "Мені подобається ця картина."
+  },
+  {
+   "en": "photo",
+   "uk": "фото, фотографія",
+   "ipa": "/ˈfəʊtəʊ/",
+   "pos": "noun",
+   "ex": "This is a photo of my family.",
+   "exUk": "Це фото моєї родини."
+  },
+  {
+   "en": "mirror",
+   "uk": "дзеркало",
+   "ipa": "/ˈmɪrə/",
+   "pos": "noun",
+   "ex": "There's a mirror in the bathroom.",
+   "exUk": "У ванній є дзеркало."
+  },
+  {
+   "en": "wardrobe",
+   "uk": "шафа (для одягу)",
+   "ipa": "/ˈwɔːdrəʊb/",
+   "pos": "noun",
+   "ex": "My clothes are in the wardrobe.",
+   "exUk": "Мій одяг у шафі."
+  },
+  {
+   "en": "cupboard",
+   "uk": "шафка, буфет",
+   "ipa": "/ˈkʌbəd/",
+   "pos": "noun",
+   "ex": "The cups are in the cupboard.",
+   "exUk": "Чашки в шафці."
+  },
+  {
+   "en": "shelf",
+   "uk": "полиця (мн. shelves)",
+   "ipa": "/ʃelf/",
+   "pos": "noun",
+   "ex": "The books are on the shelf.",
+   "exUk": "Книжки на полиці."
+  },
+  {
+   "en": "plate",
+   "uk": "тарілка",
+   "ipa": "/pleɪt/",
+   "pos": "noun",
+   "ex": "Put the plates on the table, please.",
+   "exUk": "Постав тарілки на стіл, будь ласка."
+  },
+  {
+   "en": "glass",
+   "uk": "склянка; скло",
+   "ipa": "/ɡlɑːs/",
+   "pos": "noun",
+   "ex": "A glass of water, please.",
+   "exUk": "Склянку води, будь ласка."
+  },
+  {
+   "en": "knife",
+   "uk": "ніж (мн. knives)",
+   "ipa": "/naɪf/",
+   "pos": "noun",
+   "ex": "Where's the knife?",
+   "exUk": "Де ніж?"
+  },
+  {
+   "en": "fork",
+   "uk": "виделка",
+   "ipa": "/fɔːk/",
+   "pos": "noun",
+   "ex": "Can I have a fork, please?",
+   "exUk": "Можна виделку, будь ласка?"
+  },
+  {
+   "en": "spoon",
+   "uk": "ложка",
+   "ipa": "/spuːn/",
+   "pos": "noun",
+   "ex": "I need a spoon for my soup.",
+   "exUk": "Мені потрібна ложка до супу."
+  },
+  {
+   "en": "bottle",
+   "uk": "пляшка",
+   "ipa": "/ˈbɒtl/",
+   "pos": "noun",
+   "ex": "A bottle of water, please.",
+   "exUk": "Пляшку води, будь ласка."
+  },
+  {
+   "en": "towel",
+   "uk": "рушник",
+   "ipa": "/ˈtaʊəl/",
+   "pos": "noun",
+   "ex": "Here's a clean towel.",
+   "exUk": "Ось чистий рушник."
+  },
+  {
+   "en": "soap",
+   "uk": "мило",
+   "ipa": "/səʊp/",
+   "pos": "noun",
+   "ex": "Wash your hands with soap.",
+   "exUk": "Помий руки з милом."
+  },
+  {
+   "en": "toothbrush",
+   "uk": "зубна щітка",
+   "ipa": "/ˈtuːθbrʌʃ/",
+   "pos": "noun",
+   "ex": "My toothbrush is blue.",
+   "exUk": "Моя зубна щітка синя."
+  },
+  {
+   "en": "pillow",
+   "uk": "подушка",
+   "ipa": "/ˈpɪləʊ/",
+   "pos": "noun",
+   "ex": "This pillow is very soft.",
+   "exUk": "Ця подушка дуже м'яка."
+  },
+  {
+   "en": "blanket",
+   "uk": "ковдра",
+   "ipa": "/ˈblæŋkɪt/",
+   "pos": "noun",
+   "ex": "It's cold. I need a blanket.",
+   "exUk": "Холодно. Мені потрібна ковдра."
+  },
+  {
+   "en": "charger",
+   "uk": "зарядний пристрій, зарядка",
+   "ipa": "/ˈtʃɑːdʒə/",
+   "pos": "noun",
+   "ex": "Where's my phone charger?",
+   "exUk": "Де моя зарядка для телефона?"
+  },
+  {
+   "en": "headphones",
+   "uk": "навушники",
+   "ipa": "/ˈhedfəʊnz/",
+   "pos": "noun",
+   "ex": "Where are my headphones?",
+   "exUk": "Де мої навушники?"
+  },
+  {
+   "en": "rubbish",
+   "uk": "сміття",
+   "ipa": "/ˈrʌbɪʃ/",
+   "pos": "noun",
+   "ex": "Take out the rubbish, please.",
+   "exUk": "Винеси сміття, будь ласка."
+  },
+  {
+   "en": "newspaper",
+   "uk": "газета",
+   "ipa": "/ˈnjuːzpeɪpə/",
+   "pos": "noun",
+   "ex": "Grandad reads the newspaper every morning.",
+   "exUk": "Дідусь щоранку читає газету."
+  },
+  {
+   "en": "washing machine",
+   "uk": "пральна машина",
+   "ipa": "/ˈwɒʃɪŋ məˌʃiːn/",
+   "pos": "noun",
+   "ex": "The washing machine is in the bathroom.",
+   "exUk": "Пральна машина у ванній."
+  }
+ ]
+}

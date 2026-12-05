@@ -1,0 +1,229 @@
+{
+ "id": "a0-weather-seasons",
+ "cards": [
+  {
+   "en": "weather",
+   "uk": "погода",
+   "ipa": "/ˈweðə/",
+   "pos": "noun",
+   "ex": "What's the weather like today?",
+   "exUk": "Яка сьогодні погода?"
+  },
+  {
+   "en": "sun",
+   "uk": "сонце",
+   "ipa": "/sʌn/",
+   "pos": "noun",
+   "ex": "The sun is out!",
+   "exUk": "Вийшло сонце!"
+  },
+  {
+   "en": "sunny",
+   "uk": "сонячний; сонячно",
+   "ipa": "/ˈsʌni/",
+   "pos": "adj",
+   "ex": "It's sunny today.",
+   "exUk": "Сьогодні сонячно."
+  },
+  {
+   "en": "rain",
+   "uk": "дощ",
+   "ipa": "/reɪn/",
+   "pos": "noun",
+   "ex": "I don't like the rain.",
+   "exUk": "Я не люблю дощ."
+  },
+  {
+   "en": "rainy",
+   "uk": "дощовий",
+   "ipa": "/ˈreɪni/",
+   "pos": "adj",
+   "ex": "It's a rainy day.",
+   "exUk": "Сьогодні дощовий день."
+  },
+  {
+   "en": "snow",
+   "uk": "сніг",
+   "ipa": "/snəʊ/",
+   "pos": "noun",
+   "ex": "We have a lot of snow in January.",
+   "exUk": "У січні в нас багато снігу."
+  },
+  {
+   "en": "cloud",
+   "uk": "хмара",
+   "ipa": "/klaʊd/",
+   "pos": "noun",
+   "ex": "Look at that big black cloud.",
+   "exUk": "Подивись на ту велику чорну хмару."
+  },
+  {
+   "en": "cloudy",
+   "uk": "хмарний; хмарно",
+   "ipa": "/ˈklaʊdi/",
+   "pos": "adj",
+   "ex": "It's cloudy and cold.",
+   "exUk": "Хмарно й холодно."
+  },
+  {
+   "en": "wind",
+   "uk": "вітер",
+   "ipa": "/wɪnd/",
+   "pos": "noun",
+   "ex": "The wind is very strong today.",
+   "exUk": "Сьогодні дуже сильний вітер."
+  },
+  {
+   "en": "windy",
+   "uk": "вітряний; вітряно",
+   "ipa": "/ˈwɪndi/",
+   "pos": "adj",
+   "ex": "It's windy by the sea.",
+   "exUk": "Біля моря вітряно."
+  },
+  {
+   "en": "storm",
+   "uk": "гроза, буря",
+   "ipa": "/stɔːm/",
+   "pos": "noun",
+   "ex": "There's a storm tonight.",
+   "exUk": "Сьогодні вночі буде гроза."
+  },
+  {
+   "en": "ice",
+   "uk": "лід; ожеледь",
+   "ipa": "/aɪs/",
+   "pos": "noun",
+   "ex": "Be careful, there's ice on the road.",
+   "exUk": "Обережно, на дорозі ожеледь."
+  },
+  {
+   "en": "degree",
+   "uk": "градус",
+   "ipa": "/dɪˈɡriː/",
+   "pos": "noun",
+   "ex": "It's twenty degrees today.",
+   "exUk": "Сьогодні двадцять градусів."
+  },
+  {
+   "en": "minus",
+   "uk": "мінус",
+   "ipa": "/ˈmaɪnəs/",
+   "pos": "prep",
+   "ex": "It's minus five today.",
+   "exUk": "Сьогодні мінус п'ять."
+  },
+  {
+   "en": "weather forecast",
+   "uk": "прогноз погоди",
+   "ipa": "/ˈweðə ˌfɔːkɑːst/",
+   "pos": "noun",
+   "ex": "Let's check the weather forecast.",
+   "exUk": "Перевірмо прогноз погоди."
+  },
+  {
+   "en": "sky",
+   "uk": "небо",
+   "ipa": "/skaɪ/",
+   "pos": "noun",
+   "ex": "The sky is blue today.",
+   "exUk": "Сьогодні небо синє."
+  },
+  {
+   "en": "sea",
+   "uk": "море",
+   "ipa": "/siː/",
+   "pos": "noun",
+   "ex": "We go to the sea in summer.",
+   "exUk": "Влітку ми їздимо на море."
+  },
+  {
+   "en": "beach",
+   "uk": "пляж",
+   "ipa": "/biːtʃ/",
+   "pos": "noun",
+   "ex": "Let's go to the beach!",
+   "exUk": "Ходімо на пляж!"
+  },
+  {
+   "en": "mountains",
+   "uk": "гори",
+   "ipa": "/ˈmaʊntɪnz/",
+   "pos": "noun",
+   "ex": "We love the mountains in winter.",
+   "exUk": "Ми любимо гори взимку."
+  },
+  {
+   "en": "river",
+   "uk": "річка, ріка",
+   "ipa": "/ˈrɪvə/",
+   "pos": "noun",
+   "ex": "The river is very cold.",
+   "exUk": "Річка дуже холодна."
+  },
+  {
+   "en": "forest",
+   "uk": "ліс",
+   "ipa": "/ˈfɒrɪst/",
+   "pos": "noun",
+   "ex": "We walk in the forest at the weekend.",
+   "exUk": "На вихідних ми гуляємо в лісі."
+  },
+  {
+   "en": "tree",
+   "uk": "дерево",
+   "ipa": "/triː/",
+   "pos": "noun",
+   "ex": "There's a big tree in our garden.",
+   "exUk": "У нашому саду велике дерево."
+  },
+  {
+   "en": "flower",
+   "uk": "квітка",
+   "ipa": "/ˈflaʊə/",
+   "pos": "noun",
+   "ex": "These flowers are for you.",
+   "exUk": "Ці квіти для тебе."
+  },
+  {
+   "en": "season",
+   "uk": "пора року",
+   "ipa": "/ˈsiːzn/",
+   "pos": "noun",
+   "ex": "My favourite season is spring.",
+   "exUk": "Моя улюблена пора року — весна."
+  },
+  {
+   "en": "dry",
+   "uk": "сухий",
+   "ipa": "/draɪ/",
+   "pos": "adj",
+   "ex": "It's warm and dry today.",
+   "exUk": "Сьогодні тепло й сухо."
+  },
+  {
+   "en": "wet",
+   "uk": "мокрий",
+   "ipa": "/wet/",
+   "pos": "adj",
+   "ex": "My shoes are wet.",
+   "exUk": "Моє взуття мокре."
+  },
+  {
+   "en": "cool",
+   "uk": "прохолодний",
+   "ipa": "/kuːl/",
+   "pos": "adj",
+   "ex": "It's cool in the evening.",
+   "exUk": "Увечері прохолодно."
+  },
+  {
+   "en": "freezing",
+   "uk": "дуже холодний; морозно",
+   "ipa": "/ˈfriːzɪŋ/",
+   "pos": "adj",
+   "ex": "It's freezing outside!",
+   "exUk": "Надворі страшенно холодно!"
+  }
+ ]
+}
