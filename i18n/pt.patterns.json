@@ -3699,5 +3699,8 @@
  [
   "^Курс Pre-A1 · розділ (.+?)$",
   "Curso Pre-A1 · capítulo $1"
- ]
+ ],
+  ["^Ваша слабка зона — (.+?): (.+?) (?:невиправлена помилка|невиправлені помилки|невиправлених помилок) \\(з повторами\\), (.+?) нових за 2 тижні\\.$", "Seu ponto mais fraco — $1: {$2|erro não corrigido|erros não corrigidos|erros não corrigidos|erros não corrigidos} (contando as repetições), $3 novos em 2 semanas."],
+  ["^· закрито (.+?) з (.+?)$", "· $1 de $2 concluídas"],
+  ["^(.+?) хв на сьогодні$", "$1 min para hoje"]
 ]

@@ -4208,5 +4208,11 @@
  "45 занять": "45 ders",
  "12 питань": "12 soru",
  "24 питання": "24 soru",
- "хв на сьогодні": "dk bugün"
+ "хв на сьогодні": "dk bugün",
+ "Так само часто, як раніше.": "Öncekiyle aynı sıklıkta.",
+ "Хвилини, стрік і активні дні з'являться після першого заняття.": "Dakikalar, seri ve aktif günler ilk dersten sonra görünecek.",
+ "Це рідше, ніж два тижні до того.": "Bu, önceki iki haftadan daha seyrek.",
+ "Це частіше, ніж два тижні до того.": "Bu, önceki iki haftadan daha sık.",
+ "поки порожня — додайте свої слова": "şimdilik boş — kendi kelimelerinizi ekleyin",
+ "уроків ще не пройдено": "henüz tamamlanan ders yok"
 }

@@ -4207,5 +4207,11 @@
  "45 занять": "45 lessons",
  "12 питань": "12 questions",
  "24 питання": "24 questions",
- "хв на сьогодні": "min today"
+ "хв на сьогодні": "min today",
+ "Так само часто, як раніше.": "Just as often as before.",
+ "Хвилини, стрік і активні дні з'являться після першого заняття.": "Minutes, streak and active days will appear after your first session.",
+ "Це рідше, ніж два тижні до того.": "That’s less often than the two weeks before.",
+ "Це частіше, ніж два тижні до того.": "That’s more often than the two weeks before.",
+ "поки порожня — додайте свої слова": "empty for now — add your own words",
+ "уроків ще не пройдено": "no lessons done yet"
 }
