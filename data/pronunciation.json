@@ -826,91 +826,442 @@
    "topic": "Перші слова",
    "en": "Hello! Good morning!",
    "uk": "Привіт! Доброго ранку!",
-   "level": "A0"
+   "level": "A0",
+   "unit": "u1-sounds"
   },
   {
    "topic": "Перші слова",
    "en": "Yes, please.",
    "uk": "Так, будь ласка.",
-   "level": "A0"
+   "level": "A0",
+   "unit": "u1-sounds"
   },
   {
    "topic": "Перші слова",
    "en": "No, thank you.",
    "uk": "Ні, дякую.",
-   "level": "A0"
+   "level": "A0",
+   "unit": "u1-sounds"
   },
   {
    "topic": "Перші слова",
    "en": "Sorry, I don't know.",
    "uk": "Вибачте, я не знаю.",
-   "level": "A0"
+   "level": "A0",
+   "unit": "u1-sounds"
   },
   {
    "topic": "Перші слова",
    "en": "Goodbye! See you tomorrow!",
    "uk": "До побачення! До завтра!",
-   "level": "A0"
+   "level": "A0",
+   "unit": "u1-sounds"
   },
   {
    "topic": "Про мене",
    "en": "My name is Oksana.",
    "uk": "Мене звати Оксана.",
-   "level": "A0"
+   "level": "A0",
+   "unit": "u2-hello"
   },
   {
    "topic": "Про мене",
    "en": "I'm from Kyiv.",
    "uk": "Я з Києва.",
-   "level": "A0"
+   "level": "A0",
+   "unit": "u2-hello"
   },
   {
    "topic": "Про мене",
    "en": "I'm thirty years old.",
    "uk": "Мені тридцять років.",
-   "level": "A0"
+   "level": "A0",
+   "unit": "u2-hello"
   },
   {
    "topic": "Про мене",
    "en": "I'm a doctor.",
    "uk": "Я лікар.",
-   "level": "A0"
+   "level": "A0",
+   "unit": "u2-hello"
   },
   {
    "topic": "Про мене",
    "en": "I have a son and a daughter.",
    "uk": "У мене є син і донька.",
-   "level": "A0"
+   "level": "A0",
+   "unit": "u2-hello"
   },
   {
    "topic": "Числа й ціни",
    "en": "One, two, three, four, five.",
    "uk": "Один, два, три, чотири, п'ять.",
-   "level": "A0"
+   "level": "A0",
+   "unit": "u3-numbers"
   },
   {
    "topic": "Числа й ціни",
    "en": "It's ten pounds.",
    "uk": "Це коштує десять фунтів.",
-   "level": "A0"
+   "level": "A0",
+   "unit": "u3-numbers"
   },
   {
    "topic": "Числа й ціни",
    "en": "How much is the coffee?",
    "uk": "Скільки коштує кава?",
-   "level": "A0"
+   "level": "A0",
+   "unit": "u3-numbers"
   },
   {
    "topic": "Числа й ціни",
    "en": "Two tickets, please.",
    "uk": "Два квитки, будь ласка.",
-   "level": "A0"
+   "level": "A0",
+   "unit": "u3-numbers"
   },
   {
    "topic": "Числа й ціни",
    "en": "What's your phone number?",
    "uk": "Який у вас номер телефону?",
-   "level": "A0"
+   "level": "A0",
+   "unit": "u3-numbers"
+  },
+  {
+   "topic": "У класі",
+   "en": "Open your book, please.",
+   "uk": "Відкрийте книжку, будь ласка.",
+   "level": "A0",
+   "unit": "u1-sounds"
+  },
+  {
+   "topic": "У класі",
+   "en": "Listen and repeat.",
+   "uk": "Слухайте й повторюйте.",
+   "level": "A0",
+   "unit": "u1-sounds"
+  },
+  {
+   "topic": "У класі",
+   "en": "How do you spell it?",
+   "uk": "Як це пишеться (по буквах)?",
+   "level": "A0",
+   "unit": "u1-sounds"
+  },
+  {
+   "topic": "У класі",
+   "en": "Can you say that again, please?",
+   "uk": "Можете повторити, будь ласка?",
+   "level": "A0",
+   "unit": "u1-sounds"
+  },
+  {
+   "topic": "У класі",
+   "en": "I don't understand.",
+   "uk": "Я не розумію.",
+   "level": "A0",
+   "unit": "u1-sounds"
+  },
+  {
+   "topic": "У класі",
+   "en": "What does this word mean?",
+   "uk": "Що означає це слово?",
+   "level": "A0",
+   "unit": "u1-sounds"
+  },
+  {
+   "topic": "Родина й друзі",
+   "en": "This is my wife, Olena.",
+   "uk": "Це моя дружина Олена.",
+   "level": "A0",
+   "unit": "u4-family"
+  },
+  {
+   "topic": "Родина й друзі",
+   "en": "I have two brothers.",
+   "uk": "У мене два брати.",
+   "level": "A0",
+   "unit": "u4-family"
+  },
+  {
+   "topic": "Родина й друзі",
+   "en": "My sister's name is Kate.",
+   "uk": "Мою сестру звати Кейт.",
+   "level": "A0",
+   "unit": "u4-family"
+  },
+  {
+   "topic": "Родина й друзі",
+   "en": "He's tall and very kind.",
+   "uk": "Він високий і дуже добрий.",
+   "level": "A0",
+   "unit": "u4-family"
+  },
+  {
+   "topic": "Родина й друзі",
+   "en": "Is she your daughter? — No, she isn't.",
+   "uk": "Вона ваша донька? — Ні.",
+   "level": "A0",
+   "unit": "u4-family"
+  },
+  {
+   "topic": "Родина й друзі",
+   "en": "We have a dog and a cat.",
+   "uk": "У нас є собака й кіт.",
+   "level": "A0",
+   "unit": "u4-family"
+  },
+  {
+   "topic": "Дім і речі",
+   "en": "I live in a small flat.",
+   "uk": "Я живу в невеликій квартирі.",
+   "level": "A0",
+   "unit": "u5-home"
+  },
+  {
+   "topic": "Дім і речі",
+   "en": "There are two bedrooms.",
+   "uk": "Там дві спальні.",
+   "level": "A0",
+   "unit": "u5-home"
+  },
+  {
+   "topic": "Дім і речі",
+   "en": "Is there a balcony?",
+   "uk": "Там є балкон?",
+   "level": "A0",
+   "unit": "u5-home"
+  },
+  {
+   "topic": "Дім і речі",
+   "en": "The keys are on the table.",
+   "uk": "Ключі на столі.",
+   "level": "A0",
+   "unit": "u5-home"
+  },
+  {
+   "topic": "Дім і речі",
+   "en": "These are my books.",
+   "uk": "Це мої книжки.",
+   "level": "A0",
+   "unit": "u5-home"
+  },
+  {
+   "topic": "Дім і речі",
+   "en": "The cat is under the bed.",
+   "uk": "Кіт під ліжком.",
+   "level": "A0",
+   "unit": "u5-home"
+  },
+  {
+   "topic": "Їжа й кафе",
+   "en": "I'd like a tea, please.",
+   "uk": "Мені чай, будь ласка.",
+   "level": "A0",
+   "unit": "u6-food"
+  },
+  {
+   "topic": "Їжа й кафе",
+   "en": "Do you have any soup?",
+   "uk": "У вас є суп?",
+   "level": "A0",
+   "unit": "u6-food"
+  },
+  {
+   "topic": "Їжа й кафе",
+   "en": "Some bread and cheese, please.",
+   "uk": "Трохи хліба й сиру, будь ласка.",
+   "level": "A0",
+   "unit": "u6-food"
+  },
+  {
+   "topic": "Їжа й кафе",
+   "en": "I don't eat meat.",
+   "uk": "Я не їм м'яса.",
+   "level": "A0",
+   "unit": "u6-food"
+  },
+  {
+   "topic": "Їжа й кафе",
+   "en": "Can I have the bill, please?",
+   "uk": "Можна рахунок, будь ласка?",
+   "level": "A0",
+   "unit": "u6-food"
+  },
+  {
+   "topic": "Їжа й кафе",
+   "en": "The borscht is very good!",
+   "uk": "Борщ дуже смачний!",
+   "level": "A0",
+   "unit": "u6-food"
+  },
+  {
+   "topic": "Мій день",
+   "en": "I get up at seven o'clock.",
+   "uk": "Я встаю о сьомій.",
+   "level": "A0",
+   "unit": "u7-day"
+  },
+  {
+   "topic": "Мій день",
+   "en": "She works in a bank.",
+   "uk": "Вона працює в банку.",
+   "level": "A0",
+   "unit": "u7-day"
+  },
+  {
+   "topic": "Мій день",
+   "en": "He doesn't work on Sunday.",
+   "uk": "Він не працює в неділю.",
+   "level": "A0",
+   "unit": "u7-day"
+  },
+  {
+   "topic": "Мій день",
+   "en": "What time is it? — Half past nine.",
+   "uk": "Котра година? — Пів на десяту.",
+   "level": "A0",
+   "unit": "u7-day"
+  },
+  {
+   "topic": "Мій день",
+   "en": "Do you have lunch at work?",
+   "uk": "Ти обідаєш на роботі?",
+   "level": "A0",
+   "unit": "u7-day"
+  },
+  {
+   "topic": "Мій день",
+   "en": "I go to bed at eleven.",
+   "uk": "Я лягаю спати об одинадцятій.",
+   "level": "A0",
+   "unit": "u7-day"
+  },
+  {
+   "topic": "Місто й дорога",
+   "en": "Excuse me, where is the station?",
+   "uk": "Перепрошую, де вокзал?",
+   "level": "A0",
+   "unit": "u8-city"
+  },
+  {
+   "topic": "Місто й дорога",
+   "en": "Go straight on and turn left.",
+   "uk": "Ідіть прямо й поверніть ліворуч.",
+   "level": "A0",
+   "unit": "u8-city"
+  },
+  {
+   "topic": "Місто й дорога",
+   "en": "It's opposite the bank.",
+   "uk": "Це навпроти банку.",
+   "level": "A0",
+   "unit": "u8-city"
+  },
+  {
+   "topic": "Місто й дорога",
+   "en": "It's next to the park.",
+   "uk": "Це поруч з парком.",
+   "level": "A0",
+   "unit": "u8-city"
+  },
+  {
+   "topic": "Місто й дорога",
+   "en": "Does this bus go to the centre?",
+   "uk": "Цей автобус їде до центру?",
+   "level": "A0",
+   "unit": "u8-city"
+  },
+  {
+   "topic": "Місто й дорога",
+   "en": "Is it far? — No, it's near.",
+   "uk": "Це далеко? — Ні, близько.",
+   "level": "A0",
+   "unit": "u8-city"
+  },
+  {
+   "topic": "Вільний час і погода",
+   "en": "I like reading and swimming.",
+   "uk": "Я люблю читати й плавати.",
+   "level": "A0",
+   "unit": "u9-free-time"
+  },
+  {
+   "topic": "Вільний час і погода",
+   "en": "I can swim, but I can't ski.",
+   "uk": "Я вмію плавати, але не вмію кататися на лижах.",
+   "level": "A0",
+   "unit": "u9-free-time"
+  },
+  {
+   "topic": "Вільний час і погода",
+   "en": "I always play football on Saturday.",
+   "uk": "У суботу я завжди граю у футбол.",
+   "level": "A0",
+   "unit": "u9-free-time"
+  },
+  {
+   "topic": "Вільний час і погода",
+   "en": "It's cold and windy today.",
+   "uk": "Сьогодні холодно й вітряно.",
+   "level": "A0",
+   "unit": "u9-free-time"
+  },
+  {
+   "topic": "Вільний час і погода",
+   "en": "Take an umbrella. It's raining.",
+   "uk": "Візьми парасольку. Іде дощ.",
+   "level": "A0",
+   "unit": "u9-free-time"
+  },
+  {
+   "topic": "Вільний час і погода",
+   "en": "My birthday is in July.",
+   "uk": "Мій день народження в липні.",
+   "level": "A0",
+   "unit": "u9-free-time"
+  },
+  {
+   "topic": "Розповідь про себе",
+   "en": "My name is Taras. I'm from Lviv.",
+   "uk": "Мене звати Тарас. Я зі Львова.",
+   "level": "A0",
+   "unit": "u10-ready"
+  },
+  {
+   "topic": "Розповідь про себе",
+   "en": "I'm an engineer. I work in an office.",
+   "uk": "Я інженер. Я працюю в офісі.",
+   "level": "A0",
+   "unit": "u10-ready"
+  },
+  {
+   "topic": "Розповідь про себе",
+   "en": "I was at home yesterday.",
+   "uk": "Учора я був удома.",
+   "level": "A0",
+   "unit": "u10-ready"
+  },
+  {
+   "topic": "Розповідь про себе",
+   "en": "We were in London last year.",
+   "uk": "Торік ми були в Лондоні.",
+   "level": "A0",
+   "unit": "u10-ready"
+  },
+  {
+   "topic": "Розповідь про себе",
+   "en": "I'm going to learn more English.",
+   "uk": "Я збираюся вчити англійську далі.",
+   "level": "A0",
+   "unit": "u10-ready"
+  },
+  {
+   "topic": "Розповідь про себе",
+   "en": "Nice to talk to you!",
+   "uk": "Приємно було поговорити!",
+   "level": "A0",
+   "unit": "u10-ready"
   }
  ],
  "pairs": [
@@ -1241,7 +1592,8 @@
    "ipaB": "/iːt/",
    "sound": "ɪ / iː",
    "tip": "Eat — довго, губи в легкій усмішці; it — коротко й розслаблено.",
-   "level": "A0"
+   "level": "A0",
+   "unit": "u1-sounds"
   },
   {
    "a": "his",
@@ -1250,7 +1602,8 @@
    "ipaB": "/hiːz/",
    "sound": "ɪ / iː",
    "tip": "He's — довгий /iː/; his — короткий /ɪ/. В обох словах /h/ — лише легкий видих.",
-   "level": "A0"
+   "level": "A0",
+   "unit": "u2-hello"
   },
   {
    "a": "this",
@@ -1259,7 +1612,8 @@
    "ipaB": "/ðiːz/",
    "sound": "ɪ / iː",
    "tip": "These — довгий /iː/ і дзвінке /z/ у кінці; this — коротко, з /s/.",
-   "level": "A0"
+   "level": "A0",
+   "unit": "u5-home"
   },
   {
    "a": "sad",
@@ -1268,7 +1622,8 @@
    "ipaB": "/sed/",
    "sound": "æ / e",
    "tip": "/æ/ — рот відкритий широко, звук між «а» і «е»; /e/ — як українське «е».",
-   "level": "A0"
+   "level": "A0",
+   "unit": "u4-family"
   },
   {
    "a": "dog",
@@ -1277,7 +1632,8 @@
    "ipaB": "/dɒk/",
    "sound": "g / k",
    "tip": "Дзвінкий звук у кінці слова не оглушуйте: dog — з /ɡ/, і голосний перед ним трохи довший.",
-   "level": "A0"
+   "level": "A0",
+   "unit": "u4-family"
   },
   {
    "a": "fan",
@@ -1286,7 +1642,8 @@
    "ipaB": "/væn/",
    "sound": "f / v",
    "tip": "/v/ — те саме положення, що й для /f/, але з голосом: відчуйте вібрацію губи.",
-   "level": "A0"
+   "level": "A0",
+   "unit": "u8-city"
   },
   {
    "a": "mouth",
@@ -1295,7 +1652,8 @@
    "ipaB": "/maʊs/",
    "sound": "θ / s",
    "tip": "/θ/ — кінчик язика між зубами; /s/ — язик за зубами.",
-   "level": "A0"
+   "level": "A0",
+   "unit": "u1-sounds"
   },
   {
    "a": "three",
@@ -1304,7 +1662,218 @@
    "ipaB": "/friː/",
    "sound": "θ / f",
    "tip": "Для /θ/ губи не працюють — лише кінчик язика між зубами; для /f/ — верхні зуби на нижній губі.",
-   "level": "A0"
+   "level": "A0",
+   "unit": "u3-numbers"
+  },
+  {
+   "a": "pen",
+   "b": "pin",
+   "ipaA": "/pen/",
+   "ipaB": "/pɪn/",
+   "sound": "e / ɪ",
+   "tip": "Pen — як українське «е»; pin — короткий /ɪ/, щось між «і» та «и».",
+   "level": "A0",
+   "unit": "u1-sounds"
+  },
+  {
+   "a": "look",
+   "b": "Luke",
+   "ipaA": "/lʊk/",
+   "ipaB": "/luːk/",
+   "sound": "ʊ / uː",
+   "tip": "Look — коротко, губи розслаблені; Luke — довгий /uː/, губи округлені.",
+   "level": "A0",
+   "unit": "u1-sounds"
+  },
+  {
+   "a": "he",
+   "b": "she",
+   "ipaA": "/hiː/",
+   "ipaB": "/ʃiː/",
+   "sound": "h / ʃ",
+   "tip": "/h/ — лише легкий видих, не «х»; /ʃ/ — м'яке «ш», губи трохи вперед.",
+   "level": "A0",
+   "unit": "u2-hello"
+  },
+  {
+   "a": "fine",
+   "b": "five",
+   "ipaA": "/faɪn/",
+   "ipaB": "/faɪv/",
+   "sound": "n / v",
+   "tip": "У кінці слова звук не ковтайте: fine — з /n/, five — з дзвінким /v/ (верхні зуби на нижній губі).",
+   "level": "A0",
+   "unit": "u2-hello"
+  },
+  {
+   "a": "thirteen",
+   "b": "thirty",
+   "ipaA": "/ˌθɜːˈtiːn/",
+   "ipaB": "/ˈθɜːti/",
+   "sound": "-teen / -ty",
+   "tip": "Thirteen — наголос у кінці й довге «-tiːn»; thirty — наголос на початку, кінець короткий.",
+   "level": "A0",
+   "unit": "u3-numbers"
+  },
+  {
+   "a": "fifteen",
+   "b": "fifty",
+   "ipaA": "/ˌfɪfˈtiːn/",
+   "ipaB": "/ˈfɪfti/",
+   "sound": "-teen / -ty",
+   "tip": "Те саме правило для всіх чисел 13–19 і 30–90: -teen — під наголосом і довго, -ty — коротко без наголосу.",
+   "level": "A0",
+   "unit": "u3-numbers"
+  },
+  {
+   "a": "aunt",
+   "b": "ant",
+   "ipaA": "/ɑːnt/",
+   "ipaB": "/ænt/",
+   "sound": "ɑː / æ",
+   "tip": "Aunt (британською) — довгий глибокий /ɑː/; ant — /æ/, рот широко, звук між «а» і «е».",
+   "level": "A0",
+   "unit": "u4-family"
+  },
+  {
+   "a": "his",
+   "b": "is",
+   "ipaA": "/hɪz/",
+   "ipaB": "/ɪz/",
+   "sound": "h / –",
+   "tip": "His — з легким видихом /h/ на початку; is — без нього. Не кажіть «хіз» з грубим «х».",
+   "level": "A0",
+   "unit": "u4-family"
+  },
+  {
+   "a": "chair",
+   "b": "share",
+   "ipaA": "/tʃeə/",
+   "ipaB": "/ʃeə/",
+   "sound": "tʃ / ʃ",
+   "tip": "Chair — «ч» (язик спершу торкається піднебіння); share — м'яке «ш» без «т».",
+   "level": "A0",
+   "unit": "u5-home"
+  },
+  {
+   "a": "lamp",
+   "b": "lamb",
+   "ipaA": "/læmp/",
+   "ipaB": "/læm/",
+   "sound": "mp / m",
+   "tip": "У lamp чути коротке /p/ у кінці; у lamb буква b не читається.",
+   "level": "A0",
+   "unit": "u5-home"
+  },
+  {
+   "a": "rice",
+   "b": "rise",
+   "ipaA": "/raɪs/",
+   "ipaB": "/raɪz/",
+   "sound": "s / z",
+   "tip": "Rice — глухе /s/ у кінці; rise — дзвінке /z/, і голосний перед ним трохи довший.",
+   "level": "A0",
+   "unit": "u6-food"
+  },
+  {
+   "a": "chip",
+   "b": "cheap",
+   "ipaA": "/tʃɪp/",
+   "ipaB": "/tʃiːp/",
+   "sound": "ɪ / iː",
+   "tip": "Cheap — довгий /iː/, губи в легкій усмішці; chip — коротко й розслаблено.",
+   "level": "A0",
+   "unit": "u6-food"
+  },
+  {
+   "a": "watch",
+   "b": "wash",
+   "ipaA": "/wɒtʃ/",
+   "ipaB": "/wɒʃ/",
+   "sound": "tʃ / ʃ",
+   "tip": "Watch закінчується на «ч», wash — на м'яке «ш». /w/ на початку — губи трубочкою, не «в».",
+   "level": "A0",
+   "unit": "u7-day"
+  },
+  {
+   "a": "wake",
+   "b": "week",
+   "ipaA": "/weɪk/",
+   "ipaB": "/wiːk/",
+   "sound": "eɪ / iː",
+   "tip": "Wake — ковзний звук «ей»; week — один довгий /iː/.",
+   "level": "A0",
+   "unit": "u7-day"
+  },
+  {
+   "a": "bus",
+   "b": "boss",
+   "ipaA": "/bʌs/",
+   "ipaB": "/bɒs/",
+   "sound": "ʌ / ɒ",
+   "tip": "Bus — короткий /ʌ/, ближче до українського «а»; boss — /ɒ/, губи трохи округлені, як коротке «о».",
+   "level": "A0",
+   "unit": "u8-city"
+  },
+  {
+   "a": "left",
+   "b": "lift",
+   "ipaA": "/left/",
+   "ipaB": "/lɪft/",
+   "sound": "e / ɪ",
+   "tip": "Left — «е»; lift — короткий /ɪ/. Lift у Британії — це ліфт.",
+   "level": "A0",
+   "unit": "u8-city"
+  },
+  {
+   "a": "hat",
+   "b": "hot",
+   "ipaA": "/hæt/",
+   "ipaB": "/hɒt/",
+   "sound": "æ / ɒ",
+   "tip": "Hat — /æ/, рот широко, між «а» і «е»; hot — коротке /ɒ/, губи округлені.",
+   "level": "A0",
+   "unit": "u9-free-time"
+  },
+  {
+   "a": "can",
+   "b": "can't",
+   "ipaA": "/kæn/",
+   "ipaB": "/kɑːnt/",
+   "sound": "æ / ɑː",
+   "tip": "Британською can't — довгий /ɑː/ (як «кант»), а can у фразі короткий: I can swim — /kən/. Так легко розрізнити «вмію» й «не вмію».",
+   "level": "A0",
+   "unit": "u9-free-time"
+  },
+  {
+   "a": "cold",
+   "b": "called",
+   "ipaA": "/kəʊld/",
+   "ipaB": "/kɔːld/",
+   "sound": "əʊ / ɔː",
+   "tip": "Cold — ковзний «оу»; called — один довгий /ɔː/, губи округлені.",
+   "level": "A0",
+   "unit": "u9-free-time"
+  },
+  {
+   "a": "want",
+   "b": "won't",
+   "ipaA": "/wɒnt/",
+   "ipaB": "/wəʊnt/",
+   "sound": "ɒ / əʊ",
+   "tip": "Want — коротке /ɒ/; won't (= will not) — ковзний «оу».",
+   "level": "A0",
+   "unit": "u10-ready"
+  },
+  {
+   "a": "went",
+   "b": "want",
+   "ipaA": "/went/",
+   "ipaB": "/wɒnt/",
+   "sound": "e / ɒ",
+   "tip": "Went (минуле від go) — «е»; want — коротке /ɒ/, губи округлені.",
+   "level": "A0",
+   "unit": "u10-ready"
   }
  ],
  "sounds": [
