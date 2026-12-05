@@ -155,7 +155,7 @@ ol.gx-use{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
 .gx-g-ex-t{min-width:0;display:flex;flex-direction:column;gap:2px}
 .gx-g-en{font-weight:600;line-height:1.4;color:var(--ink);overflow-wrap:anywhere}
 .gx-g-uk{font-size:var(--fs-sm,14px);line-height:1.4;color:var(--ink-dim)}
-button.gx-g-say{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--tile)}
+button.gx-g-say{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:transparent}
 .gx-signals{display:flex;flex-direction:column;gap:8px;margin-top:2px;padding:12px 14px;border-radius:var(--r-row,16px);background:var(--tile);border:1px solid var(--tile-edge)}
 .gx-signals-l{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--ink-dim)}
 .gx-chips{display:flex;flex-wrap:wrap;gap:6px}

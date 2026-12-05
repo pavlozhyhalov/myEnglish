@@ -5,7 +5,9 @@
 .card.tx-card{background:var(--tile);border:1px solid var(--tile-edge);border-radius:var(--r-tile);box-shadow:var(--tile-shadow);padding:14px}
 /* плитки й показники всередині такої картки — на тон глибші */
 .tx-card .tx,.tx-card .tx-row{background:var(--tile-sq)}
-.tx-card .tx .tx-sq,.tx-card .tx-row .tx-sq,.tx-card .tx-row .tx-no{background:var(--tile)}
+/* квадратик іконки на «глибшій» плитці — без власного (білого) фону, як у боковому меню (власник 2026-12-05); номер лишається в квадратику */
+.tx-card .tx:not(.good):not(.warn):not(.bad):not(.on) .tx-sq,.tx-card .tx-row:not(.good):not(.warn):not(.bad):not(.on) .tx-sq{background:transparent}
+.tx-card .tx-row .tx-no{background:var(--tile)}
 .tx-card .tx.on{background:var(--accent-soft)}
 .tx-card .tx.on .tx-sq{background:var(--accent)}
 .tx-card .tag{background:var(--tile-sq)}
@@ -81,7 +83,8 @@ html.kbd .mk-gact:focus-visible{outline:2px solid var(--accent-ink);outline-offs
 html.kbd .mk-others>summary:focus-visible{outline:2px solid var(--accent-ink);outline-offset:2px;border-radius:var(--r-tile)}
 .mk-others-body{padding:4px 10px 14px;opacity:.9}
 .mk-others-body .tx-row,.mk-others-body .tx{background:var(--tile-sq)}
-.mk-others-body .tx-row .tx-sq,.mk-others-body .tx-row .tx-no{background:var(--tile)}
+.mk-others-body .tx-row:not(.good):not(.warn):not(.bad):not(.on) .tx-sq{background:transparent}
+.mk-others-body .tx-row .tx-no{background:var(--tile)}
 .mk-archive-body{padding:4px 10px 14px;opacity:.9}
 .mk-archive-body .tx-row{background:var(--tile-sq)}
 .mk-archive-body .tx-row .tx-no{background:var(--tile)}
@@ -109,7 +112,8 @@ html.kbd .mk-others>summary:focus-visible{outline:2px solid var(--accent-ink);ou
 html.kbd .pg-fold>summary:focus-visible{outline:2px solid var(--accent-ink);outline-offset:2px;border-radius:var(--r-tile)}
 .pg-fold-b{display:flex;flex-direction:column;gap:10px;padding:2px 12px 14px}
 .pg-fold-b .tx,.pg-fold-b .tx-row,.pg-fold-b .card.tx-card{background:var(--tile-sq)}
-.pg-fold-b .tx .tx-sq,.pg-fold-b .tx-row .tx-sq,.pg-fold-b .tx-row .tx-no{background:var(--tile)}
+.pg-fold-b .tx:not(.good):not(.warn):not(.bad):not(.on) .tx-sq,.pg-fold-b .tx-row:not(.good):not(.warn):not(.bad):not(.on) .tx-sq{background:transparent}
+.pg-fold-b .tx-row .tx-no{background:var(--tile)}
 .pg-fold-b .card.tx-card{border-color:transparent}
 .pg-fold-b .tx-card .tx,.pg-fold-b .tx-card .tx-row{background:var(--tile)}
 .pg-folds{display:flex;flex-direction:column;gap:8px}

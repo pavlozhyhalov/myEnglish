@@ -85,7 +85,7 @@ button.tx-sq.vw-sh-say:active{transform:scale(.94)}
 .vw-sh-k{display:block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:1px}
 .vw-sh-kpis .tx-n.vw-sh-due{font-size:19px}
 .vw-sheet .tx-row{box-shadow:none;background:var(--tile-sq);border-color:transparent}
-.vw-sheet .tx-row .tx-sq,.vw-sheet .tx-row .gx-say{background:var(--tile)}
+.vw-sheet .tx-row .tx-sq,.vw-sheet .tx-row .gx-say{background:transparent}
 .vw-sheet .tx-kpi{box-shadow:none;background:var(--tile-sq);border-color:transparent}
 .vw-sheet .gx-card{box-shadow:none;background:var(--tile-sq);border-color:transparent}
 .vw-sheet .tx-row.vw-sh-del .tx-l,.vw-sheet .tx-row.vw-sh-del .tx-sq{color:var(--bad)}

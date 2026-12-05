@@ -291,11 +291,11 @@ html.kbd .tu-wrow:focus-visible{outline:2px solid var(--accent-ink);outline-offs
 .tu-mission .mission-phrases summary .tx-sq{width:30px;height:30px;border-radius:9px}
 .tu-mission .mission-phrases summary>svg:last-child{color:var(--ink-dim)}
 .tu-mission .mission-save{min-height:48px;background:var(--tile-sq);border-color:transparent}
-.tu-mission .mission-save .tx-sq{background:var(--tile)}
+.tu-mission .mission-save .tx-sq{background:transparent}
 .tu-mission .mission-save:disabled{opacity:.7;cursor:default}
 .tu-mission .mission-acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0}
 .tu-mission .mission-acts .tx{background:var(--tile-sq);border-color:transparent}
-.tu-mission .mission-acts .tx .tx-sq{background:var(--tile)}
+.tu-mission .mission-acts .tx .tx-sq{background:transparent}
 
 /* ---------- підсумок ---------- */
 .tu-sumhead{display:flex;align-items:center;gap:14px;padding:4px 2px 0}
