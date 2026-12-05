@@ -225,7 +225,8 @@ export async function buildPlan() {
   const reviewed = reviewedToday();
   const avail = due.length + fresh.length;
   const wTarget = freeze(st, 'words', Math.min(a0 ? A0_WORDS : WORDS_MAX, avail + reviewed));
-  if (wTarget > 0 || reviewed > 0) {
+  // з курсом без карток на повтор — крок «Слова» не показуємо (інакше «Повторено 0 слів · готово» із замороженої цілі)
+  if ((wTarget > 0 && (avail > 0 || !course)) || reviewed > 0) {
     const target = Math.max(1, wTarget);
     const done = reviewed >= target || avail === 0;
     const left = Math.max(0, target - reviewed);

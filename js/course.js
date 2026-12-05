@@ -30,13 +30,18 @@ export const STEP = {
 };
 const ABC = { letters: 'Алфавіт', sounds: 'Звуки', read: 'Читаємо', spell: 'Спелінг' };
 
-const safe = (p, d = []) => p.catch(e => { console.warn('course data', e); return d; });
+// збій окремого файлу — курс збирається без нього, але не кешується (інакше кроки зникли б до кінця сесії)
+let degraded = false;
+const safe = (p, d = []) => p.catch(e => { console.warn('course data', e); degraded = true; return d; });
 
 let built = null;
 /** Курс з розв'язаними кроками (кешується на сесію: зміст статичний) */
 export function loadCourse() {
-  built ||= build().catch(e => { built = null; throw e; });
-  return built;
+  if (built) return built;
+  degraded = false;
+  const p = build().then(r => { if (degraded && built === p) built = null; return r; }).catch(e => { if (built === p) built = null; throw e; });
+  built = p;
+  return p;
 }
 
 async function build() {
@@ -151,7 +156,7 @@ function resolve(s, take, decks, pool, listenKey, lesson) {
       return w && { ...base, key: `write:${w.id}`, ref: w.id, title: w.title, sub: w.kindLabel || '', login: true, href: `#/writing/${w.id}` };
     }
     case 'practice':
-      return { ...base, key: 'practice', title: 'Закріпити', sub: 'Кілька коротких завдань з цього заняття' };
+      return { ...base, key: 'practice', title: 'Закріплення', sub: 'Кілька коротких завдань з цього заняття' };
     default: return null;
   }
 }
@@ -231,7 +236,7 @@ export async function summary() {
   const c = await loadCourse();
   const all = allLessons(c);
   const cur = currentLesson(c);
-  return { course: c, lesson: cur, unit: cur ? unitOfLesson(c, cur) : null, done: all.filter(lessonDone).length, total: all.length, finished: !cur };
+  return { course: c, lesson: cur, unit: cur ? unitOfLesson(c, cur) : null, done: all.filter(lessonDone).length, total: all.length, finished: !cur, passed: courseFinalPassed() };
 }
 
 // ---------- Питання для вправ і тестів ----------
@@ -245,7 +250,7 @@ export function wordQuestions(cards, pool, n, { reverse = 0.4 } = {}) {
   return shuffle(cards).slice(0, n).map(c => {
     const rev = Math.random() < reverse;
     const right = rev ? c.en : firstUk(c.uk);
-    const others = uniq(shuffle(pool.filter(p => p.en !== c.en)).map(p => (rev ? p.en : firstUk(p.uk))).filter(v => v && v !== right)).slice(0, 3);
+    const others = uniq(shuffle(pool.filter(p => p.en !== c.en && firstUk(p.uk) !== firstUk(c.uk))).map(p => (rev ? p.en : firstUk(p.uk))).filter(v => v && v !== right)).slice(0, 3);
     return { type: 'choice', id: `w:${c.id}:${rev ? 'r' : 'f'}`, prompt: rev ? firstUk(c.uk) : c.en, options: shuffle([right, ...others]), answer: right,
       explanation: `${c.en} — ${firstUk(c.uk)}`, _card: c };
   });
@@ -253,7 +258,7 @@ export function wordQuestions(cards, pool, n, { reverse = 0.4 } = {}) {
 /** Вправи уроків граматики (локальні, без AI): по per з кожного уроку */
 export async function grammarQuestions(ids, per) {
   const lessons = await Promise.all([...new Set(ids)].map(id => loadLesson(id).catch(() => null)));
-  return lessons.filter(Boolean).flatMap(l => shuffle((l.exercises || []).filter(e => EX_TYPES.has(e.type))).slice(0, per).map(e => ({ ...e, _lesson: l.id })));
+  return lessons.filter(Boolean).flatMap(l => shuffle((l.exercises || []).filter(e => EX_TYPES.has(e.type))).slice(0, per).map(e => ({ ...e, mistakeType: e.mistakeType || l.mistakeType, _lesson: l.id })));
 }
 const wordPool = (c) => allLessons(c).flatMap(l => l.steps.filter(s => s.type === 'words').flatMap(s => s.cards));
 

@@ -136,7 +136,7 @@ export default async function home(view) {
 function courseTile(sm) {
   return tx({ wide: true, icon: 'graduation-cap', href: '#/course', cls: 'hm-course',
     label: sm.finished ? 'Курс Pre-A1 пройдено' : `Курс Pre-A1 · розділ ${sm.unit.no}`,
-    sub: sm.finished ? 'Готові до A1? — підсумковий тест' : `Далі: ${sm.lesson.title}`,
+    sub: sm.finished ? (sm.passed ? 'Підсумковий тест складено' : 'Готові до A1? — підсумковий тест') : `Далі: ${sm.lesson.title}`,
     extra: sm.done && !sm.finished ? txBar(sm.done / sm.total, true) : null,
     end: sm.done && !sm.finished ? h('span.tx-pill', `${sm.done}/${sm.total}`) : undefined });
 }

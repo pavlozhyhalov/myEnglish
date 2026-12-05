@@ -139,7 +139,8 @@ function lessonPage(view, c, lesson, startAt) {
   const stopInline = () => { try { cleanup?.(); } catch { /* */ } cleanup = null; stopSpeech(); setFocus(false); };
   onLeave(view, stopInline);
   // повернулись з кроку (інша вкладка, голос) — стан міг змінитися
-  const onVis = () => { if (!document.hidden && view.isConnected && !cleanup) draw(); };
+  let finishedShown = false;   // після «Заняття пройдено» повернення у вкладку не перемальовує сторінку заняття
+  const onVis = () => { if (!document.hidden && view.isConnected && !cleanup && !finishedShown) draw(); };
   document.addEventListener('visibilitychange', onVis);
   onLeave(view, () => document.removeEventListener('visibilitychange', onVis));
 
@@ -167,8 +168,9 @@ function lessonPage(view, c, lesson, startAt) {
     const open = lesson.steps.findIndex((s, i) => i > cur && !stepDone(lesson, s));
     if (open >= 0) { cur = open; draw(); window.scrollTo({ top: 0 }); return; }
     const anyOpen = lesson.steps.findIndex(s => !stepDone(lesson, s));
-    if (anyOpen >= 0 && cur !== n - 1) { cur = anyOpen; draw(); window.scrollTo({ top: 0 }); return; }
+    if (anyOpen >= 0) { cur = anyOpen; draw(); window.scrollTo({ top: 0 }); return; }
     finishLesson(lesson);
+    finishedShown = true;
     finished(view, c, lesson);
   }
 
@@ -271,10 +273,12 @@ function wordsStep(box, c, step, done, back) {
 
 /** Коротка вправа заняття: правила й слова заняття */
 async function practiceStep(box, c, lesson, done) {
-  const timer = activityTimer('grammar');
   const qs = await practiceSet(c, lesson);
+  // пішли зі сторінки, поки вправа завантажувалась — таймер не запускаємо (інакше він рахував би час без кінця)
+  if (!box.isConnected) return () => {};
+  const timer = activityTimer('grammar');
   if (!qs.length) { timer.stop(); done(txResult({ icon: 'check-circle', tone: 'good', label: 'Вправа', title: 'Тут поки немає завдань' })); return () => {}; }
-  runExercises(box, qs, { title: 'Закріпити', onDone: (res) => {
+  runExercises(box, qs, { title: 'Закріплення', onDone: (res) => {
     timer.stop();
     const wrong = res.results.filter(r => !r.ok);
     done(h('div.stack-lg',
