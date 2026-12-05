@@ -2,6 +2,7 @@
  {
   "id": "a0-hello-emma",
   "level": "A0",
+  "unit": "u2-hello",
   "topic": "life",
   "title": "Hello, I'm Emma",
   "titleUk": "Привіт, я Емма",
@@ -83,6 +84,7 @@
  {
   "id": "a0-my-family",
   "level": "A0",
+  "unit": "u4-family",
   "topic": "family",
   "title": "This Is My Family",
   "titleUk": "Це моя родина",
@@ -173,6 +175,7 @@
  {
   "id": "a0-my-flat",
   "level": "A0",
+  "unit": "u5-home",
   "topic": "life",
   "title": "My Little Flat",
   "titleUk": "Моя маленька квартира",
@@ -262,6 +265,7 @@
  {
   "id": "a0-breakfast",
   "level": "A0",
+  "unit": "u6-food",
   "topic": "food",
   "title": "Breakfast at Home",
   "titleUk": "Сніданок удома",
@@ -351,6 +355,7 @@
  {
   "id": "a0-taras-kyiv",
   "level": "A0",
+  "unit": "u8-city",
   "topic": "city",
   "title": "Taras in Kyiv",
   "titleUk": "Тарас у Києві",
@@ -445,6 +450,7 @@
  {
   "id": "a0-corner-shop",
   "level": "A0",
+  "unit": "u3-numbers",
   "topic": "money",
   "title": "At the Corner Shop",
   "titleUk": "У магазині біля дому",
@@ -537,6 +543,7 @@
  {
   "id": "a0-coffee-please",
   "level": "A0",
+  "unit": "u6-food",
   "topic": "food",
   "title": "A Coffee, Please",
   "titleUk": "Каву, будь ласка",
@@ -630,6 +637,7 @@
  {
   "id": "a0-sun-and-rain",
   "level": "A0",
+  "unit": "u9-free-time",
   "topic": "nature",
   "title": "Sun and Rain",
   "titleUk": "Сонце й дощ",
@@ -724,6 +732,7 @@
  {
   "id": "a0-new-phone",
   "level": "A0",
+  "unit": "u7-day",
   "topic": "technology",
   "title": "My New Phone",
   "titleUk": "Мій новий телефон",
@@ -818,6 +827,7 @@
  {
   "id": "a0-sunday-borscht",
   "level": "A0",
+  "unit": "u4-family",
   "topic": "family",
   "title": "Sunday Borscht",
   "titleUk": "Недільний борщ",
@@ -912,6 +922,7 @@
  {
   "id": "a0-free-time",
   "level": "A0",
+  "unit": "u9-free-time",
   "topic": "life",
   "title": "My Free Time",
   "titleUk": "Мій вільний час",
@@ -1005,6 +1016,7 @@
  {
   "id": "a0-annas-day",
   "level": "A0",
+  "unit": "u7-day",
   "topic": "work",
   "title": "Anna's Day",
   "titleUk": "День Анни",
@@ -1097,6 +1109,1507 @@
      "At nine"
     ],
     "why": "У тексті: \"She goes to bed at eleven\" — вона лягає спати об одинадцятій."
+   }
+  ]
+ },
+ {
+  "id": "a0-first-lesson",
+  "level": "A0",
+  "unit": "u1-sounds",
+  "topic": "culture",
+  "title": "My First English Lesson",
+  "titleUk": "Мій перший урок англійської",
+  "text": [
+   "Today is my first English lesson. The teacher is Mr Hill. “Hello, everyone!” he says. “Hello!” we say. There are ten people in the class.",
+   "We have books and pens. Mr Hill writes five words on the board: hello, yes, no, please, thank you. We listen and repeat. Then he says, “Please open your books.”",
+   "English is new for me, but it is fun!"
+  ],
+  "glossary": [
+   {
+    "w": "lesson",
+    "uk": "урок"
+   },
+   {
+    "w": "teacher",
+    "uk": "вчитель"
+   },
+   {
+    "w": "board",
+    "uk": "дошка (у класі)"
+   },
+   {
+    "w": "listen and repeat",
+    "uk": "слухайте й повторюйте"
+   },
+   {
+    "w": "open",
+    "uk": "відкрийте"
+   },
+   {
+    "w": "fun",
+    "uk": "весело (цікаво)"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Who is Mr Hill?",
+    "options": [
+     "The teacher",
+     "A student",
+     "A doctor",
+     "A friend"
+    ],
+    "why": "У тексті: \"The teacher is Mr Hill\" — вчитель — містер Гілл."
+   },
+   {
+    "q": "How many people are in the class?",
+    "options": [
+     "Ten",
+     "Two",
+     "Twelve",
+     "Five"
+    ],
+    "why": "У тексті: \"There are ten people in the class\" — у класі десять людей."
+   },
+   {
+    "q": "What does Mr Hill write on the board?",
+    "options": [
+     "Five words",
+     "Ten names",
+     "Numbers",
+     "A letter"
+    ],
+    "why": "У тексті: \"Mr Hill writes five words on the board\" — він пише на дошці п'ять слів."
+   },
+   {
+    "q": "English is … for the writer.",
+    "options": [
+     "new, but fun",
+     "old and boring",
+     "very easy",
+     "very bad"
+    ],
+    "why": "У тексті: \"English is new for me, but it is fun!\" — англійська для мене нова, але це весело."
+   }
+  ]
+ },
+ {
+  "id": "a0-spell-it",
+  "level": "A0",
+  "unit": "u1-sounds",
+  "topic": "culture",
+  "title": "Can You Spell That?",
+  "titleUk": "Скажіть по буквах",
+  "text": [
+   "Oksana is at the library in Leeds. She wants a library card.",
+   "“What's your name, please?” asks the man. “Oksana Melnyk.” “Can you spell that, please?” “Yes. O-K-S-A-N-A. M-E-L-N-Y-K.” “Thank you. And your email?” “It's oksana dot m at mail dot com.” “Great. Here is your card.”",
+   "Now Oksana can take books home. She is very happy."
+  ],
+  "glossary": [
+   {
+    "w": "library",
+    "uk": "бібліотека"
+   },
+   {
+    "w": "library card",
+    "uk": "читацький квиток"
+   },
+   {
+    "w": "spell",
+    "uk": "назвати по буквах"
+   },
+   {
+    "w": "dot",
+    "uk": "крапка (в адресі)"
+   },
+   {
+    "w": "take books home",
+    "uk": "брати книжки додому"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Where is Oksana?",
+    "options": [
+     "At the library",
+     "At school",
+     "At home",
+     "At the shop"
+    ],
+    "why": "У тексті: \"Oksana is at the library in Leeds\" — Оксана в бібліотеці в Лідсі."
+   },
+   {
+    "q": "What does Oksana want?",
+    "options": [
+     "A library card",
+     "A new book",
+     "A coffee",
+     "A phone"
+    ],
+    "why": "У тексті: \"She wants a library card\" — вона хоче читацький квиток."
+   },
+   {
+    "q": "How do you spell her surname?",
+    "options": [
+     "M-E-L-N-Y-K",
+     "M-E-L-N-I-K",
+     "M-A-L-N-Y-K",
+     "M-E-L-K-Y-N"
+    ],
+    "why": "Оксана каже: \"M-E-L-N-Y-K\" — Мельник."
+   },
+   {
+    "q": "What can Oksana do now?",
+    "options": [
+     "Take books home",
+     "Read in a café",
+     "Call her mum",
+     "Go to work"
+    ],
+    "why": "У тексті: \"Now Oksana can take books home\" — тепер Оксана може брати книжки додому."
+   }
+  ]
+ },
+ {
+  "id": "a0-classroom",
+  "level": "A0",
+  "unit": "u1-sounds",
+  "topic": "culture",
+  "title": "In the Classroom",
+  "titleUk": "У класі",
+  "text": [
+   "Our classroom is big and light. There is a board, a desk for the teacher and twelve chairs. On my desk, I have a notebook, a pen and a dictionary.",
+   "The teacher, Ms Green, shows us a picture. “Look at the picture. What is it?” “It's a cat!” says Tom. “Good! C-A-T, cat.”",
+   "We say the word again. Then we write it in our notebooks."
+  ],
+  "glossary": [
+   {
+    "w": "classroom",
+    "uk": "клас (кімната для уроків)"
+   },
+   {
+    "w": "light",
+    "uk": "світлий"
+   },
+   {
+    "w": "notebook",
+    "uk": "зошит"
+   },
+   {
+    "w": "dictionary",
+    "uk": "словник"
+   },
+   {
+    "w": "Look at",
+    "uk": "Подивіться на"
+   },
+   {
+    "w": "again",
+    "uk": "ще раз"
+   }
+  ],
+  "questions": [
+   {
+    "q": "The classroom is…",
+    "options": [
+     "big and light",
+     "small and dark",
+     "cold",
+     "old"
+    ],
+    "why": "У тексті: \"Our classroom is big and light\" — наш клас великий і світлий."
+   },
+   {
+    "q": "How many chairs are there?",
+    "options": [
+     "Twelve",
+     "Two",
+     "Ten",
+     "Twenty"
+    ],
+    "why": "У тексті: \"twelve chairs\" — дванадцять стільців."
+   },
+   {
+    "q": "What is in the picture?",
+    "options": [
+     "A cat",
+     "A dog",
+     "A pen",
+     "A desk"
+    ],
+    "why": "У тексті: \"It's a cat!\" — це кіт!"
+   },
+   {
+    "q": "Where do they write the word?",
+    "options": [
+     "In their notebooks",
+     "On the board",
+     "On the desk",
+     "In a dictionary"
+    ],
+    "why": "У тексті: \"we write it in our notebooks\" — ми пишемо його в зошитах."
+   }
+  ]
+ },
+ {
+  "id": "a0-new-colleague",
+  "level": "A0",
+  "unit": "u2-hello",
+  "topic": "work",
+  "title": "A New Colleague",
+  "titleUk": "Новий колега",
+  "text": [
+   "Hi, I'm Marco. I'm from Italy, from Milan. I'm Italian. I'm a cook. Now I live in Manchester. I work in a restaurant in the city centre.",
+   "My new colleague is Daniel. He's from Ireland. He's very friendly. We speak English at work. My English is not very good, but Daniel says, “No problem, Marco!”",
+   "At home, I speak Italian with my wife."
+  ],
+  "glossary": [
+   {
+    "w": "Italian",
+    "uk": "італієць; італійська (мова)"
+   },
+   {
+    "w": "cook",
+    "uk": "кухар"
+   },
+   {
+    "w": "colleague",
+    "uk": "колега"
+   },
+   {
+    "w": "friendly",
+    "uk": "привітний"
+   },
+   {
+    "w": "speak",
+    "uk": "розмовляти (говорити)"
+   },
+   {
+    "w": "at work",
+    "uk": "на роботі"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Where is Marco from?",
+    "options": [
+     "Italy",
+     "Ireland",
+     "England",
+     "Spain"
+    ],
+    "why": "У тексті: \"I'm from Italy, from Milan\" — я з Італії, з Мілана."
+   },
+   {
+    "q": "What is Marco's job?",
+    "options": [
+     "He's a cook",
+     "He's a teacher",
+     "He's a driver",
+     "He's a doctor"
+    ],
+    "why": "У тексті: \"I'm a cook\" — я кухар."
+   },
+   {
+    "q": "Who is Daniel?",
+    "options": [
+     "Marco's colleague",
+     "Marco's son",
+     "Marco's brother",
+     "A waiter"
+    ],
+    "why": "У тексті: \"My new colleague is Daniel\" — мій новий колега — Деніел."
+   },
+   {
+    "q": "What language does Marco speak at home?",
+    "options": [
+     "Italian",
+     "English",
+     "Irish",
+     "French"
+    ],
+    "why": "У тексті: \"At home, I speak Italian with my wife\" — удома я розмовляю з дружиною італійською."
+   }
+  ]
+ },
+ {
+  "id": "a0-hello-from-kharkiv",
+  "level": "A0",
+  "unit": "u2-hello",
+  "topic": "life",
+  "title": "Hello from Kharkiv",
+  "titleUk": "Привіт із Харкова",
+  "text": [
+   "Hello! I'm Iryna. I'm Ukrainian. I'm from Kharkiv, a big city in the east of Ukraine. I'm twenty-eight. I'm a student.",
+   "Now I'm in Dublin, in Ireland. I study English here. My teacher is Sarah. She's from Dublin. My classmates are from Brazil, Japan and Poland. We're all friends!"
+  ],
+  "glossary": [
+   {
+    "w": "Ukrainian",
+    "uk": "українка (українець)"
+   },
+   {
+    "w": "east",
+    "uk": "схід"
+   },
+   {
+    "w": "student",
+    "uk": "студентка (студент)"
+   },
+   {
+    "w": "study",
+    "uk": "навчатися (вчити)"
+   },
+   {
+    "w": "classmates",
+    "uk": "одногрупники",
+    "en": "classmate"
+   },
+   {
+    "w": "all",
+    "uk": "усі"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Where is Iryna from?",
+    "options": [
+     "Kharkiv",
+     "Dublin",
+     "Kyiv",
+     "Lviv"
+    ],
+    "why": "У тексті: \"I'm from Kharkiv\" — я з Харкова."
+   },
+   {
+    "q": "How old is Iryna?",
+    "options": [
+     "Twenty-eight",
+     "Eighteen",
+     "Twenty-two",
+     "Thirty-eight"
+    ],
+    "why": "У тексті: \"I'm twenty-eight\" — мені двадцять вісім."
+   },
+   {
+    "q": "Where is Iryna now?",
+    "options": [
+     "In Dublin",
+     "In Kharkiv",
+     "In London",
+     "In Japan"
+    ],
+    "why": "У тексті: \"Now I'm in Dublin, in Ireland\" — зараз я в Дубліні, в Ірландії."
+   },
+   {
+    "q": "Where are her classmates from?",
+    "options": [
+     "Brazil, Japan and Poland",
+     "Ireland and England",
+     "Ukraine",
+     "Italy and Spain"
+    ],
+    "why": "У тексті: \"My classmates are from Brazil, Japan and Poland\" — мої одногрупники з Бразилії, Японії та Польщі."
+   }
+  ]
+ },
+ {
+  "id": "a0-dad-is-sixty",
+  "level": "A0",
+  "unit": "u3-numbers",
+  "topic": "family",
+  "title": "Dad Is Sixty",
+  "titleUk": "Татові шістдесят",
+  "text": [
+   "Today is my dad's birthday. He is sixty. My mum is fifty-eight. My sister Lucy is thirty-one, and I am twenty-seven.",
+   "We buy a cake for Dad. It's twenty-two pounds. We also buy sixty candles. Ha-ha! No, just six.",
+   "Dad is very happy. “Thank you! I'm not old. I'm sixty years young!” he says."
+  ],
+  "glossary": [
+   {
+    "w": "birthday",
+    "uk": "день народження"
+   },
+   {
+    "w": "fifty-eight",
+    "uk": "п'ятдесят вісім"
+   },
+   {
+    "w": "cake",
+    "uk": "торт"
+   },
+   {
+    "w": "candles",
+    "uk": "свічки",
+    "en": "candle"
+   },
+   {
+    "w": "just",
+    "uk": "лише"
+   },
+   {
+    "w": "years young",
+    "uk": "років «молодий» (жарт замість years old)"
+   }
+  ],
+  "questions": [
+   {
+    "q": "How old is Dad?",
+    "options": [
+     "Sixty",
+     "Sixteen",
+     "Fifty-eight",
+     "Six"
+    ],
+    "why": "У тексті: \"He is sixty\" — йому шістдесят."
+   },
+   {
+    "q": "How old is Lucy?",
+    "options": [
+     "Thirty-one",
+     "Thirteen",
+     "Twenty-seven",
+     "Thirty"
+    ],
+    "why": "У тексті: \"My sister Lucy is thirty-one\" — моїй сестрі Люсі тридцять один."
+   },
+   {
+    "q": "How much is the cake?",
+    "options": [
+     "Twenty-two pounds",
+     "Twelve pounds",
+     "Sixty pounds",
+     "Six pounds"
+    ],
+    "why": "У тексті: \"It's twenty-two pounds\" — він коштує двадцять два фунти."
+   },
+   {
+    "q": "How many candles do they buy?",
+    "options": [
+     "Six",
+     "Sixty",
+     "Sixteen",
+     "One"
+    ],
+    "why": "У тексті: \"No, just six\" — ні, лише шість."
+   }
+  ]
+ },
+ {
+  "id": "a0-market",
+  "level": "A0",
+  "unit": "u3-numbers",
+  "topic": "money",
+  "title": "At the Market",
+  "titleUk": "На ринку",
+  "text": [
+   "On Saturday, I go to the market. It's big and busy. Apples are two pounds a kilo. Bananas are one pound fifty. Tomatoes are three pounds.",
+   "I buy two kilos of apples and a kilo of tomatoes. “How much is it?” “Seven pounds, please.” I give the man ten pounds. He gives me three pounds back.",
+   "“Thank you! See you next week!”"
+  ],
+  "glossary": [
+   {
+    "w": "market",
+    "uk": "ринок"
+   },
+   {
+    "w": "busy",
+    "uk": "людний (багато людей)"
+   },
+   {
+    "w": "a kilo",
+    "uk": "кілограм",
+    "en": "kilo"
+   },
+   {
+    "w": "Tomatoes",
+    "uk": "помідори",
+    "en": "tomato"
+   },
+   {
+    "w": "give",
+    "uk": "давати"
+   },
+   {
+    "w": "back",
+    "uk": "назад (решта)"
+   }
+  ],
+  "questions": [
+   {
+    "q": "When does the writer go to the market?",
+    "options": [
+     "On Saturday",
+     "On Monday",
+     "Every day",
+     "On Sunday"
+    ],
+    "why": "У тексті: \"On Saturday, I go to the market\" — у суботу я йду на ринок."
+   },
+   {
+    "q": "How much are apples?",
+    "options": [
+     "Two pounds a kilo",
+     "One pound fifty",
+     "Three pounds a kilo",
+     "Ten pounds"
+    ],
+    "why": "У тексті: \"Apples are two pounds a kilo\" — яблука по два фунти за кілограм."
+   },
+   {
+    "q": "How much is everything?",
+    "options": [
+     "Seven pounds",
+     "Ten pounds",
+     "Three pounds",
+     "Five pounds"
+    ],
+    "why": "У тексті: \"Seven pounds, please\" — сім фунтів, будь ласка."
+   },
+   {
+    "q": "How much money does the man give back?",
+    "options": [
+     "Three pounds",
+     "Seven pounds",
+     "Ten pounds",
+     "One pound"
+    ],
+    "why": "У тексті: \"He gives me three pounds back\" — він дає мені три фунти решти."
+   }
+  ]
+ },
+ {
+  "id": "a0-best-friend",
+  "level": "A0",
+  "unit": "u4-family",
+  "topic": "relationships",
+  "title": "My Best Friend",
+  "titleUk": "Моя найкраща подруга",
+  "text": [
+   "My best friend is Hannah. She is tall and slim, with long red hair and green eyes. She's funny and very kind.",
+   "Hannah is a vet. She loves animals. She has two cats and a horse! Her husband is Ben. He's short and quiet, but he's very clever. They don't have children.",
+   "Every Friday, we have dinner together and talk for hours."
+  ],
+  "glossary": [
+   {
+    "w": "best friend",
+    "uk": "найкращий друг (найкраща подруга)"
+   },
+   {
+    "w": "tall",
+    "uk": "високий"
+   },
+   {
+    "w": "slim",
+    "uk": "струнка (стрункий)"
+   },
+   {
+    "w": "hair",
+    "uk": "волосся"
+   },
+   {
+    "w": "funny",
+    "uk": "весела (кумедна)"
+   },
+   {
+    "w": "vet",
+    "uk": "ветеринар"
+   },
+   {
+    "w": "clever",
+    "uk": "розумний"
+   }
+  ],
+  "questions": [
+   {
+    "q": "What colour is Hannah's hair?",
+    "options": [
+     "Red",
+     "Black",
+     "Brown",
+     "Blonde"
+    ],
+    "why": "У тексті: \"with long red hair\" — з довгим рудим волоссям."
+   },
+   {
+    "q": "What is Hannah's job?",
+    "options": [
+     "She's a vet",
+     "She's a nurse",
+     "She's a teacher",
+     "She's a cook"
+    ],
+    "why": "У тексті: \"Hannah is a vet\" — Ганна ветеринарка."
+   },
+   {
+    "q": "What is Ben like?",
+    "options": [
+     "Short and quiet",
+     "Tall and funny",
+     "Slim and loud",
+     "Old and sad"
+    ],
+    "why": "У тексті: \"He's short and quiet\" — він невисокий і тихий."
+   },
+   {
+    "q": "When do they have dinner together?",
+    "options": [
+     "Every Friday",
+     "Every day",
+     "On Sunday",
+     "Never"
+    ],
+    "why": "У тексті: \"Every Friday, we have dinner together\" — щоп'ятниці ми вечеряємо разом."
+   }
+  ]
+ },
+ {
+  "id": "a0-where-are-my-keys",
+  "level": "A0",
+  "unit": "u5-home",
+  "topic": "life",
+  "title": "Where Are My Keys?",
+  "titleUk": "Де мої ключі?",
+  "text": [
+   "It's eight o'clock. I'm late! Where are my keys? They aren't on the table. They aren't in my bag. Are they under the sofa? No. There's a pen and an old sock under the sofa, but no keys.",
+   "My phone is on the bed. My coat is on the chair. Now I look in my coat pocket. Yes! My keys are in my pocket. Ha-ha! Now I can go."
+  ],
+  "glossary": [
+   {
+    "w": "I'm late",
+    "uk": "я запізнююся"
+   },
+   {
+    "w": "keys",
+    "uk": "ключі",
+    "en": "key"
+   },
+   {
+    "w": "under",
+    "uk": "під"
+   },
+   {
+    "w": "sock",
+    "uk": "шкарпетка"
+   },
+   {
+    "w": "coat",
+    "uk": "пальто"
+   },
+   {
+    "w": "pocket",
+    "uk": "кишеня"
+   }
+  ],
+  "questions": [
+   {
+    "q": "What time is it?",
+    "options": [
+     "Eight o'clock",
+     "Seven o'clock",
+     "Nine o'clock",
+     "Ten o'clock"
+    ],
+    "why": "У тексті: \"It's eight o'clock\" — зараз восьма година."
+   },
+   {
+    "q": "What is under the sofa?",
+    "options": [
+     "A pen and an old sock",
+     "The keys",
+     "The phone",
+     "A cat"
+    ],
+    "why": "У тексті: \"There's a pen and an old sock under the sofa\" — під диваном ручка і стара шкарпетка."
+   },
+   {
+    "q": "Where is the phone?",
+    "options": [
+     "On the bed",
+     "On the table",
+     "In the bag",
+     "Under the sofa"
+    ],
+    "why": "У тексті: \"My phone is on the bed\" — мій телефон на ліжку."
+   },
+   {
+    "q": "Where are the keys?",
+    "options": [
+     "In the coat pocket",
+     "In the bag",
+     "On the table",
+     "Under the bed"
+    ],
+    "why": "У тексті: \"My keys are in my pocket\" — мої ключі в кишені (пальта)."
+   }
+  ]
+ },
+ {
+  "id": "a0-grandmas-house",
+  "level": "A0",
+  "unit": "u5-home",
+  "topic": "family",
+  "title": "Grandma's House",
+  "titleUk": "Бабусина хата",
+  "text": [
+   "My grandma lives in a village near Poltava. Her house is old and small, but it is very cosy. There are two rooms and a big kitchen. In the kitchen, there is a big old stove. The walls are white and blue.",
+   "There is a garden with apple trees and flowers. There are also hens! In summer, I visit Grandma. We sit in the garden and drink tea."
+  ],
+  "glossary": [
+   {
+    "w": "grandma",
+    "uk": "бабуся"
+   },
+   {
+    "w": "village",
+    "uk": "село"
+   },
+   {
+    "w": "cosy",
+    "uk": "затишний"
+   },
+   {
+    "w": "stove",
+    "uk": "піч"
+   },
+   {
+    "w": "hens",
+    "uk": "кури",
+    "en": "hen"
+   },
+   {
+    "w": "In summer",
+    "uk": "Улітку"
+   },
+   {
+    "w": "visit",
+    "uk": "відвідувати (приїжджати в гості)"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Where does Grandma live?",
+    "options": [
+     "In a village near Poltava",
+     "In Kyiv",
+     "In a flat in Poltava",
+     "In London"
+    ],
+    "why": "У тексті: \"My grandma lives in a village near Poltava\" — бабуся живе в селі біля Полтави."
+   },
+   {
+    "q": "How many rooms are there?",
+    "options": [
+     "Two and a kitchen",
+     "Three",
+     "One",
+     "Four and a kitchen"
+    ],
+    "why": "У тексті: \"There are two rooms and a big kitchen\" — дві кімнати й велика кухня."
+   },
+   {
+    "q": "What colour are the walls?",
+    "options": [
+     "White and blue",
+     "Yellow",
+     "Green and white",
+     "Red"
+    ],
+    "why": "У тексті: \"The walls are white and blue\" — стіни біло-сині."
+   },
+   {
+    "q": "What is in the garden?",
+    "options": [
+     "Apple trees, flowers and hens",
+     "A car",
+     "A swimming pool",
+     "A big dog"
+    ],
+    "why": "У тексті: \"a garden with apple trees and flowers… also hens\" — садок з яблунями, квітами… і кури."
+   }
+  ]
+ },
+ {
+  "id": "a0-lunch-for-two",
+  "level": "A0",
+  "unit": "u6-food",
+  "topic": "food",
+  "title": "Lunch for Two",
+  "titleUk": "Обід на двох",
+  "text": [
+   "Emma and Jack are in a small café. It's one o'clock. “What would you like?” asks the waitress. “I'd like a cheese sandwich and some tomato soup, please,” says Emma. “And I'd like a chicken salad,” says Jack. “Any drinks?” “Two orange juices, please.”",
+   "The food is good. After lunch, Jack asks for the bill. It's eighteen pounds. “Let's pay half each,” says Emma."
+  ],
+  "glossary": [
+   {
+    "w": "waitress",
+    "uk": "офіціантка"
+   },
+   {
+    "w": "I'd like",
+    "uk": "я хотів би (хотіла б)"
+   },
+   {
+    "w": "soup",
+    "uk": "суп"
+   },
+   {
+    "w": "chicken",
+    "uk": "курка (куряча)"
+   },
+   {
+    "w": "orange juices",
+    "uk": "апельсинові соки",
+    "en": "orange juice"
+   },
+   {
+    "w": "bill",
+    "uk": "рахунок"
+   },
+   {
+    "w": "half each",
+    "uk": "навпіл (кожен половину)"
+   }
+  ],
+  "questions": [
+   {
+    "q": "What time is it?",
+    "options": [
+     "One o'clock",
+     "Two o'clock",
+     "Twelve o'clock",
+     "Eight o'clock"
+    ],
+    "why": "У тексті: \"It's one o'clock\" — зараз перша година."
+   },
+   {
+    "q": "What does Emma have?",
+    "options": [
+     "A cheese sandwich and tomato soup",
+     "A chicken salad",
+     "Pizza",
+     "Fish and chips"
+    ],
+    "why": "У тексті: \"I'd like a cheese sandwich and some tomato soup\" — сендвіч із сиром і томатний суп."
+   },
+   {
+    "q": "What do they drink?",
+    "options": [
+     "Orange juice",
+     "Coffee",
+     "Tea",
+     "Water"
+    ],
+    "why": "У тексті: \"Two orange juices, please\" — два апельсинові соки, будь ласка."
+   },
+   {
+    "q": "How much is the bill?",
+    "options": [
+     "Eighteen pounds",
+     "Eight pounds",
+     "Eighty pounds",
+     "Twenty pounds"
+    ],
+    "why": "У тексті: \"It's eighteen pounds\" — вісімнадцять фунтів."
+   }
+  ]
+ },
+ {
+  "id": "a0-toms-week",
+  "level": "A0",
+  "unit": "u7-day",
+  "topic": "work",
+  "title": "Tom's Week",
+  "titleUk": "Тиждень Тома",
+  "text": [
+   "Tom is a bus driver in Glasgow. He works from Tuesday to Saturday. He gets up at five o'clock. He doesn't have breakfast at home. He has coffee and a sandwich at work.",
+   "He finishes at two. In the afternoon, he goes swimming. On Sunday and Monday, he doesn't work. He sleeps late and visits his parents. Does Tom like his job? Yes, he does!"
+  ],
+  "glossary": [
+   {
+    "w": "bus driver",
+    "uk": "водій автобуса"
+   },
+   {
+    "w": "from Tuesday to Saturday",
+    "uk": "з вівторка до суботи"
+   },
+   {
+    "w": "gets up",
+    "uk": "встає",
+    "en": "get up"
+   },
+   {
+    "w": "doesn't",
+    "uk": "не (з he, she, it)"
+   },
+   {
+    "w": "finishes",
+    "uk": "закінчує",
+    "en": "finish"
+   },
+   {
+    "w": "In the afternoon",
+    "uk": "Після обіду (вдень)"
+   },
+   {
+    "w": "sleeps late",
+    "uk": "довго спить",
+    "en": "sleep late"
+   }
+  ],
+  "questions": [
+   {
+    "q": "What is Tom's job?",
+    "options": [
+     "He's a bus driver",
+     "He's a cook",
+     "He's a teacher",
+     "He's a taxi driver"
+    ],
+    "why": "У тексті: \"Tom is a bus driver\" — Том водій автобуса."
+   },
+   {
+    "q": "When does Tom get up?",
+    "options": [
+     "At five o'clock",
+     "At seven",
+     "At two",
+     "At ten"
+    ],
+    "why": "У тексті: \"He gets up at five o'clock\" — він встає о п'ятій."
+   },
+   {
+    "q": "When doesn't Tom work?",
+    "options": [
+     "On Sunday and Monday",
+     "On Saturday",
+     "On Tuesday",
+     "On Friday"
+    ],
+    "why": "У тексті: \"On Sunday and Monday, he doesn't work\" — у неділю й понеділок він не працює."
+   },
+   {
+    "q": "What does Tom do in the afternoon?",
+    "options": [
+     "He goes swimming",
+     "He sleeps",
+     "He drives a bus",
+     "He cooks"
+    ],
+    "why": "У тексті: \"In the afternoon, he goes swimming\" — після обіду він ходить плавати."
+   }
+  ]
+ },
+ {
+  "id": "a0-to-the-station",
+  "level": "A0",
+  "unit": "u8-city",
+  "topic": "city",
+  "title": "The Way to the Station",
+  "titleUk": "Дорога до вокзалу",
+  "text": [
+   "“Excuse me, where is the station?” asks a tourist. “Go straight on to the bank. Then turn right. Walk past the park. The station is opposite the museum, next to a big hotel.” “Is it far?” “No, it's about ten minutes on foot.” “Thank you!”",
+   "The tourist goes straight on, turns right and walks past the park. There it is — the station!"
+  ],
+  "glossary": [
+   {
+    "w": "tourist",
+    "uk": "турист"
+   },
+   {
+    "w": "Go straight on",
+    "uk": "Ідіть прямо"
+   },
+   {
+    "w": "turn right",
+    "uk": "поверніть праворуч"
+   },
+   {
+    "w": "past",
+    "uk": "повз"
+   },
+   {
+    "w": "opposite",
+    "uk": "навпроти"
+   },
+   {
+    "w": "next to",
+    "uk": "поруч з"
+   },
+   {
+    "w": "on foot",
+    "uk": "пішки"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Where does the tourist want to go?",
+    "options": [
+     "To the station",
+     "To the bank",
+     "To the museum",
+     "To the park"
+    ],
+    "why": "У тексті: \"Excuse me, where is the station?\" — перепрошую, де вокзал?"
+   },
+   {
+    "q": "Where is the station?",
+    "options": [
+     "Opposite the museum",
+     "Next to the bank",
+     "In the park",
+     "Behind the hotel"
+    ],
+    "why": "У тексті: \"The station is opposite the museum\" — вокзал навпроти музею."
+   },
+   {
+    "q": "Is it far?",
+    "options": [
+     "No, ten minutes on foot",
+     "Yes, it's very far",
+     "Yes, an hour by bus",
+     "No, it's next door"
+    ],
+    "why": "У тексті: \"it's about ten minutes on foot\" — приблизно десять хвилин пішки."
+   },
+   {
+    "q": "After the bank, the tourist turns…",
+    "options": [
+     "right",
+     "left",
+     "back",
+     "round"
+    ],
+    "why": "У тексті: \"Then turn right\" — потім поверніть праворуч."
+   }
+  ]
+ },
+ {
+  "id": "a0-lviv-tram",
+  "level": "A0",
+  "unit": "u8-city",
+  "topic": "city",
+  "title": "By Tram in Lviv",
+  "titleUk": "Трамваєм у Львові",
+  "text": [
+   "Andriy lives in Lviv. He doesn't have a car. Every day, he goes to work by tram. The tram stop is near his house. A ticket is cheap. The tram is slow, but Andriy likes it.",
+   "He looks out of the window at the old streets, the churches and the cafés. His office is in the city centre, next to the Opera House. On Friday, he walks home with his friend."
+  ],
+  "glossary": [
+   {
+    "w": "by tram",
+    "uk": "трамваєм"
+   },
+   {
+    "w": "tram stop",
+    "uk": "трамвайна зупинка"
+   },
+   {
+    "w": "cheap",
+    "uk": "дешевий"
+   },
+   {
+    "w": "slow",
+    "uk": "повільний"
+   },
+   {
+    "w": "looks out of the window",
+    "uk": "дивиться у вікно",
+    "en": "look out of the window"
+   },
+   {
+    "w": "churches",
+    "uk": "церкви",
+    "en": "church"
+   },
+   {
+    "w": "Opera House",
+    "uk": "Оперний театр"
+   },
+   {
+    "w": "walks home",
+    "uk": "іде додому пішки",
+    "en": "walk home"
+   }
+  ],
+  "questions": [
+   {
+    "q": "How does Andriy go to work?",
+    "options": [
+     "By tram",
+     "By car",
+     "By bus",
+     "On foot"
+    ],
+    "why": "У тексті: \"he goes to work by tram\" — він їздить на роботу трамваєм."
+   },
+   {
+    "q": "The tram is…",
+    "options": [
+     "slow, but he likes it",
+     "fast and expensive",
+     "always full",
+     "new and big"
+    ],
+    "why": "У тексті: \"The tram is slow, but Andriy likes it\" — трамвай повільний, але Андрію подобається."
+   },
+   {
+    "q": "Where is Andriy's office?",
+    "options": [
+     "Next to the Opera House",
+     "Near his house",
+     "In a church",
+     "At the station"
+    ],
+    "why": "У тексті: \"His office is… next to the Opera House\" — його офіс поруч з Оперним театром."
+   },
+   {
+    "q": "What does Andriy do on Friday?",
+    "options": [
+     "He walks home with a friend",
+     "He takes a taxi",
+     "He works late",
+     "He goes to the cinema"
+    ],
+    "why": "У тексті: \"On Friday, he walks home with his friend\" — у п'ятницю він іде додому пішки з другом."
+   }
+  ]
+ },
+ {
+  "id": "a0-winter-weekend",
+  "level": "A0",
+  "unit": "u9-free-time",
+  "topic": "nature",
+  "title": "A Winter Weekend",
+  "titleUk": "Зимові вихідні",
+  "text": [
+   "It's January. It's cold and snowy — minus five. I wear a warm coat, a hat, a scarf and gloves. I love winter weekends!",
+   "On Saturday, my friends and I go to the mountains. I can ski, but not very well. My friend Lily can't ski, so she goes walking. In the evening, we sit by the fire and play cards. I like playing cards, but Lily always wins!"
+  ],
+  "glossary": [
+   {
+    "w": "snowy",
+    "uk": "сніжно"
+   },
+   {
+    "w": "minus five",
+    "uk": "мінус п'ять"
+   },
+   {
+    "w": "scarf",
+    "uk": "шарф"
+   },
+   {
+    "w": "gloves",
+    "uk": "рукавички",
+    "en": "glove"
+   },
+   {
+    "w": "mountains",
+    "uk": "гори",
+    "en": "mountain"
+   },
+   {
+    "w": "ski",
+    "uk": "кататися на лижах"
+   },
+   {
+    "w": "by the fire",
+    "uk": "біля вогню (каміна)"
+   },
+   {
+    "w": "wins",
+    "uk": "виграє",
+    "en": "win"
+   }
+  ],
+  "questions": [
+   {
+    "q": "What's the weather like?",
+    "options": [
+     "Cold and snowy",
+     "Hot and sunny",
+     "Warm and rainy",
+     "Windy and warm"
+    ],
+    "why": "У тексті: \"It's cold and snowy\" — холодно й сніжно."
+   },
+   {
+    "q": "Can the writer ski?",
+    "options": [
+     "Yes, but not very well",
+     "No, not at all",
+     "Yes, very well",
+     "Only in summer"
+    ],
+    "why": "У тексті: \"I can ski, but not very well\" — я вмію кататися на лижах, але не дуже добре."
+   },
+   {
+    "q": "What does Lily do?",
+    "options": [
+     "She goes walking",
+     "She skis",
+     "She sleeps",
+     "She cooks"
+    ],
+    "why": "У тексті: \"Lily can't ski, so she goes walking\" — Лілі не вміє кататися, тому йде на прогулянку."
+   },
+   {
+    "q": "Who always wins at cards?",
+    "options": [
+     "Lily",
+     "The writer",
+     "Nobody",
+     "The friends"
+    ],
+    "why": "У тексті: \"Lily always wins!\" — Лілі завжди виграє!"
+   }
+  ]
+ },
+ {
+  "id": "a0-this-is-me",
+  "level": "A0",
+  "unit": "u10-ready",
+  "topic": "life",
+  "title": "This Is Me",
+  "titleUk": "Це я",
+  "text": [
+   "Hello! My name is Sofia. I'm from Portugal, but now I live in Bristol. I'm thirty-four. I'm a nurse. I live in a small flat with my husband and our son, Leo. He's six.",
+   "I get up at half past six and I work in a big hospital. In my free time, I like swimming and cooking. My English is better now. I can say a lot!"
+  ],
+  "glossary": [
+   {
+    "w": "but",
+    "uk": "але"
+   },
+   {
+    "w": "husband",
+    "uk": "чоловік (у шлюбі)"
+   },
+   {
+    "w": "half past six",
+    "uk": "пів на сьому (6:30)"
+   },
+   {
+    "w": "free time",
+    "uk": "вільний час"
+   },
+   {
+    "w": "better",
+    "uk": "кращий (краще)"
+   },
+   {
+    "w": "a lot",
+    "uk": "багато"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Where does Sofia live now?",
+    "options": [
+     "In Bristol",
+     "In Portugal",
+     "In London",
+     "In Lisbon"
+    ],
+    "why": "У тексті: \"now I live in Bristol\" — тепер я живу в Бристолі."
+   },
+   {
+    "q": "Who is Leo?",
+    "options": [
+     "Her son",
+     "Her husband",
+     "Her brother",
+     "Her friend"
+    ],
+    "why": "У тексті: \"our son, Leo\" — наш син Лео."
+   },
+   {
+    "q": "When does Sofia get up?",
+    "options": [
+     "At half past six",
+     "At six",
+     "At seven",
+     "At half past seven"
+    ],
+    "why": "У тексті: \"I get up at half past six\" — я встаю о пів на сьому."
+   },
+   {
+    "q": "What does Sofia like?",
+    "options": [
+     "Swimming and cooking",
+     "Football and music",
+     "Shopping",
+     "Skiing"
+    ],
+    "why": "У тексті: \"I like swimming and cooking\" — я люблю плавати й готувати."
+   }
+  ]
+ },
+ {
+  "id": "a0-yesterday",
+  "level": "A0",
+  "unit": "u10-ready",
+  "topic": "travel",
+  "title": "Yesterday Was Great",
+  "titleUk": "Учора було чудово",
+  "text": [
+   "Yesterday was Saturday. The weather was sunny and warm. I was at the beach with my friends. The sea was cold, but the sand was hot.",
+   "We were very hungry, so at one o'clock we were in a fish restaurant. The fish was fresh and tasty. In the evening, I was tired but happy. Today is Sunday. I'm at home and it's raining."
+  ],
+  "glossary": [
+   {
+    "w": "Yesterday",
+    "uk": "Учора"
+   },
+   {
+    "w": "was",
+    "uk": "був (була, було) — минулий час від is",
+    "en": "be"
+   },
+   {
+    "w": "were",
+    "uk": "були — минулий час від are",
+    "en": "be"
+   },
+   {
+    "w": "beach",
+    "uk": "пляж"
+   },
+   {
+    "w": "sea",
+    "uk": "море"
+   },
+   {
+    "w": "sand",
+    "uk": "пісок"
+   },
+   {
+    "w": "tired",
+    "uk": "втомлений"
+   }
+  ],
+  "questions": [
+   {
+    "q": "What day was yesterday?",
+    "options": [
+     "Saturday",
+     "Sunday",
+     "Friday",
+     "Monday"
+    ],
+    "why": "У тексті: \"Yesterday was Saturday\" — учора була субота."
+   },
+   {
+    "q": "How was the weather?",
+    "options": [
+     "Sunny and warm",
+     "Cold and rainy",
+     "Snowy",
+     "Windy and cold"
+    ],
+    "why": "У тексті: \"The weather was sunny and warm\" — погода була сонячна й тепла."
+   },
+   {
+    "q": "Where were they at one o'clock?",
+    "options": [
+     "In a fish restaurant",
+     "At the beach",
+     "At home",
+     "In the sea"
+    ],
+    "why": "У тексті: \"at one o'clock we were in a fish restaurant\" — о першій ми були в рибному ресторані."
+   },
+   {
+    "q": "What's the weather like today?",
+    "options": [
+     "It's raining",
+     "It's sunny",
+     "It's snowing",
+     "It's hot"
+    ],
+    "why": "У тексті: \"Today is Sunday… it's raining\" — сьогодні неділя… іде дощ."
+   }
+  ]
+ },
+ {
+  "id": "a0-my-plans",
+  "level": "A0",
+  "unit": "u10-ready",
+  "topic": "life",
+  "title": "My Plans",
+  "titleUk": "Мої плани",
+  "text": [
+   "My name is Bohdan. I'm from Odesa. This year, I'm a beginner in English. Next year, I'm going to learn more! I'm going to watch films in English and read short books.",
+   "In summer, I'm going to visit my cousin in Toronto. He lives in Canada with his wife. I'm going to speak English with them every day. It's a big plan, but I can do it!"
+  ],
+  "glossary": [
+   {
+    "w": "beginner",
+    "uk": "початківець"
+   },
+   {
+    "w": "Next year",
+    "uk": "Наступного року"
+   },
+   {
+    "w": "I'm going to",
+    "uk": "я збираюся (план)"
+   },
+   {
+    "w": "learn",
+    "uk": "вчити (навчитися)"
+   },
+   {
+    "w": "cousin",
+    "uk": "двоюрідний брат (сестра)"
+   },
+   {
+    "w": "plan",
+    "uk": "план"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Where is Bohdan from?",
+    "options": [
+     "Odesa",
+     "Toronto",
+     "Kyiv",
+     "Canada"
+    ],
+    "why": "У тексті: \"I'm from Odesa\" — я з Одеси."
+   },
+   {
+    "q": "What is Bohdan going to watch?",
+    "options": [
+     "Films in English",
+     "Football",
+     "The news",
+     "Cartoons"
+    ],
+    "why": "У тексті: \"I'm going to watch films in English\" — я збираюся дивитися фільми англійською."
+   },
+   {
+    "q": "Who lives in Toronto?",
+    "options": [
+     "His cousin",
+     "His brother",
+     "His parents",
+     "His friend"
+    ],
+    "why": "У тексті: \"my cousin in Toronto\" — мій двоюрідний брат у Торонто."
+   },
+   {
+    "q": "What is Bohdan going to do every day in Canada?",
+    "options": [
+     "Speak English",
+     "Watch TV",
+     "Work",
+     "Swim"
+    ],
+    "why": "У тексті: \"I'm going to speak English with them every day\" — я збираюся щодня говорити з ними англійською."
    }
   ]
  },
