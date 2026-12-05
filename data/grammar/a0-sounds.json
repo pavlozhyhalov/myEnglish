@@ -1,0 +1,239 @@
+{
+ "id": "a0-sounds",
+ "title": "Звуки, яких немає в українській",
+ "titleEn": "Sounds that are different from Ukrainian",
+ "unit": "Звуки й письмо",
+ "courseUnit": "u1-sounds",
+ "level": "A0",
+ "mistakeType": "other",
+ "explanation": "**th** — кінчик язика між зубами: глухо — *think, three*; дзвінко — *this, mother*. Не [с], [з] чи [ф].\n**w** — губи трубочкою, як коротке [у]: *we, water*. Не [в].\n**h** — легкий видих, як на холодне скло: *hello, house*. Не українське [г].\n**ng** у кінці — носом, без [г]: *sing, morning*.\n**r** — язик не тремтить; британською після голосної часто не звучить: *car* [ка:].\n\nДовгий і короткий звук — різні слова: *ship* — *sheep*, *live* — *leave*.",
+ "guide": {
+  "idea": "Кілька звуків українською не передати, а від них залежить значення слова — їх варто ставити з перших слів.",
+  "use": [
+   {
+    "when": "Язик між зубами: th",
+    "note": "Кінчик язика торкається верхніх зубів.",
+    "en": "I think it's three.",
+    "uk": "Думаю, це три."
+   },
+   {
+    "when": "Губи трубочкою: w",
+    "note": "Звук починається як коротке [у], а не [в].",
+    "en": "We want water.",
+    "uk": "Ми хочемо води."
+   },
+   {
+    "when": "Довгий чи короткий звук",
+    "note": "Від довжини звуку залежить слово.",
+    "en": "This is a ship, not a sheep.",
+    "uk": "Це корабель, а не вівця."
+   }
+  ],
+  "vs": [
+   {
+    "title": "live чи leave?",
+    "a": {
+     "en": "I live in Kyiv.",
+     "uk": "Я живу в Києві.",
+     "note": "Короткий звук — жити."
+    },
+    "b": {
+     "en": "I leave at six.",
+     "uk": "Я йду о шостій.",
+     "note": "Довгий звук — іти, їхати геть."
+    }
+   }
+  ],
+  "signals": [],
+  "mistakes": [
+   {
+    "wrong": "I sink so.",
+    "right": "I think so.",
+    "why": "[с] замість th дає інше слово: sink — «тонути»."
+   },
+   {
+    "wrong": "Vine, please.",
+    "right": "Wine, please.",
+    "why": "[в] замість w дає інше слово: vine — виноградна лоза."
+   },
+   {
+    "wrong": "I leave in London.",
+    "right": "I live in London.",
+    "why": "Довгий звук дав інше слово: leave — «іти геть»."
+   }
+  ]
+ },
+ "formula": [
+  "**th** — язик між зубами: *think, this*",
+  "**w** — губи трубочкою: *we, water*",
+  "**ship** — коротко · **sheep** — довго"
+ ],
+ "table": {
+  "head": [
+   "Звук",
+   "Як",
+   "Слова"
+  ],
+  "rows": [
+   [
+    "th",
+    "язик між зубами, глухо",
+    "think, three, thanks"
+   ],
+   [
+    "th",
+    "язик між зубами, дзвінко",
+    "this, that, mother"
+   ],
+   [
+    "w",
+    "губи трубочкою",
+    "we, water, white"
+   ],
+   [
+    "h",
+    "легкий видих",
+    "hello, house, hand"
+   ],
+   [
+    "ng",
+    "носом, без [г]",
+    "sing, morning, long"
+   ],
+   [
+    "i / ee",
+    "коротко / довго",
+    "ship — sheep, live — leave"
+   ]
+  ]
+ },
+ "examples": [
+  {
+   "en": "Thank you.",
+   "uk": "Дякую."
+  },
+  {
+   "en": "I think so.",
+   "uk": "Думаю, так."
+  },
+  {
+   "en": "This is my mother.",
+   "uk": "Це моя мама."
+  },
+  {
+   "en": "We want water.",
+   "uk": "Ми хочемо води."
+  },
+  {
+   "en": "Hello! How are you?",
+   "uk": "Привіт! Як справи?"
+  },
+  {
+   "en": "Good morning!",
+   "uk": "Доброго ранку!"
+  },
+  {
+   "en": "I live in Lviv.",
+   "uk": "Я живу у Львові."
+  },
+  {
+   "en": "Three white cups, please.",
+   "uk": "Три білі чашки, будь ласка."
+  }
+ ],
+ "tip": "Тренуйте пари слів уголос: *three — tree, wine — vine, ship — sheep*. Якщо вас не зрозуміли, найчастіше справа саме в цих звуках.",
+ "exercises": [
+  {
+   "type": "choice",
+   "prompt": "Корабель — це…",
+   "options": [
+    "ship",
+    "sheep"
+   ],
+   "answer": "ship",
+   "explanation": "Короткий звук — ship; довгий — sheep (вівця)."
+  },
+  {
+   "type": "choice",
+   "prompt": "Which word has th?",
+   "options": [
+    "three",
+    "tree",
+    "free"
+   ],
+   "answer": "three",
+   "explanation": "th — у слові three (три)."
+  },
+  {
+   "type": "choice",
+   "prompt": "Вино — це…",
+   "options": [
+    "wine",
+    "vine"
+   ],
+   "answer": "wine",
+   "explanation": "w — губи трубочкою: wine."
+  },
+  {
+   "type": "choice",
+   "prompt": "Жити — це…",
+   "options": [
+    "live",
+    "leave"
+   ],
+   "answer": "live",
+   "explanation": "Короткий звук — live; довгий — leave (іти геть)."
+  },
+  {
+   "type": "input",
+   "prompt": "Дякую. — ___ you.",
+   "answer": [
+    "Thank"
+   ],
+   "explanation": "thank — язик між зубами."
+  },
+  {
+   "type": "input",
+   "prompt": "Думаю, так. — I ___ so.",
+   "answer": [
+    "think"
+   ],
+   "explanation": "think — з th, не sink."
+  },
+  {
+   "type": "error",
+   "sentence": "I sink so.",
+   "wrongIndex": 1,
+   "correction": "think",
+   "alt": [],
+   "explanation": "sink — «тонути»; потрібно think."
+  },
+  {
+   "type": "error",
+   "sentence": "I leave in London.",
+   "wrongIndex": 1,
+   "correction": "live",
+   "alt": [],
+   "explanation": "Жити — live (короткий звук)."
+  },
+  {
+   "type": "order",
+   "prompt": "Це моя мама.",
+   "answer": [
+    "This is my mother."
+   ],
+   "explanation": ""
+  },
+  {
+   "type": "translate",
+   "uk": "Доброго ранку!",
+   "answer": [
+    "Good morning!",
+    "Good morning",
+    "Morning!",
+    "Morning"
+   ],
+   "explanation": ""
+  }
+ ]
+}

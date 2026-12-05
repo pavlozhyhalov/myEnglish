@@ -1,0 +1,233 @@
+{
+ "id": "a0-dont-doesnt",
+ "title": "Не: I don't, she doesn't",
+ "titleEn": "Present Simple negative: don't / doesn't",
+ "unit": "Теперішні часи",
+ "courseUnit": "u7-day",
+ "level": "A0",
+ "mistakeType": "tenses",
+ "explanation": "**I / you / we / they** + **don't** + дія: *I **don't** eat meat.*\n**he / she / it** + **doesn't** + дія: *She **doesn't** eat meat.*\n\nПісля *doesn't* дія **без -s**: *He doesn't work*, а не ~~doesn't works~~.\n*don't* = do not, *doesn't* = does not.\nЗ **be** — інакше: *I'm not, she isn't* (без don't).",
+ "guide": {
+  "idea": "«Не» перед дією англійською — це don't або doesn't; одного not замало.",
+  "use": [
+   {
+    "when": "Чого ви не робите",
+    "note": "Звички, смаки, робота.",
+    "en": "I don't drink coffee.",
+    "uk": "Я не п'ю кави."
+   },
+   {
+    "when": "Про іншу людину",
+    "note": "he / she — doesn't.",
+    "en": "My husband doesn't cook.",
+    "uk": "Мій чоловік не готує."
+   },
+   {
+    "when": "Не розумію, не знаю",
+    "note": "Корисні фрази в розмові.",
+    "en": "Sorry, I don't understand.",
+    "uk": "Вибачте, я не розумію."
+   }
+  ],
+  "vs": [
+   {
+    "title": "doesn't чи isn't?",
+    "a": {
+     "en": "She doesn't work here.",
+     "uk": "Вона тут не працює.",
+     "note": "Є дія (work) — doesn't."
+    },
+    "b": {
+     "en": "She isn't at work.",
+     "uk": "Її немає на роботі.",
+     "note": "Дії немає (де, яка) — isn't."
+    }
+   }
+  ],
+  "signals": [],
+  "mistakes": [
+   {
+    "wrong": "I not like fish.",
+    "right": "I don't like fish.",
+    "why": "«Не» перед дією — don't."
+   },
+   {
+    "wrong": "She doesn't works.",
+    "right": "She doesn't work.",
+    "why": "Після doesn't — дія без -s."
+   },
+   {
+    "wrong": "He don't drive.",
+    "right": "He doesn't drive.",
+    "why": "he / she / it — doesn't."
+   }
+  ]
+ },
+ "formula": [
+  "**I / you / we / they don't** + дія",
+  "**he / she / it doesn't** + дія (без -s)",
+  "з *be*: **I'm not, isn't, aren't**"
+ ],
+ "table": {
+  "head": [
+   "+",
+   "−"
+  ],
+  "rows": [
+   [
+    "I work.",
+    "I don't work."
+   ],
+   [
+    "You like tea.",
+    "You don't like tea."
+   ],
+   [
+    "She works.",
+    "She doesn't work."
+   ],
+   [
+    "He has a car.",
+    "He doesn't have a car."
+   ],
+   [
+    "They live here.",
+    "They don't live here."
+   ]
+  ]
+ },
+ "examples": [
+  {
+   "en": "I don't eat meat.",
+   "uk": "Я не їм м'яса."
+  },
+  {
+   "en": "She doesn't speak German.",
+   "uk": "Вона не говорить німецькою."
+  },
+  {
+   "en": "We don't live in the city.",
+   "uk": "Ми живемо не в місті."
+  },
+  {
+   "en": "He doesn't work on Sundays.",
+   "uk": "Він не працює в неділю."
+  },
+  {
+   "en": "Sorry, I don't know.",
+   "uk": "Вибачте, я не знаю."
+  },
+  {
+   "en": "My mum doesn't like cold weather.",
+   "uk": "Мама не любить холодної погоди."
+  },
+  {
+   "en": "They don't have a car.",
+   "uk": "У них немає машини."
+  },
+  {
+   "en": "Oksana doesn't drink coffee — only tea.",
+   "uk": "Оксана не п'є кави — лише чай."
+  }
+ ],
+ "tip": "-s «переходить» у *doesn't*: *She work**s*** → *She doe**s**n't work*. Дія лишається без -s.",
+ "exercises": [
+  {
+   "type": "choice",
+   "prompt": "I ___ like fish.",
+   "options": [
+    "don't",
+    "doesn't",
+    "not"
+   ],
+   "answer": "don't",
+   "explanation": "I → don't."
+  },
+  {
+   "type": "choice",
+   "prompt": "She ___ drive.",
+   "options": [
+    "doesn't",
+    "don't",
+    "isn't"
+   ],
+   "answer": "doesn't",
+   "explanation": "she → doesn't."
+  },
+  {
+   "type": "choice",
+   "prompt": "He doesn't ___ in a bank.",
+   "options": [
+    "work",
+    "works",
+    "working"
+   ],
+   "answer": "work",
+   "explanation": "Після doesn't — без -s."
+  },
+  {
+   "type": "choice",
+   "prompt": "We ___ at home now.",
+   "options": [
+    "aren't",
+    "don't",
+    "doesn't"
+   ],
+   "answer": "aren't",
+   "explanation": "Дії немає (де) — be: aren't."
+  },
+  {
+   "type": "input",
+   "prompt": "They ___ have a car.",
+   "answer": [
+    "don't",
+    "do not"
+   ],
+   "explanation": "they → don't."
+  },
+  {
+   "type": "input",
+   "prompt": "My dad ___ cook. (не)",
+   "answer": [
+    "doesn't",
+    "does not"
+   ],
+   "explanation": "he → doesn't."
+  },
+  {
+   "type": "error",
+   "sentence": "She don't eat meat.",
+   "wrongIndex": 1,
+   "correction": "doesn't",
+   "alt": [],
+   "explanation": "she → doesn't."
+  },
+  {
+   "type": "error",
+   "sentence": "He doesn't speaks English.",
+   "wrongIndex": 2,
+   "correction": "speak",
+   "alt": [],
+   "explanation": "Після doesn't — без -s."
+  },
+  {
+   "type": "order",
+   "prompt": "Я не розумію.",
+   "answer": [
+    "I don't understand."
+   ],
+   "explanation": ""
+  },
+  {
+   "type": "translate",
+   "uk": "Вона не працює в неділю.",
+   "answer": [
+    "She doesn't work on Sunday.",
+    "She doesn't work on Sundays.",
+    "She does not work on Sunday.",
+    "She does not work on Sundays."
+   ],
+   "explanation": ""
+  }
+ ]
+}

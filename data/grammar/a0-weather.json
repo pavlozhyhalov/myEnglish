@@ -1,0 +1,245 @@
+{
+ "id": "a0-weather",
+ "title": "Погода: It's sunny, it's raining",
+ "titleEn": "The weather: It's…",
+ "unit": "Основи речення",
+ "courseUnit": "u9-free-time",
+ "level": "A0",
+ "mistakeType": "other",
+ "explanation": "Про погоду починаємо з **It's**: *It's cold. It's sunny.*\n- **It's** + прикметник: *hot, warm, cold, sunny, cloudy, windy, rainy*\n- дощ чи сніг іде зараз — ***It's raining. It's snowing.***\n- температура: *It's twenty degrees.* · мінус — *minus five*\n\nПитання: ***What's the weather like?*** — *It's sunny and warm.*\n**It** тут нічого не означає, але без нього речення не буває.",
+ "guide": {
+  "idea": "Українською кажемо «Холодно», «Іде дощ» без підмета, а англійською про погоду завжди починаємо з It's.",
+  "use": [
+   {
+    "when": "Яка погода",
+    "note": "It's + cold, hot, sunny…",
+    "en": "It's cold today.",
+    "uk": "Сьогодні холодно."
+   },
+   {
+    "when": "Що падає з неба зараз",
+    "note": "It's raining / snowing.",
+    "en": "Take an umbrella — it's raining.",
+    "uk": "Візьми парасольку — іде дощ."
+   },
+   {
+    "when": "Питаємо",
+    "note": "What's the weather like?",
+    "en": "What's the weather like in Odesa? — It's hot.",
+    "uk": "Яка погода в Одесі? — Спекотно."
+   }
+  ],
+  "vs": [
+   {
+    "title": "It's raining чи It's rainy?",
+    "a": {
+     "en": "It's raining.",
+     "uk": "Іде дощ.",
+     "note": "Зараз, цієї хвилини."
+    },
+    "b": {
+     "en": "It's often rainy in London.",
+     "uk": "У Лондоні часто дощить.",
+     "note": "Яка погода зазвичай — rainy."
+    }
+   }
+  ],
+  "signals": [],
+  "mistakes": [
+   {
+    "wrong": "Is cold.",
+    "right": "It's cold.",
+    "why": "Без it речення неповне."
+   },
+   {
+    "wrong": "It's rain.",
+    "right": "It's raining.",
+    "why": "Дощ іде зараз — raining."
+   },
+   {
+    "wrong": "How is the weather like?",
+    "right": "What's the weather like?",
+    "why": "Питання — What's the weather like?"
+   }
+  ]
+ },
+ "formula": [
+  "**It's** + cold / hot / sunny / windy",
+  "**It's raining / snowing.**",
+  "**What's the weather like?**"
+ ],
+ "table": {
+  "head": [
+   "Погода",
+   "Англійською"
+  ],
+  "rows": [
+   [
+    "сонячно",
+    "It's sunny."
+   ],
+   [
+    "хмарно",
+    "It's cloudy."
+   ],
+   [
+    "вітряно",
+    "It's windy."
+   ],
+   [
+    "іде дощ",
+    "It's raining."
+   ],
+   [
+    "іде сніг",
+    "It's snowing."
+   ],
+   [
+    "тепло",
+    "It's warm."
+   ],
+   [
+    "спекотно",
+    "It's hot."
+   ],
+   [
+    "холодно",
+    "It's cold."
+   ]
+  ]
+ },
+ "examples": [
+  {
+   "en": "It's sunny today.",
+   "uk": "Сьогодні сонячно."
+  },
+  {
+   "en": "It's very cold in January.",
+   "uk": "У січні дуже холодно."
+  },
+  {
+   "en": "It's raining again!",
+   "uk": "Знову дощ!"
+  },
+  {
+   "en": "What's the weather like?",
+   "uk": "Яка погода?"
+  },
+  {
+   "en": "It's windy and cloudy.",
+   "uk": "Вітряно й хмарно."
+  },
+  {
+   "en": "It's twenty-five degrees.",
+   "uk": "Двадцять п'ять градусів."
+  },
+  {
+   "en": "It's snowing in the Carpathians.",
+   "uk": "У Карпатах іде сніг."
+  },
+  {
+   "en": "It's warm in spring.",
+   "uk": "Навесні тепло."
+  }
+ ],
+ "tip": "Про погоду не пропускайте *It's*: ~~Very hot today~~ → ***It's** very hot today.*",
+ "exercises": [
+  {
+   "type": "choice",
+   "prompt": "___ cold today.",
+   "options": [
+    "It's",
+    "Is",
+    "It"
+   ],
+   "answer": "It's",
+   "explanation": "Погода — It's."
+  },
+  {
+   "type": "choice",
+   "prompt": "Look! It's ___ .",
+   "options": [
+    "snowing",
+    "snow",
+    "snows"
+   ],
+   "answer": "snowing",
+   "explanation": "Зараз — snowing."
+  },
+  {
+   "type": "choice",
+   "prompt": "What's the weather ___ ?",
+   "options": [
+    "like",
+    "is",
+    "how"
+   ],
+   "answer": "like",
+   "explanation": "What's the weather like?"
+  },
+  {
+   "type": "choice",
+   "prompt": "It's ___ . Take your sunglasses.",
+   "options": [
+    "sunny",
+    "rainy",
+    "snowing"
+   ],
+   "answer": "sunny",
+   "explanation": "Сонячно — sunny."
+  },
+  {
+   "type": "input",
+   "prompt": "Іде дощ. — It's ___ .",
+   "answer": [
+    "raining"
+   ],
+   "explanation": "Дощ іде зараз — raining."
+  },
+  {
+   "type": "input",
+   "prompt": "Вітряно. — It's ___ .",
+   "answer": [
+    "windy"
+   ],
+   "explanation": "Вітряно — windy."
+  },
+  {
+   "type": "error",
+   "sentence": "Is very hot today.",
+   "wrongIndex": 0,
+   "correction": "It's",
+   "alt": [
+    "It is"
+   ],
+   "explanation": "Погода — It's."
+  },
+  {
+   "type": "error",
+   "sentence": "It's rain now.",
+   "wrongIndex": 1,
+   "correction": "raining",
+   "alt": [],
+   "explanation": "Зараз — raining."
+  },
+  {
+   "type": "order",
+   "prompt": "Яка погода?",
+   "answer": [
+    "What's the weather like?"
+   ],
+   "explanation": ""
+  },
+  {
+   "type": "translate",
+   "uk": "Сьогодні холодно.",
+   "answer": [
+    "It's cold today.",
+    "It is cold today.",
+    "Today it's cold.",
+    "Today it is cold."
+   ],
+   "explanation": ""
+  }
+ ]
+}

@@ -1,0 +1,234 @@
+{
+ "id": "a0-frequency",
+ "title": "Як часто? always, often, never",
+ "titleEn": "Adverbs of frequency: always, often, never",
+ "unit": "Будова речення",
+ "courseUnit": "u9-free-time",
+ "level": "A0",
+ "mistakeType": "word_order",
+ "explanation": "**always** (завжди) → **usually** (зазвичай) → **often** (часто) → **sometimes** (іноді) → **never** (ніколи)\n\nМісце:\n- **перед** дією: *I **often** read.*\n- **після** am / is / are: *She **is always** late.*\n\n**never** уже має «не» — без don't: *I **never** eat meat.*\nПитання: ***How often** do you…?* — *every day, once a week, twice a month*.",
+ "guide": {
+  "idea": "Ці слова кажуть, як часто ви щось робите: always — завжди, never — ніколи.",
+  "use": [
+   {
+    "when": "Звички",
+    "note": "Слово частоти — перед дією.",
+    "en": "I usually walk to work.",
+    "uk": "Я зазвичай ходжу на роботу пішки."
+   },
+   {
+    "when": "З am / is / are",
+    "note": "Слово частоти — після be.",
+    "en": "He's often tired on Mondays.",
+    "uk": "У понеділок він часто втомлений."
+   },
+   {
+    "when": "Як часто?",
+    "note": "How often…? — every day, once a week.",
+    "en": "How often do you go to the gym? — Twice a week.",
+    "uk": "Як часто ти ходиш у спортзал? — Двічі на тиждень."
+   }
+  ],
+  "vs": [
+   {
+    "title": "I often read чи I'm often…?",
+    "a": {
+     "en": "I often read.",
+     "uk": "Я часто читаю.",
+     "note": "Є дія — слово перед нею."
+    },
+    "b": {
+     "en": "I'm often busy.",
+     "uk": "Я часто зайнятий.",
+     "note": "am / is / are — слово після."
+    }
+   }
+  ],
+  "signals": [],
+  "mistakes": [
+   {
+    "wrong": "I don't never eat meat.",
+    "right": "I never eat meat.",
+    "why": "never уже має «не» — без don't."
+   },
+   {
+    "wrong": "I go often to the cinema.",
+    "right": "I often go to the cinema.",
+    "why": "Слово частоти — перед дією."
+   },
+   {
+    "wrong": "She always is late.",
+    "right": "She is always late.",
+    "why": "Після is — слово частоти."
+   }
+  ]
+ },
+ "formula": [
+  "**always · usually · often · sometimes · never**",
+  "перед дією: *I often read.*",
+  "після **am / is / are**: *I'm never late.*"
+ ],
+ "table": {
+  "head": [
+   "Слово",
+   "Як часто",
+   "Приклад"
+  ],
+  "rows": [
+   [
+    "always",
+    "100%",
+    "I always have breakfast."
+   ],
+   [
+    "usually",
+    "90%",
+    "I usually get up at seven."
+   ],
+   [
+    "often",
+    "70%",
+    "We often eat out."
+   ],
+   [
+    "sometimes",
+    "40%",
+    "I sometimes cook."
+   ],
+   [
+    "never",
+    "0%",
+    "She never drinks coffee."
+   ]
+  ]
+ },
+ "examples": [
+  {
+   "en": "I always drink tea in the morning.",
+   "uk": "Я завжди п'ю чай уранці."
+  },
+  {
+   "en": "We usually have dinner at seven.",
+   "uk": "Ми зазвичай вечеряємо о сьомій."
+  },
+  {
+   "en": "She often calls her mum.",
+   "uk": "Вона часто дзвонить мамі."
+  },
+  {
+   "en": "I sometimes go to the cinema.",
+   "uk": "Я іноді ходжу в кіно."
+  },
+  {
+   "en": "He never eats fish.",
+   "uk": "Він ніколи не їсть риби."
+  },
+  {
+   "en": "My boss is always busy.",
+   "uk": "Мій начальник завжди зайнятий."
+  },
+  {
+   "en": "On Sundays we often make varenyky.",
+   "uk": "У неділю ми часто ліпимо вареники."
+  },
+  {
+   "en": "How often do you play football?",
+   "uk": "Як часто ти граєш у футбол?"
+  }
+ ],
+ "tip": "Українською «ніколи **не**» — два заперечення, англійською одне: *I **never** eat meat*, а не ~~I don't never~~.",
+ "exercises": [
+  {
+   "type": "choice",
+   "prompt": "I ___ eat meat. (0%)",
+   "options": [
+    "never",
+    "always",
+    "often"
+   ],
+   "answer": "never",
+   "explanation": "0% — never."
+  },
+  {
+   "type": "choice",
+   "prompt": "She is ___ late.",
+   "options": [
+    "always",
+    "usually is",
+    "never is"
+   ],
+   "answer": "always",
+   "explanation": "Після is — always."
+  },
+  {
+   "type": "choice",
+   "prompt": "Choose the right sentence.",
+   "options": [
+    "I often go to the gym.",
+    "I go often to the gym.",
+    "I go to often the gym."
+   ],
+   "answer": "I often go to the gym.",
+   "explanation": "Слово частоти — перед дією."
+  },
+  {
+   "type": "choice",
+   "prompt": "How ___ do you cook? — Every day.",
+   "options": [
+    "often",
+    "much",
+    "many"
+   ],
+   "answer": "often",
+   "explanation": "Як часто — How often."
+  },
+  {
+   "type": "input",
+   "prompt": "I ___ have breakfast. (завжди)",
+   "answer": [
+    "always"
+   ],
+   "explanation": "Завжди — always."
+  },
+  {
+   "type": "input",
+   "prompt": "We ___ go to the cinema. (іноді)",
+   "answer": [
+    "sometimes"
+   ],
+   "explanation": "Іноді — sometimes."
+  },
+  {
+   "type": "error",
+   "sentence": "I don't never drink coffee.",
+   "wrongIndex": 1,
+   "correction": "",
+   "alt": [],
+   "explanation": "never уже має «не» — don't не потрібне."
+  },
+  {
+   "type": "error",
+   "sentence": "He always tired in the evening.",
+   "wrongIndex": 1,
+   "correction": "is always",
+   "alt": [],
+   "explanation": "Потрібне is: He is always tired."
+  },
+  {
+   "type": "order",
+   "prompt": "Я зазвичай ходжу на роботу пішки.",
+   "answer": [
+    "I usually walk to work."
+   ],
+   "explanation": ""
+  },
+  {
+   "type": "translate",
+   "uk": "Він ніколи не їсть риби.",
+   "answer": [
+    "He never eats fish."
+   ],
+   "explanation": ""
+  }
+ ]
+}

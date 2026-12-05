@@ -1,0 +1,247 @@
+{
+ "id": "a0-pronouns",
+ "title": "Хто: I, you, he, she, it, we, they",
+ "titleEn": "Subject pronouns",
+ "unit": "Основи речення",
+ "courseUnit": "u2-hello",
+ "level": "A0",
+ "mistakeType": "other",
+ "explanation": "**I** — я (завжди з великої) · **you** — ти / ви\n**he** — він · **she** — вона · **it** — річ, тварина, погода\n**we** — ми · **they** — вони (і люди, і речі)\n\nХто стоїть на початку речення й не пропускається: *She's a doctor.*\n**you** — однаково для однієї людини й для багатьох, на «ти» і на «ви».",
+ "guide": {
+  "idea": "Англійською не скажеш просто «Лікар» чи «Вдома» — на початку речення завжди стоїть хто: I, she, they.",
+  "use": [
+   {
+    "when": "Про людину",
+    "note": "he — чоловік, she — жінка.",
+    "en": "Taras is my friend. He's a driver.",
+    "uk": "Тарас — мій друг. Він водій."
+   },
+   {
+    "when": "Про річ чи тварину",
+    "note": "Квартира, телефон, місто — it, а не he чи she.",
+    "en": "I like my flat. It's big.",
+    "uk": "Мені подобається моя квартира. Вона велика."
+   },
+   {
+    "when": "Про двох і більше",
+    "note": "they — і про людей, і про речі.",
+    "en": "Where are my keys? — They're on the table.",
+    "uk": "Де мої ключі? — На столі."
+   }
+  ],
+  "vs": [
+   {
+    "title": "she чи it?",
+    "a": {
+     "en": "This is Emma. She's a teacher.",
+     "uk": "Це Емма. Вона вчителька.",
+     "note": "Людина — she або he."
+    },
+    "b": {
+     "en": "This is my bag. It's new.",
+     "uk": "Це моя сумка. Вона нова.",
+     "note": "Річ — it, хоч українською «вона»."
+    }
+   }
+  ],
+  "signals": [],
+  "mistakes": [
+   {
+    "wrong": "Is at home.",
+    "right": "She's at home.",
+    "why": "Хто не пропускається — потрібне he, she, it…"
+   },
+   {
+    "wrong": "My phone is old. She is slow.",
+    "right": "My phone is old. It is slow.",
+    "why": "Речі — it, навіть якщо українською «вона»."
+   },
+   {
+    "wrong": "i am tired.",
+    "right": "I am tired.",
+    "why": "I («я») — завжди з великої букви."
+   }
+  ]
+ },
+ "formula": [
+  "**I · you · he · she · it · we · they** + am / is / are",
+  "людина — **he / she** · річ — **it**",
+  "багато — **they**"
+ ],
+ "table": {
+  "head": [
+   "Українською",
+   "Англійською",
+   "Приклад"
+  ],
+  "rows": [
+   [
+    "я",
+    "I",
+    "I'm Emma."
+   ],
+   [
+    "ти / ви",
+    "you",
+    "You're late."
+   ],
+   [
+    "він",
+    "he",
+    "He's a driver."
+   ],
+   [
+    "вона",
+    "she",
+    "She's at work."
+   ],
+   [
+    "воно (річ, тварина)",
+    "it",
+    "It's cold."
+   ],
+   [
+    "ми",
+    "we",
+    "We're friends."
+   ],
+   [
+    "вони",
+    "they",
+    "They're in Odesa."
+   ]
+  ]
+ },
+ "examples": [
+  {
+   "en": "He's a doctor.",
+   "uk": "Він лікар."
+  },
+  {
+   "en": "She's at work.",
+   "uk": "Вона на роботі."
+  },
+  {
+   "en": "It's my phone.",
+   "uk": "Це мій телефон."
+  },
+  {
+   "en": "We're from Kharkiv.",
+   "uk": "Ми з Харкова."
+  },
+  {
+   "en": "They're my children.",
+   "uk": "Це мої діти."
+  },
+  {
+   "en": "You're right.",
+   "uk": "Ти маєш рацію."
+  },
+  {
+   "en": "My car is old, but it's good.",
+   "uk": "Моя машина стара, але хороша."
+  },
+  {
+   "en": "Emma and I are friends.",
+   "uk": "Ми з Еммою друзі."
+  }
+ ],
+ "tip": "Усі речі — *it*: *the table — **it**, the city — **it***. *he / she* — лише про людей (і про домашніх улюбленців).",
+ "exercises": [
+  {
+   "type": "choice",
+   "prompt": "Oliver is my brother. ___ is a teacher.",
+   "options": [
+    "He",
+    "She",
+    "It"
+   ],
+   "answer": "He",
+   "explanation": "Oliver — чоловік → he."
+  },
+  {
+   "type": "choice",
+   "prompt": "This is my bag. ___ is new.",
+   "options": [
+    "She",
+    "It",
+    "He"
+   ],
+   "answer": "It",
+   "explanation": "Річ → it."
+  },
+  {
+   "type": "choice",
+   "prompt": "Emma and Oliver? ___ are at home.",
+   "options": [
+    "We",
+    "They",
+    "He"
+   ],
+   "answer": "They",
+   "explanation": "Двоє людей → they."
+  },
+  {
+   "type": "choice",
+   "prompt": "My keys? ___ are in my bag.",
+   "options": [
+    "It",
+    "They",
+    "We"
+   ],
+   "answer": "They",
+   "explanation": "Кілька речей → they."
+  },
+  {
+   "type": "input",
+   "prompt": "Oksana is from Lviv. ___ is a nurse.",
+   "answer": [
+    "She"
+   ],
+   "explanation": "Оксана — жінка → she."
+  },
+  {
+   "type": "input",
+   "prompt": "You and I are friends. → ___ are friends.",
+   "answer": [
+    "We"
+   ],
+   "explanation": "ти + я → we."
+  },
+  {
+   "type": "error",
+   "sentence": "My phone is new. She is good.",
+   "wrongIndex": 4,
+   "correction": "It",
+   "alt": [],
+   "explanation": "Телефон — річ → it."
+  },
+  {
+   "type": "error",
+   "sentence": "Is cold today.",
+   "wrongIndex": 0,
+   "correction": "It's",
+   "alt": [
+    "It is"
+   ],
+   "explanation": "Погода — It's cold."
+  },
+  {
+   "type": "order",
+   "prompt": "Вони в Одесі.",
+   "answer": [
+    "They're in Odesa."
+   ],
+   "explanation": ""
+  },
+  {
+   "type": "translate",
+   "uk": "Він водій.",
+   "answer": [
+    "He's a driver.",
+    "He is a driver."
+   ],
+   "explanation": ""
+  }
+ ]
+}

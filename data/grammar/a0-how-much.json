@@ -1,0 +1,235 @@
+{
+ "id": "a0-how-much",
+ "title": "Скільки? How much, how many, how old",
+ "titleEn": "How much? How many? How old?",
+ "unit": "Будова речення",
+ "courseUnit": "u3-numbers",
+ "level": "A0",
+ "mistakeType": "word_order",
+ "explanation": "**How much is** + одна річ? — *It's* + ціна.\n**How much are** + кілька речей? — *They're* + ціна.\n**How many** + множина? — скільки штук: *How many **cups**?*\n**How old** + is / are + хто? — вік: *How old **is** your son?*\n\nПісля How much / How old — спершу **is / are**, потім хто чи що.",
+ "guide": {
+  "idea": "Три найчастіші питання «скільки»: про ціну, про кількість і про вік.",
+  "use": [
+   {
+    "when": "Ціна",
+    "note": "How much — у магазині, кафе, на ринку.",
+    "en": "How much are these apples?",
+    "uk": "Скільки коштують ці яблука?"
+   },
+   {
+    "when": "Кількість",
+    "note": "How many + слово в множині.",
+    "en": "How many people? — Two, please.",
+    "uk": "Скільки вас? — Двоє, будь ласка."
+   },
+   {
+    "when": "Вік",
+    "note": "How old + is / are + хто.",
+    "en": "How old is your daughter?",
+    "uk": "Скільки років вашій доньці?"
+   }
+  ],
+  "vs": [
+   {
+    "title": "How much чи How many?",
+    "a": {
+     "en": "How much is it?",
+     "uk": "Скільки це коштує?",
+     "note": "Ціна, гроші."
+    },
+    "b": {
+     "en": "How many tickets?",
+     "uk": "Скільки квитків?",
+     "note": "Штуки, які можна порахувати."
+    }
+   }
+  ],
+  "signals": [],
+  "mistakes": [
+   {
+    "wrong": "How much costs it?",
+    "right": "How much is it?",
+    "why": "Після How much найпростіше — is / are."
+   },
+   {
+    "wrong": "How many years do you have?",
+    "right": "How old are you?",
+    "why": "Вік питають How old, а не «скільки років маєш»."
+   },
+   {
+    "wrong": "How much apples?",
+    "right": "How many apples?",
+    "why": "Яблука можна порахувати — How many."
+   }
+  ]
+ },
+ "formula": [
+  "**How much is / are** …? — ціна",
+  "**How many** + множина? — кількість",
+  "**How old is / are** …? — вік"
+ ],
+ "table": {
+  "head": [
+   "Питання",
+   "Відповідь"
+  ],
+  "rows": [
+   [
+    "How much is this bag?",
+    "It's thirty pounds."
+   ],
+   [
+    "How much are the tickets?",
+    "They're ten pounds each."
+   ],
+   [
+    "How many children have you got?",
+    "Two."
+   ],
+   [
+    "How many people?",
+    "Four, please."
+   ],
+   [
+    "How old is he?",
+    "He's six."
+   ],
+   [
+    "How old are your parents?",
+    "They're sixty."
+   ]
+  ]
+ },
+ "examples": [
+  {
+   "en": "How much is this coffee?",
+   "uk": "Скільки коштує ця кава?"
+  },
+  {
+   "en": "How much are the shoes?",
+   "uk": "Скільки коштують черевики?"
+  },
+  {
+   "en": "How many people? — Two, please.",
+   "uk": "Скільки вас? — Двоє, будь ласка."
+  },
+  {
+   "en": "How many brothers have you got?",
+   "uk": "Скільки в тебе братів?"
+  },
+  {
+   "en": "How old is your son?",
+   "uk": "Скільки років вашому синові?"
+  },
+  {
+   "en": "How old is Kyiv? — Very old!",
+   "uk": "Скільки років Києву? — Дуже багато!"
+  },
+  {
+   "en": "How many cups? — Three.",
+   "uk": "Скільки чашок? — Три."
+  },
+  {
+   "en": "They're ten pounds each.",
+   "uk": "Вони по десять фунтів."
+  }
+ ],
+ "tip": "Ціна кількох речей — з ***are***: *How much **are** the apples? — **They're** two pounds.*",
+ "exercises": [
+  {
+   "type": "choice",
+   "prompt": "How ___ is this bag? — Twenty pounds.",
+   "options": [
+    "much",
+    "many",
+    "old"
+   ],
+   "answer": "much",
+   "explanation": "Ціна — How much."
+  },
+  {
+   "type": "choice",
+   "prompt": "How ___ people? — Four.",
+   "options": [
+    "many",
+    "much",
+    "old"
+   ],
+   "answer": "many",
+   "explanation": "Люди, штуки — How many."
+  },
+  {
+   "type": "choice",
+   "prompt": "How old ___ your parents?",
+   "options": [
+    "is",
+    "are",
+    "am"
+   ],
+   "answer": "are",
+   "explanation": "parents — множина → are."
+  },
+  {
+   "type": "choice",
+   "prompt": "How much ___ the tickets?",
+   "options": [
+    "is",
+    "are",
+    "am"
+   ],
+   "answer": "are",
+   "explanation": "tickets — множина → are."
+  },
+  {
+   "type": "input",
+   "prompt": "How ___ is your son? — He's seven.",
+   "answer": [
+    "old"
+   ],
+   "explanation": "Вік — How old."
+  },
+  {
+   "type": "input",
+   "prompt": "How many ___ have you got? (child)",
+   "answer": [
+    "children"
+   ],
+   "explanation": "Після How many — множина: children."
+  },
+  {
+   "type": "error",
+   "sentence": "How much apples do you want?",
+   "wrongIndex": 1,
+   "correction": "many",
+   "alt": [],
+   "explanation": "Яблука можна порахувати — How many."
+  },
+  {
+   "type": "error",
+   "sentence": "How much is the shoes?",
+   "wrongIndex": 2,
+   "correction": "are",
+   "alt": [],
+   "explanation": "shoes — множина → are."
+  },
+  {
+   "type": "order",
+   "prompt": "Скільки років вашій доньці?",
+   "answer": [
+    "How old is your daughter?"
+   ],
+   "explanation": ""
+  },
+  {
+   "type": "translate",
+   "uk": "Скільки коштують квитки?",
+   "answer": [
+    "How much are the tickets?",
+    "How much are tickets?",
+    "How much do the tickets cost?",
+    "How much do tickets cost?"
+   ],
+   "explanation": ""
+  }
+ ]
+}

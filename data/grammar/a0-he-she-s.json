@@ -1,0 +1,232 @@
+{
+ "id": "a0-he-she-s",
+ "title": "He works, she lives: -s",
+ "titleEn": "Present Simple: he / she / it + -s",
+ "unit": "Теперішні часи",
+ "courseUnit": "u7-day",
+ "level": "A0",
+ "mistakeType": "tenses",
+ "explanation": "**he / she / it** + дія + **-s**: *She work**s**. He live**s** in Leeds.*\n\nПравопис:\n- після **s, sh, ch, x, o** — **-es**: *watch → watch**es**, go → go**es**, do → do**es***\n- приголосний + **y** → **-ies**: *study → stud**ies***\n- **have → has**\n\nІм'я однієї людини = he / she: *Emma work**s***. Двоє й більше — без -s: *Emma and Tom work*.",
+ "guide": {
+  "idea": "Про одну людину (he, she, Emma) у теперішньому до дії додаємо -s.",
+  "use": [
+   {
+    "when": "Про когось",
+    "note": "Робота, дім, звички однієї людини.",
+    "en": "My sister works in a bank.",
+    "uk": "Моя сестра працює в банку."
+   },
+   {
+    "when": "Звички",
+    "note": "Що людина робить зазвичай.",
+    "en": "Taras drinks coffee every morning.",
+    "uk": "Тарас щоранку п'є каву."
+   },
+   {
+    "when": "Речі й розклад",
+    "note": "it теж з -s.",
+    "en": "The shop opens at nine.",
+    "uk": "Магазин відчиняється о дев'ятій."
+   }
+  ],
+  "vs": [
+   {
+    "title": "I work чи she works?",
+    "a": {
+     "en": "I work at home.",
+     "uk": "Я працюю вдома.",
+     "note": "I, you, we, they — без -s."
+    },
+    "b": {
+     "en": "She works at home.",
+     "uk": "Вона працює вдома.",
+     "note": "he, she, it — з -s."
+    }
+   }
+  ],
+  "signals": [],
+  "mistakes": [
+   {
+    "wrong": "She work in a shop.",
+    "right": "She works in a shop.",
+    "why": "Про he / she / it — дія з -s."
+   },
+   {
+    "wrong": "He haves a dog.",
+    "right": "He has a dog.",
+    "why": "have → has."
+   },
+   {
+    "wrong": "My parents lives in Kyiv.",
+    "right": "My parents live in Kyiv.",
+    "why": "Двоє й більше — без -s."
+   }
+  ]
+ },
+ "formula": [
+  "**he / she / it** + дія**-s**: *she works*",
+  "**-es**: *goes, does, watches* · **-ies**: *studies*",
+  "**have → has**"
+ ],
+ "table": {
+  "head": [
+   "I / you / we / they",
+   "he / she / it"
+  ],
+  "rows": [
+   [
+    "work",
+    "works"
+   ],
+   [
+    "live",
+    "lives"
+   ],
+   [
+    "go",
+    "goes"
+   ],
+   [
+    "watch",
+    "watches"
+   ],
+   [
+    "study",
+    "studies"
+   ],
+   [
+    "have",
+    "has"
+   ]
+  ]
+ },
+ "examples": [
+  {
+   "en": "She works in a hospital.",
+   "uk": "Вона працює в лікарні."
+  },
+  {
+   "en": "He lives in Odesa.",
+   "uk": "Він живе в Одесі."
+  },
+  {
+   "en": "My dad watches TV in the evening.",
+   "uk": "Тато ввечері дивиться телевізор."
+  },
+  {
+   "en": "Emma speaks French.",
+   "uk": "Емма говорить французькою."
+  },
+  {
+   "en": "He goes to the gym on Mondays.",
+   "uk": "Він ходить у спортзал по понеділках."
+  },
+  {
+   "en": "My son studies English.",
+   "uk": "Мій син вчить англійську."
+  },
+  {
+   "en": "She has two cats.",
+   "uk": "У неї дві кішки."
+  },
+  {
+   "en": "The bus leaves at eight.",
+   "uk": "Автобус відходить о восьмій."
+  }
+ ],
+ "tip": "Одна людина — одна *-s*: ***She** work**s***. Не додавайте *is*: ~~She is works~~.",
+ "exercises": [
+  {
+   "type": "choice",
+   "prompt": "She ___ in London.",
+   "options": [
+    "lives",
+    "live",
+    "living"
+   ],
+   "answer": "lives",
+   "explanation": "she → lives."
+  },
+  {
+   "type": "choice",
+   "prompt": "My parents ___ in Kyiv.",
+   "options": [
+    "live",
+    "lives",
+    "is live"
+   ],
+   "answer": "live",
+   "explanation": "parents = they → live."
+  },
+  {
+   "type": "choice",
+   "prompt": "He ___ a car.",
+   "options": [
+    "has",
+    "have",
+    "haves"
+   ],
+   "answer": "has",
+   "explanation": "he → has."
+  },
+  {
+   "type": "choice",
+   "prompt": "Taras ___ to work by bus.",
+   "options": [
+    "goes",
+    "gos",
+    "go"
+   ],
+   "answer": "goes",
+   "explanation": "go → goes."
+  },
+  {
+   "type": "input",
+   "prompt": "Emma ___ (watch) TV every evening.",
+   "answer": [
+    "watches"
+   ],
+   "explanation": "watch → watches."
+  },
+  {
+   "type": "input",
+   "prompt": "My brother ___ (study) in Kharkiv.",
+   "answer": [
+    "studies"
+   ],
+   "explanation": "study → studies."
+  },
+  {
+   "type": "error",
+   "sentence": "She work in a bank.",
+   "wrongIndex": 1,
+   "correction": "works",
+   "alt": [],
+   "explanation": "she → works."
+  },
+  {
+   "type": "error",
+   "sentence": "He haves two children.",
+   "wrongIndex": 1,
+   "correction": "has",
+   "alt": [],
+   "explanation": "have → has."
+  },
+  {
+   "type": "order",
+   "prompt": "Вона працює в лікарні.",
+   "answer": [
+    "She works in a hospital."
+   ],
+   "explanation": ""
+  },
+  {
+   "type": "translate",
+   "uk": "Він живе в Лондоні.",
+   "answer": [
+    "He lives in London."
+   ],
+   "explanation": ""
+  }
+ ]
+}

@@ -1,0 +1,239 @@
+{
+ "id": "a0-possessive-s",
+ "title": "Чиє? Emma's bag, my mum's car",
+ "titleEn": "Possessive 's: Emma's bag",
+ "unit": "Іменник і артиклі",
+ "courseUnit": "u4-family",
+ "level": "A0",
+ "mistakeType": "other",
+ "explanation": "Людина + **'s** + річ: *Emma**'s** bag* — сумка Емми.\nСпершу власник, потім річ — навпаки, ніж українською.\nКілька людей на -s — лише апостроф: *my parents**'** house*.\nОсобливі множини — **'s**: *the children**'s** room*.\n\nПитання: ***Whose** bag is this?* — *It's Emma's.*\nНе плутайте з *'s* = *is*: *Emma's at home* = Emma is at home.",
+ "guide": {
+  "idea": "Так кажемо, чиє щось: Emma's phone — телефон Емми, my sister's husband — чоловік сестри.",
+  "use": [
+   {
+    "when": "Чия річ",
+    "note": "Власник + 's + річ.",
+    "en": "This is Taras's car.",
+    "uk": "Це машина Тараса."
+   },
+   {
+    "when": "Родина",
+    "note": "Хто кому ким доводиться.",
+    "en": "Anna is my brother's wife.",
+    "uk": "Анна — дружина мого брата."
+   },
+   {
+    "when": "Чиє це?",
+    "note": "Whose + річ, відповідь — ім'я з 's.",
+    "en": "Whose phone is this? — It's Oliver's.",
+    "uk": "Чий це телефон? — Олівера."
+   }
+  ],
+  "vs": [
+   {
+    "title": "Emma's чи Emma is?",
+    "a": {
+     "en": "Emma's bag is red.",
+     "uk": "Сумка Емми червона.",
+     "note": "Після 's — річ: чия вона."
+    },
+    "b": {
+     "en": "Emma's at work.",
+     "uk": "Емма на роботі.",
+     "note": "'s = is: де вона, яка вона."
+    }
+   }
+  ],
+  "signals": [],
+  "mistakes": [
+   {
+    "wrong": "the bag of Emma",
+    "right": "Emma's bag",
+    "why": "Про людей кажуть з 's, а не з of."
+   },
+   {
+    "wrong": "my mother car",
+    "right": "my mother's car",
+    "why": "Без 's незрозуміло, що машина — мамина."
+   },
+   {
+    "wrong": "my parent's house",
+    "right": "my parents' house",
+    "why": "Батьків двоє: parents + апостроф."
+   }
+  ]
+ },
+ "formula": [
+  "хто + **'s** + що: *Emma's bag*",
+  "кілька на -s: *my parents' house*",
+  "**Whose** …? — *It's Emma's.*"
+ ],
+ "table": {
+  "head": [
+   "Хто",
+   "Чиє",
+   "Українською"
+  ],
+  "rows": [
+   [
+    "Emma",
+    "Emma's phone",
+    "телефон Емми"
+   ],
+   [
+    "my dad",
+    "my dad's car",
+    "татова машина"
+   ],
+   [
+    "Taras",
+    "Taras's flat",
+    "квартира Тараса"
+   ],
+   [
+    "the children",
+    "the children's room",
+    "дитяча кімната"
+   ],
+   [
+    "my parents",
+    "my parents' house",
+    "будинок моїх батьків"
+   ]
+  ]
+ },
+ "examples": [
+  {
+   "en": "This is Emma's bag.",
+   "uk": "Це сумка Емми."
+  },
+  {
+   "en": "My sister's name is Iryna.",
+   "uk": "Мою сестру звати Ірина."
+  },
+  {
+   "en": "Is this your dad's car?",
+   "uk": "Це машина твого тата?"
+  },
+  {
+   "en": "Whose phone is this? — It's Oliver's.",
+   "uk": "Чий це телефон? — Олівера."
+  },
+  {
+   "en": "My parents' house is in Poltava.",
+   "uk": "Будинок моїх батьків — у Полтаві."
+  },
+  {
+   "en": "Tom is my sister's husband.",
+   "uk": "Том — чоловік моєї сестри."
+  },
+  {
+   "en": "The children's room is small.",
+   "uk": "Дитяча кімната маленька."
+  },
+  {
+   "en": "Is it Anna's coffee?",
+   "uk": "Це кава Анни?"
+  }
+ ],
+ "tip": "Порядок навпаки, ніж українською: «машина **Тараса**» → ***Taras's** car*.",
+ "exercises": [
+  {
+   "type": "choice",
+   "prompt": "This is ___ phone.",
+   "options": [
+    "Emma's",
+    "Emma",
+    "Emmas"
+   ],
+   "answer": "Emma's",
+   "explanation": "Чий — з 's: Emma's phone."
+  },
+  {
+   "type": "choice",
+   "prompt": "___ bag is this? — It's Oliver's.",
+   "options": [
+    "Whose",
+    "Who",
+    "Who's"
+   ],
+   "answer": "Whose",
+   "explanation": "Чий? — Whose."
+  },
+  {
+   "type": "choice",
+   "prompt": "My ___ house is big. (two parents)",
+   "options": [
+    "parents'",
+    "parent's",
+    "parents"
+   ],
+   "answer": "parents'",
+   "explanation": "Кілька людей на -s — лише апостроф: parents'."
+  },
+  {
+   "type": "choice",
+   "prompt": "Emma's at home. = Emma ___ at home.",
+   "options": [
+    "is",
+    "has",
+    "was"
+   ],
+   "answer": "is",
+   "explanation": "Тут 's = is."
+  },
+  {
+   "type": "input",
+   "prompt": "Це машина Тараса. — It's ___ car.",
+   "answer": [
+    "Taras's",
+    "Taras'"
+   ],
+   "explanation": "Тарас + 's: Taras's car."
+  },
+  {
+   "type": "input",
+   "prompt": "Дитяча кімната — the ___ room",
+   "answer": [
+    "children's"
+   ],
+   "explanation": "children + 's."
+  },
+  {
+   "type": "error",
+   "sentence": "It's my mother car.",
+   "wrongIndex": 2,
+   "correction": "mother's",
+   "alt": [],
+   "explanation": "Чия машина — mother's."
+  },
+  {
+   "type": "error",
+   "sentence": "Who bag is this?",
+   "wrongIndex": 0,
+   "correction": "Whose",
+   "alt": [],
+   "explanation": "Чия? — Whose."
+  },
+  {
+   "type": "order",
+   "prompt": "Це сумка Емми.",
+   "answer": [
+    "This is Emma's bag.",
+    "It's Emma's bag."
+   ],
+   "explanation": ""
+  },
+  {
+   "type": "translate",
+   "uk": "Мою сестру звати Олена.",
+   "answer": [
+    "My sister's name is Olena.",
+    "My sister is Olena.",
+    "My sister is called Olena.",
+    "My sister's name's Olena."
+   ],
+   "explanation": ""
+  }
+ ]
+}

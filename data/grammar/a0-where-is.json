@@ -1,0 +1,233 @@
+{
+ "id": "a0-where-is",
+ "title": "Where is…? Як знайти місце",
+ "titleEn": "Where is…? Is there a … near here?",
+ "unit": "Будова речення",
+ "courseUnit": "u8-city",
+ "level": "A0",
+ "mistakeType": "word_order",
+ "explanation": "Відоме, конкретне місце — **Where is** (*Where's*) **the** …? *Where's **the** station?*\nБудь-яке таке місце поблизу — **Is there a** … **near here?** *Is there **a** chemist near here?*\nКілька — **Where are** the toilets?\n\nВідповіді: *It's **here / over there**. It's **on the left / on the right**. It's **near** the bank. It's **five minutes** from here.*\nПочинаємо чемно: ***Excuse me**, where's…?*",
+ "guide": {
+  "idea": "Дві головні фрази в незнайомому місті: Where's the…? — про конкретне місце, Is there a… near here? — про будь-яке поблизу.",
+  "use": [
+   {
+    "when": "Конкретне місце",
+    "note": "Where's the + місце.",
+    "en": "Excuse me, where's the station?",
+    "uk": "Перепрошую, де вокзал?"
+   },
+   {
+    "when": "Будь-яке поблизу",
+    "note": "Is there a + місце + near here?",
+    "en": "Is there a cash machine near here?",
+    "uk": "Тут поблизу є банкомат?"
+   },
+   {
+    "when": "Відповідь",
+    "note": "on the left, on the right, over there.",
+    "en": "It's over there, on the left.",
+    "uk": "Он там, ліворуч."
+   }
+  ],
+  "vs": [
+   {
+    "title": "Where's the… чи Is there a…?",
+    "a": {
+     "en": "Where's the museum?",
+     "uk": "Де музей?",
+     "note": "Конкретне, відоме місце — the."
+    },
+    "b": {
+     "en": "Is there a café near here?",
+     "uk": "Тут поблизу є кафе?",
+     "note": "Будь-яке таке місце — a."
+    }
+   }
+  ],
+  "signals": [],
+  "mistakes": [
+   {
+    "wrong": "Where the station?",
+    "right": "Where's the station?",
+    "why": "Потрібне is: Where is / Where's."
+   },
+   {
+    "wrong": "Where is toilets?",
+    "right": "Where are the toilets?",
+    "why": "Кілька — are, і перед місцем the."
+   },
+   {
+    "wrong": "Is here a bank?",
+    "right": "Is there a bank near here?",
+    "why": "«Тут є…?» — Is there…?"
+   }
+  ]
+ },
+ "formula": [
+  "**Excuse me, where's the** …?",
+  "**Is there a** … **near here?**",
+  "*It's on the left / on the right / over there.*"
+ ],
+ "table": {
+  "head": [
+   "Питання",
+   "Відповідь"
+  ],
+  "rows": [
+   [
+    "Where's the station?",
+    "It's on the left."
+   ],
+   [
+    "Where's the bus stop?",
+    "It's over there."
+   ],
+   [
+    "Where are the toilets?",
+    "They're upstairs."
+   ],
+   [
+    "Is there a chemist near here?",
+    "Yes, there's one on Park Road."
+   ],
+   [
+    "Is there a bank near here?",
+    "Sorry, I don't know."
+   ]
+  ]
+ },
+ "examples": [
+  {
+   "en": "Excuse me, where's the station?",
+   "uk": "Перепрошую, де вокзал?"
+  },
+  {
+   "en": "It's on the right.",
+   "uk": "Праворуч."
+  },
+  {
+   "en": "Is there a supermarket near here?",
+   "uk": "Тут поблизу є супермаркет?"
+  },
+  {
+   "en": "Yes, there's one over there.",
+   "uk": "Так, он там є."
+  },
+  {
+   "en": "Where are the toilets, please?",
+   "uk": "Де туалети, будь ласка?"
+  },
+  {
+   "en": "It's five minutes from here.",
+   "uk": "Це за п'ять хвилин звідси."
+  },
+  {
+   "en": "Where's the Opera House? — It's in the centre.",
+   "uk": "Де Оперний театр? — У центрі."
+  },
+  {
+   "en": "Sorry, I'm not from here.",
+   "uk": "Вибачте, я не тутешній."
+  }
+ ],
+ "tip": "Почніть з ***Excuse me*** — так звертаються до незнайомих. *Sorry* — коли просите повторити чи вибачаєтеся.",
+ "exercises": [
+  {
+   "type": "choice",
+   "prompt": "Excuse me, ___ the station?",
+   "options": [
+    "where's",
+    "where",
+    "where are"
+   ],
+   "answer": "where's",
+   "explanation": "Одне місце — where's (= where is)."
+  },
+  {
+   "type": "choice",
+   "prompt": "Where ___ the toilets?",
+   "options": [
+    "are",
+    "is",
+    "am"
+   ],
+   "answer": "are",
+   "explanation": "toilets — множина → are."
+  },
+  {
+   "type": "choice",
+   "prompt": "___ there a bank near here?",
+   "options": [
+    "Is",
+    "Are",
+    "Where"
+   ],
+   "answer": "Is",
+   "explanation": "Чи є поблизу — Is there a…?"
+  },
+  {
+   "type": "choice",
+   "prompt": "Is there a café near here? — Yes, it's ___ the left.",
+   "options": [
+    "on",
+    "in",
+    "at"
+   ],
+   "answer": "on",
+   "explanation": "Ліворуч — on the left."
+  },
+  {
+   "type": "input",
+   "prompt": "___ me, where's the bus stop?",
+   "answer": [
+    "Excuse"
+   ],
+   "explanation": "До незнайомих — Excuse me."
+  },
+  {
+   "type": "input",
+   "prompt": "Is there a chemist ___ here?",
+   "answer": [
+    "near"
+   ],
+   "explanation": "Поблизу — near here."
+  },
+  {
+   "type": "error",
+   "sentence": "Where the museum?",
+   "wrongIndex": 0,
+   "correction": "Where's",
+   "alt": [
+    "Where is"
+   ],
+   "explanation": "Потрібне is: Where's the museum?"
+  },
+  {
+   "type": "error",
+   "sentence": "Where is the toilets?",
+   "wrongIndex": 1,
+   "correction": "are",
+   "alt": [],
+   "explanation": "toilets — множина → are."
+  },
+  {
+   "type": "order",
+   "prompt": "Тут поблизу є банкомат?",
+   "answer": [
+    "Is there a cash machine near here?"
+   ],
+   "explanation": ""
+  },
+  {
+   "type": "translate",
+   "uk": "Перепрошую, де вокзал?",
+   "answer": [
+    "Excuse me, where's the station?",
+    "Excuse me, where is the station?",
+    "Excuse me, where's the train station?",
+    "Excuse me, where is the train station?"
+   ],
+   "explanation": ""
+  }
+ ]
+}

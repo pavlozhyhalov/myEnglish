@@ -1,0 +1,235 @@
+{
+ "id": "a0-like-ing",
+ "title": "I like cooking: що подобається робити",
+ "titleEn": "like / love / hate + -ing",
+ "unit": "Будова речення",
+ "courseUnit": "u9-free-time",
+ "level": "A0",
+ "mistakeType": "other",
+ "explanation": "**like / love / hate / don't like** + дія**-ing**: *I like cook**ing**.*\n\nПравопис -ing:\n- зазвичай + **-ing**: *read → reading, play → playing*\n- **-e** у кінці зникає: *dance → danc**ing**, ride → rid**ing***\n- коротке слово на приголосний — подвоюємо: *swim → swi**mm**ing, run → ru**nn**ing*\n\nЗ he / she — *likes, loves, hates*: *She **loves** dancing.*\nПро річ — без -ing: *I like **tea**.* *I like **to** cook* теж правильно.",
+ "guide": {
+  "idea": "Щоб сказати, що вам подобається робити, після like ставимо дію з -ing: I like reading.",
+  "use": [
+   {
+    "when": "Хобі",
+    "note": "like / love + -ing.",
+    "en": "I love cooking.",
+    "uk": "Я дуже люблю готувати."
+   },
+   {
+    "when": "Чого не любите",
+    "note": "don't like / hate + -ing.",
+    "en": "I don't like getting up early.",
+    "uk": "Я не люблю рано вставати."
+   },
+   {
+    "when": "Питаємо про хобі",
+    "note": "Do you like + -ing?",
+    "en": "Do you like dancing?",
+    "uk": "Ти любиш танцювати?"
+   }
+  ],
+  "vs": [
+   {
+    "title": "I like чи I'd like?",
+    "a": {
+     "en": "I like swimming.",
+     "uk": "Я люблю плавати.",
+     "note": "Загалом, завжди."
+    },
+    "b": {
+     "en": "I'd like to swim now.",
+     "uk": "Я б зараз поплавав.",
+     "note": "Зараз, бажання."
+    }
+   }
+  ],
+  "signals": [],
+  "mistakes": [
+   {
+    "wrong": "I like read.",
+    "right": "I like reading.",
+    "why": "Після like — дія з -ing."
+   },
+   {
+    "wrong": "She like dancing.",
+    "right": "She likes dancing.",
+    "why": "she → likes."
+   },
+   {
+    "wrong": "I like swiming.",
+    "right": "I like swimming.",
+    "why": "swim → swimming: m подвоюємо."
+   }
+  ]
+ },
+ "formula": [
+  "**like / love / hate** + дія**-ing**",
+  "**dance → dancing** · **swim → swimming**",
+  "she **likes / loves / hates** + -ing"
+ ],
+ "table": {
+  "head": [
+   "Дія",
+   "-ing"
+  ],
+  "rows": [
+   [
+    "read",
+    "reading"
+   ],
+   [
+    "cook",
+    "cooking"
+   ],
+   [
+    "dance",
+    "dancing"
+   ],
+   [
+    "ride",
+    "riding"
+   ],
+   [
+    "swim",
+    "swimming"
+   ],
+   [
+    "run",
+    "running"
+   ]
+  ]
+ },
+ "examples": [
+  {
+   "en": "I like reading.",
+   "uk": "Я люблю читати."
+  },
+  {
+   "en": "She loves dancing.",
+   "uk": "Вона дуже любить танцювати."
+  },
+  {
+   "en": "We don't like shopping.",
+   "uk": "Ми не любимо ходити по магазинах."
+  },
+  {
+   "en": "My dad hates flying.",
+   "uk": "Тато терпіти не може літати."
+  },
+  {
+   "en": "Do you like cooking?",
+   "uk": "Ти любиш готувати?"
+  },
+  {
+   "en": "Taras loves fishing on the Dnipro.",
+   "uk": "Тарас дуже любить рибалити на Дніпрі."
+  },
+  {
+   "en": "I like walking in the park.",
+   "uk": "Я люблю гуляти в парку."
+  },
+  {
+   "en": "They love travelling.",
+   "uk": "Вони дуже люблять подорожувати."
+  }
+ ],
+ "tip": "*love* сильніше за *like*: *I **like** tea, but I **love** coffee.* А *hate* — «терпіти не можу».",
+ "exercises": [
+  {
+   "type": "choice",
+   "prompt": "I like ___ .",
+   "options": [
+    "reading",
+    "read",
+    "to reading"
+   ],
+   "answer": "reading",
+   "explanation": "Після like — -ing."
+  },
+  {
+   "type": "choice",
+   "prompt": "She ___ dancing.",
+   "options": [
+    "loves",
+    "love",
+    "loving"
+   ],
+   "answer": "loves",
+   "explanation": "she → loves."
+  },
+  {
+   "type": "choice",
+   "prompt": "swim + -ing = ___",
+   "options": [
+    "swimming",
+    "swiming",
+    "swimmming"
+   ],
+   "answer": "swimming",
+   "explanation": "Коротке слово — m подвоюємо."
+  },
+  {
+   "type": "choice",
+   "prompt": "dance + -ing = ___",
+   "options": [
+    "dancing",
+    "danceing",
+    "dancting"
+   ],
+   "answer": "dancing",
+   "explanation": "-e зникає: dancing."
+  },
+  {
+   "type": "input",
+   "prompt": "I love ___ (cook).",
+   "answer": [
+    "cooking"
+   ],
+   "explanation": "cook → cooking."
+  },
+  {
+   "type": "input",
+   "prompt": "Do you like ___ (run)?",
+   "answer": [
+    "running"
+   ],
+   "explanation": "run → running."
+  },
+  {
+   "type": "error",
+   "sentence": "I like play football.",
+   "wrongIndex": 2,
+   "correction": "playing",
+   "alt": [],
+   "explanation": "Після like — -ing."
+  },
+  {
+   "type": "error",
+   "sentence": "He don't like shopping.",
+   "wrongIndex": 1,
+   "correction": "doesn't",
+   "alt": [],
+   "explanation": "he → doesn't."
+  },
+  {
+   "type": "order",
+   "prompt": "Я люблю гуляти в парку.",
+   "answer": [
+    "I like walking in the park.",
+    "I love walking in the park."
+   ],
+   "explanation": ""
+  },
+  {
+   "type": "translate",
+   "uk": "Ти любиш готувати?",
+   "answer": [
+    "Do you like cooking?",
+    "Do you like to cook?",
+    "Do you love cooking?"
+   ],
+   "explanation": ""
+  }
+ ]
+}

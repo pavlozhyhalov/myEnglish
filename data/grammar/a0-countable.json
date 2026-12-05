@@ -1,0 +1,242 @@
+{
+ "id": "a0-countable",
+ "title": "Можна порахувати? apples, water, bread",
+ "titleEn": "Countable and uncountable nouns",
+ "unit": "Іменник і артиклі",
+ "courseUnit": "u6-food",
+ "level": "A0",
+ "mistakeType": "articles",
+ "explanation": "**Злічувані** — можна порахувати: *an apple, two apples*. Є **a / an** і множина.\n**Незлічувані** — рідина, маса, загальне: *water, milk, bread, rice, cheese, money, music*. Без **a / an** і без -s.\n\nЩоб порахувати незлічуване — міра: *a glass of water, a cup of tea, a bottle of milk, a piece of cake, a kilo of rice*.\nНезлічуване — з **is**: *The water **is** cold.*",
+ "guide": {
+  "idea": "Одні слова можна порахувати (an apple, two apples), інші — ні (water, bread): з ними немає a / an і -s.",
+  "use": [
+   {
+    "when": "Штуки",
+    "note": "a / an або число + множина.",
+    "en": "An apple and two bananas, please.",
+    "uk": "Яблуко й два банани, будь ласка."
+   },
+   {
+    "when": "Рідина й маса",
+    "note": "water, milk, bread, cheese — без a і -s.",
+    "en": "I eat bread and cheese.",
+    "uk": "Я їм хліб і сир."
+   },
+   {
+    "when": "Порахувати незлічуване",
+    "note": "Додайте міру: a cup of, a glass of, a bottle of.",
+    "en": "A glass of water, please.",
+    "uk": "Склянку води, будь ласка."
+   }
+  ],
+  "vs": [
+   {
+    "title": "money is чи money are?",
+    "a": {
+     "en": "My money is in my bag.",
+     "uk": "Мої гроші в сумці.",
+     "note": "money — незлічуване: is, без -s."
+    },
+    "b": {
+     "en": "I've got two pounds.",
+     "uk": "У мене два фунти.",
+     "note": "pounds можна порахувати."
+    }
+   }
+  ],
+  "signals": [],
+  "mistakes": [
+   {
+    "wrong": "a bread",
+    "right": "bread",
+    "why": "bread — незлічуване, без a."
+   },
+   {
+    "wrong": "The money are on the table.",
+    "right": "The money is on the table.",
+    "why": "money — незлічуване, тож is."
+   },
+   {
+    "wrong": "two milks",
+    "right": "two bottles of milk",
+    "why": "Рідину рахують мірою: bottles of milk."
+   }
+  ]
+ },
+ "formula": [
+  "злічуване: **a / an** + однина · число + **-s**",
+  "незлічуване: без a / an і -s, з **is**",
+  "міра: **a cup / glass / bottle of** + …"
+ ],
+ "table": {
+  "head": [
+   "Злічувані",
+   "Незлічувані",
+   "Міра"
+  ],
+  "rows": [
+   [
+    "an apple",
+    "water",
+    "a glass of water"
+   ],
+   [
+    "a sandwich",
+    "tea",
+    "a cup of tea"
+   ],
+   [
+    "an egg",
+    "milk",
+    "a bottle of milk"
+   ],
+   [
+    "a banana",
+    "bread",
+    "a loaf of bread"
+   ],
+   [
+    "a potato",
+    "cake",
+    "a piece of cake"
+   ],
+   [
+    "a tomato",
+    "rice",
+    "a kilo of rice"
+   ]
+  ]
+ },
+ "examples": [
+  {
+   "en": "An apple and two bananas, please.",
+   "uk": "Яблуко й два банани, будь ласка."
+  },
+  {
+   "en": "I eat bread and cheese for breakfast.",
+   "uk": "На сніданок я їм хліб і сир."
+  },
+  {
+   "en": "A cup of tea, please.",
+   "uk": "Чашку чаю, будь ласка."
+  },
+  {
+   "en": "The water is cold.",
+   "uk": "Вода холодна."
+  },
+  {
+   "en": "We need two bottles of milk.",
+   "uk": "Нам треба дві пляшки молока."
+  },
+  {
+   "en": "My money is in my bag.",
+   "uk": "Мої гроші в сумці."
+  },
+  {
+   "en": "A piece of cake? — Yes, please!",
+   "uk": "Шматочок торта? — Так, будь ласка!"
+  },
+  {
+   "en": "Varenyky with cherries — two portions, please.",
+   "uk": "Вареники з вишнями — дві порції, будь ласка."
+  }
+ ],
+ "tip": "«Гроші» українською — множина, а англійською *money* — однина: *The money **is** here.*",
+ "exercises": [
+  {
+   "type": "choice",
+   "prompt": "I eat ___ every day.",
+   "options": [
+    "bread",
+    "a bread",
+    "breads"
+   ],
+   "answer": "bread",
+   "explanation": "bread — незлічуване, без a і -s."
+  },
+  {
+   "type": "choice",
+   "prompt": "___ apple, please.",
+   "options": [
+    "An",
+    "A",
+    "Two"
+   ],
+   "answer": "An",
+   "explanation": "apple — злічуване, перший звук голосний → an."
+  },
+  {
+   "type": "choice",
+   "prompt": "The money ___ on the table.",
+   "options": [
+    "is",
+    "are",
+    "am"
+   ],
+   "answer": "is",
+   "explanation": "money — незлічуване → is."
+  },
+  {
+   "type": "choice",
+   "prompt": "A ___ of tea, please.",
+   "options": [
+    "cup",
+    "bottle",
+    "kilo"
+   ],
+   "answer": "cup",
+   "explanation": "Чай — a cup of tea."
+  },
+  {
+   "type": "input",
+   "prompt": "Two ___ of milk, please. (пляшки)",
+   "answer": [
+    "bottles"
+   ],
+   "explanation": "Пляшки — bottles of milk."
+  },
+  {
+   "type": "input",
+   "prompt": "A ___ of cake, please. (шматок)",
+   "answer": [
+    "piece"
+   ],
+   "explanation": "Шматок — a piece of cake."
+  },
+  {
+   "type": "error",
+   "sentence": "Can I have a bread, please?",
+   "wrongIndex": 3,
+   "correction": "a loaf of",
+   "alt": [
+    ""
+   ],
+   "explanation": "bread не рахують: a loaf of bread або просто bread."
+  },
+  {
+   "type": "error",
+   "sentence": "The milk are cold.",
+   "wrongIndex": 2,
+   "correction": "is",
+   "alt": [],
+   "explanation": "milk — незлічуване → is."
+  },
+  {
+   "type": "order",
+   "prompt": "Склянку води, будь ласка.",
+   "answer": [
+    "A glass of water, please."
+   ],
+   "explanation": ""
+  },
+  {
+   "type": "translate",
+   "uk": "Я їм хліб і сир.",
+   "answer": [
+    "I eat bread and cheese.",
+    "I eat cheese and bread."
+   ],
+   "explanation": ""
+  }
+ ]
+}

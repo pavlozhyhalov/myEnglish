@@ -1,0 +1,228 @@
+{
+ "id": "a0-some-any",
+ "title": "Some / any: є трохи? немає",
+ "titleEn": "some and any",
+ "unit": "Іменник і артиклі",
+ "courseUnit": "u6-food",
+ "level": "A0",
+ "mistakeType": "articles",
+ "explanation": "**some** — у ствердженні: *There's **some** milk. I've got **some** apples.*\n**any** — у запереченні й питанні: *There isn't **any** milk. Have you got **any** apples?*\n\nЗ множиною й незлічуваним: *some eggs, some bread*. З однією річчю — **a / an**.\nПропонуємо чи просимо — **some** і в питанні: *Would you like **some** tea? Can I have **some** water?*",
+ "guide": {
+  "idea": "some — «трохи, кілька», коли щось є; any — у питаннях і коли чогось немає.",
+  "use": [
+   {
+    "when": "Щось є",
+    "note": "У ствердженні — some.",
+    "en": "There are some eggs in the fridge.",
+    "uk": "У холодильнику є кілька яєць."
+   },
+   {
+    "when": "Нічого немає",
+    "note": "У запереченні — any.",
+    "en": "We haven't got any bread.",
+    "uk": "У нас немає хліба."
+   },
+   {
+    "when": "Питаємо, чи є",
+    "note": "У питанні — any.",
+    "en": "Have you got any questions?",
+    "uk": "У вас є питання?"
+   }
+  ],
+  "vs": [
+   {
+    "title": "some чи any в питанні?",
+    "a": {
+     "en": "Is there any coffee?",
+     "uk": "Кава є?",
+     "note": "Просто питаємо, чи є."
+    },
+    "b": {
+     "en": "Would you like some coffee?",
+     "uk": "Хочете кави?",
+     "note": "Пропонуємо — some."
+    }
+   }
+  ],
+  "signals": [],
+  "mistakes": [
+   {
+    "wrong": "I haven't got some money.",
+    "right": "I haven't got any money.",
+    "why": "У запереченні — any."
+   },
+   {
+    "wrong": "There is some apples.",
+    "right": "There are some apples.",
+    "why": "apples — множина → are."
+   },
+   {
+    "wrong": "I'd like some apple.",
+    "right": "I'd like an apple.",
+    "why": "Одна річ — a / an, а не some."
+   }
+  ]
+ },
+ "formula": [
+  "**+** some: *I've got some apples.*",
+  "**−** any: *I haven't got any apples.*",
+  "**?** any: *Have you got any apples?*"
+ ],
+ "table": {
+  "head": [
+   "",
+   "Злічувані (множина)",
+   "Незлічувані"
+  ],
+  "rows": [
+   [
+    "+",
+    "There are some eggs.",
+    "There's some milk."
+   ],
+   [
+    "−",
+    "There aren't any eggs.",
+    "There isn't any milk."
+   ],
+   [
+    "?",
+    "Are there any eggs?",
+    "Is there any milk?"
+   ]
+  ]
+ },
+ "examples": [
+  {
+   "en": "There's some milk in the fridge.",
+   "uk": "У холодильнику є трохи молока."
+  },
+  {
+   "en": "We need some tomatoes.",
+   "uk": "Нам потрібні помідори."
+  },
+  {
+   "en": "There isn't any sugar.",
+   "uk": "Цукру немає."
+  },
+  {
+   "en": "Have you got any children?",
+   "uk": "У вас є діти?"
+  },
+  {
+   "en": "Is there any borscht? — Yes, there is.",
+   "uk": "Борщ є? — Так, є."
+  },
+  {
+   "en": "Can I have some water, please?",
+   "uk": "Можна мені води, будь ласка?"
+  },
+  {
+   "en": "Are there any shops near here?",
+   "uk": "Тут поблизу є магазини?"
+  },
+  {
+   "en": "I've got some photos of my family.",
+   "uk": "У мене є кілька фото моєї родини."
+  }
+ ],
+ "tip": "Українською часто кажемо без слова: «Хліб є?» Англійською додаємо *any*: *Is there **any** bread?*",
+ "exercises": [
+  {
+   "type": "choice",
+   "prompt": "There are ___ apples on the table.",
+   "options": [
+    "some",
+    "any",
+    "a"
+   ],
+   "answer": "some",
+   "explanation": "У ствердженні — some."
+  },
+  {
+   "type": "choice",
+   "prompt": "I haven't got ___ money.",
+   "options": [
+    "any",
+    "some",
+    "a"
+   ],
+   "answer": "any",
+   "explanation": "У запереченні — any."
+  },
+  {
+   "type": "choice",
+   "prompt": "Have you got ___ brothers?",
+   "options": [
+    "any",
+    "some",
+    "a"
+   ],
+   "answer": "any",
+   "explanation": "У питанні — any."
+  },
+  {
+   "type": "choice",
+   "prompt": "Would you like ___ tea?",
+   "options": [
+    "some",
+    "any",
+    "a"
+   ],
+   "answer": "some",
+   "explanation": "Пропонуємо — some."
+  },
+  {
+   "type": "input",
+   "prompt": "There isn't ___ coffee.",
+   "answer": [
+    "any"
+   ],
+   "explanation": "У запереченні — any."
+  },
+  {
+   "type": "input",
+   "prompt": "We need ___ eggs. (кілька)",
+   "answer": [
+    "some"
+   ],
+   "explanation": "У ствердженні — some."
+  },
+  {
+   "type": "error",
+   "sentence": "I haven't got some time.",
+   "wrongIndex": 3,
+   "correction": "any",
+   "alt": [],
+   "explanation": "У запереченні — any."
+  },
+  {
+   "type": "error",
+   "sentence": "There is some apples.",
+   "wrongIndex": 1,
+   "correction": "are",
+   "alt": [],
+   "explanation": "apples — множина → are."
+  },
+  {
+   "type": "order",
+   "prompt": "У нас немає хліба.",
+   "answer": [
+    "We haven't got any bread.",
+    "We don't have any bread."
+   ],
+   "explanation": ""
+  },
+  {
+   "type": "translate",
+   "uk": "У вас є діти?",
+   "answer": [
+    "Have you got any children?",
+    "Do you have any children?",
+    "Have you got children?",
+    "Do you have children?"
+   ],
+   "explanation": ""
+  }
+ ]
+}

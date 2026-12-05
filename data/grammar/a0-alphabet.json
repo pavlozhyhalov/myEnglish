@@ -1,0 +1,249 @@
+{
+ "id": "a0-alphabet",
+ "title": "Алфавіт: How do you spell it?",
+ "titleEn": "The alphabet and spelling",
+ "unit": "Звуки й письмо",
+ "courseUnit": "u1-sounds",
+ "level": "A0",
+ "mistakeType": "other",
+ "explanation": "26 букв: голосні **A, E, I, O, U**, решта — приголосні.\nНазви букв звучать інакше, ніж у словах: **A** [ей], **E** [і:], **I** [ай], **G** [джі:], **J** [джей], **R** [а:], **Y** [вай], **Z** [зед].\n\nПо буквах: ***How do you spell** it?* — *O-L-I-V-E-R.*\nДві однакові букви поспіль — **double**: *Emma — E, double M, A.*\nУ пошті: **@** — *at*, **.** — *dot*.\nЗ великої букви: **I**, імена, міста, країни, мови, дні тижня.",
+ "guide": {
+  "idea": "По буквах називають ім'я, прізвище чи пошту, щоб людина записала без помилок.",
+  "use": [
+   {
+    "when": "Ім'я чи прізвище",
+    "note": "У готелі, в лікаря чи в офісі просять назвати його по буквах.",
+    "en": "How do you spell your surname?",
+    "uk": "Як пишеться ваше прізвище?"
+   },
+   {
+    "when": "Пошта",
+    "note": "@ читаємо at, крапку — dot.",
+    "en": "It's emma at mail dot com.",
+    "uk": "Це emma@mail.com."
+   },
+   {
+    "when": "Незнайоме слово",
+    "note": "Перепитайте, як пишеться почуте слово.",
+    "en": "Sorry, can you spell that?",
+    "uk": "Вибачте, можете сказати по буквах?"
+   }
+  ],
+  "vs": [
+   {
+    "title": "spell чи say?",
+    "a": {
+     "en": "How do you spell «chair»?",
+     "uk": "Як пишеться «chair»?",
+     "note": "Просимо назвати букви."
+    },
+    "b": {
+     "en": "How do you say this in English?",
+     "uk": "Як це сказати англійською?",
+     "note": "Просимо саме слово."
+    }
+   }
+  ],
+  "signals": [],
+  "mistakes": [
+   {
+    "wrong": "How you spell it?",
+    "right": "How do you spell it?",
+    "why": "У питанні потрібне do."
+   },
+   {
+    "wrong": "i live in kyiv.",
+    "right": "I live in Kyiv.",
+    "why": "I, міста й країни пишемо з великої букви."
+   },
+   {
+    "wrong": "I speak ukrainian.",
+    "right": "I speak Ukrainian.",
+    "why": "Мови й національності теж пишемо з великої."
+   }
+  ]
+ },
+ "formula": [
+  "**How do you spell** …? — *E-M-M-A.*",
+  "**double** + буква: *double M*",
+  "**@** — at · **.** — dot"
+ ],
+ "table": {
+  "head": [
+   "Звук у назві",
+   "Букви"
+  ],
+  "rows": [
+   [
+    "[ей]",
+    "A, H, J, K"
+   ],
+   [
+    "[і:]",
+    "B, C, D, E, G, P, T, V"
+   ],
+   [
+    "[е]",
+    "F, L, M, N, S, X, Z"
+   ],
+   [
+    "[ай]",
+    "I, Y"
+   ],
+   [
+    "[оу]",
+    "O"
+   ],
+   [
+    "[ю:]",
+    "Q, U, W"
+   ],
+   [
+    "[а:]",
+    "R"
+   ]
+  ]
+ },
+ "examples": [
+  {
+   "en": "How do you spell your name?",
+   "uk": "Як пишеться ваше ім'я?"
+  },
+  {
+   "en": "Emma: E, double M, A.",
+   "uk": "Емма: E, дві M, A."
+  },
+  {
+   "en": "Can you spell that, please?",
+   "uk": "Можете сказати по буквах, будь ласка?"
+  },
+  {
+   "en": "My surname is Shevchenko: S-H-E-V-C-H-E-N-K-O.",
+   "uk": "Моє прізвище — Шевченко: S-H-E-V-C-H-E-N-K-O."
+  },
+  {
+   "en": "Is that with a K or a C?",
+   "uk": "Це через K чи через C?"
+  },
+  {
+   "en": "It's oliver at mail dot com.",
+   "uk": "Це oliver@mail.com."
+  },
+  {
+   "en": "Thank you. And your first name?",
+   "uk": "Дякую. А ваше ім'я?"
+  },
+  {
+   "en": "Sorry, is that B or P?",
+   "uk": "Вибачте, це B чи P?"
+  }
+ ],
+ "tip": "Букв у слові часто більше, ніж звуків: *write* — п'ять букв, а чуємо [райт]. Тож незнайоме ім'я перепитуйте: ***How do you spell it?***",
+ "exercises": [
+  {
+   "type": "choice",
+   "prompt": "How do you ___ your name? — A-N-N-A.",
+   "options": [
+    "spell",
+    "speak",
+    "tell"
+   ],
+   "answer": "spell",
+   "explanation": "Назвати по буквах — spell."
+  },
+  {
+   "type": "choice",
+   "prompt": "Emma: E, ___ M, A.",
+   "options": [
+    "double",
+    "two",
+    "twice"
+   ],
+   "answer": "double",
+   "explanation": "Дві однакові букви поспіль — double."
+  },
+  {
+   "type": "choice",
+   "prompt": "anna@mail.com — anna ___ mail dot com",
+   "options": [
+    "at",
+    "and",
+    "in"
+   ],
+   "answer": "at",
+   "explanation": "@ читаємо at."
+  },
+  {
+   "type": "choice",
+   "prompt": "The letter Y sounds like…",
+   "options": [
+    "why",
+    "yes",
+    "you"
+   ],
+   "answer": "why",
+   "explanation": "Назва букви Y — [вай], як слово why."
+  },
+  {
+   "type": "input",
+   "prompt": "sorry — S, O, double ___, Y",
+   "answer": [
+    "R",
+    "r"
+   ],
+   "explanation": "У sorry дві R поспіль."
+  },
+  {
+   "type": "input",
+   "prompt": "anna@mail.com — anna at mail ___ com",
+   "answer": [
+    "dot"
+   ],
+   "explanation": "Крапку в адресі читаємо dot."
+  },
+  {
+   "type": "error",
+   "sentence": "How you spell it?",
+   "wrongIndex": 0,
+   "correction": "How do",
+   "alt": [],
+   "explanation": "У питанні потрібне do: How do you spell it?"
+  },
+  {
+   "type": "order",
+   "prompt": "Як пишеться ваше прізвище?",
+   "answer": [
+    "How do you spell your surname?"
+   ],
+   "explanation": ""
+  },
+  {
+   "type": "translate",
+   "uk": "Можете сказати по буквах, будь ласка?",
+   "answer": [
+    "Can you spell that, please?",
+    "Can you spell it, please?",
+    "Could you spell that, please?",
+    "Could you spell it, please?",
+    "Can you spell that?",
+    "Can you spell it?",
+    "Please spell it.",
+    "Please spell that."
+   ],
+   "explanation": ""
+  },
+  {
+   "type": "translate",
+   "uk": "Це через K?",
+   "answer": [
+    "Is that with a K?",
+    "Is it with a K?",
+    "Is it K?",
+    "Is that K?",
+    "Is it a K?",
+    "Is that a K?"
+   ],
+   "explanation": ""
+  }
+ ]
+}

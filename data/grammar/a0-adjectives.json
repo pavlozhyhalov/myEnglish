@@ -1,0 +1,246 @@
+{
+ "id": "a0-adjectives",
+ "title": "Який? a big flat, a nice man",
+ "titleEn": "Adjectives: a big flat, she's nice",
+ "unit": "Будова речення",
+ "courseUnit": "u4-family",
+ "level": "A0",
+ "mistakeType": "word_order",
+ "explanation": "Прикметник стоїть **перед** іменником: *a **big** flat, **old** friends*.\nАбо після **am / is / are**: *The flat **is big**.*\n\nПрикметник не змінюється ні за родом, ні за числом: *a big flat → big flats*, *a nice man / a nice woman*.\n**a / an** — за першим звуком прикметника: *an old car*, але *a new car*.\nПідсилити — **very**: *very good*.",
+ "guide": {
+  "idea": "Прикметник описує людину чи річ: big, old, nice. Англійською він не змінюється й стоїть перед словом.",
+  "use": [
+   {
+    "when": "Перед річчю",
+    "note": "a / an + прикметник + іменник.",
+    "en": "I've got a small flat.",
+    "uk": "У мене маленька квартира."
+   },
+   {
+    "when": "Після is / are",
+    "note": "Хто чи що + is / are + який.",
+    "en": "My neighbours are very nice.",
+    "uk": "Мої сусіди дуже милі."
+   },
+   {
+    "when": "Опис людини",
+    "note": "Вигляд і характер: tall, young, kind.",
+    "en": "Taras is tall and friendly.",
+    "uk": "Тарас високий і привітний."
+   }
+  ],
+  "vs": [
+   {
+    "title": "a new чи an old?",
+    "a": {
+     "en": "a new car",
+     "uk": "нова машина",
+     "note": "new починається з приголосного звуку → a."
+    },
+    "b": {
+     "en": "an old car",
+     "uk": "стара машина",
+     "note": "old починається з голосного звуку → an."
+    }
+   }
+  ],
+  "signals": [],
+  "mistakes": [
+   {
+    "wrong": "a house big",
+    "right": "a big house",
+    "why": "Прикметник — перед іменником."
+   },
+   {
+    "wrong": "They are goods friends.",
+    "right": "They are good friends.",
+    "why": "Прикметник не має множини."
+   },
+   {
+    "wrong": "She very nice.",
+    "right": "She's very nice.",
+    "why": "Без is речення неповне."
+   }
+  ]
+ },
+ "formula": [
+  "**a / an** + прикметник + іменник: *a big flat*",
+  "хто / що + **is / are** + прикметник: *It's big.*",
+  "**very** + прикметник: *very nice*"
+ ],
+ "table": {
+  "head": [
+   "Прикметник",
+   "Протилежне",
+   "Приклад"
+  ],
+  "rows": [
+   [
+    "big",
+    "small",
+    "a big city"
+   ],
+   [
+    "old",
+    "new / young",
+    "an old friend"
+   ],
+   [
+    "good",
+    "bad",
+    "a good job"
+   ],
+   [
+    "tall",
+    "short",
+    "a tall man"
+   ],
+   [
+    "cheap",
+    "expensive",
+    "a cheap ticket"
+   ],
+   [
+    "hot",
+    "cold",
+    "hot tea"
+   ]
+  ]
+ },
+ "examples": [
+  {
+   "en": "It's a big city.",
+   "uk": "Це велике місто."
+  },
+  {
+   "en": "She's got a new phone.",
+   "uk": "У неї новий телефон."
+  },
+  {
+   "en": "He's an old friend.",
+   "uk": "Він давній друг."
+  },
+  {
+   "en": "The coffee is very hot.",
+   "uk": "Кава дуже гаряча."
+  },
+  {
+   "en": "I've got two small children.",
+   "uk": "У мене двоє маленьких дітей."
+  },
+  {
+   "en": "Lviv is a beautiful city.",
+   "uk": "Львів — гарне місто."
+  },
+  {
+   "en": "My boss is very nice.",
+   "uk": "Мій начальник дуже приємний."
+  },
+  {
+   "en": "These are cheap shoes.",
+   "uk": "Це дешеві черевики."
+  }
+ ],
+ "tip": "Прикметник не змінюється: *a **good** man, a **good** woman, **good** people* — те саме *good*.",
+ "exercises": [
+  {
+   "type": "choice",
+   "prompt": "I've got a ___ .",
+   "options": [
+    "new car",
+    "car new",
+    "news car"
+   ],
+   "answer": "new car",
+   "explanation": "Прикметник — перед іменником."
+  },
+  {
+   "type": "choice",
+   "prompt": "They're ___ shoes.",
+   "options": [
+    "cheap",
+    "cheaps",
+    "a cheap"
+   ],
+   "answer": "cheap",
+   "explanation": "Прикметник не має множини."
+  },
+  {
+   "type": "choice",
+   "prompt": "It's ___ old house.",
+   "options": [
+    "an",
+    "a",
+    "the a"
+   ],
+   "answer": "an",
+   "explanation": "old починається з голосного звуку → an."
+  },
+  {
+   "type": "choice",
+   "prompt": "Emma is ___ .",
+   "options": [
+    "very nice",
+    "nice very",
+    "a very nice"
+   ],
+   "answer": "very nice",
+   "explanation": "very — перед прикметником."
+  },
+  {
+   "type": "input",
+   "prompt": "It's a ___ city. (великий)",
+   "answer": [
+    "big",
+    "large"
+   ],
+   "explanation": "Великий — big."
+  },
+  {
+   "type": "input",
+   "prompt": "cheap ≠ ___",
+   "answer": [
+    "expensive"
+   ],
+   "explanation": "cheap — дешевий, expensive — дорогий."
+  },
+  {
+   "type": "error",
+   "sentence": "They are goods friends.",
+   "wrongIndex": 2,
+   "correction": "good",
+   "alt": [],
+   "explanation": "Прикметник не має множини: good friends."
+  },
+  {
+   "type": "error",
+   "sentence": "She very tall.",
+   "wrongIndex": 1,
+   "correction": "is very",
+   "alt": [],
+   "explanation": "Потрібне is: She is very tall."
+  },
+  {
+   "type": "order",
+   "prompt": "Це велике місто.",
+   "answer": [
+    "It's a big city.",
+    "This is a big city."
+   ],
+   "explanation": ""
+  },
+  {
+   "type": "translate",
+   "uk": "У мене маленька квартира.",
+   "answer": [
+    "I've got a small flat.",
+    "I have got a small flat.",
+    "I have a small flat.",
+    "My flat is small.",
+    "I've got a small apartment.",
+    "I have a small apartment."
+   ],
+   "explanation": ""
+  }
+ ]
+}

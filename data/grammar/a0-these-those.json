@@ -1,0 +1,232 @@
+{
+ "id": "a0-these-those",
+ "title": "These / those: ці, ті",
+ "titleEn": "These and those",
+ "unit": "Іменник і артиклі",
+ "courseUnit": "u5-home",
+ "level": "A0",
+ "mistakeType": "other",
+ "explanation": "Одне — **this** (близько) / **that** (далеко).\nКілька — **these** (близько) / **those** (далеко).\n\n- **These are** + множина: *These are my keys.*\n- Перед словом: *these shoes, those people*.\n- Питання: ***Are these** your bags?* — *Yes, they are.*\n- Відповідь про кілька речей — **They're…**: *What are those? — **They're** apples.*",
+ "guide": {
+  "idea": "these і those — це this і that для кількох речей: ці й ті.",
+  "use": [
+   {
+    "when": "Кілька поруч",
+    "note": "Можна торкнутися — these.",
+    "en": "These are my children.",
+    "uk": "Це мої діти."
+   },
+   {
+    "when": "Кілька далеко",
+    "note": "Показуємо рукою — those.",
+    "en": "Those houses are very old.",
+    "uk": "Ті будинки дуже старі."
+   },
+   {
+    "when": "У магазині",
+    "note": "these / those + річ.",
+    "en": "How much are those shoes?",
+    "uk": "Скільки коштують ті черевики?"
+   }
+  ],
+  "vs": [
+   {
+    "title": "this чи these?",
+    "a": {
+     "en": "This is my bag.",
+     "uk": "Це моя сумка.",
+     "note": "Одна річ — this is."
+    },
+    "b": {
+     "en": "These are my bags.",
+     "uk": "Це мої сумки.",
+     "note": "Кілька речей — these are."
+    }
+   }
+  ],
+  "signals": [],
+  "mistakes": [
+   {
+    "wrong": "This are my keys.",
+    "right": "These are my keys.",
+    "why": "Кілька речей — these are."
+   },
+   {
+    "wrong": "These is my son.",
+    "right": "This is my son.",
+    "why": "Одна людина — this is."
+   },
+   {
+    "wrong": "What are those? — It's apples.",
+    "right": "What are those? — They're apples.",
+    "why": "Про кілька речей — they're."
+   }
+  ]
+ },
+ "formula": [
+  "близько: **this** + одне · **these** + кілька",
+  "далеко: **that** + одне · **those** + кілька",
+  "**These / Those are** + множина"
+ ],
+ "table": {
+  "head": [
+   "",
+   "Одне",
+   "Кілька"
+  ],
+  "rows": [
+   [
+    "близько",
+    "this book",
+    "these books"
+   ],
+   [
+    "далеко",
+    "that book",
+    "those books"
+   ],
+   [
+    "речення",
+    "This is…",
+    "These are…"
+   ],
+   [
+    "питання",
+    "Is that…?",
+    "Are those…?"
+   ]
+  ]
+ },
+ "examples": [
+  {
+   "en": "These are my children, Taras and Olena.",
+   "uk": "Це мої діти, Тарас і Олена."
+  },
+  {
+   "en": "Those flowers are beautiful.",
+   "uk": "Ті квіти гарні."
+  },
+  {
+   "en": "Are these your keys?",
+   "uk": "Це твої ключі?"
+  },
+  {
+   "en": "These shoes are very cheap.",
+   "uk": "Ці черевики дуже дешеві."
+  },
+  {
+   "en": "Who are those people?",
+   "uk": "Хто ті люди?"
+  },
+  {
+   "en": "What are those? — They're cherries.",
+   "uk": "Що то? — Черешні."
+  },
+  {
+   "en": "I like these cups.",
+   "uk": "Мені подобаються ці чашки."
+  },
+  {
+   "en": "Those are my neighbours.",
+   "uk": "То мої сусіди."
+  }
+ ],
+ "tip": "*these* звучить довго [ði:z], *this* — коротко [ðɪs]. Тягніть звук — і вас зрозуміють.",
+ "exercises": [
+  {
+   "type": "choice",
+   "prompt": "___ are my keys.",
+   "options": [
+    "These",
+    "This",
+    "That"
+   ],
+   "answer": "These",
+   "explanation": "Кілька речей — these."
+  },
+  {
+   "type": "choice",
+   "prompt": "___ is my brother.",
+   "options": [
+    "This",
+    "These",
+    "Those"
+   ],
+   "answer": "This",
+   "explanation": "Одна людина — this."
+  },
+  {
+   "type": "choice",
+   "prompt": "Look at ___ birds over there!",
+   "options": [
+    "those",
+    "these",
+    "that"
+   ],
+   "answer": "those",
+   "explanation": "Кілька й далеко — those."
+  },
+  {
+   "type": "choice",
+   "prompt": "Are these your shoes? — Yes, ___ are.",
+   "options": [
+    "they",
+    "it",
+    "these"
+   ],
+   "answer": "they",
+   "explanation": "Відповідь про кілька речей — they."
+  },
+  {
+   "type": "input",
+   "prompt": "___ are my children. (ці)",
+   "answer": [
+    "These"
+   ],
+   "explanation": "Ці — these."
+  },
+  {
+   "type": "input",
+   "prompt": "How much are ___ shoes? (ті)",
+   "answer": [
+    "those"
+   ],
+   "explanation": "Ті — those."
+  },
+  {
+   "type": "error",
+   "sentence": "This are my bags.",
+   "wrongIndex": 0,
+   "correction": "These",
+   "alt": [],
+   "explanation": "Кілька речей — these."
+  },
+  {
+   "type": "error",
+   "sentence": "Those is my car.",
+   "wrongIndex": 0,
+   "correction": "That",
+   "alt": [],
+   "explanation": "Одна річ далеко — that."
+  },
+  {
+   "type": "order",
+   "prompt": "Це мої діти.",
+   "answer": [
+    "These are my children."
+   ],
+   "explanation": ""
+  },
+  {
+   "type": "translate",
+   "uk": "Ці квіти гарні.",
+   "answer": [
+    "These flowers are beautiful.",
+    "These flowers are nice.",
+    "These flowers are pretty.",
+    "These flowers are lovely."
+   ],
+   "explanation": ""
+  }
+ ]
+}

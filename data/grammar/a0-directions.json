@@ -1,0 +1,241 @@
+{
+ "id": "a0-directions",
+ "title": "Як пройти: Go straight on, turn left",
+ "titleEn": "Giving directions",
+ "unit": "Будова речення",
+ "courseUnit": "u8-city",
+ "level": "A0",
+ "mistakeType": "word_order",
+ "explanation": "Дорогу пояснюють дією на початку, без *you*:\n- ***Go straight on.*** — Ідіть прямо.\n- ***Turn left / right.*** — Поверніть ліворуч / праворуч.\n- ***Take the first / second left.*** — Перший / другий поворот ліворуч.\n- ***Go past** the bank.* — Пройдіть повз банк.\n- ***Cross** the road.* — Перейдіть дорогу.\n\nКроки з'єднуємо: ***Go** straight on, **then turn** left.*\n«Не» — **Don't**: *Don't cross here.*",
+ "guide": {
+  "idea": "Дорогу пояснюють короткими командами з дією на початку — це не грубо, а звично.",
+  "use": [
+   {
+    "when": "Прямо й поворот",
+    "note": "Go straight on, turn left / right.",
+    "en": "Go straight on and turn right.",
+    "uk": "Ідіть прямо й поверніть праворуч."
+   },
+   {
+    "when": "Котрий поворот",
+    "note": "Take the first / second + left / right.",
+    "en": "Take the second left.",
+    "uk": "Другий поворот ліворуч."
+   },
+   {
+    "when": "Орієнтир",
+    "note": "Go past / Cross + місце.",
+    "en": "Go past the church. The hotel is on the left.",
+    "uk": "Пройдіть повз церкву. Готель ліворуч."
+   }
+  ],
+  "vs": [
+   {
+    "title": "turn left чи on the left?",
+    "a": {
+     "en": "Turn left.",
+     "uk": "Поверніть ліворуч.",
+     "note": "Дія — куди йти."
+    },
+    "b": {
+     "en": "It's on the left.",
+     "uk": "Це ліворуч.",
+     "note": "Місце — де воно."
+    }
+   }
+  ],
+  "signals": [],
+  "mistakes": [
+   {
+    "wrong": "You go straight.",
+    "right": "Go straight on.",
+    "why": "Дорогу пояснюють без you, дія на початку."
+   },
+   {
+    "wrong": "Turn to left.",
+    "right": "Turn left.",
+    "why": "Після turn — одразу left / right, без to."
+   },
+   {
+    "wrong": "Not cross here.",
+    "right": "Don't cross here.",
+    "why": "«Не» — Don't + дія."
+   }
+  ]
+ },
+ "formula": [
+  "дія на початку: **Go / Turn / Take / Cross**",
+  "**turn left / right** · **on the left / right**",
+  "**then** — потім"
+ ],
+ "table": {
+  "head": [
+   "Англійською",
+   "Українською"
+  ],
+  "rows": [
+   [
+    "Go straight on.",
+    "Ідіть прямо."
+   ],
+   [
+    "Turn left.",
+    "Поверніть ліворуч."
+   ],
+   [
+    "Turn right.",
+    "Поверніть праворуч."
+   ],
+   [
+    "Take the first right.",
+    "Перший поворот праворуч."
+   ],
+   [
+    "Go past the park.",
+    "Пройдіть повз парк."
+   ],
+   [
+    "Cross the road.",
+    "Перейдіть дорогу."
+   ],
+   [
+    "It's on the corner.",
+    "Це на розі."
+   ]
+  ]
+ },
+ "examples": [
+  {
+   "en": "Go straight on.",
+   "uk": "Ідіть прямо."
+  },
+  {
+   "en": "Turn left at the traffic lights.",
+   "uk": "На світлофорі поверніть ліворуч."
+  },
+  {
+   "en": "Take the first right.",
+   "uk": "Перший поворот праворуч."
+  },
+  {
+   "en": "Go past the bank, then turn left.",
+   "uk": "Пройдіть повз банк, потім поверніть ліворуч."
+  },
+  {
+   "en": "Cross the road here.",
+   "uk": "Перейдіть дорогу тут."
+  },
+  {
+   "en": "The café is on the corner.",
+   "uk": "Кафе на розі."
+  },
+  {
+   "en": "Go along Khreshchatyk and turn right.",
+   "uk": "Ідіть Хрещатиком і поверніть праворуч."
+  },
+  {
+   "en": "Don't turn here.",
+   "uk": "Тут не повертайте."
+  }
+ ],
+ "tip": "Слухайте орієнтири: *traffic lights* (світлофор), *corner* (ріг), *bridge* (міст). І перепитуйте: ***Sorry, left or right?***",
+ "exercises": [
+  {
+   "type": "choice",
+   "prompt": "___ straight on.",
+   "options": [
+    "Go",
+    "Goes",
+    "You go"
+   ],
+   "answer": "Go",
+   "explanation": "Дія на початку — Go."
+  },
+  {
+   "type": "choice",
+   "prompt": "Turn ___ at the bank.",
+   "options": [
+    "left",
+    "to left",
+    "on left"
+   ],
+   "answer": "left",
+   "explanation": "turn + left, без to."
+  },
+  {
+   "type": "choice",
+   "prompt": "Take the ___ right.",
+   "options": [
+    "first",
+    "one",
+    "once"
+   ],
+   "answer": "first",
+   "explanation": "Перший поворот — the first right."
+  },
+  {
+   "type": "choice",
+   "prompt": "The shop is ___ the right.",
+   "options": [
+    "on",
+    "at",
+    "to"
+   ],
+   "answer": "on",
+   "explanation": "Де — on the right."
+  },
+  {
+   "type": "input",
+   "prompt": "___ the road at the traffic lights. (перейдіть)",
+   "answer": [
+    "Cross"
+   ],
+   "explanation": "Перейти дорогу — cross the road."
+  },
+  {
+   "type": "input",
+   "prompt": "Go ___ the park. (повз)",
+   "answer": [
+    "past"
+   ],
+   "explanation": "Повз — go past."
+  },
+  {
+   "type": "error",
+   "sentence": "Turn to right here.",
+   "wrongIndex": 1,
+   "correction": "",
+   "alt": [],
+   "explanation": "Після turn — одразу right, без to."
+  },
+  {
+   "type": "error",
+   "sentence": "Not turn left here.",
+   "wrongIndex": 0,
+   "correction": "Don't",
+   "alt": [],
+   "explanation": "«Не» — Don't + дія."
+  },
+  {
+   "type": "order",
+   "prompt": "Ідіть прямо й поверніть праворуч.",
+   "answer": [
+    "Go straight on and turn right.",
+    "Go straight and turn right."
+   ],
+   "explanation": ""
+  },
+  {
+   "type": "translate",
+   "uk": "Другий поворот ліворуч.",
+   "answer": [
+    "Take the second left.",
+    "The second left.",
+    "Take the second turning on the left.",
+    "It's the second left.",
+    "Second left."
+   ],
+   "explanation": ""
+  }
+ ]
+}

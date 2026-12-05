@@ -1,0 +1,230 @@
+{
+ "id": "a0-do-does",
+ "title": "Питання: Do you…? Does she…?",
+ "titleEn": "Present Simple questions: do / does",
+ "unit": "Теперішні часи",
+ "courseUnit": "u7-day",
+ "level": "A0",
+ "mistakeType": "word_order",
+ "explanation": "**Do** + I / you / we / they + дія? — ***Do** you work?*\n**Does** + he / she / it + дія? — ***Does** she work?*\n\nПісля *Does* дія **без -s**: *Does he live here?*\nКоротка відповідь: *Yes, I do. / No, I don't. · Yes, she does. / No, she doesn't.*\nЗ питальним словом: ***Where does** she work? **What do** you do?*",
+ "guide": {
+  "idea": "Питання з дією починаємо з Do або Does — з них співрозмовник одразу чує, що це питання.",
+  "use": [
+   {
+    "when": "Знайомство",
+    "note": "Do you…? — про роботу, мову, звички.",
+    "en": "Do you speak English?",
+    "uk": "Ви говорите англійською?"
+   },
+   {
+    "when": "Про іншу людину",
+    "note": "Does he / she…?",
+    "en": "Does your wife work?",
+    "uk": "Ваша дружина працює?"
+   },
+   {
+    "when": "З питальним словом",
+    "note": "Where / What / When + do / does.",
+    "en": "What do you do? — I'm a nurse.",
+    "uk": "Ким ви працюєте? — Я медсестра."
+   }
+  ],
+  "vs": [
+   {
+    "title": "Do чи Are?",
+    "a": {
+     "en": "Do you live here?",
+     "uk": "Ви тут живете?",
+     "note": "Є дія (live) — Do."
+    },
+    "b": {
+     "en": "Are you from here?",
+     "uk": "Ви звідси?",
+     "note": "Дії немає — Are."
+    }
+   }
+  ],
+  "signals": [],
+  "mistakes": [
+   {
+    "wrong": "You like tea?",
+    "right": "Do you like tea?",
+    "why": "Питання починається з Do."
+   },
+   {
+    "wrong": "Does she works here?",
+    "right": "Does she work here?",
+    "why": "Після Does — дія без -s."
+   },
+   {
+    "wrong": "Where she lives?",
+    "right": "Where does she live?",
+    "why": "Після питального слова — does + дія без -s."
+   }
+  ]
+ },
+ "formula": [
+  "**Do** I / you / we / they + дія?",
+  "**Does** he / she / it + дія?",
+  "*Yes, I do. / No, she doesn't.*"
+ ],
+ "table": {
+  "head": [
+   "Питання",
+   "Так",
+   "Ні"
+  ],
+  "rows": [
+   [
+    "Do you like tea?",
+    "Yes, I do.",
+    "No, I don't."
+   ],
+   [
+    "Do they live here?",
+    "Yes, they do.",
+    "No, they don't."
+   ],
+   [
+    "Does she work?",
+    "Yes, she does.",
+    "No, she doesn't."
+   ],
+   [
+    "Does it open at nine?",
+    "Yes, it does.",
+    "No, it doesn't."
+   ]
+  ]
+ },
+ "examples": [
+  {
+   "en": "Do you speak English? — Yes, a little.",
+   "uk": "Ви говорите англійською? — Так, трохи."
+  },
+  {
+   "en": "Does he like football?",
+   "uk": "Він любить футбол?"
+  },
+  {
+   "en": "Where do you live?",
+   "uk": "Де ви живете?"
+  },
+  {
+   "en": "What does your sister do? — She's a teacher.",
+   "uk": "Ким працює ваша сестра? — Вона вчителька."
+  },
+  {
+   "en": "Do you like varenyky?",
+   "uk": "Ви любите вареники?"
+  },
+  {
+   "en": "When does the shop open?",
+   "uk": "Коли відчиняється магазин?"
+  },
+  {
+   "en": "Does Emma have a car? — No, she doesn't.",
+   "uk": "Емма має машину? — Ні."
+  },
+  {
+   "en": "Do your children go to school?",
+   "uk": "Ваші діти ходять до школи?"
+  }
+ ],
+ "tip": "*What do you do?* — це «Ким ви працюєте?», а не «Що ви зараз робите?».",
+ "exercises": [
+  {
+   "type": "choice",
+   "prompt": "___ you like coffee?",
+   "options": [
+    "Do",
+    "Does",
+    "Are"
+   ],
+   "answer": "Do",
+   "explanation": "you → Do."
+  },
+  {
+   "type": "choice",
+   "prompt": "___ she work here?",
+   "options": [
+    "Does",
+    "Do",
+    "Is"
+   ],
+   "answer": "Does",
+   "explanation": "she → Does."
+  },
+  {
+   "type": "choice",
+   "prompt": "Does he ___ in London?",
+   "options": [
+    "live",
+    "lives",
+    "living"
+   ],
+   "answer": "live",
+   "explanation": "Після Does — без -s."
+  },
+  {
+   "type": "choice",
+   "prompt": "Do you work? — Yes, I ___ .",
+   "options": [
+    "do",
+    "am",
+    "work"
+   ],
+   "answer": "do",
+   "explanation": "Коротка відповідь — Yes, I do."
+  },
+  {
+   "type": "input",
+   "prompt": "Where ___ your brother live?",
+   "answer": [
+    "does"
+   ],
+   "explanation": "your brother = he → does."
+  },
+  {
+   "type": "input",
+   "prompt": "Does she like tea? — No, she ___ .",
+   "answer": [
+    "doesn't",
+    "does not"
+   ],
+   "explanation": "Коротко: No, she doesn't."
+  },
+  {
+   "type": "error",
+   "sentence": "Does she works here?",
+   "wrongIndex": 2,
+   "correction": "work",
+   "alt": [],
+   "explanation": "Після Does — без -s."
+  },
+  {
+   "type": "error",
+   "sentence": "Do your son play football?",
+   "wrongIndex": 0,
+   "correction": "Does",
+   "alt": [],
+   "explanation": "your son = he → Does."
+  },
+  {
+   "type": "order",
+   "prompt": "Де ви живете?",
+   "answer": [
+    "Where do you live?"
+   ],
+   "explanation": ""
+  },
+  {
+   "type": "translate",
+   "uk": "Ти говориш англійською?",
+   "answer": [
+    "Do you speak English?"
+   ],
+   "explanation": ""
+  }
+ ]
+}

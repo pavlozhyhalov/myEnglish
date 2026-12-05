@@ -1,0 +1,245 @@
+{
+ "id": "a0-numbers-big",
+ "title": "Великі числа: 100, 1000, роки, телефон",
+ "titleEn": "Numbers 100+, years and phone numbers",
+ "unit": "Будова речення",
+ "courseUnit": "u3-numbers",
+ "level": "A0",
+ "mistakeType": "other",
+ "explanation": "**100** — *a / one hundred* · **1,000** — *a / one thousand* · **1,000,000** — *a million*\nПісля сотень — **and**: *250 — two hundred **and** fifty*.\nПісля числа *hundred, thousand* — без -s: *three **hundred***.\nТисячі пишемо з комою: *2,500*.\n\nРік — двома парами: *1991 — nineteen ninety-one*. Від 2000 року: *2026 — twenty twenty-six* або *two thousand and twenty-six*.\nТелефон — по одній цифрі; **0** — *oh*, дві однакові — *double*: *077 — oh double seven*.",
+ "guide": {
+  "idea": "Великі числа потрібні щодня: ціна, рік, відстань, номер телефону.",
+  "use": [
+   {
+    "when": "Ціна",
+    "note": "Сотні й тисячі — у магазині, в оголошеннях.",
+    "en": "It's two hundred and fifty pounds.",
+    "uk": "Це двісті п'ятдесят фунтів."
+   },
+   {
+    "when": "Рік",
+    "note": "Рік читаємо двома парами цифр.",
+    "en": "It's twenty twenty-six.",
+    "uk": "Зараз дві тисячі двадцять шостий рік."
+   },
+   {
+    "when": "Номер телефону",
+    "note": "Цифри — по одній, 0 — oh.",
+    "en": "My number is oh seven nine, double five.",
+    "uk": "Мій номер — нуль сім дев'ять, дві п'ятірки."
+   }
+  ],
+  "vs": [
+   {
+    "title": "hundred чи hundreds?",
+    "a": {
+     "en": "three hundred people",
+     "uk": "триста людей",
+     "note": "Після числа — без -s."
+    },
+    "b": {
+     "en": "hundreds of people",
+     "uk": "сотні людей",
+     "note": "Без числа, «дуже багато» — з -s."
+    }
+   }
+  ],
+  "signals": [],
+  "mistakes": [
+   {
+    "wrong": "two hundreds pounds",
+    "right": "two hundred pounds",
+    "why": "Після числа hundred і thousand — без -s."
+   },
+   {
+    "wrong": "one thousand nine hundred ninety",
+    "right": "nineteen ninety",
+    "why": "Рік читають парами: 19 | 90."
+   },
+   {
+    "wrong": "two hundred fifty",
+    "right": "two hundred and fifty",
+    "why": "У британській англійській після hundred кажуть and."
+   }
+  ]
+ },
+ "formula": [
+  "**a / one hundred** · **a / one thousand** · **a million**",
+  "**250** — two hundred **and** fifty",
+  "рік **1991** — nineteen | ninety-one"
+ ],
+ "table": {
+  "head": [
+   "Число",
+   "Як сказати"
+  ],
+  "rows": [
+   [
+    "100",
+    "a hundred / one hundred"
+   ],
+   [
+    "105",
+    "a hundred and five"
+   ],
+   [
+    "250",
+    "two hundred and fifty"
+   ],
+   [
+    "1,000",
+    "a thousand"
+   ],
+   [
+    "3,400",
+    "three thousand four hundred"
+   ],
+   [
+    "1,000,000",
+    "a million"
+   ],
+   [
+    "1999 (рік)",
+    "nineteen ninety-nine"
+   ],
+   [
+    "2026 (рік)",
+    "twenty twenty-six"
+   ]
+  ]
+ },
+ "examples": [
+  {
+   "en": "It's a hundred pounds.",
+   "uk": "Це сто фунтів."
+  },
+  {
+   "en": "The flat is nine hundred pounds a month.",
+   "uk": "Квартира — дев'ятсот фунтів на місяць."
+  },
+  {
+   "en": "Kyiv is about five hundred kilometres from Lviv.",
+   "uk": "Від Києва до Львова — близько п'ятисот кілометрів."
+  },
+  {
+   "en": "There are three thousand people here.",
+   "uk": "Тут три тисячі людей."
+  },
+  {
+   "en": "It's twenty twenty-six.",
+   "uk": "Зараз дві тисячі двадцять шостий рік."
+  },
+  {
+   "en": "My number is oh seven nine, double five.",
+   "uk": "Мій номер — нуль сім дев'ять, дві п'ятірки."
+  },
+  {
+   "en": "It's bus number one hundred and two.",
+   "uk": "Це автобус номер сто два."
+  },
+  {
+   "en": "A million? That's a lot!",
+   "uk": "Мільйон? Це багато!"
+  }
+ ],
+ "tip": "Слухайте ***and***: *two hundred **and** fifty*. А в номері телефону 0 — це ***oh***, як буква O.",
+ "exercises": [
+  {
+   "type": "choice",
+   "prompt": "300 = three ___",
+   "options": [
+    "hundred",
+    "hundreds",
+    "hundred and"
+   ],
+   "answer": "hundred",
+   "explanation": "Після числа — hundred без -s."
+  },
+  {
+   "type": "choice",
+   "prompt": "1,000 = a ___",
+   "options": [
+    "thousand",
+    "hundred",
+    "million"
+   ],
+   "answer": "thousand",
+   "explanation": "1,000 — a thousand."
+  },
+  {
+   "type": "choice",
+   "prompt": "1995 (рік) = ___",
+   "options": [
+    "nineteen ninety-five",
+    "one thousand nine hundred ninety-five",
+    "nineteen nine five"
+   ],
+   "answer": "nineteen ninety-five",
+   "explanation": "Рік — двома парами: 19 | 95."
+  },
+  {
+   "type": "choice",
+   "prompt": "0 у номері телефону = ___",
+   "options": [
+    "oh",
+    "on",
+    "no"
+   ],
+   "answer": "oh",
+   "explanation": "Нуль у номері телефону — oh."
+  },
+  {
+   "type": "input",
+   "prompt": "250 = two hundred ___ fifty",
+   "answer": [
+    "and"
+   ],
+   "explanation": "Британською після hundred — and."
+  },
+  {
+   "type": "input",
+   "prompt": "2,000 = two ___",
+   "answer": [
+    "thousand"
+   ],
+   "explanation": "Після числа — thousand без -s."
+  },
+  {
+   "type": "error",
+   "sentence": "It's five hundreds pounds.",
+   "wrongIndex": 2,
+   "correction": "hundred",
+   "alt": [],
+   "explanation": "Після числа — hundred без -s."
+  },
+  {
+   "type": "order",
+   "prompt": "Це сто фунтів.",
+   "answer": [
+    "It's a hundred pounds.",
+    "It's one hundred pounds."
+   ],
+   "explanation": ""
+  },
+  {
+   "type": "translate",
+   "uk": "Тут триста людей.",
+   "answer": [
+    "There are three hundred people here.",
+    "Three hundred people are here."
+   ],
+   "explanation": ""
+  },
+  {
+   "type": "translate",
+   "uk": "Сто два.",
+   "answer": [
+    "A hundred and two.",
+    "One hundred and two.",
+    "A hundred two.",
+    "One hundred two."
+   ],
+   "explanation": ""
+  }
+ ]
+}

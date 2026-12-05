@@ -1,0 +1,236 @@
+{
+ "id": "a0-on-at-in-time",
+ "title": "Коли? at 7, on Monday, in July",
+ "titleEn": "Prepositions of time: at, on, in",
+ "unit": "Прийменники",
+ "courseUnit": "u7-day",
+ "level": "A0",
+ "mistakeType": "prepositions",
+ "explanation": "**at** — точний час: *at 7 o'clock, at noon, at night*\n**on** — день: *on Monday, on 5 May, on my birthday*\n**in** — довший час: *in the morning, in the afternoon, in the evening, in July, in summer, in 2026*\n\nБез прийменника: *today, tomorrow, every day, next week*.\nЩотижнева звичка — *on Mondays*. Вихідні — *at the weekend*.",
+ "guide": {
+  "idea": "Українські «о, у, в» англійською — три різні слова: at для години, on для дня, in для довшого часу.",
+  "use": [
+   {
+    "when": "Година",
+    "note": "at + точний час.",
+    "en": "I start work at nine.",
+    "uk": "Я починаю роботу о дев'ятій."
+   },
+   {
+    "when": "День",
+    "note": "on + день тижня чи дата.",
+    "en": "We meet on Friday.",
+    "uk": "Ми зустрічаємося в п'ятницю."
+   },
+   {
+    "when": "Частина дня, місяць, рік",
+    "note": "in + довший проміжок.",
+    "en": "I go to the gym in the evening.",
+    "uk": "Я ходжу в спортзал увечері."
+   }
+  ],
+  "vs": [
+   {
+    "title": "in the morning чи at night?",
+    "a": {
+     "en": "in the morning / in the evening",
+     "uk": "уранці / увечері",
+     "note": "Частини дня — in the."
+    },
+    "b": {
+     "en": "at night",
+     "uk": "уночі",
+     "note": "Виняток — at night."
+    }
+   }
+  ],
+  "signals": [],
+  "mistakes": [
+   {
+    "wrong": "in Monday",
+    "right": "on Monday",
+    "why": "День тижня — on."
+   },
+   {
+    "wrong": "on July",
+    "right": "in July",
+    "why": "Місяць — in."
+   },
+   {
+    "wrong": "at the morning",
+    "right": "in the morning",
+    "why": "Частина дня — in the morning (але at night)."
+   }
+  ]
+ },
+ "formula": [
+  "**at** + година: *at 6:30*",
+  "**on** + день: *on Sunday*",
+  "**in** + частина дня, місяць, рік: *in May*"
+ ],
+ "table": {
+  "head": [
+   "at",
+   "on",
+   "in"
+  ],
+  "rows": [
+   [
+    "at 8 o'clock",
+    "on Monday",
+    "in the morning"
+   ],
+   [
+    "at half past six",
+    "on Friday evening",
+    "in the evening"
+   ],
+   [
+    "at night",
+    "on 1 May",
+    "in July"
+   ],
+   [
+    "at the weekend",
+    "on my birthday",
+    "in winter"
+   ],
+   [
+    "at lunchtime",
+    "on Christmas Day",
+    "in 2026"
+   ]
+  ]
+ },
+ "examples": [
+  {
+   "en": "The meeting is at ten.",
+   "uk": "Зустріч о десятій."
+  },
+  {
+   "en": "I don't work on Sundays.",
+   "uk": "Я не працюю в неділю."
+  },
+  {
+   "en": "We have dinner in the evening.",
+   "uk": "Ми вечеряємо ввечері."
+  },
+  {
+   "en": "My birthday is in May.",
+   "uk": "Мій день народження в травні."
+  },
+  {
+   "en": "See you on Monday!",
+   "uk": "Побачимося в понеділок!"
+  },
+  {
+   "en": "In winter we go to the Carpathians.",
+   "uk": "Узимку ми їдемо в Карпати."
+  },
+  {
+   "en": "I sleep badly at night.",
+   "uk": "Я погано сплю вночі."
+  },
+  {
+   "en": "What do you do at the weekend?",
+   "uk": "Що ти робиш на вихідних?"
+  }
+ ],
+ "tip": "Без прийменника: *today, tomorrow, every day, this evening* — ~~on today~~, ~~at tomorrow~~.",
+ "exercises": [
+  {
+   "type": "choice",
+   "prompt": "I get up ___ seven o'clock.",
+   "options": [
+    "at",
+    "on",
+    "in"
+   ],
+   "answer": "at",
+   "explanation": "Година — at."
+  },
+  {
+   "type": "choice",
+   "prompt": "We meet ___ Friday.",
+   "options": [
+    "on",
+    "in",
+    "at"
+   ],
+   "answer": "on",
+   "explanation": "День тижня — on."
+  },
+  {
+   "type": "choice",
+   "prompt": "My birthday is ___ June.",
+   "options": [
+    "in",
+    "on",
+    "at"
+   ],
+   "answer": "in",
+   "explanation": "Місяць — in."
+  },
+  {
+   "type": "choice",
+   "prompt": "I read ___ the evening.",
+   "options": [
+    "in",
+    "on",
+    "at"
+   ],
+   "answer": "in",
+   "explanation": "Частина дня — in the evening."
+  },
+  {
+   "type": "input",
+   "prompt": "I work ___ night.",
+   "answer": [
+    "at"
+   ],
+   "explanation": "Виняток — at night."
+  },
+  {
+   "type": "input",
+   "prompt": "Let's meet ___ Saturday.",
+   "answer": [
+    "on"
+   ],
+   "explanation": "День — on."
+  },
+  {
+   "type": "error",
+   "sentence": "See you in Monday!",
+   "wrongIndex": 2,
+   "correction": "on",
+   "alt": [],
+   "explanation": "День тижня — on."
+  },
+  {
+   "type": "error",
+   "sentence": "I'm free on tomorrow.",
+   "wrongIndex": 2,
+   "correction": "",
+   "alt": [],
+   "explanation": "tomorrow — без прийменника."
+  },
+  {
+   "type": "order",
+   "prompt": "Узимку ми їдемо в Карпати.",
+   "answer": [
+    "In winter we go to the Carpathians.",
+    "We go to the Carpathians in winter."
+   ],
+   "explanation": ""
+  },
+  {
+   "type": "translate",
+   "uk": "Побачимося в понеділок!",
+   "answer": [
+    "See you on Monday!",
+    "See you on Monday."
+   ],
+   "explanation": ""
+  }
+ ]
+}

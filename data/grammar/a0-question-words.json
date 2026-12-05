@@ -1,0 +1,242 @@
+{
+ "id": "a0-question-words",
+ "title": "Що? Де? Хто? Питальні слова",
+ "titleEn": "Question words: what, where, who, when, how",
+ "unit": "Будова речення",
+ "courseUnit": "u4-family",
+ "level": "A0",
+ "mistakeType": "word_order",
+ "explanation": "**What** — що, який · **Where** — де, куди · **Who** — хто\n**When** — коли · **How** — як · **Why** — чому\n\nПитальне слово + **is / are** + хто / що: ***Where is** the bank? **Who are** they?*\nКоротко: *What's, Where's, Who's, How's*.\nВідповідь може бути короткою: *Where's Emma? — At work.*\nЗ дією (live, work) — з **do**: *Where **do** you live?*",
+ "guide": {
+  "idea": "Питальне слово стоїть першим і одразу каже, що ви хочете дізнатися: місце, людину чи час.",
+  "use": [
+   {
+    "when": "Знайомство",
+    "note": "Ім'я, звідки людина, ким працює.",
+    "en": "What's your name? Where are you from?",
+    "uk": "Як вас звати? Звідки ви?"
+   },
+   {
+    "when": "Людина",
+    "note": "Who — хто це, хто там.",
+    "en": "Who's that? — It's my sister.",
+    "uk": "Хто це? — Моя сестра."
+   },
+   {
+    "when": "Місце й час",
+    "note": "Where — де, When — коли.",
+    "en": "When is the party? — On Friday.",
+    "uk": "Коли вечірка? — У п'ятницю."
+   }
+  ],
+  "vs": [
+   {
+    "title": "How чи Who?",
+    "a": {
+     "en": "How are you? — Fine, thanks.",
+     "uk": "Як справи? — Добре, дякую.",
+     "note": "How — як."
+    },
+    "b": {
+     "en": "Who are you? — I'm Emma's friend.",
+     "uk": "Хто ви? — Я друг Емми.",
+     "note": "Who — хто."
+    }
+   }
+  ],
+  "signals": [],
+  "mistakes": [
+   {
+    "wrong": "Where you are from?",
+    "right": "Where are you from?",
+    "why": "Після питального слова — спершу is / are."
+   },
+   {
+    "wrong": "How is your name?",
+    "right": "What's your name?",
+    "why": "Ім'я питають What, а не How."
+   },
+   {
+    "wrong": "Where is they?",
+    "right": "Where are they?",
+    "why": "they — are."
+   }
+  ]
+ },
+ "formula": [
+  "**What / Where / Who / When / How** + is / are + …?",
+  "*Where's* = Where is · *What's* = What is",
+  "з дією — **do**: *Where do you live?*"
+ ],
+ "table": {
+  "head": [
+   "Слово",
+   "Значення",
+   "Приклад"
+  ],
+  "rows": [
+   [
+    "What",
+    "що, який",
+    "What's this?"
+   ],
+   [
+    "Where",
+    "де, куди",
+    "Where's the station?"
+   ],
+   [
+    "Who",
+    "хто",
+    "Who's that man?"
+   ],
+   [
+    "When",
+    "коли",
+    "When is your birthday?"
+   ],
+   [
+    "How",
+    "як",
+    "How are you?"
+   ],
+   [
+    "Why",
+    "чому",
+    "Why are you late?"
+   ]
+  ]
+ },
+ "examples": [
+  {
+   "en": "What's your name?",
+   "uk": "Як вас звати?"
+  },
+  {
+   "en": "Where are you from? — I'm from Ukraine.",
+   "uk": "Звідки ви? — Я з України."
+  },
+  {
+   "en": "Who's that? — It's my boss.",
+   "uk": "Хто це? — Мій начальник."
+  },
+  {
+   "en": "When is the meeting?",
+   "uk": "Коли зустріч?"
+  },
+  {
+   "en": "How are you today?",
+   "uk": "Як ви сьогодні?"
+  },
+  {
+   "en": "Why are you sad?",
+   "uk": "Чому ти сумний?"
+  },
+  {
+   "en": "Where's my phone?",
+   "uk": "Де мій телефон?"
+  },
+  {
+   "en": "What's your job?",
+   "uk": "Ким ви працюєте?"
+  }
+ ],
+ "tip": "Питальне слово — перше, *is / are* — друге: ***Where is** the bank?*, а не ~~Where the bank is?~~",
+ "exercises": [
+  {
+   "type": "choice",
+   "prompt": "___ is your name?",
+   "options": [
+    "What",
+    "How",
+    "Who"
+   ],
+   "answer": "What",
+   "explanation": "Ім'я — What's your name?"
+  },
+  {
+   "type": "choice",
+   "prompt": "___ are you from? — From Ukraine.",
+   "options": [
+    "Where",
+    "When",
+    "Who"
+   ],
+   "answer": "Where",
+   "explanation": "Звідки — Where … from?"
+  },
+  {
+   "type": "choice",
+   "prompt": "___ is that woman? — My mum.",
+   "options": [
+    "Who",
+    "What",
+    "Where"
+   ],
+   "answer": "Who",
+   "explanation": "Про людину — Who."
+  },
+  {
+   "type": "choice",
+   "prompt": "___ is the party? — On Saturday.",
+   "options": [
+    "When",
+    "Where",
+    "How"
+   ],
+   "answer": "When",
+   "explanation": "Про час — When."
+  },
+  {
+   "type": "input",
+   "prompt": "___ are you? — Fine, thanks.",
+   "answer": [
+    "How"
+   ],
+   "explanation": "Як справи — How are you?"
+  },
+  {
+   "type": "input",
+   "prompt": "Where ___ my keys?",
+   "answer": [
+    "are"
+   ],
+   "explanation": "keys — множина → are."
+  },
+  {
+   "type": "error",
+   "sentence": "How is your name?",
+   "wrongIndex": 0,
+   "correction": "What",
+   "alt": [],
+   "explanation": "Ім'я — What's your name?"
+  },
+  {
+   "type": "error",
+   "sentence": "Where is they?",
+   "wrongIndex": 1,
+   "correction": "are",
+   "alt": [],
+   "explanation": "they → are."
+  },
+  {
+   "type": "order",
+   "prompt": "Звідки ви?",
+   "answer": [
+    "Where are you from?"
+   ],
+   "explanation": ""
+  },
+  {
+   "type": "translate",
+   "uk": "Хто це?",
+   "answer": [
+    "Who's that?",
+    "Who is that?",
+    "Who's this?",
+    "Who is this?"
+   ],
+   "explanation": ""
+  }
+ ]
+}

@@ -1,0 +1,240 @@
+{
+ "id": "a0-id-like",
+ "title": "I'd like…: чемно попросити",
+ "titleEn": "I'd like… / Would you like…?",
+ "unit": "Будова речення",
+ "courseUnit": "u6-food",
+ "level": "A0",
+ "mistakeType": "other",
+ "explanation": "**I'd like** (= I would like) + річ: *I'd like a coffee, please.*\n**I'd like to** + дія: *I'd like to pay.*\n\nПропонуємо: ***Would you like** a tea?* — *Yes, please. / No, thank you.*\n*'d like* однакове для всіх: *she'd like, we'd like*.\nУ кафе можна й так: ***Can I have** a coffee, please?*",
+ "guide": {
+  "idea": "I'd like — ввічливе «я б хотів»: так замовляють у кафе, просять у магазині й пропонують гостям.",
+  "use": [
+   {
+    "when": "Замовлення",
+    "note": "У кафе й магазині — I'd like + річ.",
+    "en": "I'd like a cappuccino, please.",
+    "uk": "Мені капучино, будь ласка."
+   },
+   {
+    "when": "Бажання",
+    "note": "I'd like to + дія.",
+    "en": "I'd like to pay, please.",
+    "uk": "Я хотів би розрахуватися."
+   },
+   {
+    "when": "Пропозиція",
+    "note": "Would you like…? — гостю, другові, колезі.",
+    "en": "Would you like some borscht?",
+    "uk": "Хочете борщу?"
+   }
+  ],
+  "vs": [
+   {
+    "title": "I like чи I'd like?",
+    "a": {
+     "en": "I like coffee.",
+     "uk": "Я люблю каву.",
+     "note": "Завжди, загалом."
+    },
+    "b": {
+     "en": "I'd like a coffee.",
+     "uk": "Я б випив кави.",
+     "note": "Зараз, просимо."
+    }
+   }
+  ],
+  "signals": [],
+  "mistakes": [
+   {
+    "wrong": "I want a coffee.",
+    "right": "I'd like a coffee, please.",
+    "why": "I want звучить різко; ввічливо — I'd like."
+   },
+   {
+    "wrong": "I'd like pay.",
+    "right": "I'd like to pay.",
+    "why": "Перед дією — to."
+   },
+   {
+    "wrong": "Would you like tea? — Yes, I like.",
+    "right": "Would you like tea? — Yes, please.",
+    "why": "Коротка відповідь — Yes, please."
+   }
+  ]
+ },
+ "formula": [
+  "**I'd like** + річ: *I'd like a tea.*",
+  "**I'd like to** + дія: *I'd like to pay.*",
+  "**Would you like** …? — *Yes, please. / No, thank you.*"
+ ],
+ "table": {
+  "head": [
+   "Де",
+   "Фраза"
+  ],
+  "rows": [
+   [
+    "кафе",
+    "I'd like a black coffee, please."
+   ],
+   [
+    "магазин",
+    "I'd like two kilos of apples."
+   ],
+   [
+    "вокзал",
+    "I'd like a ticket to York, please."
+   ],
+   [
+    "рахунок",
+    "I'd like to pay, please."
+   ],
+   [
+    "пропозиція",
+    "Would you like a biscuit?"
+   ],
+   [
+    "відповідь",
+    "Yes, please. / No, thank you."
+   ]
+  ]
+ },
+ "examples": [
+  {
+   "en": "I'd like a tea with milk, please.",
+   "uk": "Мені чай з молоком, будь ласка."
+  },
+  {
+   "en": "I'd like a ticket to Lviv, please.",
+   "uk": "Мені квиток до Львова, будь ласка."
+  },
+  {
+   "en": "Would you like some water?",
+   "uk": "Хочете води?"
+  },
+  {
+   "en": "Yes, please.",
+   "uk": "Так, будь ласка."
+  },
+  {
+   "en": "No, thank you.",
+   "uk": "Ні, дякую."
+  },
+  {
+   "en": "I'd like to book a table.",
+   "uk": "Я хотів би забронювати столик."
+  },
+  {
+   "en": "Can I have the bill, please?",
+   "uk": "Можна рахунок, будь ласка?"
+  },
+  {
+   "en": "She'd like a salad.",
+   "uk": "Вона хотіла б салат."
+  }
+ ],
+ "tip": "Після *Would you like…?* відповідаємо коротко: ***Yes, please*** або ***No, thank you***, а не ~~Yes, I like~~.",
+ "exercises": [
+  {
+   "type": "choice",
+   "prompt": "___ a coffee, please.",
+   "options": [
+    "I'd like",
+    "I like",
+    "I'd"
+   ],
+   "answer": "I'd like",
+   "explanation": "Просимо зараз — I'd like."
+  },
+  {
+   "type": "choice",
+   "prompt": "I'd like ___ pay, please.",
+   "options": [
+    "to",
+    "for",
+    "at"
+   ],
+   "answer": "to",
+   "explanation": "Перед дією — to."
+  },
+  {
+   "type": "choice",
+   "prompt": "___ you like some tea?",
+   "options": [
+    "Would",
+    "Do",
+    "Are"
+   ],
+   "answer": "Would",
+   "explanation": "Пропонуємо — Would you like…?"
+  },
+  {
+   "type": "choice",
+   "prompt": "Would you like a biscuit? — Yes, ___ .",
+   "options": [
+    "please",
+    "I like",
+    "I would like"
+   ],
+   "answer": "please",
+   "explanation": "Коротко: Yes, please."
+  },
+  {
+   "type": "input",
+   "prompt": "I'd like ___ book a table.",
+   "answer": [
+    "to"
+   ],
+   "explanation": "I'd like to + дія."
+  },
+  {
+   "type": "input",
+   "prompt": "I'd ___ two tickets, please.",
+   "answer": [
+    "like"
+   ],
+   "explanation": "Ввічливо просимо — I'd like."
+  },
+  {
+   "type": "error",
+   "sentence": "I'd like pay now.",
+   "wrongIndex": 2,
+   "correction": "to pay",
+   "alt": [],
+   "explanation": "Перед дією — to."
+  },
+  {
+   "type": "error",
+   "sentence": "I like a coffee, please.",
+   "wrongIndex": 1,
+   "correction": "would like",
+   "alt": [
+    "'d like"
+   ],
+   "explanation": "Просимо зараз — I'd like / I would like."
+  },
+  {
+   "type": "order",
+   "prompt": "Хочете води?",
+   "answer": [
+    "Would you like some water?",
+    "Would you like water?"
+   ],
+   "explanation": ""
+  },
+  {
+   "type": "translate",
+   "uk": "Мені квиток до Лондона, будь ласка.",
+   "answer": [
+    "I'd like a ticket to London, please.",
+    "I would like a ticket to London, please.",
+    "A ticket to London, please.",
+    "Can I have a ticket to London, please?",
+    "I'd like a ticket to London.",
+    "One ticket to London, please."
+   ],
+   "explanation": ""
+  }
+ ]
+}

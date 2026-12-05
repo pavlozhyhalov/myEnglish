@@ -1,0 +1,245 @@
+{
+ "id": "a0-time",
+ "title": "Котра година? o'clock, half past",
+ "titleEn": "Telling the time",
+ "unit": "Будова речення",
+ "courseUnit": "u7-day",
+ "level": "A0",
+ "mistakeType": "other",
+ "explanation": "Питання: ***What time is it?*** — ***It's*** + час.\n- рівно: *It's three **o'clock**.*\n- 15 хвилин: ***quarter past** three* (3:15) · ***quarter to** four* (3:45)\n- 30 хвилин: ***half past** three* (3:30)\n- до 30 хвилин — **past** (після), після 30 — **to** (до): *ten past six* (6:10), *twenty to six* (5:40)\n\nПросто й теж правильно — цифрами: *three fifteen, six forty*.\nО котрій — **at**: *at seven o'clock*. До полудня — **a.m.**, після — **p.m.**",
+ "guide": {
+  "idea": "Час кажуть двома способами: «чверть на четверту» — quarter past three, або цифрами — three fifteen.",
+  "use": [
+   {
+    "when": "Котра година",
+    "note": "What time is it? — It's…",
+    "en": "What time is it? — It's half past ten.",
+    "uk": "Котра година? — Пів на одинадцяту."
+   },
+   {
+    "when": "О котрій",
+    "note": "at + час: розклад, зустріч.",
+    "en": "The film starts at eight o'clock.",
+    "uk": "Фільм починається о восьмій."
+   },
+   {
+    "when": "Розклад цифрами",
+    "note": "На вокзалі й в аеропорту — часто цифрами.",
+    "en": "The train leaves at nine forty.",
+    "uk": "Потяг відходить о дев'ятій сорок."
+   }
+  ],
+  "vs": [
+   {
+    "title": "half past three — це котра?",
+    "a": {
+     "en": "It's half past three.",
+     "uk": "Пів на четверту (3:30).",
+     "note": "Англійською — пів години після трьох."
+    },
+    "b": {
+     "en": "It's half past two.",
+     "uk": "Пів на третю (2:30).",
+     "note": "Українською називаємо наступну годину, англійською — ту, що минула."
+    }
+   }
+  ],
+  "signals": [],
+  "mistakes": [
+   {
+    "wrong": "It's three hours.",
+    "right": "It's three o'clock.",
+    "why": "Рівну годину кажуть o'clock, а не hours."
+   },
+   {
+    "wrong": "What hour is it?",
+    "right": "What time is it?",
+    "why": "«Котра година» — What time is it?"
+   },
+   {
+    "wrong": "at 7 hours",
+    "right": "at seven o'clock",
+    "why": "«О сьомій» — at seven або at seven o'clock."
+   }
+  ]
+ },
+ "formula": [
+  "**What time is it?** — **It's** …",
+  "**o'clock** · **quarter past** · **half past** · **quarter to**",
+  "**at** + час: *at 7 o'clock*"
+ ],
+ "table": {
+  "head": [
+   "Час",
+   "Так кажуть",
+   "Або цифрами"
+  ],
+  "rows": [
+   [
+    "7:00",
+    "seven o'clock",
+    "seven"
+   ],
+   [
+    "7:10",
+    "ten past seven",
+    "seven ten"
+   ],
+   [
+    "7:15",
+    "quarter past seven",
+    "seven fifteen"
+   ],
+   [
+    "7:30",
+    "half past seven",
+    "seven thirty"
+   ],
+   [
+    "7:45",
+    "quarter to eight",
+    "seven forty-five"
+   ],
+   [
+    "7:50",
+    "ten to eight",
+    "seven fifty"
+   ]
+  ]
+ },
+ "examples": [
+  {
+   "en": "What time is it?",
+   "uk": "Котра година?"
+  },
+  {
+   "en": "It's nine o'clock.",
+   "uk": "Дев'ята година."
+  },
+  {
+   "en": "It's quarter past two.",
+   "uk": "Чверть на третю."
+  },
+  {
+   "en": "It's half past six.",
+   "uk": "Пів на сьому."
+  },
+  {
+   "en": "It's quarter to five.",
+   "uk": "За чверть п'ята."
+  },
+  {
+   "en": "The shop opens at eight.",
+   "uk": "Магазин відчиняється о восьмій."
+  },
+  {
+   "en": "I get up at seven o'clock.",
+   "uk": "Я встаю о сьомій."
+  },
+  {
+   "en": "The train to Kyiv leaves at ten fifteen.",
+   "uk": "Потяг до Києва відходить о десятій п'ятнадцять."
+  }
+ ],
+ "tip": "Українське «пів на сьому» — це *half past **six***: англійською називаємо годину, яка вже минула.",
+ "exercises": [
+  {
+   "type": "choice",
+   "prompt": "3:30 = half past ___",
+   "options": [
+    "three",
+    "four",
+    "two"
+   ],
+   "answer": "three",
+   "explanation": "Пів години після трьох — half past three."
+  },
+  {
+   "type": "choice",
+   "prompt": "8:15 = ___ past eight",
+   "options": [
+    "quarter",
+    "half",
+    "fifteen to"
+   ],
+   "answer": "quarter",
+   "explanation": "15 хвилин — quarter."
+  },
+  {
+   "type": "choice",
+   "prompt": "6:45 = quarter ___ seven",
+   "options": [
+    "to",
+    "past",
+    "at"
+   ],
+   "answer": "to",
+   "explanation": "Після 30 хвилин — to (до наступної години)."
+  },
+  {
+   "type": "choice",
+   "prompt": "The class starts ___ nine o'clock.",
+   "options": [
+    "at",
+    "in",
+    "on"
+   ],
+   "answer": "at",
+   "explanation": "О котрій — at."
+  },
+  {
+   "type": "input",
+   "prompt": "What ___ is it? — It's five o'clock.",
+   "answer": [
+    "time"
+   ],
+   "explanation": "Котра година — What time is it?"
+  },
+  {
+   "type": "input",
+   "prompt": "10:00 = ten ___",
+   "answer": [
+    "o'clock",
+    "oclock"
+   ],
+   "explanation": "Рівно — o'clock."
+  },
+  {
+   "type": "error",
+   "sentence": "It's three hours.",
+   "wrongIndex": 2,
+   "correction": "o'clock",
+   "alt": [],
+   "explanation": "Рівно — o'clock."
+  },
+  {
+   "type": "error",
+   "sentence": "What hour is it?",
+   "wrongIndex": 1,
+   "correction": "time",
+   "alt": [],
+   "explanation": "Котра година — What time is it?"
+  },
+  {
+   "type": "order",
+   "prompt": "Котра година?",
+   "answer": [
+    "What time is it?"
+   ],
+   "explanation": ""
+  },
+  {
+   "type": "translate",
+   "uk": "Пів на восьму.",
+   "answer": [
+    "It's half past seven.",
+    "Half past seven.",
+    "It's seven thirty.",
+    "Seven thirty.",
+    "It is half past seven.",
+    "It is seven thirty."
+   ],
+   "explanation": ""
+  }
+ ]
+}

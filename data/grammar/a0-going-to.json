@@ -1,0 +1,234 @@
+{
+ "id": "a0-going-to",
+ "title": "Плани: I'm going to…",
+ "titleEn": "going to for plans",
+ "unit": "Майбутнє",
+ "courseUnit": "u10-ready",
+ "level": "A0",
+ "mistakeType": "tenses",
+ "explanation": "**am / is / are** + **going to** + дія: *I'**m going to** visit my mum.*\n\n- **−** *I'm **not** going to…, she **isn't** going to…*\n- **?** ***Are** you going to…?* — *Yes, I am. / No, I'm not.*\n- ***What are you going to do** at the weekend?*\n\nПісля *going to* — дія без змін: *going to **buy***.",
+ "guide": {
+  "idea": "going to — так говорять про плани: що ви вже вирішили зробити.",
+  "use": [
+   {
+    "when": "План на вихідні",
+    "note": "Що вже вирішили зробити.",
+    "en": "I'm going to visit my parents at the weekend.",
+    "uk": "На вихідних я збираюся відвідати батьків."
+   },
+   {
+    "when": "Великий план",
+    "note": "Навчання, подорож, покупка.",
+    "en": "We're going to travel to the Carpathians.",
+    "uk": "Ми збираємося поїхати в Карпати."
+   },
+   {
+    "when": "Питаємо про плани",
+    "note": "What are you going to do…?",
+    "en": "What are you going to do tomorrow?",
+    "uk": "Що ти збираєшся робити завтра?"
+   }
+  ],
+  "vs": [
+   {
+    "title": "going to + дія чи going to + місце?",
+    "a": {
+     "en": "I'm going to cook dinner.",
+     "uk": "Я збираюся приготувати вечерю.",
+     "note": "going to + дія — план."
+    },
+    "b": {
+     "en": "I'm going to the shop.",
+     "uk": "Я йду в магазин.",
+     "note": "going to + місце — куди йду."
+    }
+   }
+  ],
+  "signals": [
+   "tomorrow",
+   "tonight",
+   "next week",
+   "at the weekend"
+  ],
+  "mistakes": [
+   {
+    "wrong": "I going to buy a car.",
+    "right": "I'm going to buy a car.",
+    "why": "Потрібне am / is / are."
+   },
+   {
+    "wrong": "She is going to visits Emma.",
+    "right": "She is going to visit Emma.",
+    "why": "Після going to — дія без змін."
+   },
+   {
+    "wrong": "I'm going buy a phone.",
+    "right": "I'm going to buy a phone.",
+    "why": "Не пропускайте to."
+   }
+  ]
+ },
+ "formula": [
+  "**am / is / are going to** + дія",
+  "**isn't / aren't going to** + дія",
+  "**Are you going to** …?"
+ ],
+ "table": {
+  "head": [
+   "+",
+   "−",
+   "?"
+  ],
+  "rows": [
+   [
+    "I'm going to cook.",
+    "I'm not going to cook.",
+    "Are you going to cook?"
+   ],
+   [
+    "She's going to work.",
+    "She isn't going to work.",
+    "Is she going to work?"
+   ],
+   [
+    "We're going to travel.",
+    "We aren't going to travel.",
+    "Are they going to travel?"
+   ]
+  ]
+ },
+ "examples": [
+  {
+   "en": "I'm going to learn English.",
+   "uk": "Я збираюся вчити англійську."
+  },
+  {
+   "en": "We're going to visit Lviv in May.",
+   "uk": "У травні ми збираємося поїхати до Львова."
+  },
+  {
+   "en": "She's going to buy a new phone.",
+   "uk": "Вона збирається купити новий телефон."
+  },
+  {
+   "en": "I'm not going to work tomorrow.",
+   "uk": "Завтра я не збираюся працювати."
+  },
+  {
+   "en": "What are you going to do at the weekend?",
+   "uk": "Що ти збираєшся робити на вихідних?"
+  },
+  {
+   "en": "Are you going to cook tonight? — Yes, I am.",
+   "uk": "Ти збираєшся готувати сьогодні ввечері? — Так."
+  },
+  {
+   "en": "They're going to move to a new flat.",
+   "uk": "Вони збираються переїхати в нову квартиру."
+  },
+  {
+   "en": "He's going to call you.",
+   "uk": "Він збирається тобі подзвонити."
+  }
+ ],
+ "tip": "Українське «збираюся» — це *I'm going to*. Не забувайте *am / is / are*: ~~I going to~~ → *I**'m** going to*.",
+ "exercises": [
+  {
+   "type": "choice",
+   "prompt": "I ___ going to visit my mum.",
+   "options": [
+    "am",
+    "is",
+    "are"
+   ],
+   "answer": "am",
+   "explanation": "I → am."
+  },
+  {
+   "type": "choice",
+   "prompt": "She's going to ___ a car.",
+   "options": [
+    "buy",
+    "buys",
+    "buying"
+   ],
+   "answer": "buy",
+   "explanation": "Після going to — дія без змін."
+  },
+  {
+   "type": "choice",
+   "prompt": "___ you going to cook tonight?",
+   "options": [
+    "Are",
+    "Do",
+    "Is"
+   ],
+   "answer": "Are",
+   "explanation": "you → Are."
+  },
+  {
+   "type": "choice",
+   "prompt": "We aren't going ___ travel this year.",
+   "options": [
+    "to",
+    "for",
+    "at"
+   ],
+   "answer": "to",
+   "explanation": "going to + дія."
+  },
+  {
+   "type": "input",
+   "prompt": "They ___ going to move. (am / is / are)",
+   "answer": [
+    "are"
+   ],
+   "explanation": "they → are."
+  },
+  {
+   "type": "input",
+   "prompt": "What are you going to ___ tomorrow?",
+   "answer": [
+    "do"
+   ],
+   "explanation": "Що робити — do."
+  },
+  {
+   "type": "error",
+   "sentence": "I going to call Emma.",
+   "wrongIndex": 1,
+   "correction": "am going",
+   "alt": [
+    "'m going"
+   ],
+   "explanation": "Потрібне am: I'm going to."
+  },
+  {
+   "type": "error",
+   "sentence": "He is going to cooks dinner.",
+   "wrongIndex": 4,
+   "correction": "cook",
+   "alt": [],
+   "explanation": "Після going to — без -s."
+  },
+  {
+   "type": "order",
+   "prompt": "Що ти збираєшся робити на вихідних?",
+   "answer": [
+    "What are you going to do at the weekend?"
+   ],
+   "explanation": ""
+  },
+  {
+   "type": "translate",
+   "uk": "Я збираюся вчити англійську.",
+   "answer": [
+    "I'm going to learn English.",
+    "I am going to learn English.",
+    "I'm going to study English.",
+    "I am going to study English."
+   ],
+   "explanation": ""
+  }
+ ]
+}
