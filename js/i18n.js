@@ -194,7 +194,8 @@ function doText(node) {
   if (out !== v) node.nodeValue = out;
 }
 // атрибути поля вводу (placeholder, aria-label textarea) перекладаються — сам введений текст ні (аудит 2026-12-05: «Напишіть англійською…» лишалось українською)
-const skipAttr = (el) => !el || el.closest?.('body [lang="en"],[data-noi18n],[contenteditable="true"],script,style') != null || el.parentElement?.closest?.('textarea') != null;
+// поле з lang="en" (щоденник, письмо): англійський — вміст поля, а aria-label інтерфейсний — мову перевіряємо від батька
+const skipAttr = (el) => !el || (/^(TEXTAREA|INPUT)$/.test(el.tagName) ? el.parentElement : el)?.closest?.('body [lang="en"],[data-noi18n],[contenteditable="true"],script,style') != null || el.parentElement?.closest?.('textarea') != null;
 function doEl(el) {
   if (skipAttr(el)) return;
   for (const a of ATTRS) {
