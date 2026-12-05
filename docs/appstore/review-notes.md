@@ -61,7 +61,7 @@ ACCOUNT
 OTHER
 - No ads, no tracking, no third-party analytics.
 - Notifications: local daily reminders; push notifications for chats (optional).
-- Background audio (UIBackgroundModes: audio): "Listen on the go" keeps playing word and dialogue audio with the screen locked (menu → Listen on the go).
+- Background audio (UIBackgroundModes: audio): "Listen on the go" keeps playing word and dialogue audio with the screen locked (menu → Listening and reading → On the go).
 - Support: https://speakavo.com/support.html · support@speakavo.com
 ```
 
