@@ -44,6 +44,12 @@ export default async function home(view) {
   const hero = h('section.plan-hero.hm-hero' + (sDay ? '.st-hero' : ''), { 'aria-label': sDay ? `Старт, день ${sDay} з 7` : 'Сьогодні', 'data-tour': 'plan' }, heroSkeleton());
   // гість: план дня — після входу (одна головна дія — «Зареєструватися»); hero будується, але не показується
   if (!invite) blocks.push(hero);
+  // рівень A0 (Pre-A1): курс з нуля — плитка з поточним розділом і заняттям (js/course.js)
+  if (lvl === 'A0') {
+    const slot = document.createComment('course');
+    blocks.push(slot);
+    import('../course.js').then(m => m.summary()).then(sm => { if (slot.parentNode) slot.replaceWith(courseTile(sm)); }).catch(() => slot.remove?.());
+  }
   if (sDay) {
     startPlan().then(sp => {
       if (view.__tok !== tok) return;
@@ -124,6 +130,15 @@ export default async function home(view) {
 
   if (view.__tok !== tok) return;
   view.replaceChildren(h('div.stack-lg.hm', blocks));
+}
+
+/** Плитка «Курс Pre-A1»: розділ, наступне заняття, пройдені заняття (без нулів) */
+function courseTile(sm) {
+  return tx({ wide: true, icon: 'graduation-cap', href: '#/course', cls: 'hm-course',
+    label: sm.finished ? 'Курс Pre-A1 пройдено' : `Курс Pre-A1 · розділ ${sm.unit.no}`,
+    sub: sm.finished ? 'Готові до A1? — підсумковий тест' : `Далі: ${sm.lesson.title}`,
+    extra: sm.done && !sm.finished ? txBar(sm.done / sm.total, true) : null,
+    end: sm.done && !sm.finished ? h('span.tx-pill', `${sm.done}/${sm.total}`) : undefined });
 }
 
 function greeting() {

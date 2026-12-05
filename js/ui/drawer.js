@@ -9,7 +9,8 @@ import { go } from '../router.js';
 import { pushModal } from './modal.js';
 import { markVisited, newMenuKeys } from '../start.js';
 
-let drawer, scrim, list, profileBox, current = 'home';
+let drawer, scrim, list, profileBox, current = 'home', listLevel = null;
+const COURSE_ITEM = { id: 'course', label: 'Курс Pre-A1', icon: 'graduation-cap', href: '#/course', ids: ['course'] };
 
 export function initDrawer() {
   scrim = h('div.scrim', { onclick: close });
@@ -20,7 +21,7 @@ export function initDrawer() {
   document.body.append(scrim, drawer);
   renderList();
   renderProfile();
-  store.on(t => { if (t === 'sessions' || t === 'profile') renderProfile(); });
+  store.on(t => { if (t === 'sessions' || t === 'profile') renderProfile(); if ((t === 'profile' || t === 'synced') && store.settings().level !== listLevel) renderList(); });
 
   // відкривається кнопкою; закривається тапом по фону, пунктом, Esc або свайпом уліво (лише вліво — вправо не тягнеться)
   scrim.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
@@ -49,13 +50,17 @@ function syncA11y() {
 // Активна плитка — пункт, що містить поточний розділ (Картки й Словник — «Слова»).
 function renderList() {
   clear(list);
+  listLevel = store.settings().level;
   const tile = (key, { href, icon, label }, cls = '') => h(`a.tile-nav${cls}`, { href, dataset: { key, icon }, onclick: () => { try { markVisited(key); } catch { /* */ } close(); } },
     h('span.tn-ico', ic(icon, { size: 22 })), h('span.tn-label', label));
   list.append(h('div.nav-top', TOP.map(id => {
     const s = byId[id];
     return tile(id, { href: s.href, icon: s.icon, label: id === 'tutor' ? 'Вчитель' : s.label }, '.top');
   })));
-  for (const g of MENU) {
+  // рівень A0 (Pre-A1): «Курс Pre-A1» — першим у «Вивчати» (js/pages/course.js)
+  const a0 = store.settings().level === 'A0';
+  for (const g0 of MENU) {
+    const g = a0 && g0.id === 'learn' ? { ...g0, items: [COURSE_ITEM, ...g0.items] } : g0;
     list.append(h('section.nav-group', { 'aria-labelledby': `nav-g-${g.id}` },
       h('div.nav-group-label', { id: `nav-g-${g.id}` }, g.label),
       // 3 у ряд; неповний останній ряд розтягується на всю ширину (без «дірок»)
@@ -68,7 +73,7 @@ function renderList() {
 }
 function paintActive() {
   if (!list) return;
-  const key = TOP.includes(current) ? current : (menuItemOf(current)?.id || '');
+  const key = TOP.includes(current) ? current : /^#\/course(\/|\?|$)/.test(location.hash) ? 'course' : (menuItemOf(current)?.id || '');
   // «Нове» — розділи, яких новий учень ще не відкривав (перші 14 днів після знайомства, до 3 одночасно; js/start.js)
   let fresh = new Set();
   try {

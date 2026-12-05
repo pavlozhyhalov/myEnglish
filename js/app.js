@@ -130,6 +130,7 @@ function header() {
 const PAGE_FILES = {
   home: 'home',
   today: 'today',
+  course: 'course',
   phrases: 'phrases',
   tutor: 'tutor',
   cards: 'cards',
@@ -172,7 +173,7 @@ const PRACTICE = new Set(['today', 'cards', 'exercises', 'tests', 'session', 'tu
 function isPracticeRoute(r) {
   if (PRACTICE.has(r.name)) return true;
   // урок граматики, конкретне завдання з письма чи сценарій (але не списки)
-  return ['grammar', 'writing', 'scenarios', 'reading'].includes(r.name) && r.parts.length > 0;
+  return ['grammar', 'writing', 'scenarios', 'reading', 'course'].includes(r.name) && r.parts.length > 0;
 }
 
 const idle = (fn, timeout = 2000) => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout }) : setTimeout(fn, Math.min(timeout, 1200)));

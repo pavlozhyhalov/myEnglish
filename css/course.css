@@ -1,0 +1,18 @@
+/* Курс Pre-A1 (#/course, js/pages/course.js): шапка курсу, картка кроку заняття, знайомство зі словами */
+.cs-head{display:flex;flex-direction:column;gap:6px;padding:2px 2px 0}
+.cs-title{margin:0;font-family:var(--font-head);font-size:var(--fs-xl);line-height:1.15;letter-spacing:-.01em}
+.cs-head .tx-bar{margin-top:4px}
+.cs-step-card{display:flex;align-items:center;gap:12px;padding:14px;min-width:0}
+.cs-step-card .tx-sq{width:44px;height:44px;border-radius:13px;background:var(--accent-soft);color:var(--accent)}
+.cs-step-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.cs-step-t{font-weight:600;font-size:var(--fs-md);line-height:1.25;overflow-wrap:anywhere}
+.cs-step-b .tx-s{overflow-wrap:anywhere}
+.cs-acts{gap:10px}
+.cs-next{gap:8px}
+.cs-srow.done .tx-l{color:var(--ink-dim)}
+.cs-word{gap:8px}
+.cs-uk{font-size:var(--fs-lg);font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+.cs-ex{margin-top:6px;padding-top:10px;border-top:1px solid var(--line);font-size:var(--fs-sm);display:flex;flex-direction:column;gap:2px;max-width:100%;overflow-wrap:anywhere}
+.cs-note .tx-s{white-space:normal}
+.cs-unit .tx-s,.cs-lesson .tx-s{overflow-wrap:anywhere}
+.hm-course .tx-bar{margin-top:6px}

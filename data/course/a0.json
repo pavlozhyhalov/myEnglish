@@ -1,0 +1,1098 @@
+{
+ "_note": "Курс Pre-A1 (docs/plans/pre-a1-course.md). Кроки: words {deck, from, n} | grammar {id} | read {id} | listen {n — номер діалогу в data/listening.json, з 1, або id} | talk {scenario | topic} | write {id} | abc {part} | sounds | practice. Без id — автопідбір змісту з полем unit/courseUnit = id розділу; немає змісту — крок пропускається (js/course.js).",
+ "level": "A0",
+ "title": "Курс Pre-A1",
+ "units": [
+  {
+   "id": "u1-sounds",
+   "title": "Звуки й букви",
+   "goal": "Знати англійські літери, чути звуки, яких немає в українській, і сказати перші слова",
+   "icon": "text-aa",
+   "lessons": [
+    {
+     "id": "u1-l1",
+     "title": "Алфавіт",
+     "steps": [
+      {
+       "type": "abc",
+       "part": "letters"
+      },
+      {
+       "type": "words",
+       "deck": "a0-hello",
+       "from": 0,
+       "n": 6
+      },
+      {
+       "type": "practice"
+      }
+     ]
+    },
+    {
+     "id": "u1-l2",
+     "title": "Звуки, яких немає в українській",
+     "steps": [
+      {
+       "type": "abc",
+       "part": "sounds"
+      },
+      {
+       "type": "sounds"
+      },
+      {
+       "type": "words",
+       "deck": "a0-classroom-words",
+       "from": 0,
+       "n": 8
+      },
+      {
+       "type": "practice"
+      }
+     ]
+    },
+    {
+     "id": "u1-l3",
+     "title": "Читаємо перші слова",
+     "steps": [
+      {
+       "type": "abc",
+       "part": "read"
+      },
+      {
+       "type": "grammar",
+       "id": "a0-classroom"
+      },
+      {
+       "type": "words",
+       "deck": "a0-classroom-words",
+       "from": 8,
+       "n": 8
+      },
+      {
+       "type": "practice"
+      }
+     ]
+    },
+    {
+     "id": "u1-l4",
+     "title": "Спелінг: моє ім'я",
+     "steps": [
+      {
+       "type": "abc",
+       "part": "spell"
+      },
+      {
+       "type": "grammar"
+      },
+      {
+       "type": "words",
+       "deck": "a0-classroom-words",
+       "from": 16,
+       "n": 8
+      },
+      {
+       "type": "talk",
+       "topic": "Repeat after me for an absolute beginner (Pre-A1): spell your name letter by letter, then 3–4 classroom phrases (Sorry? Can you repeat, please? How do you spell it?). Speak slowly; explain briefly in the student's language."
+      },
+      {
+       "type": "practice"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u2-hello",
+   "title": "Привіт! Хто я",
+   "goal": "Привітатися, назвати себе, сказати, звідки ви, і запитати те саме",
+   "icon": "hand-waving",
+   "lessons": [
+    {
+     "id": "u2-l1",
+     "title": "Привітатися й попрощатися",
+     "steps": [
+      {
+       "type": "grammar",
+       "id": "a0-hello"
+      },
+      {
+       "type": "words",
+       "deck": "a0-hello",
+       "from": 6,
+       "n": 12
+      },
+      {
+       "type": "listen",
+       "n": 31
+      },
+      {
+       "type": "practice"
+      }
+     ]
+    },
+    {
+     "id": "u2-l2",
+     "title": "Я є: am, is, are",
+     "steps": [
+      {
+       "type": "grammar",
+       "id": "a0-be"
+      },
+      {
+       "type": "words",
+       "deck": "a0-countries",
+       "from": 0,
+       "n": 8
+      },
+      {
+       "type": "listen",
+       "n": 32
+      },
+      {
+       "type": "practice"
+      }
+     ]
+    },
+    {
+     "id": "u2-l3",
+     "title": "Мій і твій",
+     "steps": [
+      {
+       "type": "grammar",
+       "id": "a0-my-your"
+      },
+      {
+       "type": "words",
+       "deck": "a0-countries",
+       "from": 8,
+       "n": 8
+      },
+      {
+       "type": "read",
+       "id": "a0-hello-emma"
+      },
+      {
+       "type": "practice"
+      }
+     ]
+    },
+    {
+     "id": "u2-l4",
+     "title": "Я, ти, він, вона",
+     "steps": [
+      {
+       "type": "grammar"
+      },
+      {
+       "type": "words",
+       "deck": "a0-hello",
+       "from": 18,
+       "n": 11
+      },
+      {
+       "type": "read"
+      },
+      {
+       "type": "practice"
+      }
+     ]
+    },
+    {
+     "id": "u2-l5",
+     "title": "Знайомство",
+     "steps": [
+      {
+       "type": "talk",
+       "scenario": "a0-neighbour"
+      },
+      {
+       "type": "write",
+       "id": "a0-intro-me"
+      },
+      {
+       "type": "practice"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u3-numbers",
+   "title": "Числа, вік, телефон, ціна",
+   "goal": "Називати числа, вік, номер телефону й ціну, розуміти їх на слух",
+   "icon": "phone",
+   "lessons": [
+    {
+     "id": "u3-l1",
+     "title": "Числа від 0 до 20",
+     "steps": [
+      {
+       "type": "grammar",
+       "id": "a0-numbers"
+      },
+      {
+       "type": "words",
+       "deck": "a0-numbers",
+       "from": 0,
+       "n": 10
+      },
+      {
+       "type": "practice"
+      }
+     ]
+    },
+    {
+     "id": "u3-l2",
+     "title": "Номер телефону",
+     "steps": [
+      {
+       "type": "words",
+       "deck": "a0-numbers",
+       "from": 10,
+       "n": 10
+      },
+      {
+       "type": "listen",
+       "n": 37
+      },
+      {
+       "type": "talk",
+       "scenario": "a0-phone-school"
+      },
+      {
+       "type": "practice"
+      }
+     ]
+    },
+    {
+     "id": "u3-l3",
+     "title": "Скільки коштує? Скільки вам років?",
+     "steps": [
+      {
+       "type": "grammar"
+      },
+      {
+       "type": "words",
+       "deck": "a0-shopping-money",
+       "from": 0,
+       "n": 8
+      },
+      {
+       "type": "listen",
+       "n": 34
+      },
+      {
+       "type": "practice"
+      }
+     ]
+    },
+    {
+     "id": "u3-l4",
+     "title": "Великі числа",
+     "steps": [
+      {
+       "type": "grammar"
+      },
+      {
+       "type": "words",
+       "deck": "a0-numbers",
+       "from": 20,
+       "n": 12
+      },
+      {
+       "type": "read",
+       "id": "a0-new-phone"
+      },
+      {
+       "type": "practice"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u4-family",
+   "title": "Моя родина й друзі",
+   "goal": "Розповісти про родину й друзів, запитати й відповісти «так» чи «ні»",
+   "icon": "users-three",
+   "lessons": [
+    {
+     "id": "u4-l1",
+     "title": "Моя родина",
+     "steps": [
+      {
+       "type": "grammar",
+       "id": "a0-be-questions"
+      },
+      {
+       "type": "words",
+       "deck": "a0-family",
+       "from": 0,
+       "n": 9
+      },
+      {
+       "type": "read",
+       "id": "a0-my-family"
+      },
+      {
+       "type": "practice"
+      }
+     ]
+    },
+    {
+     "id": "u4-l2",
+     "title": "Ні: isn't, aren't",
+     "steps": [
+      {
+       "type": "grammar",
+       "id": "a0-be-negative"
+      },
+      {
+       "type": "words",
+       "deck": "a0-family",
+       "from": 9,
+       "n": 9
+      },
+      {
+       "type": "practice"
+      }
+     ]
+    },
+    {
+     "id": "u4-l3",
+     "title": "Брат Оксани: 's",
+     "steps": [
+      {
+       "type": "grammar"
+      },
+      {
+       "type": "words",
+       "deck": "a0-adjectives",
+       "from": 0,
+       "n": 9
+      },
+      {
+       "type": "listen"
+      },
+      {
+       "type": "practice"
+      }
+     ]
+    },
+    {
+     "id": "u4-l4",
+     "title": "Я маю, я люблю",
+     "steps": [
+      {
+       "type": "grammar",
+       "id": "a0-have-like"
+      },
+      {
+       "type": "words",
+       "deck": "a0-people",
+       "from": 0,
+       "n": 8
+      },
+      {
+       "type": "write",
+       "id": "a0-birthday-card"
+      },
+      {
+       "type": "practice"
+      }
+     ]
+    },
+    {
+     "id": "u4-l5",
+     "title": "Зовнішність",
+     "steps": [
+      {
+       "type": "words",
+       "deck": "a0-body",
+       "from": 0,
+       "n": 11
+      },
+      {
+       "type": "read"
+      },
+      {
+       "type": "talk",
+       "topic": "A very slow, simple talk for an absolute beginner (Pre-A1) about the student's family: names, ages, what they are like. Short phrases, repeat-after-me, explain briefly in the student's language."
+      },
+      {
+       "type": "practice"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u5-home",
+   "title": "Мій дім і речі",
+   "goal": "Описати свою квартиру й речі: що де є, якого кольору, скільки",
+   "icon": "house",
+   "lessons": [
+    {
+     "id": "u5-l1",
+     "title": "a чи an",
+     "steps": [
+      {
+       "type": "grammar",
+       "id": "a0-a-an"
+      },
+      {
+       "type": "words",
+       "deck": "a0-home",
+       "from": 0,
+       "n": 8
+      },
+      {
+       "type": "practice"
+      }
+     ]
+    },
+    {
+     "id": "u5-l2",
+     "title": "Одне й багато",
+     "steps": [
+      {
+       "type": "grammar",
+       "id": "a0-plurals"
+      },
+      {
+       "type": "words",
+       "deck": "a0-home",
+       "from": 8,
+       "n": 8
+      },
+      {
+       "type": "read",
+       "id": "a0-my-flat"
+      },
+      {
+       "type": "practice"
+      }
+     ]
+    },
+    {
+     "id": "u5-l3",
+     "title": "Цей, той, ці, ті",
+     "steps": [
+      {
+       "type": "grammar",
+       "id": "a0-this-that"
+      },
+      {
+       "type": "words",
+       "deck": "a0-colours-shapes",
+       "from": 0,
+       "n": 12
+      },
+      {
+       "type": "listen"
+      },
+      {
+       "type": "practice"
+      }
+     ]
+    },
+    {
+     "id": "u5-l4",
+     "title": "Тут є…",
+     "steps": [
+      {
+       "type": "grammar",
+       "id": "a0-there-is"
+      },
+      {
+       "type": "words",
+       "deck": "a0-home",
+       "from": 16,
+       "n": 8
+      },
+      {
+       "type": "read"
+      },
+      {
+       "type": "practice"
+      }
+     ]
+    },
+    {
+     "id": "u5-l5",
+     "title": "На, в, під",
+     "steps": [
+      {
+       "type": "grammar",
+       "id": "a0-in-on-under"
+      },
+      {
+       "type": "words",
+       "deck": "a0-things",
+       "from": 0,
+       "n": 8
+      },
+      {
+       "type": "write",
+       "id": "a0-my-room"
+      },
+      {
+       "type": "practice"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u6-food",
+   "title": "Їжа, кафе, магазин",
+   "goal": "Замовити в кафе, купити в магазині, сказати, що любите їсти",
+   "icon": "fork-knife",
+   "lessons": [
+    {
+     "id": "u6-l1",
+     "title": "Їжа й напої",
+     "steps": [
+      {
+       "type": "grammar"
+      },
+      {
+       "type": "words",
+       "deck": "a0-food-drink",
+       "from": 0,
+       "n": 9
+      },
+      {
+       "type": "read",
+       "id": "a0-breakfast"
+      },
+      {
+       "type": "practice"
+      }
+     ]
+    },
+    {
+     "id": "u6-l2",
+     "title": "У кав'ярні: I'd like",
+     "steps": [
+      {
+       "type": "grammar"
+      },
+      {
+       "type": "words",
+       "deck": "a0-cafe",
+       "from": 0,
+       "n": 8
+      },
+      {
+       "type": "listen",
+       "n": 33
+      },
+      {
+       "type": "write",
+       "id": "a0-message-cafe"
+      },
+      {
+       "type": "practice"
+      }
+     ]
+    },
+    {
+     "id": "u6-l3",
+     "title": "У магазині: some, any",
+     "steps": [
+      {
+       "type": "grammar"
+      },
+      {
+       "type": "words",
+       "deck": "a0-food-drink",
+       "from": 9,
+       "n": 9
+      },
+      {
+       "type": "read",
+       "id": "a0-corner-shop"
+      },
+      {
+       "type": "write",
+       "id": "a0-shop-list"
+      },
+      {
+       "type": "practice"
+      }
+     ]
+    },
+    {
+     "id": "u6-l4",
+     "title": "Замовляю сам",
+     "steps": [
+      {
+       "type": "words",
+       "deck": "a0-food-drink",
+       "from": 18,
+       "n": 7
+      },
+      {
+       "type": "read",
+       "id": "a0-sunday-borscht"
+      },
+      {
+       "type": "talk",
+       "scenario": "a0-kiosk"
+      },
+      {
+       "type": "practice"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u7-day",
+   "title": "Мій день",
+   "goal": "Розповісти про свій звичайний день, назвати час і запитати про чужий день",
+   "icon": "clock",
+   "lessons": [
+    {
+     "id": "u7-l1",
+     "title": "Котра година?",
+     "steps": [
+      {
+       "type": "grammar"
+      },
+      {
+       "type": "words",
+       "deck": "a0-time",
+       "from": 0,
+       "n": 8
+      },
+      {
+       "type": "listen",
+       "n": 36
+      },
+      {
+       "type": "practice"
+      }
+     ]
+    },
+    {
+     "id": "u7-l2",
+     "title": "Що я роблю щодня",
+     "steps": [
+      {
+       "type": "grammar",
+       "id": "a0-present-simple"
+      },
+      {
+       "type": "words",
+       "deck": "a0-verbs",
+       "from": 0,
+       "n": 9
+      },
+      {
+       "type": "practice"
+      }
+     ]
+    },
+    {
+     "id": "u7-l3",
+     "title": "Він працює: -s",
+     "steps": [
+      {
+       "type": "grammar"
+      },
+      {
+       "type": "words",
+       "deck": "a0-daily-routine",
+       "from": 0,
+       "n": 8
+      },
+      {
+       "type": "read",
+       "id": "a0-annas-day"
+      },
+      {
+       "type": "practice"
+      }
+     ]
+    },
+    {
+     "id": "u7-l4",
+     "title": "Do you…? I don't…",
+     "steps": [
+      {
+       "type": "grammar"
+      },
+      {
+       "type": "words",
+       "deck": "a0-verbs",
+       "from": 9,
+       "n": 9
+      },
+      {
+       "type": "write",
+       "id": "a0-my-day"
+      },
+      {
+       "type": "practice"
+      }
+     ]
+    },
+    {
+     "id": "u7-l5",
+     "title": "Мій тиждень",
+     "steps": [
+      {
+       "type": "grammar"
+      },
+      {
+       "type": "words",
+       "deck": "a0-time",
+       "from": 8,
+       "n": 8
+      },
+      {
+       "type": "read"
+      },
+      {
+       "type": "talk",
+       "topic": "A very slow, simple talk for an absolute beginner (Pre-A1) about the student's day: what time they get up, work, eat, sleep. Short phrases, repeat-after-me, explain briefly in the student's language."
+      },
+      {
+       "type": "practice"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u8-city",
+   "title": "Місто, транспорт, дорога",
+   "goal": "Запитати й пояснити дорогу, назвати місця в місті й транспорт",
+   "icon": "buildings",
+   "lessons": [
+    {
+     "id": "u8-l1",
+     "title": "Місто й транспорт",
+     "steps": [
+      {
+       "type": "grammar"
+      },
+      {
+       "type": "words",
+       "deck": "a0-city-transport",
+       "from": 0,
+       "n": 9
+      },
+      {
+       "type": "listen",
+       "n": 40
+      },
+      {
+       "type": "practice"
+      }
+     ]
+    },
+    {
+     "id": "u8-l2",
+     "title": "Де тут банк?",
+     "steps": [
+      {
+       "type": "grammar"
+      },
+      {
+       "type": "words",
+       "deck": "a0-jobs-places",
+       "from": 0,
+       "n": 8
+      },
+      {
+       "type": "listen",
+       "n": 35
+      },
+      {
+       "type": "practice"
+      }
+     ]
+    },
+    {
+     "id": "u8-l3",
+     "title": "Як пройти",
+     "steps": [
+      {
+       "type": "grammar"
+      },
+      {
+       "type": "words",
+       "deck": "a0-directions",
+       "from": 0,
+       "n": 8
+      },
+      {
+       "type": "read",
+       "id": "a0-taras-kyiv"
+      },
+      {
+       "type": "talk",
+       "scenario": "a0-where-is"
+      },
+      {
+       "type": "practice"
+      }
+     ]
+    },
+    {
+     "id": "u8-l4",
+     "title": "Місця й роботи",
+     "steps": [
+      {
+       "type": "words",
+       "deck": "a0-jobs-places",
+       "from": 8,
+       "n": 8
+      },
+      {
+       "type": "words",
+       "deck": "a0-city-transport",
+       "from": 9,
+       "n": 9
+      },
+      {
+       "type": "read"
+      },
+      {
+       "type": "write"
+      },
+      {
+       "type": "practice"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u9-free-time",
+   "title": "Вільний час, погода, одяг",
+   "goal": "Розповісти, що вмієте й любите робити, яка погода й що вдягнути",
+   "icon": "sun",
+   "lessons": [
+    {
+     "id": "u9-l1",
+     "title": "Я вмію: can",
+     "steps": [
+      {
+       "type": "grammar",
+       "id": "a0-can"
+      },
+      {
+       "type": "words",
+       "deck": "a0-hobbies",
+       "from": 0,
+       "n": 8
+      },
+      {
+       "type": "read",
+       "id": "a0-free-time"
+      },
+      {
+       "type": "practice"
+      }
+     ]
+    },
+    {
+     "id": "u9-l2",
+     "title": "Я люблю плавати",
+     "steps": [
+      {
+       "type": "grammar"
+      },
+      {
+       "type": "words",
+       "deck": "a0-hobbies",
+       "from": 8,
+       "n": 8
+      },
+      {
+       "type": "listen",
+       "n": 39
+      },
+      {
+       "type": "practice"
+      }
+     ]
+    },
+    {
+     "id": "u9-l3",
+     "title": "Погода й пори року",
+     "steps": [
+      {
+       "type": "grammar"
+      },
+      {
+       "type": "words",
+       "deck": "a0-weather-seasons",
+       "from": 0,
+       "n": 8
+      },
+      {
+       "type": "read",
+       "id": "a0-sun-and-rain"
+      },
+      {
+       "type": "practice"
+      }
+     ]
+    },
+    {
+     "id": "u9-l4",
+     "title": "Одяг",
+     "steps": [
+      {
+       "type": "grammar"
+      },
+      {
+       "type": "words",
+       "deck": "a0-clothes",
+       "from": 0,
+       "n": 11
+      },
+      {
+       "type": "talk",
+       "scenario": "a0-tshirt"
+      },
+      {
+       "type": "practice"
+      }
+     ]
+    },
+    {
+     "id": "u9-l5",
+     "title": "Місяці й дати",
+     "steps": [
+      {
+       "type": "words",
+       "deck": "a0-months",
+       "from": 0,
+       "n": 10
+      },
+      {
+       "type": "listen"
+      },
+      {
+       "type": "write"
+      },
+      {
+       "type": "practice"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u10-ready",
+   "title": "Готові до A1",
+   "goal": "Сказати, що було вчора й що плануєте, і впевнено поговорити про себе",
+   "icon": "rocket-launch",
+   "lessons": [
+    {
+     "id": "u10-l1",
+     "title": "Учора: was, were",
+     "steps": [
+      {
+       "type": "grammar"
+      },
+      {
+       "type": "words",
+       "deck": "a0-phrases",
+       "from": 0,
+       "n": 10
+      },
+      {
+       "type": "listen",
+       "n": 38
+      },
+      {
+       "type": "practice"
+      }
+     ]
+    },
+    {
+     "id": "u10-l2",
+     "title": "Мої плани: going to",
+     "steps": [
+      {
+       "type": "grammar"
+      },
+      {
+       "type": "words",
+       "deck": "a0-phrases",
+       "from": 10,
+       "n": 10
+      },
+      {
+       "type": "read"
+      },
+      {
+       "type": "practice"
+      }
+     ]
+    },
+    {
+     "id": "u10-l3",
+     "title": "Готель і подорож",
+     "steps": [
+      {
+       "type": "words",
+       "deck": "a0-phrases",
+       "from": 20,
+       "n": 10
+      },
+      {
+       "type": "listen"
+      },
+      {
+       "type": "talk",
+       "scenario": "a0-hotel-checkin"
+      },
+      {
+       "type": "practice"
+      }
+     ]
+    },
+    {
+     "id": "u10-l4",
+     "title": "Розповідаю про себе",
+     "steps": [
+      {
+       "type": "words",
+       "deck": "a0-phrases",
+       "from": 30,
+       "n": 15
+      },
+      {
+       "type": "write"
+      },
+      {
+       "type": "talk",
+       "topic": "A friendly check for an absolute beginner finishing Pre-A1: ask simple questions about name, home, family, job, day, likes and plans; let the student answer in short sentences; praise, gently correct, explain briefly in the student's language."
+      },
+      {
+       "type": "practice"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "test": {
+  "perUnit": 12,
+  "pass": 70
+ },
+ "final": {
+  "id": "a0-final",
+  "title": "Готові до A1?",
+  "questions": 24,
+  "pass": 80
+ }
+}

@@ -205,8 +205,13 @@ export async function buildPlan() {
   const steps = [];
   const a0 = isA0();
 
-  // ---- A0: алфавіт і звуки — доки учень не відкривав #/abc (і в день першого відкриття — як виконаний) ----
-  if (a0) {
+  // ---- A0: заняття курсу Pre-A1 (js/course.js, 2026-12-05) веде день — нові слова, правило, слухання й розмова всередині заняття;
+  //      немає курсу (офлайн без кешу, збій) або підсумковий тест уже складено — план як раніше ----
+  const course = a0 ? await import('./course.js').then(m => m.dayStep()).catch(e => { console.warn('course', e); return null; }) : null;
+  if (course) steps.push(course);
+
+  // ---- A0: алфавіт і звуки — доки учень не відкривав #/abc (і в день першого відкриття — як виконаний); з курсом — у першому розділі ----
+  if (a0 && !course) {
     const at = abcVisitedAt();
     if (!at || stats.dayKey(at) === stats.today()) {
       steps.push({ id: 'abc', icon: 'text-aa', title: 'Алфавіт і звуки', desc: at ? 'Відкрито — повертайтесь до звуків будь-коли' : 'Літери, звуки й читання перших слів',
@@ -215,7 +220,8 @@ export async function buildPlan() {
   }
 
   // ---- а) Слова ----
-  const [due, fresh] = await Promise.all([srs.dueCards(), srs.newCards(a0 ? A0_NEW : undefined)]);
+  // з курсом нові слова приходять у заняттях (по розділах), тут — лише повтор
+  const [due, fresh] = await Promise.all([srs.dueCards(), course ? [] : srs.newCards(a0 ? A0_NEW : undefined)]);
   const reviewed = reviewedToday();
   const avail = due.length + fresh.length;
   const wTarget = freeze(st, 'words', Math.min(a0 ? A0_WORDS : WORDS_MAX, avail + reviewed));
@@ -225,14 +231,14 @@ export async function buildPlan() {
     const left = Math.max(0, target - reviewed);
     steps.push({
       id: 'words', icon: 'cards', title: 'Слова',
-      desc: done ? `Повторено ${reviewed} ${plural(reviewed, 'слово', 'слова', 'слів')}` : a0 ? `${left} ${plural(left, 'слово', 'слова', 'слів')}: до ${A0_NEW} нових і повтор` : `${left} ${plural(left, 'слово', 'слова', 'слів')}: повтор і нові за рівнем`,
+      desc: done ? `Повторено ${reviewed} ${plural(reviewed, 'слово', 'слова', 'слів')}` : course ? `${left} ${plural(left, 'слово', 'слова', 'слів')} на повтор` : a0 ? `${left} ${plural(left, 'слово', 'слова', 'слів')}: до ${A0_NEW} нових і повтор` : `${left} ${plural(left, 'слово', 'слова', 'слів')}: повтор і нові за рівнем`,
       minutes: a0 ? Math.max(2, Math.min(4, Math.round(target * 0.4))) : Math.max(3, Math.min(6, Math.round(target * 0.45))),
       href: '#/cards/train?daily=1', done, progress: done ? 1 : Math.min(1, reviewed / target), skipped: false,
     });
   }
 
-  // ---- A0: фраза дня (колода фраз A0; немає колоди — кроку немає) ----
-  if (a0) {
+  // ---- A0: фраза дня (колода фраз A0; немає колоди — кроку немає); з курсом фрази — у заняттях ----
+  if (a0 && !course) {
     const ph = await phraseOfDay(st);
     if (ph) {
       const d = stats.today();
