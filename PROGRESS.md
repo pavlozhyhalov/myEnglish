@@ -26,8 +26,8 @@
   - [ ] G4.5 · Playwright: 390/320, світла/темна, заняття від початку до кінця, тест розділу, гість; `check-done.js`
 - [ ] Q · Аудит дизайну й багів усього застосунку (агент «audit»): звіт + виправлення CSS
 - [ ] S · App Store: тексти магазину й нотатки для перевірки під нові можливості, анкета приватності, скріншоти (агент «appstore»)
-  - [ ] S1 · `docs/appstore/listing.md` — 7 мов: перегляд без входу, Pre-A1 з нуля, вчитель, Plus/Premium/Max, рядки Apple про підписку, Умови й Політика; ліміти довжини
-  - [ ] S2 · `docs/appstore/review-notes.md` — нотатки для App Review (демо-акаунт без пароля, AI, мікрофон, 18+, підписки, видалення)
+  - [x] S1 · `docs/appstore/listing.md` — 7 мов: перегляд без входу, Pre-A1 з нуля, вчитель, Plus/Premium/Max, рядки Apple про підписку, Умови й Політика; ліміти довжини
+  - [x] S2 · `docs/appstore/review-notes.md` — нотатки для App Review (демо-акаунт без пароля, AI, мікрофон, 18+, підписки, видалення)
   - [ ] S3 · `docs/appstore/privacy-answers.md` + `PrivacyInfo.xcprivacy` (покупки, діагностика, push) + перевірка InfoPlist.strings 7 мов
   - [ ] S4 · Вік 18+ і шифрування — у `connect.md` (звірити з рішеннями, країни, SKU)
   - [ ] S5 · Скріншоти 1320×2868 (6.9") — `scripts/appstore-screens.mjs`, uk і en, далі решта мов

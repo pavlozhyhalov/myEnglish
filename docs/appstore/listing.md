@@ -1,37 +1,56 @@
 # Speakavo — тексти сторінки в App Store
 
-Ліміти App Store Connect: назва ≤ 30, підзаголовок ≤ 30, ключові слова ≤ 100 (через кому, без пробілів, не повторювати слів з назви),
-рекламний текст ≤ 170, опис ≤ 4000. Не згадувати ціни, інші платформи, конкурентів (Duolingo тощо), «найкращий/№1».
-Категорія: Освіта (основна), Довідники (додаткова). Вік: **18+** (умови Gemini API; тексти й скріншоти — для дорослих, без дитячої тематики).
-Назву «Speakavo» перевірити на зайнятість під час створення застосунку; запасні: «Speakavo: AI English Tutor», «Speakavo – Speak with AI».
+Редакція 2026-12-05 (перегляд без входу, курс з нуля до A1, рівні Plus / Premium / Max). Нотатки для перевірки Apple — `docs/appstore/review-notes.md`,
+анкета приватності — `docs/appstore/privacy-answers.md`, де що вписати — `docs/appstore/connect.md`.
+
+Ліміти App Store Connect (перевірка — `node scripts/appstore-listing-check.mjs`): назва ≤ 30 символів, підзаголовок ≤ 30, ключові слова ≤ 100
+(рахуємо **байти** UTF-8 — з запасом для кирилиці; через кому без пробілів, без слів з назви й підзаголовка), рекламний текст ≤ 170, опис ≤ 4000.
+Не згадувати ціни (Apple показує їх сам у валюті країни), інші платформи, конкурентів, «найкращий/№1». Без імен і даних власника.
+Категорія: Освіта (основна), Довідники (додаткова). Вік: **18+** (умови Gemini API; тексти й скріншоти — для дорослих).
+Розробник (Seller) — фізична особа з `js/legal.js` (`DEVELOPER.name`), як в акаунті Apple Developer; контакт — support@speakavo.com.
+
+Обов'язкові для підписок рядки (Apple 3.1.2): що дає підписка, автопродовження, оплата з Apple ID, скасування за 24 год, де керувати,
+посилання на Умови (EULA) і Політику. Ті самі посилання — у полях App Store Connect: Privacy Policy URL і **License Agreement → Custom EULA** не потрібен
+(достатньо посилання в описі), або Apple Standard EULA + посилання на наші Умови в описі.
+- Умови (EULA): `https://speakavo.com/#/about/terms`
+- Політика приватності: `https://speakavo.com/#/about/privacy`
 
 ---
 
 ## en-US (основна мова сторінки)
 
 **Name:** Speakavo: AI English Tutor
-**Subtitle:** Speak, learn and remember
-**Keywords:** speaking,conversation,grammar,vocabulary,flashcards,pronunciation,listening,ielts,cefr,practice
-**Promotional text:** Talk to an AI tutor by voice, get gentle corrections, and turn every mistake into practice. Cards, grammar A1–C1, reading and listening — all in one place.
+**Subtitle:** Speak English from zero
+**Keywords:** speaking,conversation,grammar,vocabulary,flashcards,pronunciation,beginner,listening,cefr,ielts
+**Promotional text:** Start from zero or pick up where you are: talk to an AI tutor by voice, get gentle corrections and turn every mistake into practice. A plan for every day, A1 to C1.
 
 **Description:**
-Speakavo is a complete English course built around real conversation. Speak with an AI tutor by voice or in chat, and it adapts to your level, your goals and your interests.
+Speakavo is a complete English course built around real conversation. Speak with an AI tutor by voice or in chat — it adapts to your level, your goals and your interests.
 
-SPEAK FROM DAY ONE
-• Voice conversations with an AI tutor in real time — with instant, gentle corrections
+LOOK AROUND FIRST
+• Browse lessons, texts, flashcards and the tutor before you sign up — preview mode shows a sample learner
+• Create an account when you are ready to practise: your progress syncs across devices
+
+START FROM ZERO
+• A course from zero to A1 for complete beginners: sounds and the alphabet, greetings, numbers, everyday phrases
+• Short explanations in your own language, slow natural voices and “repeat after me”
+• A test after every unit and a final “Ready for A1?” check
+
+SPEAK WITH AN AI TUTOR
+• Real-time voice conversations with instant, gentle corrections
 • A summary after every talk: your mistakes, new words and an honest CEFR level estimate
-• Role-play scenarios for real life: travel, shops, doctor, small talk, work
+• Role-play scenarios for real life: travel, shops, the doctor, small talk, work
 • Fluency trainer: speak longer with fewer pauses
 
 YOUR MISTAKES BECOME YOUR LESSONS
 • Every correction goes to “My mistakes” and returns as short exercises
 • Three “rules of the week” chosen from your own mistakes
-• A mistake is closed when you use the form correctly — even in conversation
+• A mistake is closed once you use the form correctly — even in conversation
 
-LEARN STEP BY STEP, A1 TO C1
+STEP BY STEP, A1 TO C1
 • A plan for each day: words, rules and a short talk
-• 99 grammar lessons with clear “when and why” explanations and practice
-• Spaced-repetition flashcards (FSRS) — about 2,700 words from Pre-A1 to C1
+• 100+ grammar lessons with clear “when and why” explanations and practice
+• Spaced-repetition flashcards (FSRS) — 2,500+ words from beginner to C1
 • Level test, lesson tests and a level exam
 
 READ, LISTEN AND PLAY
@@ -45,22 +64,37 @@ LEARN TOGETHER
 
 Interface in English, Ukrainian, Spanish, Portuguese, Turkish, Polish and Russian.
 
-The tutor, corrections and voices are powered by AI (Google Gemini) and may make mistakes. You decide whether to share data with the AI — see the Privacy Policy in the app.
+SUBSCRIPTIONS
+The course is free to use, with a few AI tutor actions a day. Speakavo Plus, Premium and Max are optional auto-renewable subscriptions with the same features — they differ only in how much live conversation and tutor work you get each month. Plus is monthly; Premium and Max are monthly or yearly, and may include a free trial for new subscribers. Payment is charged to your Apple ID when you confirm the purchase. The subscription renews automatically at the same price unless you cancel at least 24 hours before the end of the current period; your account is charged for renewal within 24 hours before the period ends. Manage or cancel any time in your Apple ID settings → Subscriptions. Any unused part of a free trial ends when you buy a subscription.
+
+The tutor, corrections and tutor voices are generated by AI (Google Gemini), are marked as AI in the app and may contain mistakes. You decide whether to share data with the AI. For adults 18+.
+
+Terms of Use (EULA): https://speakavo.com/#/about/terms
+Privacy Policy: https://speakavo.com/#/about/privacy
 
 ---
 
 ## uk
 
 **Назва:** Speakavo: AI-вчитель
-**Підзаголовок:** Говоріть, вчіть і пам'ятайте
-**Ключові слова:** англійська,розмова,вчитель,граматика,слова,картки,вимова,аудіювання,тест,рівень,практика
-**Рекламний текст:** Говоріть з AI-вчителем голосом, отримуйте м'які виправлення й перетворюйте кожну помилку на вправу. Картки, граматика A1–C1, читання й аудіювання — в одному місці.
+**Підзаголовок:** Англійська з нуля й розмова
+**Ключові слова:** граматика,слова,вимова,курс,тест,аудіювання,cefr,ielts
+**Рекламний текст:** Почніть з нуля або зі свого рівня: говоріть з AI-вчителем голосом, отримуйте м'які виправлення й перетворюйте помилки на вправи. План на кожен день, від A1 до C1.
 
 **Опис:**
 Speakavo — повний курс англійської, побудований навколо живої розмови. Говоріть з AI-вчителем голосом чи в чаті — він підлаштовується під ваш рівень, цілі й інтереси.
 
-ГОВОРІТЬ З ПЕРШОГО ДНЯ
-• Розмови з AI-вчителем голосом у реальному часі — з миттєвими м'якими виправленнями
+СПЕРШУ ПОДИВІТЬСЯ
+• Уроки, тексти, картки й вчителя можна переглянути ще до реєстрації — режим перегляду показує приклад учня
+• Акаунт — коли захочете займатися: прогрес синхронізується між пристроями
+
+ПОЧНІТЬ З НУЛЯ
+• Курс з нуля до A1 для тих, хто не знає мови зовсім: звуки й алфавіт, привітання, числа, щоденні фрази
+• Короткі пояснення рідною мовою, повільні природні голоси й «повторіть за мною»
+• Тест після кожного розділу й підсумкове «Готові до A1?»
+
+ГОВОРІТЬ З AI-ВЧИТЕЛЕМ
+• Розмови голосом у реальному часі — з миттєвими м'якими виправленнями
 • Підсумок після кожної розмови: помилки, нові слова й чесна оцінка рівня за CEFR
 • Сценарії з життя: подорожі, магазин, лікар, small talk, робота
 • Тренажер плавності: говоріть довше й без пауз
@@ -68,12 +102,12 @@ Speakavo — повний курс англійської, побудовани�
 ВАШІ ПОМИЛКИ — ВАШІ УРОКИ
 • Кожне виправлення потрапляє в «Мої помилки» й повертається короткими вправами
 • Три «правила тижня» — з ваших власних помилок
-• Помилка закривається, коли ви вжили форму правильно — навіть у розмові
+• Помилка закривається, щойно ви вжили форму правильно — навіть у розмові
 
 КРОК ЗА КРОКОМ, ВІД A1 ДО C1
 • План на кожен день: слова, правила й коротка розмова
-• 99 уроків граматики з поясненнями «коли й навіщо» та практикою
-• Картки з інтервальним повторенням (FSRS) — близько 2700 слів від Pre-A1 до C1
+• Понад 100 уроків граматики з поясненнями «коли й навіщо» та практикою
+• Картки з інтервальним повторенням (FSRS) — понад 2500 слів від початкового рівня до C1
 • Тест рівня, тести за уроками й іспит рівня
 
 ЧИТАЙТЕ, СЛУХАЙТЕ, ГРАЙТЕ
@@ -87,38 +121,37 @@ Speakavo — повний курс англійської, побудовани�
 
 Мови інтерфейсу: англійська, українська, іспанська, португальська, турецька, польська, російська.
 
-Вчитель, виправлення й голоси працюють на штучному інтелекті (Google Gemini) і можуть помилятися. Чи передавати дані AI — вирішуєте ви (Політика приватності в застосунку).
+ПІДПИСКА
+Курсом можна користуватися безкоштовно, з кількома діями AI-вчителя на день. Speakavo Plus, Premium і Max — необов'язкові підписки з автоматичним поновленням і однаковими можливостями; вони відрізняються лише обсягом живої розмови й роботи вчителя на місяць. Plus — щомісяця; Premium і Max — щомісяця або щороку, для нових підписників може бути безкоштовний пробний період. Оплата списується з вашого Apple ID після підтвердження покупки. Підписка поновлюється автоматично за ту саму ціну, якщо не скасувати її щонайменше за 24 години до кінця поточного періоду; плата за поновлення списується протягом 24 годин до його кінця. Керувати й скасувати можна будь-коли: налаштування Apple ID → «Підписки». Невикористана частина пробного періоду припиняється з купівлею підписки.
+
+Вчитель, виправлення й голоси вчителя створює штучний інтелект (Google Gemini); у застосунку вони позначені як AI і можуть містити помилки. Чи передавати дані AI — вирішуєте ви. Для дорослих 18+.
+
+Умови користування (EULA): https://speakavo.com/#/about/terms
+Політика приватності: https://speakavo.com/#/about/privacy
 
 ---
 
-## Нотатки для перевірки Apple (App Review Information → Notes)
-
-Speakavo is an English-learning app. Demo account: <email> / <password> (sample progress, lessons, mistakes and a chat with another demo learner, Oliver).
-• Interface language: the app follows the device language (English, Ukrainian, Spanish, Portuguese, Turkish, Polish, Russian); on an English device it opens in English. To switch, tap the language code at the top-left of the header (e.g. “EN”).
-• Chat to test reporting/blocking: menu → Me → Friends → Chats → Oliver.
-• AI features (tutor chat, voice tutor, corrections) use Google Gemini; the app asks for consent before the first AI request (Settings → More → Data → “Allow the AI tutor” to revoke).
-• Voice tutor: Tutor → Voice → “Start conversation” (microphone permission is requested on tap).
-• User-generated content: chats with friends/groups. Report a message: long-press a message → Report; report a person: group info → member → Report; block is available in the same places. Reports reach the moderator within 24 h; offensive words are filtered before sending; community rules: About → Terms.
-• Account deletion: Settings → More → Data → Account → Delete account (or menu → Me → Account).
-• Data export: Account → Download my data.
-• The app works without an account (local mode); AI and sync require sign-in.
-
----
-
-## Інші мови
-
-## es-ES (español neutro, también para México)
+## es-ES (español neutro; той самий текст — es-MX)
 
 **Name:** Speakavo: Profesor con IA
-**Subtitle:** Habla, aprende y recuerda
-**Keywords:** inglés,hablar,conversación,gramática,vocabulario,tarjetas,pronunciación,escuchar,ielts,cefr
-**Promotional text:** Habla por voz con un profesor con IA, recibe correcciones amables y convierte cada error en práctica. Tarjetas, gramática A1–C1, lectura y audio en un solo lugar.
+**Subtitle:** Inglés desde cero, hablando
+**Keywords:** hablar,conversación,gramática,vocabulario,pronunciación,principiante,escuchar,cefr,ielts
+**Promotional text:** Empieza desde cero o desde tu nivel: habla por voz con un profesor con IA, recibe correcciones amables y convierte cada error en práctica. Un plan diario, de A1 a C1.
 
 **Description:**
 Speakavo es un curso completo de inglés construido en torno a la conversación real. Habla con un profesor con IA por voz o por chat: se adapta a tu nivel, a tus objetivos y a lo que te interesa.
 
-HABLA DESDE EL PRIMER DÍA
-• Conversaciones por voz en tiempo real con un profesor con IA, con correcciones al instante y sin presión
+ÉCHALE UN VISTAZO PRIMERO
+• Explora lecciones, textos, tarjetas y el profesor antes de registrarte: el modo vista previa muestra un alumno de ejemplo
+• Crea una cuenta cuando quieras practicar: tu progreso se sincroniza entre dispositivos
+
+EMPIEZA DESDE CERO
+• Un curso de cero a A1 para principiantes absolutos: sonidos y alfabeto, saludos, números, frases cotidianas
+• Explicaciones breves en tu idioma, voces naturales y lentas, y «repite conmigo»
+• Un test al final de cada unidad y una prueba final «¿Listo para A1?»
+
+HABLA CON UN PROFESOR CON IA
+• Conversaciones por voz en tiempo real, con correcciones al instante y sin presión
 • Un resumen después de cada conversación: tus errores, palabras nuevas y una estimación honesta de tu nivel según el MCER (CEFR)
 • Escenarios de la vida real: viajes, tiendas, el médico, small talk, el trabajo
 • Entrenador de fluidez: habla durante más tiempo y con menos pausas
@@ -128,10 +161,10 @@ TUS ERRORES SE CONVIERTEN EN TUS LECCIONES
 • Tres «reglas de la semana» elegidas a partir de tus propios errores
 • Un error se cierra cuando usas la forma correcta, incluso en una conversación
 
-APRENDE PASO A PASO, DE A1 A C1
+PASO A PASO, DE A1 A C1
 • Un plan para cada día: palabras, reglas y una conversación corta
-• 99 lecciones de gramática con explicaciones claras de «cuándo y para qué», y práctica
-• Tarjetas con repetición espaciada (FSRS): unas 2700 palabras, de Pre-A1 a C1
+• Más de 100 lecciones de gramática con explicaciones claras de «cuándo y para qué», y práctica
+• Tarjetas con repetición espaciada (FSRS): más de 2500 palabras, de principiante a C1
 • Test de nivel, tests por lección y examen de nivel
 
 LEE, ESCUCHA Y JUEGA
@@ -145,22 +178,37 @@ APRENDE EN COMPAÑÍA
 
 Interfaz en inglés, ucraniano, español, portugués, turco, polaco y ruso.
 
-El profesor, las correcciones y las voces funcionan con inteligencia artificial (Google Gemini) y pueden equivocarse. Tú decides si compartes datos con la IA: consulta la Política de privacidad en la aplicación.
+SUSCRIPCIONES
+El curso se puede usar gratis, con algunas acciones del profesor con IA al día. Speakavo Plus, Premium y Max son suscripciones opcionales de renovación automática con las mismas funciones: solo cambia cuánta conversación en vivo y trabajo del profesor tienes cada mes. Plus es mensual; Premium y Max, mensuales o anuales, y pueden incluir una prueba gratuita para nuevos suscriptores. El pago se carga a tu Apple ID al confirmar la compra. La suscripción se renueva automáticamente al mismo precio, salvo que la canceles al menos 24 horas antes del final del periodo actual; la renovación se cobra dentro de las 24 horas previas al final del periodo. Gestiona o cancela cuando quieras en los ajustes de tu Apple ID → Suscripciones. La parte no usada de una prueba gratuita se pierde al comprar una suscripción.
+
+El profesor, las correcciones y sus voces los genera una IA (Google Gemini); en la aplicación están marcados como IA y pueden contener errores. Tú decides si compartes datos con la IA. Solo para mayores de 18 años.
+
+Condiciones de uso (EULA): https://speakavo.com/#/about/terms
+Política de privacidad: https://speakavo.com/#/about/privacy
 
 ---
 
 ## pt-BR
 
 **Name:** Speakavo: Professor IA
-**Subtitle:** Fale, aprenda e lembre
-**Keywords:** inglês,falar,conversação,gramática,vocabulário,flashcards,pronúncia,ouvir,ielts,cefr,prática
-**Promotional text:** Converse por voz com um professor IA, receba correções gentis e transforme cada erro em prática. Cartões, gramática A1–C1, leitura e escuta — tudo em um só lugar.
+**Subtitle:** Inglês do zero, conversando
+**Keywords:** falar,conversação,gramática,vocabulário,pronúncia,iniciante,ouvir,flashcards,cefr,ielts
+**Promotional text:** Comece do zero ou do seu nível: converse por voz com um professor IA, receba correções gentis e transforme cada erro em prática. Um plano para cada dia, do A1 ao C1.
 
 **Description:**
 O Speakavo é um curso completo de inglês construído em torno da conversa de verdade. Fale com um professor IA por voz ou pelo chat — ele se adapta ao seu nível, aos seus objetivos e aos seus interesses.
 
-FALE DESDE O PRIMEIRO DIA
-• Conversas por voz com um professor IA em tempo real, com correções gentis na hora
+DÊ UMA OLHADA ANTES
+• Veja lições, textos, cartões e o professor antes de se cadastrar — o modo de visualização mostra um aluno de exemplo
+• Crie uma conta quando quiser praticar: seu progresso é sincronizado entre os aparelhos
+
+COMECE DO ZERO
+• Um curso do zero ao A1 para quem não sabe nada de inglês: sons e alfabeto, cumprimentos, números, frases do dia a dia
+• Explicações curtas no seu idioma, vozes naturais e lentas e “repita comigo”
+• Um teste ao fim de cada unidade e a prova final “Pronto para o A1?”
+
+FALE COM UM PROFESSOR IA
+• Conversas por voz em tempo real, com correções gentis na hora
 • Um resumo depois de cada conversa: seus erros, palavras novas e uma avaliação honesta do seu nível no CEFR
 • Cenários da vida real: viagens, compras, médico, small talk, trabalho
 • Treino de fluência: fale por mais tempo e com menos pausas
@@ -170,10 +218,10 @@ SEUS ERROS VIRAM SUAS LIÇÕES
 • Três “regras da semana” escolhidas a partir dos seus próprios erros
 • O erro é encerrado quando você usa a forma certa — até mesmo numa conversa
 
-APRENDA PASSO A PASSO, DO A1 AO C1
+PASSO A PASSO, DO A1 AO C1
 • Um plano para cada dia: palavras, regras e uma conversa curta
-• 99 lições de gramática com explicações claras de “quando e por quê” e prática
-• Cartões com repetição espaçada (FSRS) — cerca de 2.700 palavras, do Pre-A1 ao C1
+• Mais de 100 lições de gramática com explicações claras de “quando e por quê” e prática
+• Cartões com repetição espaçada (FSRS) — mais de 2.500 palavras, do iniciante ao C1
 • Teste de nível, testes por lição e exame de nível
 
 LEIA, OUÇA E JOGUE
@@ -187,23 +235,38 @@ APRENDA JUNTO
 
 Interface em inglês, ucraniano, espanhol, português, turco, polonês e russo.
 
-O professor, as correções e as vozes funcionam com inteligência artificial (Google Gemini) e podem cometer erros. Você decide se compartilha dados com a IA — veja a Política de Privacidade no app.
+ASSINATURAS
+O curso pode ser usado de graça, com algumas ações do professor IA por dia. Speakavo Plus, Premium e Max são assinaturas opcionais com renovação automática e os mesmos recursos — muda apenas quanto de conversa ao vivo e de trabalho do professor você tem por mês. O Plus é mensal; o Premium e o Max, mensais ou anuais, e podem incluir um teste grátis para novos assinantes. O pagamento é cobrado no seu ID Apple ao confirmar a compra. A assinatura é renovada automaticamente pelo mesmo preço, a menos que seja cancelada pelo menos 24 horas antes do fim do período atual; a renovação é cobrada nas 24 horas anteriores ao fim do período. Gerencie ou cancele quando quiser nos ajustes do seu ID Apple → Assinaturas. A parte não usada de um teste grátis é perdida ao comprar uma assinatura.
+
+O professor, as correções e as vozes do professor são gerados por IA (Google Gemini), aparecem marcados como IA no app e podem conter erros. Você decide se compartilha dados com a IA. Para maiores de 18 anos.
+
+Termos de Uso (EULA): https://speakavo.com/#/about/terms
+Política de Privacidade: https://speakavo.com/#/about/privacy
 
 ---
 
 ## tr
 
 **Name:** Speakavo: AI Öğretmen
-**Subtitle:** Konuşun, öğrenin, hatırlayın
-**Keywords:** ingilizce,konuşma,sohbet,dilbilgisi,kelime,kartlar,telaffuz,dinleme,ielts,cefr,pratik,gramer
-**Promotional text:** AI öğretmenle sesli konuşun, nazik düzeltmeler alın ve her hatayı alıştırmaya dönüştürün. Kartlar, A1–C1 dilbilgisi, okuma ve dinleme tek bir yerde.
+**Subtitle:** Sıfırdan İngilizce konuşun
+**Keywords:** konuşma,sohbet,dilbilgisi,gramer,kelime,kartlar,telaffuz,başlangıç,dinleme,cefr,ielts
+**Promotional text:** Sıfırdan ya da kendi seviyenizden başlayın: AI öğretmenle sesli konuşun, nazik düzeltmeler alın, her hatayı alıştırmaya dönüştürün. Her gün için plan, A1'den C1'e.
 
 **Description:**
 Speakavo, gerçek konuşma üzerine kurulmuş eksiksiz bir İngilizce kursudur. AI öğretmenle sesli ya da yazılı sohbet edin; öğretmen seviyenize, hedeflerinize ve ilgi alanlarınıza uyum sağlar.
 
-İLK GÜNDEN KONUŞUN
-• AI öğretmenle gerçek zamanlı sesli konuşmalar — anında ve nazik düzeltmelerle
-• Her konuşmadan sonra özet: hatalarınız, yeni kelimeler ve CEFR’e göre dürüst bir seviye tahmini
+ÖNCE BİR GÖZ ATIN
+• Kaydolmadan önce dersleri, metinleri, kartları ve öğretmeni inceleyin — önizleme modu örnek bir öğrenci gösterir
+• Çalışmaya hazır olduğunuzda hesap oluşturun: ilerlemeniz cihazlar arasında eşitlenir
+
+SIFIRDAN BAŞLAYIN
+• Hiç İngilizce bilmeyenler için sıfırdan A1'e kurs: sesler ve alfabe, selamlaşma, sayılar, günlük ifadeler
+• Kendi dilinizde kısa açıklamalar, yavaş ve doğal sesler, “benden sonra tekrarla”
+• Her ünitenin sonunda test ve son kontrol: “A1'e hazır mısınız?”
+
+AI ÖĞRETMENLE KONUŞUN
+• Gerçek zamanlı sesli konuşmalar — anında ve nazik düzeltmelerle
+• Her konuşmadan sonra özet: hatalarınız, yeni kelimeler ve CEFR'e göre dürüst bir seviye tahmini
 • Gerçek hayattan senaryolar: seyahat, alışveriş, doktor, small talk, iş
 • Akıcılık antrenmanı: daha uzun ve daha az duraksayarak konuşun
 
@@ -212,10 +275,10 @@ HATALARINIZ DERSLERİNİZE DÖNÜŞÜR
 • Kendi hatalarınızdan seçilen üç “haftanın kuralı”
 • Formu doğru kullandığınızda hata kapanır — konuşma sırasında bile
 
-ADIM ADIM, A1’DEN C1’E
+ADIM ADIM, A1'DEN C1'E
 • Her gün için bir plan: kelimeler, kurallar ve kısa bir konuşma
-• “Ne zaman ve neden” sorularını net biçimde açıklayan, alıştırmalı 99 dilbilgisi dersi
-• Aralıklı tekrar kartları (FSRS) — Pre-A1’den C1’e yaklaşık 2.700 kelime
+• “Ne zaman ve neden” sorularını net biçimde açıklayan, alıştırmalı 100'den fazla dilbilgisi dersi
+• Aralıklı tekrar kartları (FSRS) — başlangıçtan C1'e 2.500'den fazla kelime
 • Seviye testi, ders testleri ve seviye sınavı
 
 OKUYUN, DİNLEYİN, OYNAYIN
@@ -229,22 +292,37 @@ BİRLİKTE ÖĞRENİN
 
 Arayüz dilleri: İngilizce, Ukraynaca, İspanyolca, Portekizce, Türkçe, Lehçe ve Rusça.
 
-Öğretmen, düzeltmeler ve sesler yapay zekâ (Google Gemini) ile çalışır ve hata yapabilir. Verilerinizi yapay zekâyla paylaşıp paylaşmamaya siz karar verirsiniz — uygulamadaki Gizlilik Politikası’na bakın.
+ABONELİKLER
+Kursu ücretsiz kullanabilirsiniz; günde birkaç AI öğretmen işlemi dahildir. Speakavo Plus, Premium ve Max, aynı özelliklere sahip isteğe bağlı, otomatik yenilenen aboneliklerdir — yalnızca aylık canlı konuşma ve öğretmen çalışması miktarı farklıdır. Plus aylıktır; Premium ve Max aylık ya da yıllıktır ve yeni aboneler için ücretsiz deneme içerebilir. Ödeme, satın alma onaylandığında Apple Kimliğinizden alınır. Mevcut dönemin bitiminden en az 24 saat önce iptal edilmezse abonelik aynı fiyatla otomatik olarak yenilenir; yenileme ücreti dönemin bitiminden önceki 24 saat içinde alınır. Aboneliği istediğiniz zaman Apple Kimliği ayarları → Abonelikler bölümünden yönetebilir veya iptal edebilirsiniz. Ücretsiz denemenin kullanılmayan kısmı, abonelik satın alındığında sona erer.
+
+Öğretmen, düzeltmeler ve öğretmen sesleri yapay zekâ (Google Gemini) tarafından üretilir, uygulamada AI olarak işaretlenir ve hata içerebilir. Verilerinizi yapay zekâyla paylaşıp paylaşmamaya siz karar verirsiniz. 18 yaş ve üzeri yetişkinler için.
+
+Kullanım Koşulları (EULA): https://speakavo.com/#/about/terms
+Gizlilik Politikası: https://speakavo.com/#/about/privacy
 
 ---
 
 ## pl
 
 **Name:** Speakavo: Nauczyciel AI
-**Subtitle:** Mów, ucz się i zapamiętuj
-**Keywords:** angielski,rozmowa,mówienie,gramatyka,słówka,fiszki,wymowa,słuchanie,ielts,cefr,ćwiczenia,nauka
-**Promotional text:** Rozmawiaj głosowo z nauczycielem AI, otrzymuj życzliwe poprawki i zamieniaj każdy błąd w ćwiczenie. Fiszki, gramatyka A1–C1, czytanie i słuchanie w jednym miejscu.
+**Subtitle:** Angielski od zera, w rozmowie
+**Keywords:** mówienie,gramatyka,słówka,fiszki,wymowa,słuchanie,nauka,kurs,cefr,ielts
+**Promotional text:** Zacznij od zera albo od swojego poziomu: rozmawiaj głosowo z nauczycielem AI, otrzymuj życzliwe poprawki i zamieniaj błędy w ćwiczenia. Plan na każdy dzień, od A1 do C1.
 
 **Description:**
 Speakavo to pełny kurs angielskiego zbudowany wokół prawdziwej rozmowy. Rozmawiaj z nauczycielem AI głosowo lub na czacie — dopasowuje się do Twojego poziomu, celów i zainteresowań.
 
-MÓW OD PIERWSZEGO DNIA
-• Rozmowy głosowe z nauczycielem AI w czasie rzeczywistym — z natychmiastowymi, życzliwymi poprawkami
+NAJPIERW SIĘ ROZEJRZYJ
+• Przejrzyj lekcje, teksty, fiszki i nauczyciela jeszcze przed rejestracją — tryb podglądu pokazuje przykładowego ucznia
+• Załóż konto, gdy zechcesz ćwiczyć: postępy synchronizują się między urządzeniami
+
+ZACZNIJ OD ZERA
+• Kurs od zera do A1 dla osób, które w ogóle nie znają angielskiego: dźwięki i alfabet, powitania, liczby, codzienne zwroty
+• Krótkie wyjaśnienia w Twoim języku, powolne naturalne głosy i „powtórz za mną”
+• Test po każdym dziale i końcowe „Gotowy na A1?”
+
+ROZMAWIAJ Z NAUCZYCIELEM AI
+• Rozmowy głosowe w czasie rzeczywistym — z natychmiastowymi, życzliwymi poprawkami
 • Podsumowanie po każdej rozmowie: Twoje błędy, nowe słowa i rzetelna ocena poziomu według CEFR
 • Scenariusze z życia: podróże, sklep, lekarz, small talk, praca
 • Trenażer płynności: mów dłużej i z mniejszą liczbą pauz
@@ -256,8 +334,8 @@ TWOJE BŁĘDY TO TWOJE LEKCJE
 
 KROK PO KROKU, OD A1 DO C1
 • Plan na każdy dzień: słowa, reguły i krótka rozmowa
-• 99 lekcji gramatyki z jasnym wyjaśnieniem „kiedy i po co” oraz ćwiczeniami
-• Fiszki z powtórkami w odstępach (FSRS) — około 2700 słów od Pre-A1 do C1
+• Ponad 100 lekcji gramatyki z jasnym wyjaśnieniem „kiedy i po co” oraz ćwiczeniami
+• Fiszki z powtórkami w odstępach (FSRS) — ponad 2500 słów od poziomu początkującego do C1
 • Test poziomujący, testy do lekcji i egzamin na poziom
 
 CZYTAJ, SŁUCHAJ, GRAJ
@@ -271,35 +349,50 @@ UCZ SIĘ Z INNYMI
 
 Języki interfejsu: angielski, ukraiński, hiszpański, portugalski, turecki, polski i rosyjski.
 
-Nauczyciel, poprawki i głosy działają dzięki sztucznej inteligencji (Google Gemini) i mogą się mylić. To Ty decydujesz, czy udostępniasz dane AI — szczegóły w Polityce prywatności w aplikacji.
+SUBSKRYPCJE
+Z kursu można korzystać bezpłatnie, z kilkoma działaniami nauczyciela AI dziennie. Speakavo Plus, Premium i Max to opcjonalne, automatycznie odnawiane subskrypcje z tymi samymi funkcjami — różnią się tylko ilością rozmów na żywo i pracy nauczyciela w miesiącu. Plus jest miesięczny; Premium i Max — miesięczne lub roczne i mogą obejmować bezpłatny okres próbny dla nowych subskrybentów. Płatność zostaje pobrana z Twojego Apple ID po potwierdzeniu zakupu. Subskrypcja odnawia się automatycznie w tej samej cenie, jeśli nie anulujesz jej co najmniej 24 godziny przed końcem bieżącego okresu; opłata za odnowienie jest pobierana w ciągu 24 godzin przed końcem okresu. Zarządzaj subskrypcją lub anuluj ją w dowolnym momencie w ustawieniach Apple ID → Subskrypcje. Niewykorzystana część okresu próbnego przepada z chwilą zakupu subskrypcji.
+
+Nauczyciela, poprawki i głosy nauczyciela generuje sztuczna inteligencja (Google Gemini); w aplikacji są oznaczone jako AI i mogą zawierać błędy. To Ty decydujesz, czy udostępniasz dane AI. Dla dorosłych 18+.
+
+Warunki korzystania (EULA): https://speakavo.com/#/about/terms
+Polityka prywatności: https://speakavo.com/#/about/privacy
 
 ---
 
 ## ru
 
 **Name:** Speakavo: AI-учитель
-**Subtitle:** Говорите, учите, запоминайте
-**Keywords:** английский,язык,разговор,грамматика,слова,карточки,произношение,аудирование,ielts,cefr,практика
-**Promotional text:** Говорите с AI-учителем голосом, получайте мягкие исправления и превращайте каждую ошибку в упражнение. Карточки, грамматика A1–C1, чтение и аудирование — в одном месте.
+**Subtitle:** Английский с нуля и разговор
+**Keywords:** грамматика,слова,карточки,произношение,курс,cefr,ielts
+**Promotional text:** Начните с нуля или со своего уровня: говорите с AI-учителем голосом, получайте мягкие исправления и превращайте ошибки в упражнения. План на каждый день, от A1 до C1.
 
 **Description:**
 Speakavo — полный курс английского, построенный вокруг живого разговора. Говорите с AI-учителем голосом или в чате — он подстраивается под ваш уровень, цели и интересы.
 
-ГОВОРИТЕ С ПЕРВОГО ДНЯ
-• Разговоры с AI-учителем голосом в реальном времени — с мгновенными мягкими исправлениями
+СНАЧАЛА ПОСМОТРИТЕ
+• Уроки, тексты, карточки и учителя можно посмотреть ещё до регистрации — режим просмотра показывает пример ученика
+• Аккаунт — когда захотите заниматься: прогресс синхронизируется между устройствами
+
+НАЧНИТЕ С НУЛЯ
+• Курс с нуля до A1 для тех, кто совсем не знает языка: звуки и алфавит, приветствия, числа, повседневные фразы
+• Короткие объяснения на родном языке, медленные естественные голоса и «повторите за мной»
+• Тест после каждого раздела и итоговое «Готовы к A1?»
+
+ГОВОРИТЕ С AI-УЧИТЕЛЕМ
+• Разговоры голосом в реальном времени — с мгновенными мягкими исправлениями
 • Итог после каждого разговора: ошибки, новые слова и честная оценка уровня по CEFR
 • Сценарии из жизни: путешествия, магазин, врач, small talk, работа
-• Тренажер беглости: говорите дольше и с меньшим количеством пауз
+• Тренажёр беглости: говорите дольше и с меньшим количеством пауз
 
 ВАШИ ОШИБКИ — ВАШИ УРОКИ
 • Каждое исправление попадает в «Мои ошибки» и возвращается короткими упражнениями
 • Три «правила недели» — из ваших собственных ошибок
-• Ошибка закрывается, когда вы употребили форму правильно — даже в разговоре
+• Ошибка закрывается, как только вы употребили форму правильно — даже в разговоре
 
 ШАГ ЗА ШАГОМ, ОТ A1 ДО C1
 • План на каждый день: слова, правила и короткий разговор
-• 99 уроков грамматики с понятными объяснениями «когда и зачем» и практикой
-• Карточки с интервальным повторением (FSRS) — около 2700 слов от Pre-A1 до C1
+• Более 100 уроков грамматики с понятными объяснениями «когда и зачем» и практикой
+• Карточки с интервальным повторением (FSRS) — более 2500 слов от начального уровня до C1
 • Тест уровня, тесты по урокам и экзамен уровня
 
 ЧИТАЙТЕ, СЛУШАЙТЕ, ИГРАЙТЕ
@@ -313,4 +406,18 @@ Speakavo — полный курс английского, построенны�
 
 Языки интерфейса: английский, украинский, испанский, португальский, турецкий, польский, русский.
 
-Учитель, исправления и голоса работают на искусственном интеллекте (Google Gemini) и могут ошибаться. Передавать ли данные AI — решаете вы (Политика конфиденциальности в приложении).
+ПОДПИСКА
+Курсом можно пользоваться бесплатно, с несколькими действиями AI-учителя в день. Speakavo Plus, Premium и Max — необязательные подписки с автоматическим продлением и одинаковыми возможностями; они отличаются только объёмом живого разговора и работы учителя в месяц. Plus — ежемесячно; Premium и Max — ежемесячно или ежегодно, для новых подписчиков может быть бесплатный пробный период. Оплата списывается с вашего Apple ID после подтверждения покупки. Подписка продлевается автоматически по той же цене, если не отменить её не позднее чем за 24 часа до конца текущего периода; плата за продление списывается в течение 24 часов до его окончания. Управлять подпиской и отменить её можно в любой момент: настройки Apple ID → «Подписки». Неиспользованная часть пробного периода прекращается при покупке подписки.
+
+Учителя, исправления и голоса учителя создаёт искусственный интеллект (Google Gemini); в приложении они помечены как AI и могут содержать ошибки. Передавать ли данные AI — решаете вы. Для взрослых 18+.
+
+Условия использования (EULA): https://speakavo.com/#/about/terms
+Политика конфиденциальности: https://speakavo.com/#/about/privacy
+
+---
+
+## Підписки в App Store Connect (назви й описи продуктів)
+
+Назви рівнів і короткі описи 7 мовами — `docs/owner/appstore-subscriptions.html` (крок 12). Назва групи підписок — «Speakavo».
+Для кожного продукту в **Review Information** — скріншот екрана Premium (`docs/appstore/screens/<мова>-premium.jpg`) і рядок:
+«Same features in every tier; tiers differ only in monthly live conversation time with the AI tutor. Restore Purchases: Settings → Premium → Restore Purchases.»
