@@ -360,3 +360,5 @@ h1,h2,h3,.tx-l,.gx-res-t,.td-title,.app-header .title,.set-l,.drawer .tn-label{l
 .app-header .title{white-space:normal;overflow-wrap:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;line-height:1.12;overflow:hidden;text-overflow:clip}
 .app-header .title.long{font-size:14px;letter-spacing:-.015em}
 @media (max-width:360px){.app-header .title.long{font-size:12.5px}}
+/* 320 px з кнопкою мови: на назву лишалось 80 px (слова рвались) — бокові колонки за вмістом, назва по центру між кнопками */
+@media (max-width:360px){.app-header:has(.lang-wrap){grid-template-columns:auto minmax(0,1fr) auto;column-gap:4px}.app-header .title{-webkit-line-clamp:3;line-clamp:3;line-height:1.08}}

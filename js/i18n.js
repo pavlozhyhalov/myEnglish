@@ -193,8 +193,10 @@ function doText(node) {
   const out = t(v);
   if (out !== v) node.nodeValue = out;
 }
+// атрибути поля вводу (placeholder, aria-label textarea) перекладаються — сам введений текст ні (аудит 2026-12-05: «Напишіть англійською…» лишалось українською)
+const skipAttr = (el) => !el || el.closest?.('body [lang="en"],[data-noi18n],[contenteditable="true"],script,style') != null || el.parentElement?.closest?.('textarea') != null;
 function doEl(el) {
-  if (skip(el)) return;
+  if (skipAttr(el)) return;
   for (const a of ATTRS) {
     const v = el.getAttribute?.(a);
     if (v) { const out = t(v); if (out !== v) el.setAttribute(a, out); }
