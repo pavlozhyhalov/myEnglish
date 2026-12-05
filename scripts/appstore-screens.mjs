@@ -22,6 +22,7 @@ const LANGS = (process.argv[2] || 'uk,en,es,pt,tr,pl,ru').split(',');
 const SHOTS = [
   { id: 'home', hash: '#/' },
   { id: 'tutor', hash: '#/tutor?chat=shot-chat' },
+  { id: 'course', hash: '#/course' },
   { id: 'today', hash: '#/today' },
   { id: 'cards', hash: '#/cards' },
   { id: 'grammar', hash: '#/grammar' },
@@ -42,6 +43,11 @@ const CAP = {
     es: ['Habla con un profesor IA', 'Por voz o chat, con correcciones'], pt: ['Fale com um professor IA', 'Por voz ou chat, com correções'],
     tr: ['AI öğretmenle konuşun', 'Sesli ya da yazılı, düzeltmelerle'], pl: ['Rozmawiaj z nauczycielem AI', 'Głosem lub na czacie, z poprawkami'],
     ru: ['Говорите с AI-учителем', 'Голосом и в чате, с исправлениями'] },
+  course: {
+    uk: ['Англійська з нуля', 'Курс від перших звуків до A1'], en: ['English from zero', 'A course from first sounds to A1'],
+    es: ['Inglés desde cero', 'Un curso de los primeros sonidos a A1'], pt: ['Inglês do zero', 'Um curso dos primeiros sons ao A1'],
+    tr: ['Sıfırdan İngilizce', 'İlk seslerden A1’e bir kurs'], pl: ['Angielski od zera', 'Kurs od pierwszych dźwięków do A1'],
+    ru: ['Английский с нуля', 'Курс от первых звуков до A1'] },
   today: {
     uk: ['Короткі заняття', 'Слова, правило й розмова — за 15 хв'], en: ['Short daily sessions', 'Words, a rule and a talk in 15 min'],
     es: ['Sesiones cortas', 'Palabras, una regla y una charla en 15 min'], pt: ['Sessões curtas', 'Palavras, uma regra e uma conversa em 15 min'],
@@ -116,7 +122,9 @@ async function raw(lang, shot) {
     locale: lang === 'pt' ? 'pt-BR' : lang, timezoneId: 'Europe/Warsaw', isMobile: true, hasTouch: true,
     userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1' });
   await ctx.route(/supabase\.co|googleapis|gstatic/, r => r.abort());
-  await ctx.route(/\/js\/demo\.js(\?|$)/, r => r.fulfill({ contentType: 'text/javascript', body: demoJs }));
+  // екран курсу — учень-початківець (Pre-A1), щоб не було картки «Ваш рівень — B1»
+  const dj = shot.id === 'course' ? demoJs.replace("const LEVEL = 'B1';", "const LEVEL = 'A0';") : demoJs;
+  await ctx.route(/\/js\/demo\.js(\?|$)/, r => r.fulfill({ contentType: 'text/javascript', body: dj }));
   if (shot.id === 'premium') {
     const pj = (await readFile(join(ROOT, 'js/premium.js'), 'utf8')).replace('enabled: false', 'enabled: true');
     await ctx.route(/\/js\/premium\.js(\?|$)/, r => r.fulfill({ contentType: 'text/javascript', body: pj }));
