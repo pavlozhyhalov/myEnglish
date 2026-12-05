@@ -10,10 +10,10 @@
   - [x] 9 нових колод (classroom-words, countries, people, things, cafe, daily-routine, directions, weather-seasons, hobbies) + записи в `data/decks/index.json` з `unit`
   - [x] Доповнення наявних A0-колод (без зміни `en`), `unit` у всіх A0-записах індексу
   - [x] Ключі `data/l10n/_keys/decks/a0-*` + `index.json`; переклади es, pt, tr, pl, ru, en; `check-i18n` — зміст без прогалин
-- [ ] G2 · Граматика Pre-A1 до ≈ 38 уроків (агент «a0-grammar»): `data/grammar/a0-*`, `data/grammar/index.json`, `data/l10n/*/grammar/*`
+- [x] G2 · Граматика Pre-A1 до ≈ 38 уроків (агент «a0-grammar»): `data/grammar/a0-*`, `data/grammar/index.json`, `data/l10n/*/grammar/*`
   - [x] G2.1 25 нових уроків `a0-*` (u1–u10 за планом), поле `courseUnit` (id розділу) — у файлах і index.json; порядок A0 за розділами
   - [x] G2.2 `check-guide.js` без помилок
-  - [ ] G2.3 Переклади нових уроків і index: es, pt, tr, pl, ru, en (`check-i18n` — зміст граматики повний)
+  - [x] G2.3 Переклади нових уроків і index: es, pt, tr, pl, ru, en (`check-i18n` — зміст граматики повний)
 - [x] G3 · Практика Pre-A1 (агент «a0-practice»): читання, діалоги, диктант, сценарії, письмо, вимова + поле `unit`
   - [x] G3.1 · `unit` у наявних A0 (читання, діалоги, диктант, сценарії, письмо, вимова)
   - [x] G3.2 · Читання: 12 → 30 A0 (`data/reading.json`) + переклади 6 мов
