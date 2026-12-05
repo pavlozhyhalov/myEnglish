@@ -156,7 +156,7 @@ export default function mistakes(view, r) {
   const groupView = (g, inFocus = false) => {
     const label = g.label || S.mistakeTypes[g.type] || g.type;
     return h('section.tx-group.mk-group' + (inFocus ? '.mk-fgroup' : ''),
-      h('div.tx-label-row.mk-ghead', h('h2.tx-label', `${label} · ${g.total}`),
+      h('div.tx-label-row.mk-ghead', h('h2.tx-label', label, ` · ${g.total}`),
         h('div.mk-gacts',
           h('button.mk-gact', { type: 'button', 'aria-label': `Перевірити себе: ${label}`, onclick: () => selfCheck(body, g.items.filter(m => !m.resolved), draw) }, 'Перевірити'),
           h('a.mk-gact', { href: `#/tutor?mode=drill&type=${g.type}`, 'aria-label': `Тренувати з вчителем: ${label}` }, 'Тренувати'))),

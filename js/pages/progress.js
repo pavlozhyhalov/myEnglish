@@ -70,7 +70,8 @@ export default async function progressPage(view) {
 
     // до першого заняття — лише один стан вище: без «Опановано 0%», «0/23», «пройдено 0 з 99» і «Детальніше» з нулями
     fresh ? null : txGroup(`Рівень ${lvLabel(lvl)} · ${LEVEL_NAME[lvl]}`, [
-      card(
+      // «Опановано 0%» з порожньою смужкою не показуємо — лише план рівня нижче
+      !lp.grammar.done && !lp.words.done ? null : card(
         h('div.row', h('div.level-badge' + (lvl === 'A0' ? '.lv-pre' : ''), lvLabel(lvl)), h('div.grow', h('div.pg-strong', `Опановано ${lp.pct}%`), h('div.xs.dim', `перехід від ${READY_PCT}% · уроки й слова рівня ${lvLabel(lvl)}`))),
         bar(lp.pct, 'Опанування рівня')),
       !lp.grammar.done && !lp.words.done ? null : txKpis([{ value: `${lp.grammar.done}/${lp.grammar.total}`, label: `уроків граматики ${lvLabel(lvl)}` }, { value: `${lp.words.done}/${lp.words.total}`, label: `слів ${lvLabel(lvl)} закріплено` }], 2),
@@ -93,7 +94,8 @@ export default async function progressPage(view) {
         txKpis([{ value: fmtMin(todaySeconds()), label: 'сьогодні' }, { value: fmtMin(avg), label: 'за активний день' }, { value: days.filter(d => d.seconds).length, label: 'активних днів з 30' }]),
         Object.keys(byType).length ? h('div.chips', Object.entries(byType).sort((a, b) => b[1] - a[1]).map(([t, s]) => h('span.tag', `${S.sessionTypes[t] || t}: ${fmtMin(s)}`))) : null,
         store.prof().resonance ? h('div.xs.dim', 'Час автоматично додається в Resonance (Мови → English)') : null),
-      fold({ icon: 'calendar-blank', label: 'Прогноз повторів', sub: `на 7 днів: ${fc.reduce((a, n) => a + n, 0)} ${plural(fc.reduce((a, n) => a + n, 0), 'картка', 'картки', 'карток')}` },
+      // прогноз — лише коли є картки в роботі (без «0 карток» і стовпчиків нулів)
+      !c.total ? null : fold({ icon: 'calendar-blank', label: 'Прогноз повторів', sub: `на 7 днів: ${fc.reduce((a, n) => a + n, 0)} ${plural(fc.reduce((a, n) => a + n, 0), 'картка', 'картки', 'карток')}` },
         card(
           h('div.bars', { style: { height: '80px' }, role: 'img', 'aria-label': `Прогноз повторів на 7 днів: ${fc.join(', ')}` }, fc.map(n => h('i' + (n ? '' : '.zero'), { style: { height: `${Math.max(2, n / maxFc * 100)}%` }, title: String(n) }))),
           h('div.bars-labels', fc.map((n, i) => h('span', i === 0 ? `сьог. ${n}` : String(n))))),
@@ -204,10 +206,10 @@ function weeklyCard() {
       h('div.bars', { style: { height: '80px' }, role: 'img', 'aria-label': `Хвилини по днях цього тижня: ${days.map((d, i) => `${d.name} ${Math.round(sec[i] / 60)}`).join(', ')}` },
         days.map((d, i) => h('i' + (sec[i] ? '' : '.zero'), { style: { height: `${Math.max(2, sec[i] / max * 100)}%`, opacity: d.future ? 0.35 : null }, title: `${d.name}: ${fmtMin(sec[i])}` }))),
       h('div.bars-labels', days.map((d, i) => h('span', { style: d.today ? { fontWeight: 700, color: 'var(--ink)' } : null }, sec[i] ? `${d.name} ${Math.round(sec[i] / 60)}` : d.name)))),
-    empty || !(p.reviews || p.lessonsDone || p.mistakesFixed) ? null : txKpis([
-      { value: p.reviews, label: 'карток повторено' },
-      { value: p.lessonsDone, label: plural(p.lessonsDone, 'урок пройдено', 'уроки пройдено', 'уроків пройдено') },
-      { value: p.mistakesFixed, label: 'помилок виправлено', tone: p.mistakesFixed ? 'good' : '' }]),
+    empty || !(p.reviews || p.lessonsDone || p.mistakesFixed) ? null : ((k) => txKpis(k, k.length === 2 ? 2 : 3))([   // нульові показники не показуємо
+      p.reviews ? { value: p.reviews, label: 'карток повторено' } : null,
+      p.lessonsDone ? { value: p.lessonsDone, label: plural(p.lessonsDone, 'урок пройдено', 'уроки пройдено', 'уроків пройдено') } : null,
+      p.mistakesFixed ? { value: p.mistakesFixed, label: 'помилок виправлено', tone: 'good' } : null].filter(Boolean)),
     advice);
 
   const cached = () => { const w = store.prof().weeklyTip; return w && w.week === isoWeek() && w.data ? w : null; };

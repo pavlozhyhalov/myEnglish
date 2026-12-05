@@ -326,7 +326,7 @@ function weekFocusGroup(view) {
   const content = [
     won
       ? tx({ wide: true, tone: 'good', icon: 'trophy', label: 'Правила тижня закрито', sub: 'Чудова робота! Усі правила закрито ще до кінця тижня.', cls: 'hm-static' })
-      : h('p.hm-note', `${left === 1 ? 'Останній день тижня' : `Ще ${left} ${plural(left, 'день', 'дні', 'днів')}`} · закрито ${doneN} з ${pr.length}`),
+      : h('p.hm-note', `${left === 1 ? 'Останній день тижня' : `Ще ${left} ${plural(left, 'день', 'дні', 'днів')}`}${doneN ? ` · закрито ${doneN} з ${pr.length}` : ''}`),
     rows,
     earlier.length ? h('p.hm-note.hm-earlier', ic('check-circle', { size: 14 }), `Також закрито: ${earlier.map(x => x.label).join(', ')}`) : null,
     won

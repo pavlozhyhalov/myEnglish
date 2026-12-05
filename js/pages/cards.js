@@ -38,7 +38,8 @@ export default async function cards(view, r) {
   const lv = myLevel();
   const deckRow = (d) => {
     const n = d.count ?? 0, got = Math.min(n, learnedBy.get(d.id) || 0);
-    const sub = `${n} ${plural(n, 'картка', 'картки', 'карток')}${got ? ` · вивчено ${got}` : ''}${d.level && diff(d.level) > 1 ? ' · поки без нових слів' : ''}`;
+    // порожня колода («Мої слова» новачка) — без «0 карток»
+    const sub = !n ? 'поки порожня — додайте свої слова' : `${n} ${plural(n, 'картка', 'картки', 'карток')}${got ? ` · вивчено ${got}` : ''}${d.level && diff(d.level) > 1 ? ' · поки без нових слів' : ''}`;
     const el = h('div.tx-row.cd-deck' + (d.enabled ? '' : '.off'), { title: d.desc || null },
       h('span.tx-sq', emo(d.emoji || 'cards')),
       h('span.tx-body',

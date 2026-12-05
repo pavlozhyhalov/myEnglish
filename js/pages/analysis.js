@@ -39,7 +39,7 @@ export default async function analysisPage(view) {
       section('writing', 'Письмо', 'pencil-line', A, writingBody(A), w.checks || w.diary ? `${w.diary} ${plural(w.diary, 'запис', 'записи', 'записів')} у щоденнику${w.errPer100 != null ? ` · ${num(w.errPer100)} помилок на 100 слів` : ''}` : 'даних ще немає'))),
     h('section.tx-group', { 'aria-labelledby': 'an-study' }, h('h2.tx-label#an-study', 'Навчання'), h('div.pg-folds',
       section('vocabulary', 'Слова', 'cards', A, vocabBody(A), v.inWork ? `${v.inWork} у роботі · ${v.mature} міцно` : 'карток ще немає'),
-      section('grammar', 'Граматика', 'puzzle-piece', A, grammarBody(A), own ? `${own.done} з ${own.total} уроків ${lvLabel(A.level)}` : ''),
+      section('grammar', 'Граматика', 'puzzle-piece', A, grammarBody(A), own?.done ? `${own.done} з ${own.total} уроків ${lvLabel(A.level)}` : 'уроків ще не пройдено'),
       section('mistakes', 'Помилки', 'warning-circle', A, mistakesBody(A), m.total ? `${m.open} відкритих · ${m.resolvedPct}% виправлено` : 'помилок ще немає'),
       section('habits', 'Звички й час', 'clock', A, habitsBody(A), hb.min4w ? [hb.streak ? `${hb.streak} ${plural(hb.streak, 'день', 'дні', 'днів')} поспіль` : '', `${hb.min4w} хв за 4 тижні`].filter(Boolean).join(' · ') : 'занять ще не було')))));
 }
@@ -348,7 +348,8 @@ function vocabBody(A) {
 function grammarBody(A) {
   const g = A.grammar;
   return h('div.stack', { style: { gap: '10px' } },
-    h('div.stack', { style: { gap: '6px' } }, g.byLevel.map(x => hbar(x.level === A.level ? `${lvLabel(x.level)} · ваш рівень` : lvLabel(x.level), x.done, x.total, `${x.done} з ${x.total}`))),
+    // уроків ще не пройдено — без рядів «0 з 14»: лише наступний урок нижче
+    !g.tried ? null : h('div.stack', { style: { gap: '6px' } }, g.byLevel.map(x => hbar(x.level === A.level ? `${lvLabel(x.level)} · ваш рівень` : lvLabel(x.level), x.done, x.total, `${x.done} з ${x.total}`))),
     g.tried ? txKpis([stat(g.tried, plural(g.tried, 'урок спробувано', 'уроки спробувано', 'уроків спробувано')), stat(`${g.avgBest}%`, 'найкращий бал, сер.'), stat(g.lessonTests ? `${g.lessonTests.avg}%` : '—', 'тести за уроками')]) : null,
     g.low.length ? h('div.stack', { style: { gap: '6px' } }, h('div.xs.dim', 'Уроки нижче 80%'),
       txRows(g.low.map(x => txRow({ icon: 'puzzle-piece', label: x.title, sub: `${lvLabel(x.level)} · спроб: ${x.attempts}`, pill: { text: `${x.best}%`, tone: x.best < 60 ? 'bad' : 'warn' }, href: `#/grammar/${encodeURIComponent(x.id)}` })))) : null,
@@ -376,6 +377,8 @@ function mistakesBody(A) {
 
 function habitsBody(A) {
   const hb = A.habits;
+  // занять ще не було — без «0 / 0 / 0 хв» і графіка нулів (висновок над тілом уже це каже)
+  if (!hb.totalMin) return emptyNote('Хвилини, стрік і активні дні з\'являться після першого заняття.', '#/today', 'Мій день', 'play');
   const max = Math.max(30, ...hb.weeks.map(w => w.min));
   const lbl = (w) => new Date(w.to + 'T12:00').toLocaleDateString(loc(), { day: 'numeric', month: 'short' });
   const TOD = { morning: 'Ранок', day: 'День', evening: 'Вечір', night: 'Ніч' };

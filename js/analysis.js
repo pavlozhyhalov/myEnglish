@@ -516,8 +516,10 @@ export function insight(section, A) {
       const parts = [];
       if (!top) parts.push('Відкритих помилок немає — усі зібрані помилки виправлено.');
       if (top) {
-        const tr = top.last14 > top.prev14 ? 'частіше, ніж два тижні до того' : top.last14 < top.prev14 ? 'рідше, ніж два тижні до того' : top.last14 ? 'так само, як раніше' : '';
-        parts.push(`Ваша слабка зона — ${TYPE_UK[top.type]}: ${top.openTotal} ${plural(top.openTotal, 'невиправлена помилка', 'невиправлені помилки', 'невиправлених помилок')} (з повторами), ${top.last14} нових за 2 тижні${tr ? ` — ${tr}` : ''}.`);
+        // тренд — окремим цілим реченням (перекладач DOM не зіставляє вставлені в речення шматки)
+        const tr = top.last14 > top.prev14 ? 'Це частіше, ніж два тижні до того.' : top.last14 < top.prev14 ? 'Це рідше, ніж два тижні до того.' : top.last14 ? 'Так само часто, як раніше.' : '';
+        parts.push(`Ваша слабка зона — ${TYPE_UK[top.type]}: ${top.openTotal} ${plural(top.openTotal, 'невиправлена помилка', 'невиправлені помилки', 'невиправлених помилок')} (з повторами), ${top.last14} нових за 2 тижні.`);
+        if (tr) parts.push(tr);
       }
       if (m.recurring.length) parts.push(`Повторюються ${m.recurring.length} ${plural(m.recurring.length, 'помилка', 'помилки', 'помилок')} (3+ рази).`);
       parts.push(`Виправлено ${m.resolvedPct}% (${m.resolved} з ${m.total}).`);
