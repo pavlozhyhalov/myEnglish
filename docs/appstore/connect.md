@@ -1,82 +1,82 @@
 # App Store Connect — що й куди вписати (Speakavo)
 
-Покроково для власника. Тексти сторінки — `docs/appstore/listing.md`, скріншоти — `docs/appstore/screens/`.
+Редакція 2026-12-05. Покроково для власника; зведений чекліст подання — `docs/owner/appstore-submit.pdf`, підписки — `docs/owner/appstore-subscriptions.pdf`.
+Тексти сторінки — `listing.md`, нотатки для перевірки — `review-notes.md`, анкета приватності — `privacy-answers.md`, скріншоти — `screens/`.
 
-## 1. Створити застосунок (My Apps → «+» → New App)
+## 1. Створити застосунок (Apps → «+» → New App)
 | Поле | Значення |
 |---|---|
 | Platforms | iOS |
 | Name | `Speakavo: AI English Tutor` (якщо зайнято — `Speakavo – Speak with AI`) |
 | Primary Language | English (U.S.) |
-| Bundle ID | `com.speakavo.app` (зареєструвати в Certificates, Identifiers & Profiles → Identifiers, або Xcode-збірка з ключем API зробить сама) |
-| SKU | `myenglish-ios` |
+| Bundle ID | `com.speakavo.app` (Certificates, Identifiers & Profiles → Identifiers; галочки **Push Notifications** та **In-App Purchase**) |
+| SKU | `speakavo-ios` |
 | User Access | Full Access |
 
 ## 2. App Information
 | Поле | Значення |
 |---|---|
+| Subtitle | з `listing.md` для кожної мови |
 | Category | Education; Secondary: Reference |
 | Content Rights | «Contains, shows, or accesses third-party content» → **Yes**, «I have the necessary rights» (книги й оповідання — суспільне надбання, Standard Ebooks CC0; шрифти OFL; голоси Kokoro Apache-2.0; AI — умови Gemini API) |
-| Age Rating | див. розділ 5 |
+| Age Rating | розділ 5 |
 | Privacy Policy URL | `https://speakavo.com/#/about/privacy` |
+| License Agreement | Apple Standard EULA (наші Умови — посиланням в описі: `https://speakavo.com/#/about/terms`) |
 | Support URL | `https://speakavo.com/support.html` |
-| Marketing URL | (порожньо або `https://speakavo.com/`) |
-| Copyright | `2026 <ім'я розробника або компанії, на яку зареєстровано акаунт Apple Developer>` |
+| Marketing URL | `https://speakavo.com/` |
+| Copyright | `2026 ` + ім'я розробника з `js/legal.js` (`DEVELOPER.name`) — так само, як в акаунті Apple Developer |
 | Localizations | English (U.S.), Ukrainian, Spanish (Spain) + Spanish (Mexico) — той самий текст, Portuguese (Brazil), Turkish, Polish, Russian |
+| App Store Server Notifications | Version 2, Production і Sandbox: `https://uxqdklwnxdtyifksphoz.supabase.co/functions/v1/iap/apple` (`docs/ops/iap.md`) |
 
 ## 3. Pricing and Availability
-- Price: **Free** (поки без підписки).
-- Availability: усі країни, **крім Russia, Belarus, China mainland** (для AI-застосунків у Китаї потрібна ліцензія).
-- **DSA (ЄС) — Trader status:** безкоштовний застосунок без доходу → «I'm not a trader». Якщо з'явиться підписка — змінити на «trader» (адреса, телефон і email будуть публічно на сторінці).
+- Price: **Free** (застосунок безкоштовний; Plus / Premium / Max і «+30 хв» — покупки в застосунку, `appstore-subscriptions.pdf`).
+- Availability: усі країни, **крім** Росії, Білорусі, Великої Британії, Швейцарії (окремі представники GDPR — рішення 2026-11-29) і **материкового Китаю**
+  (для AI-застосунків потрібна ліцензія). Остаточний перелік (R3, `docs/legal/plan.md`) — рішення власника; обережний варіант — лише ЄС/ЄЕЗ + Україна.
+- **DSA (ЄС) — Trader status:** з підписками — **«I'm a trader»**. Apple публічно покаже адресу, телефон і email: адреса розробника, службовий номер (eSIM, лінія вимкнена),
+  `support@speakavo.com`. Без цих даних застосунок не буде доступний у ЄС.
 
-## 4. App Privacy (анкета «Data Collection»)
-Do you or your third-party partners collect data from this app? → **Yes**.
-Для КОЖНОГО типу нижче: Linked to the user’s identity — **Yes**; Used for tracking — **No**; Purpose — **App Functionality** (і ніщо інше).
-
-| Категорія Apple | Тип | Що це в Speakavo |
-|---|---|---|
-| Contact Info | Email Address | вхід в акаунт |
-| Contact Info | Name | ім'я/звертання в профілі (необов'язково) |
-| User Content | Audio Data | голос у розмові з вчителем, голосові в чатах, запис «тоді й зараз» |
-| User Content | Photos or Videos | скріншот у «Написати розробнику» (лише за бажанням) |
-| User Content | Customer Support | звернення й скарги |
-| User Content | Other User Content | розмови з вчителем, «пам'ять вчителя» (нотатки про учня), повідомлення в чатах, щоденник, тексти на перевірку |
-| Usage Data | Other Usage Data | статус «у мережі» для друзів (можна вимкнути), облік використання AI |
-| Identifiers | User ID | ідентифікатор акаунта |
-| Usage Data | Product Interaction | час занять, прогрес, картки, помилки |
-| Diagnostics | Crash Data / Other Diagnostic Data | журнал помилок застосунку |
-
-Не збираємо: геолокацію, контакти, фінанси, здоров'я, історію браузера, рекламні ідентифікатори. **Tracking — No** (ATT не потрібен).
+## 4. App Privacy
+Повні відповіді — `privacy-answers.md` (13 типів, усі «Linked: Yes», «Tracking: No», мета — лише App Functionality). Маніфест `PrivacyInfo.xcprivacy` їм відповідає.
 
 ## 5. Age Rating (анкета)
+Нова анкета Apple (2025+): відповідаємо чесно, потім вибираємо вищий вік вручну.
+
 | Питання | Відповідь |
 |---|---|
-| Violence / horror / sexual content / nudity / gambling / drugs / alcohol / medical | None |
+| Violence, horror, sexual content, nudity, gambling, contests, drugs, alcohol, tobacco, weapons | None |
+| Medical or treatment information / health or wellness topics | None |
 | Profanity or crude humor | **Infrequent/Mild** (офлайн-словник має грубі слова з позначкою «(груб.)»; у чатах грубі слова блокуються) |
-| Mature/suggestive themes | None |
-| User-Generated Content | **Yes** (переписка з людьми; є скарги, блокування, фільтр, модерація ≤ 24 год) |
-| Messaging and Chat | **Yes** |
-| Unrestricted Web Access | No |
+| Mature or suggestive themes | None |
+| User-generated content | **Yes** (переписка з людьми; є скарги, блокування, фільтр, модерація ≤ 24 год) |
+| Messaging and chat | **Yes** |
+| Unrestricted web access | No |
 | Advertising | No |
-| Age assurance / parental controls | у застосунку: вік 18+ підтверджується при реєстрації й у згоді на AI |
-Категорія — **18+** (вибрати в анкеті вручну): умови Gemini API і Vertex AI забороняють сервіси, якими ймовірно користуються люди до 18 (рішення власника 2026-11-28). Не обирати категорію «Діти» (Kids), тексти магазину й скріншоти — без дітей і дитячих тем.
+| In-app controls: parental controls | No |
+| In-app controls: age assurance | **Yes** — дата народження при реєстрації, окрема позначка 18+, журнал згод |
+| Calculated rating → **Override / Higher age rating** | **18+** |
+
+Чому 18+: умови Gemini API (Age Requirements) і Vertex AI забороняють сервіси, «спрямовані на або ймовірно доступні» людям до 18 (рішення власника 2026-11-28).
+Не обирати категорію «Kids»; тексти й скріншоти — без дітей і дитячих тем. «Made for Kids» — No.
 
 ## 6. App Review Information
-- Sign-in required: **Yes** → демо-акаунт (email і пароль — у повідомленні від Claude, не в репозиторії).
-- Notes — англійський текст з `docs/appstore/listing.md` → «Нотатки для перевірки Apple».
-- Contact: ваше ім'я, телефон, email (бачить лише Apple).
+Демо-акаунт, нотатки (англійською, дослівно) і типові відповіді на відмови — `review-notes.md`. Пароль демо-акаунта — лише в полі Password, не в репозиторії.
+Для кожної підписки й «+30 хв» у Review Information — скріншот екрана Premium (`screens/en-premium.jpg`).
 
-## 7. Build
-- Export Compliance: «Uses non-exempt encryption?» → **No** (уже прописано в Info.plist — питання не з'явиться).
-- Збірку робить GitHub Actions автоматично після секретів `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8`, `APPLE_TEAM_ID` (Settings → Secrets and variables → Actions у репозиторії). Ключ: App Store Connect → Users and Access → Integrations → App Store Connect API → «+» → роль **App Manager** → завантажити `.p8` (один раз!).
+## 7. Build і Export Compliance
+- **Export Compliance:** «Does your app use encryption?» → **Yes, only exempt** (лише HTTPS/TLS системи iOS і WebKit, власної криптографії немає;
+  перевірка підпису Apple на сервері — не в застосунку). У `Info.plist` уже `ITSAppUsesNonExemptEncryption = NO` — питання для збірок не з'являтиметься,
+  документів для США (CCATS) і Франції не потрібно.
+- Збірку робить GitHub Actions (`.github/workflows/ios.yml`) після секретів `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8`, `APPLE_TEAM_ID`
+  (Settings → Secrets and variables → Actions). Ключ: App Store Connect → Users and Access → Integrations → App Store Connect API → «+» → роль **App Manager** → завантажити `.p8` (один раз).
 - `APPLE_TEAM_ID` — developer.apple.com → Account → Membership details → Team ID.
+- `App.entitlements` має `aps-environment = development`; підпис для App Store сам ставить `production` з профілю розповсюдження — нічого міняти не треба.
 
-## 7a. Сповіщення про чати в застосунку (APNs)
-developer.apple.com → Certificates, Identifiers & Profiles → **Keys** → «+» → назва «Speakavo push», галочка **Apple Push Notifications service (APNs)** → Continue → Register → **Download** `.p8` (один раз!). Запишіть Key ID.
-Потім скажіть Claude «ключ APNs готовий» і передайте файл — Claude додасть секрети функції `push`: `APNS_KEY_P8` (вміст файлу), `APNS_KEY_ID`, `APNS_TEAM_ID` (той самий Team ID). Без них у застосунку працюють лише локальні щоденні нагадування.
+## 7a. Сповіщення про чати (APNs)
+developer.apple.com → Certificates, Identifiers & Profiles → **Keys** → «+» → назва «Speakavo push», галочка **Apple Push Notifications service (APNs)** → Continue → Register → **Download** `.p8` (один раз). Запишіть Key ID.
+Потім скажіть Claude «ключ APNs готовий» і передайте файл через захищену форму — Claude додасть секрети функції `push`: `APNS_KEY_P8`, `APNS_KEY_ID`, `APNS_TEAM_ID`. Без них працюють лише локальні щоденні нагадування.
 
-## 8. Перед натисканням «Submit for Review»
-1. TestFlight: встановити на свій iPhone, пройти: вхід, згода на AI, голосовий вчитель, картки, чат, скарга, видалення тестового акаунта.
-2. **Відкрите питання, узгодити з власником:** розробник (людина чи компанія, що публікує застосунок) вписує свої назву й контакт у Політику приватності (`js/pages/about.js`, «Хто відповідає за ваші дані»), Copyright і сторінку підтримки — у репозиторії власних даних власника немає й не має бути.
-3. Перевірити, що SMTP налаштовано (листи відновлення пароля).
-4. Вирішити питання платного Gemini (умови для користувачів з ЄС).
+## 8. Перед «Submit for Review»
+Покроково — `docs/owner/appstore-submit.pdf`. Коротко:
+1. TestFlight на своєму iPhone: вхід демо-акаунтом, згода на AI, голосова розмова, картки, чат зі скаргою, покупка в Sandbox, «Відновити покупки», видалення тестового акаунта.
+2. Claude у день подання: Умови з розділом про підписку (`docs/legal/subscription-launch-draft.md`), `PREMIUM.enabled = true`, рядок Premium у налаштуваннях, збірка.
+3. Платний Gemini і пошта акаунта з DPA — до відкриття реєстрації (R4).

@@ -7,6 +7,9 @@
 План курсу — `docs/plans/pre-a1-course.md`. Супервайзер: інтеграція, переклади інтерфейсу, озвучка Kokoro одним прогоном, bump, тести, рецензент, публікація.
 - [x] Бокове меню: квадратик іконки без білого фону (`css/components.css`)
 - [ ] G1 · Словник Pre-A1 до ≈ 750 (агент «a0-words»): `data/decks/a0-*`, `data/l10n/*/decks/*`
+  - [ ] 9 нових колод (classroom-words, countries, people, things, cafe, daily-routine, directions, weather-seasons, hobbies) + записи в `data/decks/index.json` з `unit`
+  - [ ] Доповнення наявних A0-колод (без зміни `en`), `unit` у всіх A0-записах індексу
+  - [ ] Ключі `data/l10n/_keys/decks/a0-*` + `index.json`; переклади es, pt, tr, pl, ru, en; `check-i18n` — зміст без прогалин
 - [ ] G2 · Граматика Pre-A1 до ≈ 38 уроків (агент «a0-grammar»): `data/grammar/a0-*`, `data/grammar/index.json`, `data/l10n/*/grammar/*`
   - [ ] G2.1 25 нових уроків `a0-*` (u1–u10 за планом), поле `courseUnit` (id розділу) — у файлах і index.json; порядок A0 за розділами
   - [ ] G2.2 `check-guide.js` без помилок
@@ -28,8 +31,8 @@
 - [ ] S · App Store: тексти магазину й нотатки для перевірки під нові можливості, анкета приватності, скріншоти (агент «appstore»)
   - [x] S1 · `docs/appstore/listing.md` — 7 мов: перегляд без входу, Pre-A1 з нуля, вчитель, Plus/Premium/Max, рядки Apple про підписку, Умови й Політика; ліміти довжини
   - [x] S2 · `docs/appstore/review-notes.md` — нотатки для App Review (демо-акаунт без пароля, AI, мікрофон, 18+, підписки, видалення)
-  - [ ] S3 · `docs/appstore/privacy-answers.md` + `PrivacyInfo.xcprivacy` (покупки, діагностика, push) + перевірка InfoPlist.strings 7 мов
-  - [ ] S4 · Вік 18+ і шифрування — у `connect.md` (звірити з рішеннями, країни, SKU)
+  - [x] S3 · `docs/appstore/privacy-answers.md` + `PrivacyInfo.xcprivacy` (покупки, діагностика, push) + перевірка InfoPlist.strings 7 мов
+  - [x] S4 · Вік 18+ і шифрування — у `connect.md` (звірити з рішеннями, країни, SKU)
   - [ ] S5 · Скріншоти 1320×2868 (6.9") — `scripts/appstore-screens.mjs`, uk і en, далі решта мов
   - [ ] S6 · `docs/owner/appstore-submit.html` + `.pdf` — чекліст власника перед поданням
 - [ ] I · Інтеграція: переклади, Kokoro, bump, тести, рецензент, публікація, CONTEXT

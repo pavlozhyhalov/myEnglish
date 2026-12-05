@@ -39,7 +39,7 @@
 	<key>NSCameraUsageDescription</key>
 	<string>The camera is used only if you choose to attach a photo to a message for the developer.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Speakavo uses the microphone so you can speak with the AI tutor and practise pronunciation.</string>
+	<string>Speakavo uses the microphone so you can speak with the AI tutor, practise pronunciation and send voice messages in chats.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Photos are used only if you choose to attach a screenshot to a message for the developer.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
