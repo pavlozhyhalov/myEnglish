@@ -46,5 +46,13 @@
  "фунт (стерлінгів)": "sterlin",
  "ціна": "fiyat",
  "чек": "fiş",
- "євро": "avro, euro"
+ "євро": "avro, euro",
+ "Сьогодні розпродаж.": "Bugün indirim var.",
+ "Тут довга черга.": "Uzun bir kuyruk var.",
+ "У мене багато монет.": "Çok bozuk param var.",
+ "Це коштує п'ятдесят гривень.": "Bu elli grivna.",
+ "гривня": "grivna (Ukrayna para birimi)",
+ "монета": "madeni para",
+ "розпродаж": "indirim",
+ "черга": "kuyruk, sıra"
 }

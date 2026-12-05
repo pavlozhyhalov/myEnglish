@@ -184,6 +184,22 @@
    "pos": "adj",
    "ex": "The table is round.",
    "exUk": "Стіл круглий."
+  },
+  {
+   "en": "gold",
+   "uk": "золотий",
+   "ipa": "/ɡəʊld/",
+   "pos": "adj",
+   "ex": "She has a gold watch.",
+   "exUk": "У неї золотий годинник."
+  },
+  {
+   "en": "silver",
+   "uk": "срібний, сріблястий",
+   "ipa": "/ˈsɪlvə/",
+   "pos": "adj",
+   "ex": "My car is silver.",
+   "exUk": "Моя машина срібляста."
   }
  ]
 }

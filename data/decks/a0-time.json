@@ -184,6 +184,54 @@
    "pos": "adv",
    "ex": "Where are you now?",
    "exUk": "Де ти зараз?"
+  },
+  {
+   "en": "quarter",
+   "uk": "чверть",
+   "ipa": "/ˈkwɔːtə/",
+   "pos": "noun",
+   "ex": "It's quarter past five.",
+   "exUk": "Зараз чверть на шосту."
+  },
+  {
+   "en": "tonight",
+   "uk": "сьогодні ввечері",
+   "ipa": "/təˈnaɪt/",
+   "pos": "adv",
+   "ex": "See you tonight!",
+   "exUk": "До вечора!"
+  },
+  {
+   "en": "next",
+   "uk": "наступний",
+   "ipa": "/nekst/",
+   "pos": "adj",
+   "ex": "The next bus is at ten.",
+   "exUk": "Наступний автобус о десятій."
+  },
+  {
+   "en": "last",
+   "uk": "останній; минулий",
+   "ipa": "/lɑːst/",
+   "pos": "adj",
+   "ex": "This is the last bus.",
+   "exUk": "Це останній автобус."
+  },
+  {
+   "en": "soon",
+   "uk": "скоро",
+   "ipa": "/suːn/",
+   "pos": "adv",
+   "ex": "The bus is coming soon.",
+   "exUk": "Автобус скоро буде."
+  },
+  {
+   "en": "later",
+   "uk": "пізніше",
+   "ipa": "/ˈleɪtə/",
+   "pos": "adv",
+   "ex": "See you later!",
+   "exUk": "Побачимося пізніше!"
   }
  ]
 }

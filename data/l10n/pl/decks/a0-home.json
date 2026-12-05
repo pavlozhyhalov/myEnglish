@@ -46,5 +46,15 @@
  "телефон": "telefon",
  "Мій телефон у сумці.": "Mój telefon jest w torbie.",
  "сад, садок (біля будинку)": "ogród, ogródek",
- "У нас невеликий садок.": "Mamy mały ogródek."
+ "У нас невеликий садок.": "Mamy mały ogródek.",
+ "Малюк у ванні.": "Dziecko jest w wannie.",
+ "Машина в гаражі.": "Samochód jest w garażu.",
+ "Суп на плиті.": "Zupa stoi na kuchence.",
+ "Твоє взуття в передпокої.": "Twoje buty są w przedpokoju.",
+ "У нашій квартирі є балкон.": "Nasze mieszkanie ma balkon.",
+ "балкон": "balkon",
+ "ванна": "wanna",
+ "гараж": "garaż",
+ "передпокій, коридор": "przedpokój, korytarz",
+ "плита": "kuchenka"
 }

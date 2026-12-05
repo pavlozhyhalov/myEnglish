@@ -216,6 +216,78 @@
    "pos": "adj",
    "ex": "The bus is slow.",
    "exUk": "Автобус повільний."
+  },
+  {
+   "en": "full",
+   "uk": "повний; ситий",
+   "ipa": "/fʊl/",
+   "pos": "adj",
+   "ex": "The bus is full.",
+   "exUk": "Автобус повний."
+  },
+  {
+   "en": "empty",
+   "uk": "порожній",
+   "ipa": "/ˈempti/",
+   "pos": "adj",
+   "ex": "The fridge is empty.",
+   "exUk": "Холодильник порожній."
+  },
+  {
+   "en": "heavy",
+   "uk": "важкий",
+   "ipa": "/ˈhevi/",
+   "pos": "adj",
+   "ex": "This bag is very heavy.",
+   "exUk": "Ця сумка дуже важка."
+  },
+  {
+   "en": "different",
+   "uk": "різний, інший",
+   "ipa": "/ˈdɪfrənt/",
+   "pos": "adj",
+   "ex": "My sister and I are very different.",
+   "exUk": "Ми з сестрою дуже різні."
+  },
+  {
+   "en": "the same",
+   "uk": "той самий, однаковий",
+   "ipa": "/ðə ˈseɪm/",
+   "pos": "adj",
+   "ex": "We have the same bag!",
+   "exUk": "У нас однакові сумки!"
+  },
+  {
+   "en": "great",
+   "uk": "чудовий, класний",
+   "ipa": "/ɡreɪt/",
+   "pos": "adj",
+   "ex": "That's a great idea!",
+   "exUk": "Це чудова ідея!"
+  },
+  {
+   "en": "interesting",
+   "uk": "цікавий",
+   "ipa": "/ˈɪntrəstɪŋ/",
+   "pos": "adj",
+   "ex": "This book is very interesting.",
+   "exUk": "Ця книжка дуже цікава."
+  },
+  {
+   "en": "boring",
+   "uk": "нудний",
+   "ipa": "/ˈbɔːrɪŋ/",
+   "pos": "adj",
+   "ex": "This film is boring.",
+   "exUk": "Цей фільм нудний."
+  },
+  {
+   "en": "loud",
+   "uk": "гучний",
+   "ipa": "/laʊd/",
+   "pos": "adj",
+   "ex": "The music is very loud.",
+   "exUk": "Музика дуже гучна."
   }
  ]
 }

@@ -46,5 +46,15 @@
  "телефон": "telefon",
  "туалет": "tuvalet",
  "холодильник": "buzdolabı",
- "чашка": "fincan"
+ "чашка": "fincan",
+ "Малюк у ванні.": "Bebek küvette.",
+ "Машина в гаражі.": "Araba garajda.",
+ "Суп на плиті.": "Çorba ocakta.",
+ "Твоє взуття в передпокої.": "Ayakkabıların antrede.",
+ "У нашій квартирі є балкон.": "Dairemizin balkonu var.",
+ "балкон": "balkon",
+ "ванна": "küvet",
+ "гараж": "garaj",
+ "передпокій, коридор": "antre, hol",
+ "плита": "ocak"
 }

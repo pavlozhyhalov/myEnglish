@@ -44,5 +44,19 @@
  "пошта (відділення)": "correio (agência)",
  "Де пошта?": "Onde fica o correio?",
  "бібліотека": "biblioteca",
- "Я читаю в бібліотеці.": "Eu leio na biblioteca."
+ "Я читаю в бібліотеці.": "Eu leio na biblioteca.",
+ "Oksana is a programmer.": "Ana is a programmer.",
+ "Taras is an engineer.": "João is an engineer.",
+ "Можна поговорити з менеджером?": "Posso falar com o gerente?",
+ "Мій дідусь — фермер.": "Meu avô é agricultor.",
+ "Оксана — програмістка.": "Ana é programadora.",
+ "Тарас — інженер.": "João é engenheiro.",
+ "Я в стоматолога.": "Estou no dentista.",
+ "Я ходжу до перукаря щомісяця.": "Vou ao cabeleireiro todo mês.",
+ "менеджер, керівник": "gerente",
+ "перукар": "cabeleireiro",
+ "програміст, програмістка": "programadora, programador",
+ "стоматолог": "dentista",
+ "фермер": "fazendeiro, agricultor",
+ "інженер": "engenheiro"
 }

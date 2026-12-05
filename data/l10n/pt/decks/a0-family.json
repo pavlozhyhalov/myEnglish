@@ -51,5 +51,16 @@
  "жінка": "mulher",
  "Та жінка — лікарка.": "Aquela mulher é médica.",
  "люди": "pessoas",
- "Тут живе п'ятеро людей.": "Cinco pessoas moram aqui."
+ "Тут живе п'ятеро людей.": "Cinco pessoas moram aqui.",
+ "My cousin lives in Lviv.": "My cousin lives in Rio de Janeiro.",
+ "Кіт на дивані.": "O gato está no sofá.",
+ "Мій двоюрідний брат живе у Львові.": "Meu primo mora no Rio de Janeiro.",
+ "У бабусі п'ятеро онуків.": "A vovó tem cinco netos.",
+ "У вас є домашня тварина?": "Você tem um animal de estimação?",
+ "У нас великий пес.": "Temos um cachorro grande.",
+ "двоюрідний брат, двоюрідна сестра": "primo, prima",
+ "домашня тварина, улюбленець": "animal de estimação",
+ "кіт, кішка": "gato",
+ "онуки": "netos",
+ "собака, пес": "cachorro, cão"
 }

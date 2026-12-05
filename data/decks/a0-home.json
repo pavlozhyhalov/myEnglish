@@ -192,6 +192,46 @@
    "pos": "noun",
    "ex": "We have a small garden.",
    "exUk": "У нас невеликий садок."
+  },
+  {
+   "en": "bath",
+   "uk": "ванна",
+   "ipa": "/bɑːθ/",
+   "pos": "noun",
+   "ex": "The baby is in the bath.",
+   "exUk": "Малюк у ванні."
+  },
+  {
+   "en": "cooker",
+   "uk": "плита",
+   "ipa": "/ˈkʊkə/",
+   "pos": "noun",
+   "ex": "The soup is on the cooker.",
+   "exUk": "Суп на плиті."
+  },
+  {
+   "en": "balcony",
+   "uk": "балкон",
+   "ipa": "/ˈbælkəni/",
+   "pos": "noun",
+   "ex": "Our flat has a balcony.",
+   "exUk": "У нашій квартирі є балкон."
+  },
+  {
+   "en": "hall",
+   "uk": "передпокій, коридор",
+   "ipa": "/hɔːl/",
+   "pos": "noun",
+   "ex": "Your shoes are in the hall.",
+   "exUk": "Твоє взуття в передпокої."
+  },
+  {
+   "en": "garage",
+   "uk": "гараж",
+   "ipa": "/ˈɡærɑːʒ/",
+   "pos": "noun",
+   "ex": "The car is in the garage.",
+   "exUk": "Машина в гаражі."
   }
  ]
 }

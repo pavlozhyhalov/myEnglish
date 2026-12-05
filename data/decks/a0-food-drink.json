@@ -200,6 +200,86 @@
    "pos": "noun",
    "ex": "Dinner is ready.",
    "exUk": "Вечеря готова."
+  },
+  {
+   "en": "butter",
+   "uk": "вершкове масло",
+   "ipa": "/ˈbʌtə/",
+   "pos": "noun",
+   "ex": "Bread and butter, please.",
+   "exUk": "Хліб із маслом, будь ласка."
+  },
+  {
+   "en": "tomato",
+   "uk": "помідор",
+   "ipa": "/təˈmɑːtəʊ/",
+   "pos": "noun",
+   "ex": "I need two tomatoes.",
+   "exUk": "Мені потрібні два помідори."
+  },
+  {
+   "en": "cucumber",
+   "uk": "огірок",
+   "ipa": "/ˈkjuːkʌmbə/",
+   "pos": "noun",
+   "ex": "A tomato and cucumber salad, please.",
+   "exUk": "Салат з помідорів та огірків, будь ласка."
+  },
+  {
+   "en": "onion",
+   "uk": "цибуля",
+   "ipa": "/ˈʌnjən/",
+   "pos": "noun",
+   "ex": "Cut the onion, please.",
+   "exUk": "Поріж цибулю, будь ласка."
+  },
+  {
+   "en": "carrot",
+   "uk": "морква",
+   "ipa": "/ˈkærət/",
+   "pos": "noun",
+   "ex": "Carrots are good for you.",
+   "exUk": "Морква корисна."
+  },
+  {
+   "en": "yoghurt",
+   "uk": "йогурт",
+   "ipa": "/ˈjɒɡət/",
+   "pos": "noun",
+   "ex": "I have yoghurt for breakfast.",
+   "exUk": "На сніданок у мене йогурт."
+  },
+  {
+   "en": "sausage",
+   "uk": "сосиска, ковбаса",
+   "ipa": "/ˈsɒsɪdʒ/",
+   "pos": "noun",
+   "ex": "Sausage and eggs, please.",
+   "exUk": "Сосиску з яйцями, будь ласка."
+  },
+  {
+   "en": "strawberries",
+   "uk": "полуниця",
+   "ipa": "/ˈstrɔːbəriz/",
+   "pos": "noun",
+   "ex": "I love strawberries in summer.",
+   "exUk": "Я обожнюю полуницю влітку."
+  },
+  {
+   "en": "honey",
+   "uk": "мед",
+   "ipa": "/ˈhʌni/",
+   "pos": "noun",
+   "ex": "I put honey in my tea.",
+   "exUk": "Я кладу мед у чай."
+  },
+  {
+   "en": "borshch",
+   "uk": "борщ",
+   "ipa": "/bɔːʃ/",
+   "pos": "noun",
+   "ex": "Oksana makes very good borshch.",
+   "exUk": "Оксана варить дуже смачний борщ."
   }
  ]
 }

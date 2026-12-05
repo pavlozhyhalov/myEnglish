@@ -46,5 +46,15 @@
  "телефон": "you call people with it",
  "туалет": "a WC; a room for washing your hands and more",
  "холодильник": "it keeps food cold",
- "чашка": "you drink tea from it"
+ "чашка": "you drink tea from it",
+ "Малюк у ванні.": "The baby is in the bath.",
+ "Машина в гаражі.": "The car is in the garage.",
+ "Суп на плиті.": "The soup is on the cooker.",
+ "Твоє взуття в передпокої.": "Your shoes are in the hall.",
+ "У нашій квартирі є балкон.": "Our flat has a balcony.",
+ "балкон": "a small area outside a window, high up on a building",
+ "ванна": "a long container you fill with water and sit in to wash",
+ "гараж": "a building where you keep a car",
+ "передпокій, коридор": "the area inside the front door of a house or flat",
+ "плита": "a machine in the kitchen for cooking food (in the USA: a stove)"
 }

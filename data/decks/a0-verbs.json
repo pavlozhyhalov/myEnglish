@@ -208,6 +208,118 @@
    "pos": "verb",
    "ex": "I need water.",
    "exUk": "Мені потрібна вода."
+  },
+  {
+   "en": "to say",
+   "uk": "казати, сказати",
+   "ipa": "/seɪ/",
+   "pos": "verb",
+   "ex": "How do you say it in English?",
+   "exUk": "Як це сказати англійською?"
+  },
+  {
+   "en": "to tell",
+   "uk": "розповідати, казати (комусь)",
+   "ipa": "/tel/",
+   "pos": "verb",
+   "ex": "Tell me about your family.",
+   "exUk": "Розкажи мені про свою родину."
+  },
+  {
+   "en": "to give",
+   "uk": "давати",
+   "ipa": "/ɡɪv/",
+   "pos": "verb",
+   "ex": "Give me the book, please.",
+   "exUk": "Дай мені книжку, будь ласка."
+  },
+  {
+   "en": "to take",
+   "uk": "брати",
+   "ipa": "/teɪk/",
+   "pos": "verb",
+   "ex": "Take my pen.",
+   "exUk": "Візьми мою ручку."
+  },
+  {
+   "en": "to get",
+   "uk": "отримувати, діставати, купувати",
+   "ipa": "/ɡet/",
+   "pos": "verb",
+   "ex": "Where can I get a ticket?",
+   "exUk": "Де можна взяти квиток?"
+  },
+  {
+   "en": "to think",
+   "uk": "думати",
+   "ipa": "/θɪŋk/",
+   "pos": "verb",
+   "ex": "I think it's a good idea.",
+   "exUk": "Я думаю, це гарна ідея."
+  },
+  {
+   "en": "to wait",
+   "uk": "чекати",
+   "ipa": "/weɪt/",
+   "pos": "verb",
+   "ex": "Wait for me, please.",
+   "exUk": "Почекай мене, будь ласка."
+  },
+  {
+   "en": "to sit",
+   "uk": "сидіти, сідати",
+   "ipa": "/sɪt/",
+   "pos": "verb",
+   "ex": "Sit down, please.",
+   "exUk": "Сідайте, будь ласка."
+  },
+  {
+   "en": "to stand",
+   "uk": "стояти",
+   "ipa": "/stænd/",
+   "pos": "verb",
+   "ex": "Please stand here.",
+   "exUk": "Станьте тут, будь ласка."
+  },
+  {
+   "en": "to try",
+   "uk": "пробувати, куштувати",
+   "ipa": "/traɪ/",
+   "pos": "verb",
+   "ex": "Try this cake!",
+   "exUk": "Скуштуй цей торт!"
+  },
+  {
+   "en": "to call",
+   "uk": "дзвонити",
+   "ipa": "/kɔːl/",
+   "pos": "verb",
+   "ex": "Call me tonight.",
+   "exUk": "Подзвони мені сьогодні ввечері."
+  },
+  {
+   "en": "to put",
+   "uk": "класти, ставити",
+   "ipa": "/pʊt/",
+   "pos": "verb",
+   "ex": "Put your bag here.",
+   "exUk": "Поклади сумку сюди."
+  },
+  {
+   "en": "to use",
+   "uk": "користуватися, використовувати",
+   "ipa": "/juːz/",
+   "pos": "verb",
+   "ex": "Can I use your phone?",
+   "exUk": "Можна скористатися вашим телефоном?"
+  },
+  {
+   "en": "to forget",
+   "uk": "забувати",
+   "ipa": "/fəˈɡet/",
+   "pos": "verb",
+   "ex": "Don't forget your keys!",
+   "exUk": "Не забудь ключі!"
   }
  ]
 }

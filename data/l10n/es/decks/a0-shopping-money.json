@@ -46,5 +46,13 @@
  "фунт (стерлінгів)": "libra (esterlina)",
  "ціна": "precio",
  "чек": "ticket, recibo",
- "євро": "euro"
+ "євро": "euro",
+ "Сьогодні розпродаж.": "Hoy hay rebajas.",
+ "Тут довга черга.": "Hay una cola muy larga.",
+ "У мене багато монет.": "Tengo muchas monedas.",
+ "Це коштує п'ятдесят гривень.": "Cuesta cincuenta grivnas.",
+ "гривня": "grivna (moneda de Ucrania)",
+ "монета": "moneda",
+ "розпродаж": "rebajas",
+ "черга": "cola, fila"
 }

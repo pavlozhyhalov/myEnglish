@@ -46,5 +46,13 @@
  "ринок": "mercado, feira",
  "Ми купуємо фрукти на ринку.": "Nós compramos frutas na feira.",
  "покупки": "compras",
- "Я ходжу по продукти.": "Eu faço as compras."
+ "Я ходжу по продукти.": "Eu faço as compras.",
+ "Сьогодні розпродаж.": "Hoje tem liquidação.",
+ "Тут довга черга.": "Tem uma fila longa.",
+ "У мене багато монет.": "Tenho muitas moedas.",
+ "Це коштує п'ятдесят гривень.": "Custa cinquenta hryvnias.",
+ "гривня": "hryvnia (moeda da Ucrânia)",
+ "монета": "moeda",
+ "розпродаж": "liquidação, promoção",
+ "черга": "fila"
 }

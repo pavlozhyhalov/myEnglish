@@ -256,6 +256,62 @@
    "pos": "num",
    "ex": "My third day in London.",
    "exUk": "Мій третій день у Лондоні."
+  },
+  {
+   "en": "twenty-one",
+   "uk": "двадцять один",
+   "ipa": "/ˌtwenti ˈwʌn/",
+   "pos": "num",
+   "ex": "Bus twenty-one goes to the centre.",
+   "exUk": "Автобус двадцять один їде до центру."
+  },
+  {
+   "en": "a thousand",
+   "uk": "тисяча",
+   "ipa": "/ə ˈθaʊznd/",
+   "pos": "num",
+   "ex": "This phone costs a thousand hryvnias.",
+   "exUk": "Цей телефон коштує тисячу гривень."
+  },
+  {
+   "en": "a million",
+   "uk": "мільйон",
+   "ipa": "/ə ˈmɪljən/",
+   "pos": "num",
+   "ex": "A million people live in this city.",
+   "exUk": "У цьому місті живе мільйон людей."
+  },
+  {
+   "en": "number",
+   "uk": "номер; число",
+   "ipa": "/ˈnʌmbə/",
+   "pos": "noun",
+   "ex": "What's your room number?",
+   "exUk": "Який номер вашої кімнати?"
+  },
+  {
+   "en": "fourth",
+   "uk": "четвертий",
+   "ipa": "/fɔːθ/",
+   "pos": "num",
+   "ex": "We live on the fourth floor.",
+   "exUk": "Ми живемо на четвертому поверсі."
+  },
+  {
+   "en": "fifth",
+   "uk": "п'ятий",
+   "ipa": "/fɪfθ/",
+   "pos": "num",
+   "ex": "This is my fifth English lesson.",
+   "exUk": "Це мій п'ятий урок англійської."
+  },
+  {
+   "en": "half",
+   "uk": "половина",
+   "ipa": "/hɑːf/",
+   "pos": "noun",
+   "ex": "Half a kilo of apples, please.",
+   "exUk": "Пів кіло яблук, будь ласка."
   }
  ]
 }

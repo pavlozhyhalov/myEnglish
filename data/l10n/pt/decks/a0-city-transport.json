@@ -48,5 +48,15 @@
  "тут; сюди": "aqui; para cá",
  "Я тут живу.": "Eu moro aqui.",
  "там; туди": "ali, lá; para lá",
- "Туалет он там.": "O banheiro fica ali."
+ "Туалет он там.": "O banheiro fica ali.",
+ "Ваш паспорт, будь ласка.": "Seu passaporte, por favor.",
+ "Моя бабуся живе в селі.": "Minha avó mora no interior.",
+ "Моя валіза дуже велика.": "Minha mala é muito grande.",
+ "Потяг на другій платформі.": "O trem está na plataforma dois.",
+ "Я їжджу на роботу трамваєм.": "Eu vou para o trabalho de bonde.",
+ "валіза": "mala",
+ "паспорт (закордонний)": "passaporte",
+ "платформа": "plataforma",
+ "село": "vilarejo, interior",
+ "трамвай": "bonde"
 }

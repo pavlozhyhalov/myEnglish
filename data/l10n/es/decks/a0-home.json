@@ -46,5 +46,15 @@
  "телефон": "teléfono",
  "туалет": "baño, inodoro",
  "холодильник": "refrigerador, nevera",
- "чашка": "taza"
+ "чашка": "taza",
+ "Малюк у ванні.": "El bebé está en la bañera.",
+ "Машина в гаражі.": "El coche está en el garaje.",
+ "Суп на плиті.": "La sopa está en la cocina.",
+ "Твоє взуття в передпокої.": "Tus zapatos están en la entrada.",
+ "У нашій квартирі є балкон.": "Nuestro piso tiene balcón.",
+ "балкон": "balcón",
+ "ванна": "bañera",
+ "гараж": "garaje",
+ "передпокій, коридор": "recibidor, entrada",
+ "плита": "cocina, fogón"
 }

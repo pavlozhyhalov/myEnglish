@@ -7,8 +7,8 @@
   "level": "A0",
   "unit": "u2-hello",
   "desc": "Вітання, так і ні, дякую, я — ти — ми",
-  "count": 29,
-  "withEx": 29
+  "count": 35,
+  "withEx": 35
  },
  {
   "id": "a0-numbers",
@@ -18,8 +18,8 @@
   "level": "A0",
   "unit": "u3-numbers",
   "desc": "Від 0 до 100, перший, другий, третій",
-  "count": 32,
-  "withEx": 32
+  "count": 39,
+  "withEx": 39
  },
  {
   "id": "a0-colours-shapes",
@@ -29,8 +29,8 @@
   "level": "A0",
   "unit": "u5-home",
   "desc": "Основні кольори, коло, квадрат, трикутник",
-  "count": 23,
-  "withEx": 23
+  "count": 25,
+  "withEx": 25
  },
  {
   "id": "a0-family",
@@ -40,8 +40,8 @@
   "level": "A0",
   "unit": "u4-family",
   "desc": "Мама, тато, діти, бабуся й дідусь",
-  "count": 25,
-  "withEx": 25
+  "count": 30,
+  "withEx": 30
  },
  {
   "id": "a0-body",
@@ -51,8 +51,8 @@
   "level": "A0",
   "unit": "u4-family",
   "desc": "Частини тіла, «болить», у лікаря",
-  "count": 22,
-  "withEx": 22
+  "count": 27,
+  "withEx": 27
  },
  {
   "id": "a0-food-drink",
@@ -62,8 +62,8 @@
   "level": "A0",
   "unit": "u6-food",
   "desc": "Вода, хліб, сніданок, обід, вечеря",
-  "count": 25,
-  "withEx": 25
+  "count": 35,
+  "withEx": 35
  },
  {
   "id": "a0-home",
@@ -73,8 +73,8 @@
   "level": "A0",
   "unit": "u5-home",
   "desc": "Кімнати, меблі, речі вдома",
-  "count": 24,
-  "withEx": 24
+  "count": 29,
+  "withEx": 29
  },
  {
   "id": "a0-clothes",
@@ -84,8 +84,8 @@
   "level": "A0",
   "unit": "u9-free-time",
   "desc": "Що ми носимо щодня",
-  "count": 22,
-  "withEx": 22
+  "count": 28,
+  "withEx": 28
  },
  {
   "id": "a0-time",
@@ -95,8 +95,8 @@
   "level": "A0",
   "unit": "u7-day",
   "desc": "Дні тижня, сьогодні й завтра, котра година",
-  "count": 23,
-  "withEx": 23
+  "count": 29,
+  "withEx": 29
  },
  {
   "id": "a0-months",
@@ -106,8 +106,8 @@
   "level": "A0",
   "unit": "u9-free-time",
   "desc": "Місяці, пори року, дата, день народження",
-  "count": 20,
-  "withEx": 20
+  "count": 22,
+  "withEx": 22
  },
  {
   "id": "a0-city-transport",
@@ -117,8 +117,8 @@
   "level": "A0",
   "unit": "u8-city",
   "desc": "Вулиця, автобус, вокзал, ліворуч і праворуч",
-  "count": 25,
-  "withEx": 25
+  "count": 30,
+  "withEx": 30
  },
  {
   "id": "a0-jobs-places",
@@ -128,8 +128,8 @@
   "level": "A0",
   "unit": "u8-city",
   "desc": "Лікар, учитель, школа, лікарня, пошта",
-  "count": 23,
-  "withEx": 23
+  "count": 29,
+  "withEx": 29
  },
  {
   "id": "a0-verbs",
@@ -139,8 +139,8 @@
   "level": "A0",
   "unit": "u7-day",
   "desc": "Бути, мати, іти, хотіти, могти…",
-  "count": 26,
-  "withEx": 26
+  "count": 40,
+  "withEx": 40
  },
  {
   "id": "a0-adjectives",
@@ -150,8 +150,8 @@
   "level": "A0",
   "unit": "u4-family",
   "desc": "Великий і малий, гарячий і холодний",
-  "count": 27,
-  "withEx": 27
+  "count": 36,
+  "withEx": 36
  },
  {
   "id": "a0-shopping-money",
@@ -161,8 +161,8 @@
   "level": "A0",
   "unit": "u3-numbers",
   "desc": "Ціна, готівка й картка, чек, решта",
-  "count": 24,
-  "withEx": 24
+  "count": 28,
+  "withEx": 28
  },
  {
   "id": "a0-phrases",
@@ -172,8 +172,8 @@
   "level": "A0",
   "unit": "u10-ready",
   "desc": "Готові фрази: знайомство, дорога, магазин, лікар",
-  "count": 45,
-  "withEx": 45
+  "count": 57,
+  "withEx": 57
  },
  {
   "id": "a0-classroom-words",

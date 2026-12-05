@@ -200,6 +200,46 @@
    "pos": "adv",
    "ex": "The toilet is over there.",
    "exUk": "Туалет он там."
+  },
+  {
+   "en": "tram",
+   "uk": "трамвай",
+   "ipa": "/træm/",
+   "pos": "noun",
+   "ex": "I go to work by tram.",
+   "exUk": "Я їжджу на роботу трамваєм."
+  },
+  {
+   "en": "platform",
+   "uk": "платформа",
+   "ipa": "/ˈplætfɔːm/",
+   "pos": "noun",
+   "ex": "The train is on platform two.",
+   "exUk": "Потяг на другій платформі."
+  },
+  {
+   "en": "passport",
+   "uk": "паспорт (закордонний)",
+   "ipa": "/ˈpɑːspɔːt/",
+   "pos": "noun",
+   "ex": "Your passport, please.",
+   "exUk": "Ваш паспорт, будь ласка."
+  },
+  {
+   "en": "suitcase",
+   "uk": "валіза",
+   "ipa": "/ˈsuːtkeɪs/",
+   "pos": "noun",
+   "ex": "My suitcase is very big.",
+   "exUk": "Моя валіза дуже велика."
+  },
+  {
+   "en": "village",
+   "uk": "село",
+   "ipa": "/ˈvɪlɪdʒ/",
+   "pos": "noun",
+   "ex": "My grandma lives in a village.",
+   "exUk": "Моя бабуся живе в селі."
   }
  ]
 }

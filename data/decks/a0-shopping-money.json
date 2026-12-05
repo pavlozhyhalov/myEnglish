@@ -192,6 +192,38 @@
    "pos": "noun",
    "ex": "I do the shopping.",
    "exUk": "Я ходжу по продукти."
+  },
+  {
+   "en": "queue",
+   "uk": "черга",
+   "ipa": "/kjuː/",
+   "pos": "noun",
+   "ex": "There's a long queue.",
+   "exUk": "Тут довга черга."
+  },
+  {
+   "en": "coin",
+   "uk": "монета",
+   "ipa": "/kɔɪn/",
+   "pos": "noun",
+   "ex": "I have a lot of coins.",
+   "exUk": "У мене багато монет."
+  },
+  {
+   "en": "sale",
+   "uk": "розпродаж",
+   "ipa": "/seɪl/",
+   "pos": "noun",
+   "ex": "There's a sale today.",
+   "exUk": "Сьогодні розпродаж."
+  },
+  {
+   "en": "hryvnia",
+   "uk": "гривня",
+   "ipa": "/ˈhrɪvniə/",
+   "pos": "noun",
+   "ex": "This costs fifty hryvnias.",
+   "exUk": "Це коштує п'ятдесят гривень."
   }
  ]
 }

@@ -176,6 +176,46 @@
    "pos": "noun",
    "ex": "Take this medicine.",
    "exUk": "Прийміть ці ліки."
+  },
+  {
+   "en": "neck",
+   "uk": "шия",
+   "ipa": "/nek/",
+   "pos": "noun",
+   "ex": "My neck hurts.",
+   "exUk": "У мене болить шия."
+  },
+  {
+   "en": "shoulder",
+   "uk": "плече",
+   "ipa": "/ˈʃəʊldə/",
+   "pos": "noun",
+   "ex": "My bag is on my shoulder.",
+   "exUk": "Сумка в мене на плечі."
+  },
+  {
+   "en": "knee",
+   "uk": "коліно",
+   "ipa": "/niː/",
+   "pos": "noun",
+   "ex": "I have a bad knee.",
+   "exUk": "У мене хворе коліно."
+  },
+  {
+   "en": "a cold",
+   "uk": "застуда",
+   "ipa": "/ə ˈkəʊld/",
+   "pos": "noun",
+   "ex": "I have a cold.",
+   "exUk": "Я застудився."
+  },
+  {
+   "en": "toothache",
+   "uk": "зубний біль",
+   "ipa": "/ˈtuːθeɪk/",
+   "pos": "noun",
+   "ex": "I have toothache.",
+   "exUk": "У мене болить зуб."
   }
  ]
 }

@@ -176,6 +176,54 @@
    "pos": "noun",
    "ex": "The children are in pyjamas.",
    "exUk": "Діти в піжамах."
+  },
+  {
+   "en": "trainers",
+   "uk": "кросівки",
+   "ipa": "/ˈtreɪnəz/",
+   "pos": "noun",
+   "ex": "I wear trainers every day.",
+   "exUk": "Я щодня ношу кросівки."
+  },
+  {
+   "en": "shorts",
+   "uk": "шорти",
+   "ipa": "/ʃɔːts/",
+   "pos": "noun",
+   "ex": "It's hot, so I'm in shorts.",
+   "exUk": "Спекотно, тому я в шортах."
+  },
+  {
+   "en": "gloves",
+   "uk": "рукавички",
+   "ipa": "/ɡlʌvz/",
+   "pos": "noun",
+   "ex": "Take your gloves. It's cold.",
+   "exUk": "Візьми рукавички. Холодно."
+  },
+  {
+   "en": "sunglasses",
+   "uk": "сонцезахисні окуляри",
+   "ipa": "/ˈsʌnɡlɑːsɪz/",
+   "pos": "noun",
+   "ex": "I need my sunglasses today.",
+   "exUk": "Сьогодні мені потрібні сонцезахисні окуляри."
+  },
+  {
+   "en": "belt",
+   "uk": "ремінь, пасок",
+   "ipa": "/belt/",
+   "pos": "noun",
+   "ex": "This belt is too long.",
+   "exUk": "Цей ремінь задовгий."
+  },
+  {
+   "en": "to take off",
+   "uk": "знімати (одяг)",
+   "ipa": "/teɪk ˈɒf/",
+   "pos": "verb",
+   "ex": "Take off your shoes, please.",
+   "exUk": "Зніміть взуття, будь ласка."
   }
  ]
 }

@@ -44,5 +44,19 @@
  "студент; учень": "öğrenci",
  "учитель": "öğretmen",
  "фабрика, завод": "fabrika",
- "школа": "okul"
+ "школа": "okul",
+ "Oksana is a programmer.": "Elif is a programmer.",
+ "Taras is an engineer.": "Mehmet is an engineer.",
+ "Можна поговорити з менеджером?": "Müdürle konuşabilir miyim?",
+ "Мій дідусь — фермер.": "Dedem çiftçi.",
+ "Оксана — програмістка.": "Elif programcı.",
+ "Тарас — інженер.": "Mehmet mühendis.",
+ "Я в стоматолога.": "Diş hekimindeyim.",
+ "Я ходжу до перукаря щомісяця.": "Her ay kuaföre giderim.",
+ "менеджер, керівник": "müdür, yönetici",
+ "перукар": "kuaför",
+ "програміст, програмістка": "programcı",
+ "стоматолог": "diş hekimi",
+ "фермер": "çiftçi",
+ "інженер": "mühendis"
 }

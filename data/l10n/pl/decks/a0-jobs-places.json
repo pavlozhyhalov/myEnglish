@@ -44,5 +44,19 @@
  "пошта (відділення)": "poczta",
  "Де пошта?": "Gdzie jest poczta?",
  "бібліотека": "biblioteka",
- "Я читаю в бібліотеці.": "Czytam w bibliotece."
+ "Я читаю в бібліотеці.": "Czytam w bibliotece.",
+ "Oksana is a programmer.": "Kasia is a programmer.",
+ "Taras is an engineer.": "Tomek is an engineer.",
+ "Можна поговорити з менеджером?": "Czy mogę porozmawiać z kierownikiem?",
+ "Мій дідусь — фермер.": "Mój dziadek jest rolnikiem.",
+ "Оксана — програмістка.": "Kasia jest programistką.",
+ "Тарас — інженер.": "Tomek jest inżynierem.",
+ "Я в стоматолога.": "Jestem u dentysty.",
+ "Я ходжу до перукаря щомісяця.": "Chodzę do fryzjera co miesiąc.",
+ "менеджер, керівник": "kierownik, menedżer",
+ "перукар": "fryzjer, fryzjerka",
+ "програміст, програмістка": "programistka, programista",
+ "стоматолог": "dentysta",
+ "фермер": "rolnik",
+ "інженер": "inżynier"
 }

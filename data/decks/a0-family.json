@@ -200,6 +200,46 @@
    "pos": "noun",
    "ex": "Five people live here.",
    "exUk": "Тут живе п'ятеро людей."
+  },
+  {
+   "en": "cousin",
+   "uk": "двоюрідний брат, двоюрідна сестра",
+   "ipa": "/ˈkʌzn/",
+   "pos": "noun",
+   "ex": "My cousin lives in Lviv.",
+   "exUk": "Мій двоюрідний брат живе у Львові."
+  },
+  {
+   "en": "grandchildren",
+   "uk": "онуки",
+   "ipa": "/ˈɡræntʃɪldrən/",
+   "pos": "noun",
+   "ex": "Grandma has five grandchildren.",
+   "exUk": "У бабусі п'ятеро онуків."
+  },
+  {
+   "en": "pet",
+   "uk": "домашня тварина, улюбленець",
+   "ipa": "/pet/",
+   "pos": "noun",
+   "ex": "Do you have a pet?",
+   "exUk": "У вас є домашня тварина?"
+  },
+  {
+   "en": "dog",
+   "uk": "собака, пес",
+   "ipa": "/dɒɡ/",
+   "pos": "noun",
+   "ex": "We have a big dog.",
+   "exUk": "У нас великий пес."
+  },
+  {
+   "en": "cat",
+   "uk": "кіт, кішка",
+   "ipa": "/kæt/",
+   "pos": "noun",
+   "ex": "The cat is on the sofa.",
+   "exUk": "Кіт на дивані."
   }
  ]
 }

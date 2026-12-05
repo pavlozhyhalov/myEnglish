@@ -160,6 +160,22 @@
    "pos": "noun",
    "ex": "What's the date today?",
    "exUk": "Яке сьогодні число?"
+  },
+  {
+   "en": "Christmas",
+   "uk": "Різдво",
+   "ipa": "/ˈkrɪsməs/",
+   "pos": "noun",
+   "ex": "Merry Christmas!",
+   "exUk": "Веселого Різдва!"
+  },
+  {
+   "en": "New Year",
+   "uk": "Новий рік",
+   "ipa": "/ˌnjuː ˈjɪə/",
+   "pos": "noun",
+   "ex": "Happy New Year!",
+   "exUk": "З Новим роком!"
   }
  ]
 }

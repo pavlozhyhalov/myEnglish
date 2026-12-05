@@ -232,6 +232,54 @@
    "pos": "pron",
    "ex": "Is this your phone?",
    "exUk": "Це твій телефон?"
+  },
+  {
+   "en": "surname",
+   "uk": "прізвище",
+   "ipa": "/ˈsɜːneɪm/",
+   "pos": "noun",
+   "ex": "What's your surname?",
+   "exUk": "Яке ваше прізвище?"
+  },
+  {
+   "en": "Ms",
+   "uk": "пані (без згадки про шлюб)",
+   "ipa": "/mɪz/",
+   "pos": "noun",
+   "ex": "Good morning, Ms Smith.",
+   "exUk": "Доброго ранку, пані Сміт."
+  },
+  {
+   "en": "his",
+   "uk": "його",
+   "ipa": "/hɪz/",
+   "pos": "pron",
+   "ex": "His name is Oliver.",
+   "exUk": "Його звати Олівер."
+  },
+  {
+   "en": "her",
+   "uk": "її",
+   "ipa": "/hɜː/",
+   "pos": "pron",
+   "ex": "Her name is Oksana.",
+   "exUk": "Її звати Оксана."
+  },
+  {
+   "en": "our",
+   "uk": "наш",
+   "ipa": "/ˈaʊə/",
+   "pos": "pron",
+   "ex": "This is our teacher.",
+   "exUk": "Це наш учитель."
+  },
+  {
+   "en": "their",
+   "uk": "їхній",
+   "ipa": "/ðeə/",
+   "pos": "pron",
+   "ex": "Their house is very big.",
+   "exUk": "Їхній будинок дуже великий."
   }
  ]
 }

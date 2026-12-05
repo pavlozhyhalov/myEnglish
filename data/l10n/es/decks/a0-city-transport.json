@@ -48,5 +48,15 @@
  "прямо": "todo recto",
  "таксі": "taxi",
  "там; туди": "allí, allá",
- "тут; сюди": "aquí, acá"
+ "тут; сюди": "aquí, acá",
+ "Ваш паспорт, будь ласка.": "Su pasaporte, por favor.",
+ "Моя бабуся живе в селі.": "Mi abuela vive en un pueblo.",
+ "Моя валіза дуже велика.": "Mi maleta es muy grande.",
+ "Потяг на другій платформі.": "El tren está en el andén dos.",
+ "Я їжджу на роботу трамваєм.": "Voy al trabajo en tranvía.",
+ "валіза": "maleta",
+ "паспорт (закордонний)": "pasaporte",
+ "платформа": "andén",
+ "село": "pueblo",
+ "трамвай": "tranvía"
 }

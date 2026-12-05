@@ -44,5 +44,17 @@
  "хвилина": "minuta",
  "Автобус приїде за п'ять хвилин.": "Autobus przyjedzie za pięć minut.",
  "зараз": "teraz",
- "Де ти зараз?": "Gdzie jesteś teraz?"
+ "Де ти зараз?": "Gdzie jesteś teraz?",
+ "Автобус скоро буде.": "Autobus zaraz będzie.",
+ "До вечора!": "Do zobaczenia wieczorem!",
+ "Зараз чверть на шосту.": "Jest kwadrans po piątej.",
+ "Наступний автобус о десятій.": "Następny autobus jest o dziesiątej.",
+ "Побачимося пізніше!": "Do zobaczenia później!",
+ "Це останній автобус.": "To ostatni autobus.",
+ "наступний": "następny",
+ "останній; минулий": "ostatni; zeszły",
+ "пізніше": "później",
+ "скоро": "wkrótce, zaraz",
+ "сьогодні ввечері": "dziś wieczorem",
+ "чверть": "kwadrans"
 }

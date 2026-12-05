@@ -450,6 +450,126 @@
    ],
    "ex": "What's your phone number, please?",
    "exUk": "Який у вас номер телефону, підкажіть?"
+  },
+  {
+   "en": "Good luck!",
+   "uk": "Успіхів! Щасти!",
+   "tags": [
+    "phrase",
+    "sit:smalltalk"
+   ],
+   "ex": "Good luck with your test!",
+   "exUk": "Успіхів на тесті!"
+  },
+  {
+   "en": "Have a nice day!",
+   "uk": "Гарного дня!",
+   "tags": [
+    "phrase",
+    "sit:smalltalk"
+   ],
+   "ex": "Thank you! Have a nice day!",
+   "exUk": "Дякую! Гарного дня!"
+  },
+  {
+   "en": "Me too.",
+   "uk": "Я теж.",
+   "tags": [
+    "phrase",
+    "sit:smalltalk"
+   ],
+   "ex": "I'm hungry. — Me too.",
+   "exUk": "Я голодний. — Я теж."
+  },
+  {
+   "en": "Of course.",
+   "uk": "Звісно. Звичайно.",
+   "tags": [
+    "phrase",
+    "sit:other"
+   ],
+   "ex": "Can I sit here? — Of course.",
+   "exUk": "Можна тут сісти? — Звісно."
+  },
+  {
+   "en": "Let's go!",
+   "uk": "Ходімо! Поїхали!",
+   "tags": [
+    "phrase",
+    "sit:other"
+   ],
+   "ex": "It's nine o'clock. Let's go!",
+   "exUk": "Уже дев'ята. Ходімо!"
+  },
+  {
+   "en": "Happy birthday!",
+   "uk": "З днем народження!",
+   "tags": [
+    "phrase",
+    "sit:smalltalk"
+   ],
+   "ex": "Happy birthday, Emma!",
+   "exUk": "З днем народження, Еммо!"
+  },
+  {
+   "en": "Congratulations!",
+   "uk": "Вітаю!",
+   "tags": [
+    "phrase",
+    "sit:smalltalk"
+   ],
+   "ex": "You have a new job? Congratulations!",
+   "exUk": "У тебе нова робота? Вітаю!"
+  },
+  {
+   "en": "Are you OK?",
+   "uk": "Усе гаразд?",
+   "tags": [
+    "phrase",
+    "sit:smalltalk"
+   ],
+   "ex": "You look tired. Are you OK?",
+   "exUk": "Ти маєш втомлений вигляд. Усе гаразд?"
+  },
+  {
+   "en": "No, thank you.",
+   "uk": "Ні, дякую.",
+   "tags": [
+    "phrase",
+    "sit:other"
+   ],
+   "ex": "More tea? — No, thank you.",
+   "exUk": "Ще чаю? — Ні, дякую."
+  },
+  {
+   "en": "I'm a beginner.",
+   "uk": "Я початківець.",
+   "tags": [
+    "phrase",
+    "sit:smalltalk"
+   ],
+   "ex": "Sorry, I'm a beginner in English.",
+   "exUk": "Вибачте, я початківець в англійській."
+  },
+  {
+   "en": "What do you do?",
+   "uk": "Ким ви працюєте?",
+   "tags": [
+    "phrase",
+    "sit:smalltalk"
+   ],
+   "ex": "What do you do? — I'm a nurse.",
+   "exUk": "Ким ви працюєте? — Я медсестра."
+  },
+  {
+   "en": "Can I try it on?",
+   "uk": "Можна приміряти?",
+   "tags": [
+    "phrase",
+    "sit:shop"
+   ],
+   "ex": "I like this jacket. Can I try it on?",
+   "exUk": "Мені подобається ця куртка. Можна приміряти?"
   }
  ]
 }

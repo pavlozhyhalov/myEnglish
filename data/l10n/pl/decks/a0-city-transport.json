@@ -48,5 +48,15 @@
  "тут; сюди": "tu; tutaj",
  "Я тут живу.": "Mieszkam tutaj.",
  "там; туди": "tam",
- "Туалет он там.": "Toaleta jest tam."
+ "Туалет он там.": "Toaleta jest tam.",
+ "Ваш паспорт, будь ласка.": "Paszport, proszę.",
+ "Моя бабуся живе в селі.": "Moja babcia mieszka na wsi.",
+ "Моя валіза дуже велика.": "Moja walizka jest bardzo duża.",
+ "Потяг на другій платформі.": "Pociąg stoi na peronie drugim.",
+ "Я їжджу на роботу трамваєм.": "Jeżdżę do pracy tramwajem.",
+ "валіза": "walizka",
+ "паспорт (закордонний)": "paszport",
+ "платформа": "peron",
+ "село": "wieś",
+ "трамвай": "tramwaj"
 }

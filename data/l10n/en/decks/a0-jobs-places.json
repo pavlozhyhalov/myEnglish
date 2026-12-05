@@ -44,5 +44,17 @@
  "студент; учень": "a person who studies or goes to school",
  "учитель": "a person who teaches at a school",
  "фабрика, завод": "a building where things are made",
- "школа": "a place where children learn"
+ "школа": "a place where children learn",
+ "Можна поговорити з менеджером?": "Can I speak to the manager?",
+ "Мій дідусь — фермер.": "My grandad is a farmer.",
+ "Оксана — програмістка.": "Oksana is a programmer.",
+ "Тарас — інженер.": "Taras is an engineer.",
+ "Я в стоматолога.": "I'm at the dentist.",
+ "Я ходжу до перукаря щомісяця.": "I go to the hairdresser every month.",
+ "менеджер, керівник": "the person in charge of a shop, team or office",
+ "перукар": "a person who cuts your hair",
+ "програміст, програмістка": "a person who writes computer programs",
+ "стоматолог": "a doctor for your teeth",
+ "фермер": "a person who grows food or keeps animals on a farm",
+ "інженер": "a person who designs or builds machines, roads or bridges"
 }

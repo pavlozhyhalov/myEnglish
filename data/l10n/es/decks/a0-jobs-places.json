@@ -44,5 +44,19 @@
  "студент; учень": "estudiante; alumno",
  "учитель": "profesor, maestro",
  "фабрика, завод": "fábrica",
- "школа": "escuela, colegio"
+ "школа": "escuela, colegio",
+ "Oksana is a programmer.": "Lucía is a programmer.",
+ "Taras is an engineer.": "Mateo is an engineer.",
+ "Можна поговорити з менеджером?": "¿Puedo hablar con el gerente?",
+ "Мій дідусь — фермер.": "Mi abuelo es agricultor.",
+ "Оксана — програмістка.": "Lucía es programadora.",
+ "Тарас — інженер.": "Mateo es ingeniero.",
+ "Я в стоматолога.": "Estoy en el dentista.",
+ "Я ходжу до перукаря щомісяця.": "Voy a la peluquería cada mes.",
+ "менеджер, керівник": "gerente, encargado",
+ "перукар": "peluquero, peluquera",
+ "програміст, програмістка": "programadora, programador",
+ "стоматолог": "dentista",
+ "фермер": "agricultor, granjero",
+ "інженер": "ingeniero"
 }

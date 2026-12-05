@@ -184,6 +184,54 @@
    "pos": "noun",
    "ex": "I read in the library.",
    "exUk": "Я читаю в бібліотеці."
+  },
+  {
+   "en": "engineer",
+   "uk": "інженер",
+   "ipa": "/ˌendʒɪˈnɪə/",
+   "pos": "noun",
+   "ex": "Taras is an engineer.",
+   "exUk": "Тарас — інженер."
+  },
+  {
+   "en": "programmer",
+   "uk": "програміст, програмістка",
+   "ipa": "/ˈprəʊɡræmə/",
+   "pos": "noun",
+   "ex": "Oksana is a programmer.",
+   "exUk": "Оксана — програмістка."
+  },
+  {
+   "en": "manager",
+   "uk": "менеджер, керівник",
+   "ipa": "/ˈmænɪdʒə/",
+   "pos": "noun",
+   "ex": "Can I speak to the manager?",
+   "exUk": "Можна поговорити з менеджером?"
+  },
+  {
+   "en": "farmer",
+   "uk": "фермер",
+   "ipa": "/ˈfɑːmə/",
+   "pos": "noun",
+   "ex": "My grandad is a farmer.",
+   "exUk": "Мій дідусь — фермер."
+  },
+  {
+   "en": "dentist",
+   "uk": "стоматолог",
+   "ipa": "/ˈdentɪst/",
+   "pos": "noun",
+   "ex": "I'm at the dentist.",
+   "exUk": "Я в стоматолога."
+  },
+  {
+   "en": "hairdresser",
+   "uk": "перукар",
+   "ipa": "/ˈheədresə/",
+   "pos": "noun",
+   "ex": "I go to the hairdresser every month.",
+   "exUk": "Я ходжу до перукаря щомісяця."
   }
  ]
 }
