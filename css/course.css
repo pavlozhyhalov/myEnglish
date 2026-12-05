@@ -1,6 +1,5 @@
 /* Курс Pre-A1 (#/course, js/pages/course.js): шапка курсу, картка кроку заняття, знайомство зі словами */
 .cs-head{display:flex;flex-direction:column;gap:6px;padding:2px 2px 0}
-.cs-title{margin:0;font-family:var(--font-head);font-size:var(--fs-xl);line-height:1.15;letter-spacing:-.01em}
 .cs-head .tx-bar{margin-top:4px}
 .cs-step-card{display:flex;align-items:center;gap:12px;padding:14px;min-width:0}
 .cs-step-card .tx-sq{width:44px;height:44px;border-radius:13px;background:var(--accent-soft);color:var(--accent)}

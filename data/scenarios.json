@@ -897,7 +897,8 @@
    "Nice to meet you!",
    "Goodbye! See you!"
   ],
-  "level": "A0"
+  "level": "A0",
+  "unit": "u2-hello"
  },
  {
   "id": "a0-kiosk",
@@ -917,7 +918,8 @@
    "Can I pay by card?",
    "Thank you! Have a nice day!"
   ],
-  "level": "A0"
+  "level": "A0",
+  "unit": "u6-food"
  },
  {
   "id": "a0-tshirt",
@@ -937,7 +939,8 @@
    "OK, I'll take it.",
    "Here you are. Thank you!"
   ],
-  "level": "A0"
+  "level": "A0",
+  "unit": "u3-numbers"
  },
  {
   "id": "a0-where-is",
@@ -957,7 +960,8 @@
    "Sorry, can you say that again?",
    "Thank you very much!"
   ],
-  "level": "A0"
+  "level": "A0",
+  "unit": "u8-city"
  },
  {
   "id": "a0-hotel-checkin",
@@ -977,7 +981,8 @@
    "What time is breakfast?",
    "Thank you. Good night!"
   ],
-  "level": "A0"
+  "level": "A0",
+  "unit": "u10-ready"
  },
  {
   "id": "a0-phone-school",
@@ -997,6 +1002,196 @@
    "Can you speak more slowly, please?",
    "Thank you. Goodbye!"
   ],
-  "level": "A0"
+  "level": "A0",
+  "unit": "u7-day"
+ },
+ {
+  "id": "a0-first-class",
+  "group": "life",
+  "emoji": "abc",
+  "title": "Перший урок",
+  "short": "Ім'я по буквах, пошта, «повторіть»",
+  "situation": "Ви прийшли на перший урок англійської. Вчителька записує нових учнів і просить назвати ім'я та прізвище по буквах.",
+  "myRole": "Новий учень курсу",
+  "tutorRole": "Вчителька Ms Green. Говорить дуже повільно, фразами по 2–5 слів, просить назвати ім'я по буквах, охоче повторює",
+  "goal": "Привітатися, назвати ім'я і прізвище по буквах, продиктувати електронну пошту й попросити повторити, якщо не зрозуміли.",
+  "phrases": [
+   "Hello! I'm a new student.",
+   "My name is Anna Smith.",
+   "S-M-I-T-H.",
+   "My email is anna at mail dot com.",
+   "Sorry, can you repeat that, please?",
+   "Thank you!"
+  ],
+  "level": "A0",
+  "unit": "u1-sounds"
+ },
+ {
+  "id": "a0-classmate",
+  "group": "life",
+  "emoji": "handshake",
+  "title": "Новий одногрупник",
+  "short": "Країна, національність, мова",
+  "situation": "Перший день на курсах англійської в Лондоні. Поруч сидить новий одногрупник. Перерва — саме час познайомитися.",
+  "myRole": "Студент мовних курсів",
+  "tutorRole": "Одногрупник Kenji з Японії. Говорить повільно, простими фразами по 2–5 слів, питає про країну й мову, охоче повторює",
+  "goal": "Привітатися, назвати своє ім'я й країну, сказати національність і мову, запитати, звідки він і якою мовою говорить.",
+  "phrases": [
+   "Hi! I'm Taras.",
+   "I'm from Ukraine.",
+   "I'm Ukrainian.",
+   "I speak Ukrainian and a little English.",
+   "Where are you from?",
+   "What language do you speak?"
+  ],
+  "level": "A0",
+  "unit": "u2-hello"
+ },
+ {
+  "id": "a0-swap-numbers",
+  "group": "life",
+  "emoji": "phone",
+  "title": "Обмінятися номерами",
+  "short": "Номер телефону цифра за цифрою, вік",
+  "situation": "Ви в спортзалі. Ви часто бачите тут ту саму людину й уже трохи знайомі. Сьогодні вона пропонує обмінятися номерами телефону.",
+  "myRole": "Відвідувач спортзалу",
+  "tutorRole": "Новий знайомий Sam. Говорить повільно, фразами по 2–5 слів, називає цифри по одній, перепитує й охоче повторює",
+  "goal": "Продиктувати свій номер телефону цифра за цифрою, записати його номер, перепитати цифри й сказати, скільки вам років.",
+  "phrases": [
+   "Sure! My number is…",
+   "Oh seven seven…",
+   "Sorry, is that five or nine?",
+   "Can you say it again, slowly?",
+   "I'm thirty-two. And you?",
+   "Great! I'll call you."
+  ],
+  "level": "A0",
+  "unit": "u3-numbers"
+ },
+ {
+  "id": "a0-family-photo",
+  "group": "life",
+  "emoji": "users-three",
+  "title": "Фото родини",
+  "short": "Хто є хто: родина, вік, робота",
+  "situation": "На перерві колега показує вам фото своєї родини в телефоні й просить показати ваше.",
+  "myRole": "Колега",
+  "tutorRole": "Колега Emma. Говорить повільно, короткими фразами, питає «Who's this?», «How old is he?», охоче повторює",
+  "goal": "Розповісти, хто на вашому фото (ім'я, ким вам доводиться, вік, робота), і запитати про її родину.",
+  "phrases": [
+   "This is my husband.",
+   "His name is Oliver.",
+   "He's forty. He's a driver.",
+   "These are my children.",
+   "Who's this?",
+   "How old is she?"
+  ],
+  "level": "A0",
+  "unit": "u4-family"
+ },
+ {
+  "id": "a0-flat-tour",
+  "group": "life",
+  "emoji": "house",
+  "title": "Гостя у вашій квартирі",
+  "short": "Кімнати, речі, there is / there are",
+  "situation": "До вас уперше прийшла в гості колега з роботи. Вона хоче подивитися вашу квартиру.",
+  "myRole": "Господар квартири",
+  "tutorRole": "Гостя Sophie. Говорить повільно, фразами по 2–5 слів, питає «Is there a…?», «Where is…?», хвалить, охоче повторює",
+  "goal": "Показати квартиру: назвати кімнати й речі, сказати, де що (in, on, under), і запропонувати чай.",
+  "phrases": [
+   "Come in, please!",
+   "This is the living room.",
+   "There are two bedrooms.",
+   "The kitchen is small, but nice.",
+   "My books are on the shelf.",
+   "Would you like some tea?"
+  ],
+  "level": "A0",
+  "unit": "u5-home"
+ },
+ {
+  "id": "a0-market",
+  "group": "life",
+  "emoji": "shop",
+  "title": "На ринку",
+  "short": "Скільки, яке, some / any",
+  "situation": "Субота, ви на ринку. У продавчині — фрукти, овочі й сир. Вам треба яблука, помідори й трохи сиру.",
+  "myRole": "Покупець",
+  "tutorRole": "Продавчиня на ринку. Говорить повільно, коротко: «How many?», «Anything else?», чітко називає ціни",
+  "goal": "Попросити яблука й помідори, сказати, скільки треба, запитати, чи є сир, дізнатися ціну й заплатити.",
+  "phrases": [
+   "Hello! Six apples, please.",
+   "And a kilo of tomatoes.",
+   "Do you have any cheese?",
+   "How much is it?",
+   "That's all, thank you.",
+   "Can I pay by card?"
+  ],
+  "level": "A0",
+  "unit": "u6-food"
+ },
+ {
+  "id": "a0-bus-ticket",
+  "group": "travel",
+  "emoji": "city",
+  "title": "В автобусі",
+  "short": "Квиток, куди їде, де виходити",
+  "situation": "Ви в Манчестері й уперше їдете автобусом до музею науки. Ви заходите в автобус і бачите водія.",
+  "myRole": "Пасажир",
+  "tutorRole": "Водій автобуса. Говорить повільно, коротко: «Single or return?», «Two pounds», «Next stop», охоче повторює",
+  "goal": "Запитати, чи їде автобус до музею, купити квиток, дізнатися ціну й де виходити.",
+  "phrases": [
+   "Hello! Does this bus go to the museum?",
+   "One ticket, please.",
+   "A single, please.",
+   "How much is it?",
+   "Where do I get off?",
+   "Thank you!"
+  ],
+  "level": "A0",
+  "unit": "u8-city"
+ },
+ {
+  "id": "a0-weekend-plans",
+  "group": "life",
+  "emoji": "star",
+  "title": "Що робимо у вихідні?",
+  "short": "Хобі, погода, can / like",
+  "situation": "П'ятниця. Друг телефонує й пропонує разом провести суботу. Ви обговорюєте, що любите робити і яка буде погода.",
+  "myRole": "Друг (подруга)",
+  "tutorRole": "Друг Ben. Говорить повільно, фразами по 2–5 слів, питає «Do you like…?», «Can you…?», розповідає про погоду, охоче повторює",
+  "goal": "Сказати, що ви любите робити, а що ні, що вмієте (can), обговорити погоду й домовитися про час.",
+  "phrases": [
+   "I like swimming.",
+   "I don't like football.",
+   "I can play tennis.",
+   "Is it sunny on Saturday?",
+   "Let's go to the park!",
+   "At ten o'clock? OK!"
+  ],
+  "level": "A0",
+  "unit": "u9-free-time"
+ },
+ {
+  "id": "a0-about-me",
+  "group": "life",
+  "emoji": "sparkles",
+  "title": "Розкажіть про себе",
+  "short": "Ім'я, родина, робота, день, хобі, плани",
+  "situation": "Ви записуєтеся в англомовний розмовний клуб. Організаторка хоче коротко познайомитися з кожним новим учасником.",
+  "myRole": "Новий учасник клубу",
+  "tutorRole": "Організаторка клубу Kate. Говорить повільно, ставить по одному простому питанню: ім'я, країна, родина, робота, день, хобі, плани; хвалить і охоче повторює",
+  "goal": "Розповісти про себе 6–8 простими реченнями: хто ви, звідки, родина, робота, ваш день, що любите і що збираєтеся робити.",
+  "phrases": [
+   "My name is Oksana. I'm from Kyiv.",
+   "I have a husband and a son.",
+   "I'm a nurse.",
+   "I get up at seven.",
+   "I like reading and walking.",
+   "I'm going to learn more English!"
+  ],
+  "level": "A0",
+  "unit": "u10-ready"
  }
 ]

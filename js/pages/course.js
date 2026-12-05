@@ -60,7 +60,7 @@ function overview(view, c) {
   if (myLevel() !== c.level) blocks.push(tx({ wide: true, icon: 'info', cls: 'cs-note', label: `Ваш рівень — ${lvLabel(myLevel())}`, sub: 'Курс Pre-A1 — для тих, хто починає з нуля. Його можна пройти й для повторення.' }));
   blocks.push(h('div.cs-head',
     h('span.tx-label', doneN ? `Пройдено ${doneN} з ${all.length}` : `${nLessons(all.length)} · ${c.units.length} розділів`),
-    h('h1.cs-title', TITLE),
+    h('h1.sr-only', TITLE),
     h('p.small.dim', 'З нуля до рівня, з якого впевнено починають A1'),
     doneN ? txBar(doneN / all.length, true) : null));
   if (cur) {

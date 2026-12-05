@@ -278,7 +278,7 @@ export async function unitTestSet(c, unit) {
 /** «Готові до A1?»: з кожного розділу — слова й правила */
 export async function finalSet(c) {
   const n = c.final.questions || 24;
-  const perUnit = Math.max(2, Math.round(n / Math.max(1, c.units.length)));
+  const perUnit = Math.max(2, Math.ceil(n / Math.max(1, c.units.length)));
   const pool = wordPool(c);
   const parts = await Promise.all(c.units.map(async u => {
     const gIds = u.lessons.flatMap(l => l.steps.filter(s => s.type === 'grammar').map(s => s.ref));

@@ -1332,7 +1332,8 @@
    }
   ],
   "sample": "Hello! My name is Emma. I'm from England. I live in London. I'm a nurse. I like music and coffee.",
-  "level": "A0"
+  "level": "A0",
+  "unit": "u2-hello"
  },
  {
   "id": "a0-message-cafe",
@@ -1372,7 +1373,8 @@
    }
   ],
   "sample": "Hi Tom! I'm in a café on Green Street. It's near the station. The coffee is very good! Are you free now? Come here!\n\nSee you!\nOliver",
-  "level": "A0"
+  "level": "A0",
+  "unit": "u8-city"
  },
  {
   "id": "a0-shop-list",
@@ -1411,7 +1413,8 @@
    }
   ],
   "sample": "Hi Taras! Are you at the shop? We have bread and cheese. We need milk, six eggs and some apples. Thank you!\n\nLove,\nOksana",
-  "level": "A0"
+  "level": "A0",
+  "unit": "u6-food"
  },
  {
   "id": "a0-my-room",
@@ -1450,7 +1453,8 @@
    }
   ],
   "sample": "My room is small, but it is light. The walls are white. There is a bed, a desk and a chair. There are two windows. There is a lamp on the desk. I like my room!",
-  "level": "A0"
+  "level": "A0",
+  "unit": "u5-home"
  },
  {
   "id": "a0-my-day",
@@ -1489,7 +1493,8 @@
    }
   ],
   "sample": "I get up at seven. I have breakfast at home. I go to work by bus at eight. I have lunch at one. I go home at six. In the evening I cook dinner and watch TV. I go to bed at eleven.",
-  "level": "A0"
+  "level": "A0",
+  "unit": "u7-day"
  },
  {
   "id": "a0-birthday-card",
@@ -1528,6 +1533,361 @@
    }
   ],
   "sample": "Dear Emma,\n\nHappy birthday! Have a great day and a lovely party. All the best!\n\nLove,\nOliver",
-  "level": "A0"
+  "level": "A0",
+  "unit": "u4-family"
+ },
+ {
+  "id": "a0-form",
+  "kind": "other",
+  "kindLabel": "Анкета",
+  "emoji": "memo",
+  "title": "Анкета мовної школи",
+  "task": "Заповніть коротку анкету для мовної школи: ім'я, прізвище, країна, місто, електронна пошта й телефон.",
+  "context": "Імена, прізвища, країни й міста англійською завжди пишуть з великої літери: Anna, Poland, Warsaw.",
+  "words": "10–25",
+  "placeholder": "First name: …",
+  "phrases": [
+   {
+    "group": "Про мене",
+    "items": [
+     "First name:",
+     "Surname:",
+     "Country:",
+     "City:"
+    ]
+   },
+   {
+    "group": "Контакти",
+    "items": [
+     "Email:",
+     "Phone:"
+    ]
+   },
+   {
+    "group": "Навчання",
+    "items": [
+     "Level: beginner",
+     "Class: Monday and Wednesday"
+    ]
+   }
+  ],
+  "sample": "First name: Maria\nSurname: Lopez\nCountry: Spain\nCity: Valencia\nEmail: maria.lopez@mail.com\nPhone: 07700 900 123\nLevel: beginner",
+  "level": "A0",
+  "unit": "u1-sounds"
+ },
+ {
+  "id": "a0-for-sale",
+  "kind": "other",
+  "kindLabel": "Оголошення",
+  "emoji": "package",
+  "title": "Продаю велосипед",
+  "task": "Напишіть коротке оголошення: ви продаєте велосипед (або іншу річ). Скажіть, якого він кольору, скільки йому років, скільки коштує і як з вами зв'язатися.",
+  "context": "Ціну пишуть так: £80 — eighty pounds. Вік речі: It's three years old.",
+  "words": "15–35",
+  "placeholder": "For sale: …",
+  "phrases": [
+   {
+    "group": "Річ",
+    "items": [
+     "For sale: a bike.",
+     "It's blue and white.",
+     "It's three years old.",
+     "It's very good."
+    ]
+   },
+   {
+    "group": "Ціна",
+    "items": [
+     "It's eighty pounds.",
+     "Only fifty pounds!"
+    ]
+   },
+   {
+    "group": "Контакт",
+    "items": [
+     "Call me on 07700 900 456.",
+     "My name is Tom."
+    ]
+   }
+  ],
+  "sample": "For sale: a bike. It's blue and white. It's three years old, but it's very good. Only eighty pounds! Call me on 07700 900 456.\nTom",
+  "level": "A0",
+  "unit": "u3-numbers"
+ },
+ {
+  "id": "a0-my-family",
+  "kind": "other",
+  "kindLabel": "Опис · родина",
+  "emoji": "users-three",
+  "title": "Моя родина",
+  "task": "Напишіть 4–6 речень про свою родину: хто є у вашій родині, як їх звати, скільки їм років, ким вони працюють і які вони.",
+  "context": "Корисні слова: I have… — у мене є; His name is… — його звати; Her name is… — її звати; He is… / She is…",
+  "words": "20–45",
+  "placeholder": "I have a…",
+  "phrases": [
+   {
+    "group": "Хто є хто",
+    "items": [
+     "I have a brother and a sister.",
+     "My mum's name is Olena.",
+     "My dad is a driver."
+    ]
+   },
+   {
+    "group": "Вік і вигляд",
+    "items": [
+     "My brother is twenty.",
+     "My sister is tall, with long hair.",
+     "My dad has blue eyes."
+    ]
+   },
+   {
+    "group": "Характер",
+    "items": [
+     "My mum is very kind.",
+     "My brother is funny.",
+     "I love my family."
+    ]
+   }
+  ],
+  "sample": "I have a small family. My mum's name is Olena. She is a teacher, and she is very kind. My dad is a driver. I have a brother. His name is Ivan. He is twenty. He is tall and funny. I love my family!",
+  "level": "A0",
+  "unit": "u4-family"
+ },
+ {
+  "id": "a0-note-guest",
+  "kind": "other",
+  "kindLabel": "Записка · дім",
+  "emoji": "key",
+  "title": "Записка для гостя",
+  "task": "Ваш друг поживе у вашій квартирі, поки вас немає. Напишіть записку: де ключі, що є в кухні й де що лежить.",
+  "context": "Для опису: There is… — є (одна річ); There are… — є (кілька); in — у, on — на, under — під.",
+  "words": "15–40",
+  "placeholder": "Hi …! Welcome to my flat!",
+  "phrases": [
+   {
+    "group": "Ключі й кімнати",
+    "items": [
+     "Welcome to my flat!",
+     "The keys are on the table.",
+     "Your room is on the left.",
+     "There are towels in the bathroom."
+    ]
+   },
+   {
+    "group": "Кухня",
+    "items": [
+     "There is milk in the fridge.",
+     "There are some eggs, too.",
+     "The tea is in the cupboard."
+    ]
+   },
+   {
+    "group": "Наприкінці",
+    "items": [
+     "Have a nice stay!",
+     "See you on Sunday!"
+    ]
+   }
+  ],
+  "sample": "Hi Sam! Welcome to my flat! The keys are on the table. Your room is on the left. There are towels in the bathroom. There is milk in the fridge, and the tea is in the cupboard. Have a nice stay!\n\nSee you on Sunday,\nEmma",
+  "level": "A0",
+  "unit": "u5-home"
+ },
+ {
+  "id": "a0-favourite-food",
+  "kind": "other",
+  "kindLabel": "Розповідь · їжа",
+  "emoji": "food",
+  "title": "Що я люблю їсти",
+  "task": "Напишіть 4–6 речень про їжу: що ви їсте на сніданок, яка ваша улюблена страва, чого не любите і що замовляєте в кафе.",
+  "context": "I like… — я люблю; I don't like… — не люблю; My favourite food is… — моя улюблена їжа; I'd like… — я б хотів (ввічливо).",
+  "words": "15–40",
+  "placeholder": "For breakfast, I have…",
+  "phrases": [
+   {
+    "group": "Сніданок",
+    "items": [
+     "For breakfast, I have eggs and toast.",
+     "I drink coffee with milk."
+    ]
+   },
+   {
+    "group": "Що люблю",
+    "items": [
+     "My favourite food is pasta.",
+     "I love chocolate.",
+     "I don't like fish."
+    ]
+   },
+   {
+    "group": "У кафе",
+    "items": [
+     "In a café, I'd like a cappuccino.",
+     "I'd like some cake, too."
+    ]
+   }
+  ],
+  "sample": "For breakfast, I have toast and an egg. I drink tea with milk. My favourite food is pasta. I don't like fish. In a café, I'd like a cappuccino and some cake!",
+  "level": "A0",
+  "unit": "u6-food"
+ },
+ {
+  "id": "a0-meet-tonight",
+  "kind": "teams",
+  "kindLabel": "Повідомлення · друг",
+  "emoji": "calendar",
+  "title": "Зустрінемося ввечері?",
+  "task": "Напишіть другові повідомлення: запропонуйте зустрітися ввечері. Скажіть, коли закінчуєте роботу, о котрій і де зустрінетеся.",
+  "context": "Час: at six — о шостій, at half past six — о пів на сьому, until five — до п'ятої.",
+  "words": "15–35",
+  "placeholder": "Hi …! Are you free tonight?",
+  "phrases": [
+   {
+    "group": "Мій день",
+    "items": [
+     "I work until five.",
+     "I finish at half past five.",
+     "Then I go to the gym."
+    ]
+   },
+   {
+    "group": "Зустріч",
+    "items": [
+     "Are you free tonight?",
+     "Let's meet at six.",
+     "Let's meet at the café on King Street."
+    ]
+   },
+   {
+    "group": "Наприкінці",
+    "items": [
+     "See you later!",
+     "Text me!"
+    ]
+   }
+  ],
+  "sample": "Hi Emma! Are you free tonight? I work until five, then I go to the gym. Let's meet at half past six at the café on King Street. See you later!\nTom",
+  "level": "A0",
+  "unit": "u7-day"
+ },
+ {
+  "id": "a0-postcard",
+  "kind": "other",
+  "kindLabel": "Листівка · відпочинок",
+  "emoji": "sun",
+  "title": "Листівка з гір",
+  "task": "Ви відпочиваєте. Напишіть коротку листівку рідним: де ви, яка погода, що ви вдягаєте і що робите щодня.",
+  "context": "Погода: It's sunny / cold / snowy. Що роблю: I ski every day. I can see the mountains.",
+  "words": "20–45",
+  "placeholder": "Hi Mum!",
+  "phrases": [
+   {
+    "group": "Де я",
+    "items": [
+     "I'm in the Carpathians.",
+     "The hotel is small and cosy."
+    ]
+   },
+   {
+    "group": "Погода й одяг",
+    "items": [
+     "It's cold and snowy.",
+     "It's sunny every day.",
+     "I always wear a warm hat."
+    ]
+   },
+   {
+    "group": "Що я роблю",
+    "items": [
+     "I ski every day.",
+     "I can't ski very well!",
+     "In the evening, I read by the fire."
+    ]
+   }
+  ],
+  "sample": "Hi Mum!\n\nI'm in the Carpathians. The hotel is small and cosy. It's cold and snowy, but it's sunny every day. I always wear a warm hat. I ski every day, but I can't ski very well! In the evening, I read by the fire.\n\nLove,\nAnna",
+  "level": "A0",
+  "unit": "u9-free-time"
+ },
+ {
+  "id": "a0-pen-friend",
+  "kind": "email",
+  "kindLabel": "Лист · знайомство",
+  "emoji": "envelope",
+  "title": "Лист новому другові",
+  "task": "Ви знайшли друга по листуванню з Англії. Напишіть перший лист (6–8 речень): хто ви, звідки, родина, робота, ваш день, що любите, де були минулих вихідних.",
+  "context": "Лист починають з «Dear Sam,» або «Hi Sam!», а закінчують «Best wishes,» і своїм ім'ям з нового рядка. Минуле: I was… / We were…",
+  "words": "40–80",
+  "placeholder": "Dear …,",
+  "phrases": [
+   {
+    "group": "Про мене",
+    "items": [
+     "My name is Taras. I'm from Lviv.",
+     "I'm thirty-five.",
+     "I have a wife and two daughters.",
+     "I'm an engineer."
+    ]
+   },
+   {
+    "group": "Мій день і хобі",
+    "items": [
+     "I get up at seven.",
+     "I like cooking and football.",
+     "I can play the guitar."
+    ]
+   },
+   {
+    "group": "Минулі вихідні",
+    "items": [
+     "Last weekend, I was in the mountains.",
+     "The weather was great.",
+     "Write soon!",
+     "Best wishes,"
+    ]
+   }
+  ],
+  "sample": "Dear Sam,\n\nMy name is Taras. I'm from Lviv, in Ukraine. I'm thirty-five. I have a wife and two daughters. I'm an engineer. I get up at seven and work in an office. I like cooking and football. I can play the guitar, too. Last weekend, I was in the mountains with my family. The weather was great!\n\nWrite soon!\nBest wishes,\nTaras",
+  "level": "A0",
+  "unit": "u10-ready"
+ },
+ {
+  "id": "a0-my-plans",
+  "kind": "other",
+  "kindLabel": "Розповідь · плани",
+  "emoji": "rocket",
+  "title": "Мої плани",
+  "task": "Напишіть 4–6 речень про свої плани на наступний рік: що ви збираєтеся вчити, куди поїхати й що робити англійською.",
+  "context": "План: I'm going to + дієслово — я збираюся… (I'm going to read, I'm going to travel).",
+  "words": "20–45",
+  "placeholder": "Next year, I'm going to…",
+  "phrases": [
+   {
+    "group": "Навчання",
+    "items": [
+     "Next year, I'm going to learn more English.",
+     "I'm going to read short books.",
+     "I'm going to watch films in English."
+    ]
+   },
+   {
+    "group": "Подорожі",
+    "items": [
+     "In summer, I'm going to visit London.",
+     "I'm going to speak English there."
+    ]
+   },
+   {
+    "group": "Інше",
+    "items": [
+     "I'm going to cook new dishes.",
+     "It's a big plan, but I can do it!"
+    ]
+   }
+  ],
+  "sample": "Next year, I'm going to learn more English. I'm going to read short books and watch films in English. In summer, I'm going to visit London with my sister. I'm going to speak English there every day. It's a big plan, but I can do it!",
+  "level": "A0",
+  "unit": "u10-ready"
  }
 ]

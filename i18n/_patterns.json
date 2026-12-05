@@ -275,6 +275,21 @@
   "file": "js/chat.js"
  },
  {
+  "re": "^Курс: (.+?)$",
+  "src": "Курс: ${lesson.title}",
+  "file": "js/course.js"
+ },
+ {
+  "re": "^(.+?) · пройдено$",
+  "src": "${lToday.title} · пройдено",
+  "file": "js/course.js"
+ },
+ {
+  "re": "^Розділ (.+?) · (.+?)$",
+  "src": "Розділ ${u.no} · ${cur.title}",
+  "file": "js/course.js"
+ },
+ {
   "re": "^Тема: (.+?)$",
   "src": "Тема: ${p.label}",
   "file": "js/daily.js"
@@ -292,6 +307,11 @@
  {
   "re": "^Повторено (.+?) (?:слово|слова|слів)$",
   "src": "Повторено ${reviewed} ${plural(reviewed, 'слово', 'слова', 'слів')}",
+  "file": "js/daily.js"
+ },
+ {
+  "re": "^(.+?) (?:слово|слова|слів) на повтор$",
+  "src": "${left} ${plural(left, 'слово', 'слова', 'слів')} на повтор",
   "file": "js/daily.js"
  },
  {
@@ -1705,6 +1725,196 @@
   "file": "js/pages/chats.js"
  },
  {
+  "re": "^Ваш рівень — (.+?)$",
+  "src": "Ваш рівень — ${lvLabel(myLevel())}",
+  "file": "js/pages/course.js"
+ },
+ {
+  "re": "^Пройдено (.+?) з (.+?)$",
+  "src": "Пройдено ${doneN} з ${all.length}",
+  "file": "js/pages/course.js"
+ },
+ {
+  "re": "^(.+?) · (.+?) розділів$",
+  "src": "${nLessons(all.length)} · ${c.units.length} розділів",
+  "file": "js/pages/course.js"
+ },
+ {
+  "re": "^Продовжити: (.+?)$",
+  "src": "Продовжити: ${cur.title}",
+  "file": "js/pages/course.js"
+ },
+ {
+  "re": "^Почати: (.+?)$",
+  "src": "Почати: ${cur.title}",
+  "file": "js/pages/course.js"
+ },
+ {
+  "re": "^Розділ (.+?) · (.+?) · ≈ (.+?) хв$",
+  "src": "Розділ ${curUnit.no} · ${curUnit.title} · ≈ ${cur.minutes} хв",
+  "file": "js/pages/course.js"
+ },
+ {
+  "re": "^Тест розділу (.+?)$",
+  "src": "Тест розділу ${u.no}",
+  "file": "js/pages/course.js"
+ },
+ {
+  "re": "^(.+?) · тест складено$",
+  "src": "${nLessons(u.lessons.length)} · тест складено",
+  "file": "js/pages/course.js"
+ },
+ {
+  "re": "^(.+?) з (.+?) · (.+?)$",
+  "src": "${done} з ${u.lessons.length} · ${u.goal}",
+  "file": "js/pages/course.js"
+ },
+ {
+  "re": "^Складено · (.+?)%$",
+  "src": "Складено · ${final.best}%",
+  "file": "js/pages/course.js"
+ },
+ {
+  "re": "^Найкраще (.+?)% · прохідний бал (.+?)%$",
+  "src": "Найкраще ${final.best}% · прохідний бал ${c.final.pass}%",
+  "file": "js/pages/course.js"
+ },
+ {
+  "re": "^(.+?) з усього курсу · прохідний бал (.+?)%$",
+  "src": "${nQuestions(c.final.questions)} з усього курсу · прохідний бал ${c.final.pass}%",
+  "file": "js/pages/course.js"
+ },
+ {
+  "re": "^(.+?) з (.+?) кроків · (.+?)$",
+  "src": "${Math.round(p * l.steps.length)} з ${l.steps.length} кроків · ${kinds(l)}",
+  "file": "js/pages/course.js"
+ },
+ {
+  "re": "^Далі · (.+?) хв$",
+  "src": "Далі · ${l.minutes} хв",
+  "file": "js/pages/course.js"
+ },
+ {
+  "re": "^Розділ (.+?) з (.+?)$",
+  "src": "Розділ ${u.no} з ${c.units.length}",
+  "file": "js/pages/course.js"
+ },
+ {
+  "re": "^Заняття (.+?): (.+?)$",
+  "src": "Заняття ${cur.no}: ${cur.title}",
+  "file": "js/pages/course.js"
+ },
+ {
+  "re": "^≈ (.+?) хв$",
+  "src": "≈ ${cur.minutes} хв",
+  "file": "js/pages/course.js"
+ },
+ {
+  "re": "^(.+?) · прохідний бал (.+?)%$",
+  "src": "${nQuestions(c.test.perUnit)} · прохідний бал ${c.test.pass}%",
+  "file": "js/pages/course.js"
+ },
+ {
+  "re": "^Розділ (.+?): (.+?)$",
+  "src": "Розділ ${next.no}: ${next.title}",
+  "file": "js/pages/course.js"
+ },
+ {
+  "re": "^(.+?) · після занять розділу$",
+  "src": "${nQuestions(c.test.perUnit)} · після занять розділу",
+  "file": "js/pages/course.js"
+ },
+ {
+  "re": "^Розділ (.+?) · заняття (.+?)$",
+  "src": "Розділ ${unit.no} · заняття ${lesson.no}",
+  "file": "js/pages/course.js"
+ },
+ {
+  "re": "^Крок (.+?) з (.+?) · ≈ (.+?) хв$",
+  "src": "Крок ${cur + 1} з ${n} · ≈ ${lesson.minutes} хв",
+  "file": "js/pages/course.js"
+ },
+ {
+  "re": "^Вивчити (.+?)$",
+  "src": "Вивчити ${nWords(step.cards.length)}",
+  "file": "js/pages/course.js"
+ },
+ {
+  "re": "^Крок (.+?): (.+?)$",
+  "src": "Крок ${cur + 1}: ${step.kind}",
+  "file": "js/pages/course.js"
+ },
+ {
+  "re": "^Крок (.+?) · (.+?)$",
+  "src": "Крок ${cur + 1} · ${step.kind}",
+  "file": "js/pages/course.js"
+ },
+ {
+  "re": "^(.+?) — у ваших картках: застосунок нагадає повторити$",
+  "src": "${nWords(fresh)} — у ваших картках: застосунок нагадає повторити",
+  "file": "js/pages/course.js"
+ },
+ {
+  "re": "^(.+?) з (.+?) правильно$",
+  "src": "${res.correct} з ${res.total} правильно",
+  "file": "js/pages/course.js"
+ },
+ {
+  "re": "^Розбір · (.+?)$",
+  "src": "Розбір · ${wrong.length}",
+  "file": "js/pages/course.js"
+ },
+ {
+  "re": "^(.+?) · перевірте, що запам'яталось$",
+  "src": "${nQuestions(c.test.perUnit)} · перевірте, що запам'яталось",
+  "file": "js/pages/course.js"
+ },
+ {
+  "re": "^Наступне: (.+?)$",
+  "src": "Наступне: ${nextL.title}",
+  "file": "js/pages/course.js"
+ },
+ {
+  "re": "^Розділ (.+?) · ≈ (.+?) хв$",
+  "src": "Розділ ${unitOfLesson(c, nextL).no} · ≈ ${nextL.minutes} хв",
+  "file": "js/pages/course.js"
+ },
+ {
+  "re": "^Розділ (.+?) · (.+?) з (.+?)$",
+  "src": "Розділ ${unit.no} · ${done} з ${unit.lessons.length}",
+  "file": "js/pages/course.js"
+ },
+ {
+  "re": "^(.+?) · прохідний бал (.+?)%(.+?)$",
+  "src": "${nQuestions(n)} · прохідний бал ${pass}%${isFinal ? ' · склали — переходите на A1' : ''}",
+  "file": "js/pages/course.js"
+ },
+ {
+  "re": "^Ще не пройдено: (.+?)$",
+  "src": "Ще не пройдено: ${nLessons(open)}",
+  "file": "js/pages/course.js"
+ },
+ {
+  "re": "^Найкраще (.+?)% · востаннє (.+?)%$",
+  "src": "Найкраще ${prev.best}% · востаннє ${prev.last}%",
+  "file": "js/pages/course.js"
+ },
+ {
+  "re": "^Прохідний бал — (.+?)%$",
+  "src": "Прохідний бал — ${pass}%",
+  "file": "js/pages/course.js"
+ },
+ {
+  "re": "^Розбір помилок · (.+?)$",
+  "src": "Розбір помилок · ${wrong.length}",
+  "file": "js/pages/course.js"
+ },
+ {
+  "re": "^Повторити розділ (.+?)$",
+  "src": "Повторити розділ ${unit.no}",
+  "file": "js/pages/course.js"
+ },
+ {
   "re": "^(.+?) з (.+?)–(.+?) слів$",
   "src": "${n} з ${lo}–${hi} слів",
   "file": "js/pages/diary.js"
@@ -2175,11 +2385,6 @@
   "file": "js/pages/games.js"
  },
  {
-  "re": "^Пройдено (.+?) з (.+?)$",
-  "src": "Пройдено ${d} з ${items.length}",
-  "file": "js/pages/grammar.js"
- },
- {
   "re": "^Вправи \\((.+?)\\)$",
   "src": "Вправи (${Math.min(10, l.exercises.length)})",
   "file": "js/pages/grammar.js"
@@ -2215,6 +2420,11 @@
   "file": "js/pages/home.js"
  },
  {
+  "re": "^Курс Pre-A1 · розділ (.+?)$",
+  "src": "Курс Pre-A1 · розділ ${sm.unit.no}",
+  "file": "js/pages/home.js"
+ },
+ {
   "re": "^з (.+?) хв$",
   "src": "з ${st.dailyGoal} хв",
   "file": "js/pages/home.js"
@@ -2227,11 +2437,6 @@
  {
   "re": "^Почати день · (.+?) хв$",
   "src": "Почати день · ${Math.round(plan.totalMin)} хв",
-  "file": "js/pages/home.js"
- },
- {
-  "re": "^Продовжити: (.+?)$",
-  "src": "Продовжити: ${plan.next.title}",
   "file": "js/pages/home.js"
  },
  {
@@ -2745,11 +2950,6 @@
   "file": "js/pages/mistakes.js"
  },
  {
-  "re": "^(.+?) з (.+?) правильно$",
-  "src": "${ok} з ${n} правильно",
-  "file": "js/pages/mistakes.js"
- },
- {
   "re": "^Правильно! Прогрес (.+?)/(.+?)$",
   "src": "Правильно! Прогрес ${m.streak}/${goal}",
   "file": "js/pages/mistakes.js"
@@ -3062,16 +3262,6 @@
  {
   "re": "^· найкраще: (.+?)%$",
   "src": "· найкраще: ${progressOf(t.id).best}%",
-  "file": "js/pages/reading.js"
- },
- {
-  "re": "^Розділ (.+?) з (.+?)$",
-  "src": "Розділ ${ch.k} з ${ch.total}",
-  "file": "js/pages/reading.js"
- },
- {
-  "re": "^Розбір помилок · (.+?)$",
-  "src": "Розбір помилок · ${wrong.length}",
   "file": "js/pages/reading.js"
  },
  {
