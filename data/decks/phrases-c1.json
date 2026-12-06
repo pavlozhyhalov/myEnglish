@@ -1,0 +1,245 @@
+{
+ "id": "phrases-c1",
+ "cards": [
+  {
+   "en": "on balance",
+   "uk": "зваживши все; загалом",
+   "ex": "On balance, I think we made the right decision.",
+   "exUk": "Зваживши все, думаю, ми ухвалили правильне рішення."
+  },
+  {
+   "en": "to be fair,",
+   "uk": "справедливості заради; якщо чесно",
+   "ex": "To be fair, he did apologise straight away.",
+   "exUk": "Справедливості заради, він одразу ж вибачився."
+  },
+  {
+   "en": "granted,",
+   "uk": "звісно; визнаю (що)",
+   "ex": "Granted, the flat is small, but the location is perfect.",
+   "exUk": "Звісно, квартира маленька, зате розташування ідеальне."
+  },
+  {
+   "en": "Point taken.",
+   "uk": "Слушно, приймаю.",
+   "ex": "Point taken — I'll be more careful next time.",
+   "exUk": "Слушно, наступного разу буду обережнішим."
+  },
+  {
+   "en": "That's beside the point.",
+   "uk": "Це не має значення; це не про те.",
+   "ex": "Whether it was expensive is beside the point — it doesn't work.",
+   "exUk": "Чи це було дорого — не має значення: воно не працює."
+  },
+  {
+   "en": "I see where you're coming from.",
+   "uk": "Я розумію, чому ти так думаєш.",
+   "ex": "I see where you're coming from, but I still think it's too risky.",
+   "exUk": "Я розумію, чому ти так думаєш, але все одно вважаю, що це надто ризиковано."
+  },
+  {
+   "en": "That's a tall order.",
+   "uk": "Це непросте завдання; багато хочеш.",
+   "ex": "Learning Japanese in three months? That's a tall order.",
+   "exUk": "Вивчити японську за три місяці? Це непросте завдання."
+  },
+  {
+   "en": "It's early days.",
+   "uk": "Ще зарано робити висновки.",
+   "ex": "The new café seems quiet, but it's early days.",
+   "exUk": "У новій кав'ярні наче тихо, але ще зарано робити висновки."
+  },
+  {
+   "en": "it remains to be seen",
+   "uk": "ще невідомо; час покаже",
+   "ex": "It remains to be seen whether the new bridge will ease traffic.",
+   "exUk": "Ще невідомо, чи новий міст розвантажить рух."
+  },
+  {
+   "en": "the jury is still out",
+   "uk": "остаточної думки ще немає; питання відкрите",
+   "ex": "The jury is still out on whether coffee is good for you.",
+   "exUk": "Питання, чи корисна кава, досі відкрите."
+  },
+  {
+   "en": "so to speak",
+   "uk": "так би мовити",
+   "ex": "Taras is the glue of the family, so to speak.",
+   "exUk": "Тарас, так би мовити, тримає всю родину купи."
+  },
+  {
+   "en": "as it were",
+   "uk": "так би мовити; ніби",
+   "ex": "She was, as it were, a stranger in her own home.",
+   "exUk": "Вона була, так би мовити, чужою у власному домі."
+  },
+  {
+   "en": "to say the least",
+   "uk": "м'яко кажучи",
+   "ex": "The hotel was disappointing, to say the least.",
+   "exUk": "Готель, м'яко кажучи, розчарував."
+  },
+  {
+   "en": "by all accounts",
+   "uk": "за всіма відгуками; як кажуть",
+   "ex": "By all accounts, the new restaurant in Lviv is excellent.",
+   "exUk": "Як кажуть, новий ресторан у Львові чудовий."
+  },
+  {
+   "en": "in all likelihood",
+   "uk": "найімовірніше",
+   "ex": "In all likelihood, the train will be late again.",
+   "exUk": "Найімовірніше, потяг знову запізниться."
+  },
+  {
+   "en": "I'd be inclined to…",
+   "uk": "я б схилявся до того, щоб…",
+   "ex": "I'd be inclined to wait until the prices come down.",
+   "exUk": "Я б схилявся до того, щоб почекати, поки ціни знизяться."
+  },
+  {
+   "en": "to all intents and purposes",
+   "uk": "фактично; по суті",
+   "ex": "To all intents and purposes, the decision has already been made.",
+   "exUk": "По суті, рішення вже ухвалено."
+  },
+  {
+   "en": "by the same token",
+   "uk": "так само; з тієї ж причини",
+   "ex": "He's generous with praise, and by the same token, honest with criticism.",
+   "exUk": "Він щедрий на похвалу і так само чесний у критиці."
+  },
+  {
+   "en": "not least because",
+   "uk": "не в останню чергу тому, що",
+   "ex": "I love Odesa, not least because of the sea.",
+   "exUk": "Я люблю Одесу не в останню чергу через море."
+  },
+  {
+   "en": "It's neither here nor there.",
+   "uk": "Це неважливо; це до справи не стосується.",
+   "ex": "Whether he's my cousin is neither here nor there.",
+   "exUk": "Те, що він мій двоюрідний брат, до справи не стосується."
+  },
+  {
+   "en": "if memory serves",
+   "uk": "якщо пам'ять не зраджує",
+   "ex": "If memory serves, we met at Emma's wedding.",
+   "exUk": "Якщо пам'ять мене не зраджує, ми познайомилися на весіллі Емми."
+  },
+  {
+   "en": "I wouldn't go so far as to say…",
+   "uk": "я б не став стверджувати, що…",
+   "ex": "I wouldn't go so far as to say it was a disaster.",
+   "exUk": "Я б не став стверджувати, що це була катастрофа."
+  },
+  {
+   "en": "in retrospect",
+   "uk": "озираючись назад; заднім числом",
+   "ex": "In retrospect, moving in December wasn't the best idea.",
+   "exUk": "Озираючись назад, переїжджати в грудні було не найкращою ідеєю."
+  },
+  {
+   "en": "up to a point",
+   "uk": "до певної міри",
+   "ex": "I agree with you up to a point.",
+   "exUk": "До певної міри я з тобою згоден."
+  },
+  {
+   "en": "the way I see it,",
+   "uk": "як на мене; на мою думку",
+   "ex": "The way I see it, we've got nothing to lose.",
+   "exUk": "Як на мене, нам нічого втрачати."
+  },
+  {
+   "en": "I gather (that)…",
+   "uk": "наскільки я розумію…; я так зрозумів, що…",
+   "ex": "I gather you've been to Kharkiv before?",
+   "exUk": "Наскільки я розумію, ти вже бував у Харкові?"
+  },
+  {
+   "en": "I take it (that)…",
+   "uk": "я так розумію, що…; певно,…",
+   "ex": "I take it you're not coming tonight?",
+   "exUk": "Я так розумію, ти сьогодні не прийдеш?"
+  },
+  {
+   "en": "presumably",
+   "uk": "мабуть; певно (логічно припускаючи)",
+   "ex": "Presumably, the shop will be closed on Sunday.",
+   "exUk": "Мабуть, у неділю магазин буде зачинений."
+  },
+  {
+   "en": "in principle",
+   "uk": "в принципі; теоретично",
+   "ex": "In principle, I agree, but it might be hard in practice.",
+   "exUk": "В принципі я згоден, але на практиці це може бути складно."
+  },
+  {
+   "en": "per se",
+   "uk": "саме по собі; як таке",
+   "ex": "Money isn't the problem per se — it's how we spend it.",
+   "exUk": "Проблема не в грошах як таких, а в тому, як ми їх витрачаємо."
+  },
+  {
+   "en": "albeit",
+   "uk": "хоча; хай і",
+   "ex": "It was a pleasant evening, albeit a bit too long.",
+   "exUk": "Вечір був приємний, хай і трохи задовгий."
+  },
+  {
+   "en": "Rest assured…",
+   "uk": "Будьте певні…; Не хвилюйтеся,…",
+   "ex": "Rest assured, we'll take good care of your cat.",
+   "exUk": "Не хвилюйтеся, ми добре подбаємо про вашого кота."
+  },
+  {
+   "en": "needless to say",
+   "uk": "годі й казати; само собою",
+   "ex": "Needless to say, we missed the last bus.",
+   "exUk": "Годі й казати, що ми пропустили останній автобус."
+  },
+  {
+   "en": "with all due respect",
+   "uk": "при всій повазі",
+   "ex": "With all due respect, I think you've misunderstood the situation.",
+   "exUk": "При всій повазі, думаю, ви неправильно зрозуміли ситуацію."
+  },
+  {
+   "en": "Don't get me wrong,…",
+   "uk": "Не зрозумій мене неправильно,…",
+   "ex": "Don't get me wrong, I love my job — I'm just tired.",
+   "exUk": "Не зрозумій мене неправильно, я люблю свою роботу — просто втомився."
+  },
+  {
+   "en": "for the record",
+   "uk": "для ясності; щоб ви знали",
+   "ex": "For the record, it wasn't my idea.",
+   "exUk": "Щоб ви знали, це була не моя ідея."
+  },
+  {
+   "en": "if you ask me",
+   "uk": "як на мене; якщо хочете знати мою думку",
+   "ex": "If you ask me, the film was far too long.",
+   "exUk": "Як на мене, фільм був занадто довгий."
+  },
+  {
+   "en": "The thing is,…",
+   "uk": "Річ у тім, що…",
+   "ex": "The thing is, I've already promised to help Oksana.",
+   "exUk": "Річ у тім, що я вже пообіцяв допомогти Оксані."
+  },
+  {
+   "en": "I dare say",
+   "uk": "гадаю; мабуть (з легкою іронією)",
+   "ex": "I dare say you'll feel better after a good night's sleep.",
+   "exUk": "Гадаю, після міцного сну тобі покращає."
+  },
+  {
+   "en": "suffice it to say",
+   "uk": "досить сказати, що",
+   "ex": "Suffice it to say, we won't be going back to that hotel.",
+   "exUk": "Досить сказати, що в той готель ми більше не повернемося."
+  }
+ ]
+}

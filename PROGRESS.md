@@ -22,4 +22,11 @@
 - [ ] 7. Деплой: push → `deploy_edge_function` (SHA) → `apply_migration` → cron → перевірка `email_log`
 
 ### Агент «C1» — більше змісту C1 (7 мов + Kokoro)
-- [ ] колоди, граматика, читання, аудіювання, сценарії, письмо C1 — див. звіт агента
+- [x] 3 колоди C1 (phrases-c1, concepts-c1, feelings-c1) по 40 карток + index.json
+- [ ] 5 уроків граматики C1 (concession-advanced, future-formal, comparison-advanced, anticipatory-it, modals-advanced) + index.json
+- [ ] 4 тексти читання C1 (reading.json)
+- [ ] 4 діалоги аудіювання C1 (listening.json, лише в кінець dialogues)
+- [ ] 2 сценарії C1 (scenarios.json) + 2 завдання письма C1 (writing.json)
+- [ ] переклади es, pt, tr, pl, ru, en (i18n-extract + check-i18n ✓)
+- [ ] озвучка Kokoro (tts-kokoro.py) або звіт, чому ні
+- [ ] перевірка Playwright 390×844, світла/темна

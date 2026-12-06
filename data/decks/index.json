@@ -705,6 +705,36 @@
   "withEx": 50
  },
  {
+  "id": "phrases-c1",
+  "name": "Звороти освіченого мовця",
+  "emoji": "speaking",
+  "group": "general",
+  "level": "C1",
+  "desc": "Тактовно й точно: to be fair, as it were, I gather",
+  "count": 40,
+  "withEx": 40
+ },
+ {
+  "id": "concepts-c1",
+  "name": "Поняття для дискусій",
+  "emoji": "books",
+  "group": "general",
+  "level": "C1",
+  "desc": "Абстрактні іменники: the status quo, a backlash, integrity",
+  "count": 40,
+  "withEx": 40
+ },
+ {
+  "id": "feelings-c1",
+  "name": "Почуття й стосунки",
+  "emoji": "heart",
+  "group": "general",
+  "level": "C1",
+  "desc": "Вирази про емоції й людей: to strike a chord, to clear the air",
+  "count": 40,
+  "withEx": 40
+ },
+ {
   "id": "cnc",
   "name": "CNC і обробка",
   "emoji": "wrench",

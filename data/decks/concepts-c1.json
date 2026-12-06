@@ -1,0 +1,245 @@
+{
+ "id": "concepts-c1",
+ "cards": [
+  {
+   "en": "the status quo",
+   "uk": "існуючий стан речей; статус-кво",
+   "ex": "Some people will always defend the status quo.",
+   "exUk": "Дехто завжди захищатиме існуючий стан речей."
+  },
+  {
+   "en": "a slippery slope",
+   "uk": "небезпечна дорога (одна поступка тягне за собою інші)",
+   "ex": "Skipping one class is a slippery slope.",
+   "exUk": "Пропустиш одне заняття — і далі покотиться."
+  },
+  {
+   "en": "a double standard",
+   "uk": "подвійні стандарти",
+   "ex": "It's a double standard to criticise others for what you do yourself.",
+   "exUk": "Критикувати інших за те, що робиш сам, — це подвійні стандарти."
+  },
+  {
+   "en": "a sense of entitlement",
+   "uk": "відчуття, що тобі всі винні",
+   "ex": "His sense of entitlement made him difficult to work with.",
+   "exUk": "Через його відчуття, що всі йому винні, з ним було важко працювати."
+  },
+  {
+   "en": "integrity",
+   "uk": "чесність; порядність; принциповість",
+   "ex": "She's a woman of great integrity.",
+   "exUk": "Вона надзвичайно порядна людина."
+  },
+  {
+   "en": "complacency",
+   "uk": "самозаспокоєність; благодушність",
+   "ex": "Success can easily lead to complacency.",
+   "exUk": "Успіх легко призводить до самозаспокоєності."
+  },
+  {
+   "en": "accountability",
+   "uk": "відповідальність; підзвітність",
+   "ex": "There needs to be more accountability for how public money is spent.",
+   "exUk": "Має бути більше відповідальності за те, як витрачаються державні гроші."
+  },
+  {
+   "en": "empathy",
+   "uk": "емпатія; здатність співпереживати",
+   "ex": "Good doctors combine knowledge with empathy.",
+   "exUk": "Добрі лікарі поєднують знання з емпатією."
+  },
+  {
+   "en": "a stigma",
+   "uk": "тавро; суспільне засудження",
+   "ex": "There's still a stigma attached to asking for help.",
+   "exUk": "Просити про допомогу досі вважають чимось ганебним."
+  },
+  {
+   "en": "a taboo",
+   "uk": "табу; заборонена тема",
+   "ex": "In many families, money is still a taboo subject.",
+   "exUk": "У багатьох родинах гроші досі є забороненою темою."
+  },
+  {
+   "en": "a consensus",
+   "uk": "згода; консенсус",
+   "ex": "There's a growing consensus that we need more green spaces.",
+   "exUk": "Дедалі більше людей погоджуються, що нам потрібно більше зелених зон."
+  },
+  {
+   "en": "a backlash",
+   "uk": "хвиля невдоволення; різка негативна реакція",
+   "ex": "The new parking fees caused a huge backlash.",
+   "exUk": "Нові тарифи на паркування викликали хвилю обурення."
+  },
+  {
+   "en": "a loophole",
+   "uk": "лазівка (в законі, правилах)",
+   "ex": "They found a loophole in the rules and avoided paying.",
+   "exUk": "Вони знайшли лазівку в правилах і не заплатили."
+  },
+  {
+   "en": "a catalyst for",
+   "uk": "каталізатор; поштовх до",
+   "ex": "The trip to the Carpathians was a catalyst for change in her life.",
+   "exUk": "Подорож у Карпати стала поштовхом до змін у її житті."
+  },
+  {
+   "en": "a by-product",
+   "uk": "побічний продукт; побічний наслідок",
+   "ex": "Better sleep was a welcome by-product of giving up coffee.",
+   "exUk": "Кращий сон став приємним побічним наслідком відмови від кави."
+  },
+  {
+   "en": "a ripple effect",
+   "uk": "ланцюгова реакція; ефект хвилі",
+   "ex": "One closed shop can have a ripple effect on the whole street.",
+   "exUk": "Одна закрита крамниця може спричинити ланцюгову реакцію на всій вулиці."
+  },
+  {
+   "en": "the crux of the matter",
+   "uk": "суть справи; головне питання",
+   "ex": "The crux of the matter is that nobody asked the residents.",
+   "exUk": "Суть справи в тому, що мешканців ніхто не спитав."
+  },
+  {
+   "en": "a dilemma",
+   "uk": "дилема",
+   "ex": "I'm facing a real dilemma: stay in Kyiv or move closer to my parents.",
+   "exUk": "Переді мною справжня дилема: лишитися в Києві чи переїхати ближче до батьків."
+  },
+  {
+   "en": "a paradox",
+   "uk": "парадокс",
+   "ex": "It's a paradox that we have more ways to connect but feel lonelier.",
+   "exUk": "Парадокс у тому, що способів спілкуватися дедалі більше, а самотності — теж."
+  },
+  {
+   "en": "a conflict of interest",
+   "uk": "конфлікт інтересів",
+   "ex": "Judging your friend's cake would be a conflict of interest.",
+   "exUk": "Оцінювати торт свого друга — це конфлікт інтересів."
+  },
+  {
+   "en": "scepticism",
+   "uk": "скептицизм; недовіра",
+   "ex": "The new diet was met with a healthy dose of scepticism.",
+   "exUk": "Нову дієту зустріли зі здоровою часткою скептицизму."
+  },
+  {
+   "en": "hypocrisy",
+   "uk": "лицемірство",
+   "ex": "It's sheer hypocrisy to preach recycling and then fly every weekend.",
+   "exUk": "Закликати до сортування сміття, а потім літати щовихідних — чисте лицемірство."
+  },
+  {
+   "en": "a prejudice against",
+   "uk": "упередження проти",
+   "ex": "Some people still have a prejudice against tattoos.",
+   "exUk": "Дехто досі упереджено ставиться до татуювань."
+  },
+  {
+   "en": "a discrepancy",
+   "uk": "розбіжність; невідповідність",
+   "ex": "There's a discrepancy between the price online and in the shop.",
+   "exUk": "Ціна в інтернеті й у магазині не збігається."
+  },
+  {
+   "en": "a rationale",
+   "uk": "обґрунтування; логіка (рішення)",
+   "ex": "I don't understand the rationale behind closing the library.",
+   "exUk": "Я не розумію, чим обґрунтоване закриття бібліотеки."
+  },
+  {
+   "en": "the bigger picture",
+   "uk": "загальна картина; ширший контекст",
+   "ex": "Try not to worry about details and look at the bigger picture.",
+   "exUk": "Не переймайся дрібницями, подивися на загальну картину."
+  },
+  {
+   "en": "a misnomer",
+   "uk": "невдала (оманлива) назва",
+   "ex": "\"Fast food\" is a misnomer if you wait forty minutes for it.",
+   "exUk": "«Фастфуд» — оманлива назва, якщо чекаєш його сорок хвилин."
+  },
+  {
+   "en": "an anomaly",
+   "uk": "аномалія; відхилення від норми",
+   "ex": "A warm January is no longer an anomaly.",
+   "exUk": "Теплий січень — уже не аномалія."
+  },
+  {
+   "en": "an ethos",
+   "uk": "дух; цінності (спільноти, місця)",
+   "ex": "The school has a strong ethos of kindness.",
+   "exUk": "У школі панує дух доброти."
+  },
+  {
+   "en": "apathy",
+   "uk": "апатія; байдужість",
+   "ex": "Voter apathy is a problem in many countries.",
+   "exUk": "Байдужість виборців — проблема в багатьох країнах."
+  },
+  {
+   "en": "cynicism",
+   "uk": "цинізм",
+   "ex": "His cynicism is just a way of protecting himself.",
+   "exUk": "Його цинізм — лише спосіб захиститися."
+  },
+  {
+   "en": "autonomy",
+   "uk": "самостійність; автономія",
+   "ex": "Teenagers need a certain amount of autonomy.",
+   "exUk": "Підліткам потрібна певна самостійність."
+  },
+  {
+   "en": "dignity",
+   "uk": "гідність",
+   "ex": "Everyone deserves to be treated with dignity.",
+   "exUk": "Кожен заслуговує, щоб до нього ставилися з гідністю."
+  },
+  {
+   "en": "solidarity",
+   "uk": "солідарність; згуртованість",
+   "ex": "The neighbours showed real solidarity after the flood.",
+   "exUk": "Після повені сусіди виявили справжню згуртованість."
+  },
+  {
+   "en": "transparency",
+   "uk": "прозорість; відкритість",
+   "ex": "Residents want more transparency about how decisions are made.",
+   "exUk": "Мешканці хочуть більше прозорості в ухваленні рішень."
+  },
+  {
+   "en": "a phenomenon",
+   "uk": "явище; феномен",
+   "ex": "Binge-watching is a fairly recent phenomenon.",
+   "exUk": "Перегляд серіалів запоєм — досить нове явище."
+  },
+  {
+   "en": "a paradigm shift",
+   "uk": "докорінна зміна підходу",
+   "ex": "Working from home was a paradigm shift for many people.",
+   "exUk": "Робота з дому стала для багатьох докорінною зміною підходу."
+  },
+  {
+   "en": "a tipping point",
+   "uk": "переломний момент; точка неповернення",
+   "ex": "For Iryna, the tipping point came when she missed her son's concert.",
+   "exUk": "Для Ірини переломний момент настав, коли вона пропустила концерт сина."
+  },
+  {
+   "en": "irony",
+   "uk": "іронія",
+   "ex": "The irony is that the fitness instructor took the lift.",
+   "exUk": "Іронія в тому, що інструктор з фітнесу поїхав ліфтом."
+  },
+  {
+   "en": "a pitfall",
+   "uk": "пастка; підводний камінь",
+   "ex": "One of the pitfalls of renting is that you can't redecorate.",
+   "exUk": "Один з підводних каменів оренди — не можна зробити ремонт на свій смак."
+  }
+ ]
+}
