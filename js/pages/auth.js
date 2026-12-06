@@ -13,7 +13,7 @@ import { txGroup, txRow, txRows, txPrimary, txResult } from '../ui/tiles.js';
 import { DOCS_VERSION } from './about.js';
 import { exportMyData, deleteAccount } from '../account.js';
 import { setAiConsent, AI_CONSENT_V } from '../aiconsent.js';
-import { logConsent } from '../consent.js';
+import { logConsent, needsTransferConsent, XFER_V } from '../consent.js';
 
 const MIN_LEN = 8;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -243,14 +243,16 @@ function loginView(view, initial) {
   const termsB = box('auth-agree', true, 'Приймаю ', h('a', { href: '#/about/terms', target: '_blank' }, 'Умови користування'));
   const privB = box('auth-priv', true, 'Ознайомився(-лась) з ', h('a', { href: '#/about/privacy', target: '_blank' }, 'Політикою приватності'), ' і згоден(-на) з обробкою даних, потрібних для роботи застосунку');
   const ageB = box('auth-age', true, `Мені виповнилось ${MIN_AGE} років, і дата народження вказана правдиво`);
+  // поза Європою — окрема згода на передачу даних за кордон (ЄС і США), docs/legal/markets.md W2
+  const xferB = needsTransferConsent() ? box('auth-xfer', true, 'Згоден(-на), що мої дані зберігаються й обробляються за межами моєї країни — в ЄС і США, як описано в Політиці приватності') : null;
   const agreeB = termsB;
   const aiB = box('auth-ai', false, 'Увімкнути AI-вчителя: мої повідомлення й мовлення в розмовах передаються Google Gemini (можна змінити в «Налаштуваннях»)');
   const mailB = box('auth-mail', false, 'Надсилати на пошту поради й нагадування про заняття (можна відписатися будь-коли)');
   const agreeInp = agreeB.inp;
-  const req = [termsB, privB, ageB];
+  const req = [termsB, privB, ageB, ...(xferB ? [xferB] : [])];
   const all = h('button.linkbtn.xs', { type: 'button', onclick: () => { const on = !req.every(b => b.inp.checked); req.forEach(b => { b.inp.checked = on; }); } }, 'Позначити все');
   const agree = h('div.stack.auth-consents',
-    h('fieldset.auth-consents', h('legend.xs.dim', h('span', 'Обов\'язково'), ' ', all), termsB.el, privB.el, ageB.el),
+    h('fieldset.auth-consents', h('legend.xs.dim', h('span', 'Обов\'язково'), ' ', all), termsB.el, privB.el, ageB.el, xferB ? xferB.el : null),
     h('fieldset.auth-consents', h('legend.xs.dim', 'За бажанням'), aiB.el, mailB.el));
   const perks = h('ul.auth-perks', ...[['seal-check', 'Безкоштовно'], ['chalkboard-teacher', 'AI-вчитель текстом і голосом'], ['arrow-clockwise', 'Прогрес на всіх пристроях']]
     .map(([i, t]) => h('li', ic(i, { size: 16 }), h('span', t))));
@@ -320,7 +322,7 @@ function loginView(view, initial) {
       const local = email.split('@')[0];
       if ((local.length >= 3 && p1.toLowerCase().includes(local)) || p1.toLowerCase() === email) { feedback(msg, 'no', 'Пароль схожий на email — оберіть інший.'); pass.input.focus(); return; }
       const miss = req.find(b => !b.inp.checked);
-      if (miss) { feedback(msg, 'no', miss === ageB ? `Підтвердьте, що вам виповнилось ${MIN_AGE} років.` : miss === privB ? 'Підтвердьте, що ознайомились з Політикою приватності.' : 'Прийміть Умови користування.'); miss.inp.focus(); return; }
+      if (miss) { feedback(msg, 'no', miss === ageB ? `Підтвердьте, що вам виповнилось ${MIN_AGE} років.` : miss === privB ? 'Підтвердьте, що ознайомились з Політикою приватності.' : miss === xferB ? 'Підтвердьте згоду на зберігання даних за межами вашої країни.' : 'Прийміть Умови користування.'); miss.inp.focus(); return; }
     }
     feedback(msg, '', '');
     btn.run(async () => {
@@ -346,10 +348,12 @@ function loginView(view, initial) {
           const name = nameInp.value.trim().slice(0, 40);
           store.setProf({ terms: { v: DOCS_VERSION, at: now, age18: true, ageCheck: 'dob' },
             emailConsent: { v: 1, at: now, on: mailB.inp.checked },
+            ...(xferB ? { transferConsent: { v: XFER_V, at: now } } : {}),
             ...(name ? { about: { ...(store.prof().about || {}), name } } : {}) });
           if (aiB.inp.checked) setAiConsent(true, 'signup');
           logConsent(['terms', 'privacy', 'age18'], true, DOCS_VERSION, 'signup');
           logConsent(['email'], mailB.inp.checked, '1', 'signup');
+          if (xferB) logConsent(['privacy'], true, XFER_V, 'signup');   // окремий запис: згода на передачу за кордон
           await afterLogin('Акаунт створено. Ласкаво просимо!');
         }
       } catch (err) {

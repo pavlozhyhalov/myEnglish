@@ -15,6 +15,15 @@ export function logConsent(kinds, granted, version, source = 'app') {
   return flushConsents();
 }
 
+/** Згода на передачу даних за кордон (ринки поза ЄС/ЄЕЗ: Ізраїль, Грузія, Вірменія, ПАР, Індія тощо — docs/legal/markets.md, W2).
+ *  Країну не питаємо: показуємо, якщо часовий пояс пристрою не європейський (для ЄС підстава — SCC/DPF, згода не потрібна). */
+export const XFER_V = 'xfer-1';
+const EU_ATLANTIC = ['Atlantic/Canary', 'Atlantic/Madeira', 'Atlantic/Azores', 'Atlantic/Reykjavik', 'Atlantic/Faroe'];
+export function needsTransferConsent(tz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch { return ''; } })()) {
+  if (!tz) return false;
+  return !(tz.startsWith('Europe/') || EU_ATLANTIC.includes(tz));
+}
+
 let busy = null;
 export function flushConsents() {
   if (busy) return busy;
