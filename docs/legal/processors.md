@@ -12,7 +12,7 @@
 | Сервіси web push (Google FCM, Mozilla, Apple Web Push, Microsoft) | лише адреса підписки й зашифрований вміст сповіщення | різні | вміст шифрується end-to-end (RFC 8291) — сервіс не бачить тексту | — | ✅ |
 | **Google LLC** (Gmail) | листи акаунта (SMTP від support@speakavo.com), вхідні звернення на support@/privacy@ (пересилання) | глобально | ⚠ звичайний Gmail — **без DPA** (DPA є лише в Google Workspace) | так | ⏳ власник: перейти на Google Workspace (≈ $7/міс) або провайдера пошти з DPA і серверами в ЄС (Brevo/Resend — є безкоштовні тарифи) до відкриття реєстрації |
 | **Cloudflare Inc.** (Pages, Email Routing) | сайт speakavo.com (IP у журналах), пересилання пошти support@/privacy@ | глобально | той самий DPA Cloudflare | DPF, SCC | ✅ з 29.11 |
-| ⏳ Провайдер пошти (Resend / Brevo / Amazon SES) | email, текст листів | обрати з серверами в ЄС | DPA провайдера | — | при запуску розсилок |
+| ⏳ **Brevo** (Sendinblue SAS, Франція) — запланований, після підключення | email, ім'я для звертання, текст навчальних листів, статуси доставки | ЄС (Франція/Німеччина) | brevo.com/legal/termsofuse — DPA входить в умови; прийняти в акаунті | ні (субпроцесори — перевірити список Brevo) | ⏳ власник: акаунт Brevo, домен `speakavo.com` (SPF/DKIM/DMARC), ключ `BREVO_API_KEY` — див. `docs/launch/email-plan.md` §5 |
 
 Перевірка сертифікації DPF: dataprivacyframework.gov → List (Supabase, Google, Cloudflare, GitHub, Apple — усі мають чинну участь станом на 2026 рік; звіряти раз на рік).
 
