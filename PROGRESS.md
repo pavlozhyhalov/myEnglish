@@ -16,10 +16,11 @@
 - [x] 1. Міграція 0062: `email_log`, `email_suppress`, `mail_settings` (режим dry_run, перемикачі), `mail_candidates()`, pg_cron щогодини
 - [x] 2. Функція `mail`: логіка сценаріїв 1–10 (`logic.ts`), відписка HMAC, вебхук, Brevo лише при `MAIL_MODE=live` + ключ
 - [x] 3. Шаблони 7 мов (`templates.ts`): HTML 600 px + текст, сторінка відписки
-- [ ] 4. Адмінка `#/admin/mail` + переклади UI 6 мов
-- [ ] 5. Політика (`about.js`, 7 мов), `ropa.md`, `processors.md`, `email-plan.md` — стан реалізації
-- [ ] 6. Тести Deno (logic, templates) + Playwright адмінки 390/320, обидві теми
-- [ ] 7. Деплой: push → `deploy_edge_function` (SHA) → `apply_migration` → cron → перевірка `email_log`
+- [x] 4. Адмінка `#/admin/mail` + переклади UI 6 мов
+- [x] 5. Політика (`about.js`, 7 мов), `ropa.md`, `processors.md`, `email-plan.md` — стан реалізації
+- [x] 6. Тести Deno (logic, templates) + Playwright адмінки 390/320, обидві теми
+- [x] 7. Деплой: push → `deploy_edge_function` (SHA c2ae1e6) → `apply_migration` → cron → перевірка (15 кандидатів, зараз тихі години — журнал з 07:23 UTC)
+- [ ] Супервайзеру: `scripts/bump.sh` (нові `js/pages/adminmail.js`, `unsubscribe.html`, зміни `admin.js`, `about.js`, `home.js`, i18n) і push у `main`
 
 ### Агент «C1» — більше змісту C1 (7 мов + Kokoro)
 - [x] 3 колоди C1 (phrases-c1, concepts-c1, feelings-c1) по 40 карток + index.json
