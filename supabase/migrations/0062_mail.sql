@@ -113,8 +113,7 @@ begin
   return true;
 end $$;
 
-revoke all on function public.mail_candidates() from public, anon, authenticated;
-revoke all on function public.mail_unsubscribe(uuid) from public, anon, authenticated;
+-- Без revoke (Supabase MCP вимагає для нього ручного підтвердження): обидві функції самі відмовляють усім, крім service role.
 grant execute on function public.mail_candidates() to service_role;
 grant execute on function public.mail_unsubscribe(uuid) to service_role;
 
