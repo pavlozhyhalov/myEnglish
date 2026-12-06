@@ -198,3 +198,44 @@
 
 **Філіппіни.** Data Privacy Act 2012 (RA 10173) екстериторіальний. За його визначенням **вік — «чутлива персональна інформація»** (ми збираємо дату народження), а Циркуляр NPC 2022-04 вимагає реєстрації DPO і систем обробки від 1 000 осіб із чутливою інформацією (або 250 працівників); незареєстровані подають нотаріальну декларацію про звільнення. Чи поширюється реєстрація на іноземця без присутності («operating in the Philippines») — **не перевірено**. EF 2025: 569 (№28) — люди вже говорять, мотив — IELTS і робота за кордоном; англійський інтерфейс підходить; платоспроможність низька. Вердикт: пізніше — з'ясувати реєстрацію NPC для іноземців.
 Джерела: https://privacy.gov.ph/wp-content/uploads/2023/05/Circular-2022-04.pdf ; https://insightplus.bakermckenzie.com/bm/data-technology/philippines-new-npc-circular-on-registration-of-data-protection-officers-and-data-processing-systems-takes-effect_1 ; https://www.thestar.com.my/news/education/2025/11/21/malaysians-lead-asia-in-english-proficiency-says-survey
+
+### Південна Азія
+
+**Індія.** DPDP Act 2023 + DPDP Rules 2025 (повідомлено 14.11.2025), впровадження поетапно: правила про менеджерів згоди — через 12 місяців (11.2026), основні обов'язки (повідомлення, згода, безпека, витоки, передача) — через 18 місяців, **травень 2027**. Закон екстериторіальний (пропонування послуг в Індії); передача за кордон дозволена, крім країн, які уряд обмежить; представника для звичайних (не «значних») фідуціаріїв нема. Діти — до 18 (у нас 18+). Окремо: оскільки учні переписуються між собою, застосунок може вважатися «посередником» за IT Rules 2021 — тоді в Політиці потрібен контакт «Grievance Officer» (W3) — не перевірено пошуком. Попит: величезний обсяг, мотив — робота/IELTS/міграція, англійський інтерфейс підходить (рівні B1+), але платоспроможність низька й наш мінімум ціни високий для Індії. Вердикт: так після W1, W3; до травня 2027 — привести повідомлення й згоду у відповідність DPDP Rules.
+Джерела: https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf ; https://www.india-briefing.com/news/dpdp-rules-2025-india-data-protection-law-compliance-40769.html ; https://yourstory.com/2025/11/digital-personal-data-protection-dpdp-rules-2025-rollout-over-18-months
+
+**Пакистан.** Загального закону про захист даних нема (проєкт 2023 у парламенті; політика управління даними 2026 — лише консультація). Діє PECA 2016 (кіберзлочини; PTA блокує контент). Попит: великий обсяг, англійський інтерфейс, дуже низька платоспроможність. Вердикт: так після W1; низький пріоритет.
+Джерела: https://chambers.com/practice-guides/guides/data-protection-privacy-2026/pakistan/law-and-practice ; https://tribune.com.pk/story/2625470/pakistan-can-no-longer-wait-for-personal-data-protection-law
+
+**Бангладеш.** Вітрини App Store нема (немає в переліку Apple). Вердикт: ні (лише PWA, яка й так доступна).
+
+**Шрі-Ланка.** PDPA 2022 + поправки (закон № 22/2025, сертифіковано 30.10.2025); екстериторіальний (націлення/моніторинг); основні обов'язки ще не набрали чинності (дати переносились). Попит низький. Вердикт: так після W1, W2; низький пріоритет.
+Джерела: https://dpa.gov.lk/acts/22-2025_E_251104_201549.pdf ; https://www.biometricupdate.com/202511/sri-lanka-nods-personal-data-protection-act-amendments
+
+**Непал.** Директива про використання соцмереж (2023): платформи мають реєструватися в уряді; 04.09.2025 заблоковано 26 незареєстрованих (Facebook, YouTube, X…), 09.09.2025 блокування скасовано після протестів із загиблими; сама вимога реєстрації — чинна чи ні, не перевірено. Наші чати й групи можуть вважатися «соцмережею». Попит низький. Вердикт: ні зараз.
+Джерела: https://kathmandupost.com/national/2025/09/04/nepal-bans-facebook-and-other-major-social-media-platforms-over-non-compliance ; https://techcrunch.com/2025/09/04/nepal-blocks-facebook-instagram-youtube-x-over-rule-breach-amid-censorship-concerns
+
+### Африка
+
+**Нігерія.** NDPA 2023 + GAID 2025 (чинна з 19.09.2025): організація вважається такою, що «діє в Нігерії», навіть без місцезнаходження там; «контролери великого значення» (рівні Ultra/Extra/Ordinary High) мають зареєструватися в NDPC, сплачувати збір і подавати щорічний аудит (до 31 березня). Поріг (у деяких оглядах — від 200 суб'єктів за 6 місяців) і збори — у Додатку 7 GAID, **не перевірено**. Попит: великий обсяг, англійська вже офіційна, мотив — міграція й IELTS; низька платоспроможність. Вердикт: пізніше — з'ясувати поріг реєстрації.
+Джерела: https://ndpc.gov.ng/wp-content/uploads/2025/07/NDP-ACT-GAID-2025-MARCH-20TH.pdf ; https://privacymatters.dlapiper.com/2025/06/nigeria-ndpc-issues-gaid-key-compliance-insights/ ; https://www.mondaq.com/nigeria/data-protection/1702196/the-guidance-notice-on-the-registration-of-data-controllers-and-processors-of-major-importance
+
+**Кенія.** Data Protection Act 2019 діє на дані осіб у Кенії, де б не був контролер. Регламент про реєстрацію (LN 265/2021, з 14.07.2022): загальне звільнення для обороту < 5 млн шилінгів і < 10 працівників, але **освіта — у переліку секторів обов'язкової реєстрації** (як це поєднується зі звільненням і чи діє для іноземця — не перевірено). Вердикт: ні зараз (реєстрація ODPC, платна).
+Джерела: https://new.kenyalaw.org/akn/ke/act/ln/2021/265/eng@2022-12-31 ; https://www.odpc.go.ke/wp-content/uploads/2024/02/ODPC-Guidance-Note-on-Registration-of-Data-Controllers-and-Data-Processors.pdf ; https://iapp.org/news/a/kenya-odpc-flags-business-sectors-for-required-registration
+
+**Гана.** Data Protection Act 2012, ст. 27: усі контролери реєструються в Комісії; для іноземця без присутності — не перевірено; проєкт закону 2025 прямо звільняє не встановлених у Гані від реєстрації (за умов), але не ухвалений. Вердикт: пізніше (не перевірено).
+Джерела: https://moc.gov.gh/wp-content/uploads/2023/03/DATA-PROTECTION-BILL.pdf ; https://www.dataguidance.com/notes/ghana-data-protection-overview
+
+**ПАР.** POPIA ст. 3: діє на «відповідальну сторону», не зареєстровану в ПАР, якщо вона використовує автоматизовані засоби в ПАР (не лише транзит); наукові статті визнають, що збір через пристрій учня в ПАР, імовірно, підпадає. Обов'язки: інформаційний офіцер (за замовчуванням — сам розробник; реєстрація в Регуляторі — для іноземця не перевірено), передача за кордон (ст. 72) — за згодою або договором. Попит середній (англомовні, але багато тих, для кого англійська — друга мова), платоспроможність середня. Вердикт: так після W1, W2, W3.
+Джерела: https://www.saflii.org/za/journals/PER/2024/48.html ; https://www.linklaters.com/insights/data-protected/data-protected---south-africa ; https://cms.law/en/int/expert-guides/cms-expert-guide-to-data-protection-and-cyber-security-laws/south-africa
+
+**Ангола.** Закон 22/11: обробка потребує попереднього повідомлення або дозволу Агенції захисту даних (APD); передача за кордон — під контролем APD; відомий штраф $150 000 компанії за незаконну передачу даних у Британію без повідомлення APD. Проєкт нової редакції — консультація 03–04.2025, не ухвалено. Португальська підходить, але вердикт: ні.
+Джерела: https://cms.law/en/int/expert-guides/cms-expert-guide-to-data-protection-and-cyber-security-laws/angola ; https://www.hunton.com/privacy-and-cybersecurity-law-blog/angola-passes-personal-data-protection-law
+
+**Мозамбік.** Загального закону нема (проєкт у парламенті, станом на 09.2026 не ухвалено); DLA Piper згадує попереднє повідомлення INTIC при обробці (не перевірено, сторінка без дати) і відсутність обмежень на передачу. Португальська підходить; платоспроможність дуже низька. Вердикт: так після W1; низький пріоритет; стежити за законом.
+Джерела: https://www.plmj.com/en/knowledge/informative-notes/Mozambique-Personal-Data-Protection-Bill/34166/ ; https://www.dlapiperdataprotection.com/?c=MZ&t=law
+
+**Кабо-Верде.** Закон 133/V/2001 (зміни 2013 і 2021): передача в країну без адекватного захисту — **з дозволу CNPD**, навіть якщо є згода. Ринок дуже малий (≈ 0,5 млн). Вердикт: ні.
+Джерела: https://ictpolicyafrica.org/en/document/7qd8wf9c3qa ; https://gpg-pdf.chambers.com/Doing-Business-In-2026/140/
+
+Інші португаломовні (Гвінея-Бісау, Сан-Томе і Принсіпі — вітрини є, Gemini є) — дуже малі ринки, окремо не перевірялись. Східний Тимор — нема вітрини App Store.
