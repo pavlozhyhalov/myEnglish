@@ -9673,6 +9673,611 @@
   ]
  },
  {
+  "id": "c1-loneliness",
+  "level": "C1",
+  "topic": "relationships",
+  "title": "Connected but Alone",
+  "titleUk": "На зв'язку, але самотні",
+  "text": [
+   "We have never had more ways to stay in touch. A message can cross the world in under a second, and most of us carry hundreds of contacts in our pockets. And yet surveys in many countries suggest that loneliness is on the rise, not only among the elderly, as one might expect, but also among people in their twenties and thirties. In 2018 the British government went as far as appointing a minister for loneliness, a move that was greeted with a mixture of amusement and relief.",
+   "Part of the problem lies in what we mean by the word. Loneliness is not the same as being alone. Plenty of people relish solitude, and some feel most isolated at a crowded party. Psychologists define loneliness as the gap between the relationships we have and the relationships we want. It is, in other words, a matter of quality rather than quantity: a single friend who truly listens can matter more than a thousand followers.",
+   "This may explain why digital contact so often leaves us feeling short-changed. Scrolling through other people's highlights invites comparison, and a quick reaction to a photo is no substitute for a long conversation. That said, it would be simplistic to blame technology alone. Longer working hours, frequent moves for work or study and the decline of clubs, choirs and religious communities have all eroded the places where friendships used to grow almost by accident.",
+   "Researchers have also found that loneliness is far from harmless. Prolonged isolation has been linked to poorer sleep, higher blood pressure and a weaker immune system, with some studies comparing its effects on health to those of smoking. Perhaps more worryingly, lonely people tend to become more wary of others, which makes it even harder for them to reach out. The condition, in short, can feed on itself.",
+   "The remedies on offer are refreshingly modest. Community gardens, shared meals, walking groups and even simply chatting to the same neighbour every morning have all been shown to help. None of them is revolutionary, but each creates what sociologists call 'weak ties' — casual, low-pressure contact that can gradually deepen into something more. Loneliness, it seems, is rarely cured by grand gestures. More often it is eased, one ordinary conversation at a time."
+  ],
+  "glossary": [
+   {
+    "w": "relief",
+    "uk": "полегшення"
+   },
+   {
+    "w": "relish",
+    "uk": "насолоджуватися, смакувати"
+   },
+   {
+    "w": "solitude",
+    "uk": "усамітнення"
+   },
+   {
+    "w": "isolated",
+    "uk": "ізольований, самотній"
+   },
+   {
+    "w": "short-changed",
+    "uk": "обділений, ошуканий"
+   },
+   {
+    "w": "highlights",
+    "en": "highlight",
+    "uk": "найкращі моменти"
+   },
+   {
+    "w": "substitute",
+    "uk": "заміна"
+   },
+   {
+    "w": "simplistic",
+    "uk": "спрощений, примітивний"
+   },
+   {
+    "w": "decline",
+    "uk": "занепад, спад"
+   },
+   {
+    "w": "choirs",
+    "en": "choir",
+    "uk": "хор"
+   },
+   {
+    "w": "eroded",
+    "en": "erode",
+    "uk": "підточувати, руйнувати"
+   },
+   {
+    "w": "prolonged",
+    "uk": "тривалий"
+   },
+   {
+    "w": "immune system",
+    "uk": "імунна система"
+   },
+   {
+    "w": "wary",
+    "uk": "насторожений, обережний"
+   },
+   {
+    "w": "reach out",
+    "uk": "звернутися, простягнути руку"
+   },
+   {
+    "w": "feed on itself",
+    "uk": "підживлювати саму себе"
+   },
+   {
+    "w": "remedies",
+    "en": "remedy",
+    "uk": "засіб, ліки"
+   },
+   {
+    "w": "weak ties",
+    "uk": "слабкі зв'язки (побіжні знайомства)"
+   },
+   {
+    "w": "eased",
+    "en": "ease",
+    "uk": "полегшувати, пом'якшувати"
+   }
+  ],
+  "questions": [
+   {
+    "q": "According to the text, who is affected by rising loneliness?",
+    "options": [
+     "Young adults as well as older people",
+     "Only elderly people",
+     "Mainly teenagers",
+     "Only people who live alone"
+    ],
+    "why": "Not only among the elderly… but also among people in their twenties and thirties — і молоді дорослі."
+   },
+   {
+    "q": "How do psychologists define loneliness?",
+    "options": [
+     "As the gap between the relationships we have and those we want",
+     "As spending a lot of time alone",
+     "As having fewer than ten friends",
+     "As a fear of crowds"
+    ],
+    "why": "The gap between the relationships we have and the relationships we want — розрив між бажаним і наявним."
+   },
+   {
+    "q": "What is the writer's view of technology's role?",
+    "options": [
+     "It plays a part, but other social changes matter too",
+     "It is the only cause of loneliness",
+     "It has solved the problem",
+     "It has nothing to do with loneliness"
+    ],
+    "why": "It would be simplistic to blame technology alone — інші зміни теж мають значення."
+   },
+   {
+    "q": "Why can loneliness 'feed on itself'?",
+    "options": [
+     "Lonely people become more wary, so it gets harder to connect",
+     "Lonely people sleep too much",
+     "It spreads from person to person",
+     "It makes people more sociable"
+    ],
+    "why": "Lonely people tend to become more wary of others, which makes it even harder for them to reach out."
+   },
+   {
+    "q": "What kind of solutions does the writer favour?",
+    "options": [
+     "Small, everyday forms of contact",
+     "Expensive government programmes",
+     "New social media apps",
+     "Moving to a bigger city"
+    ],
+    "why": "Rarely cured by grand gestures… eased, one ordinary conversation at a time — прості щоденні контакти."
+   }
+  ]
+ },
+ {
+  "id": "c1-repair-culture",
+  "level": "C1",
+  "topic": "life",
+  "title": "Mend, Don't Spend",
+  "titleUk": "Лагодь, а не купуй",
+  "text": [
+   "On the first Saturday of every month, a community hall in a northern English town fills with an unusual collection of objects: wobbly lamps, silent radios, jackets with broken zips and toasters that have given up the ghost. Their owners have come to a repair café, where volunteers with soldering irons and sewing machines spend the afternoon bringing things back to life, free of charge. The idea, which began in Amsterdam in 2009, has since spread to thousands of towns and cities around the world.",
+   "For a generation raised on cheap goods and next-day delivery, the appeal may seem puzzling. Why spend an afternoon fixing a kettle that costs less than a takeaway to replace? Regulars give a range of answers. Some are motivated by environmental concerns, pointing out that electronic waste is among the fastest-growing kinds of rubbish. Others simply enjoy the satisfaction of understanding how things work. Many, though, come for the company as much as the repairs.",
+   "Repair cafés have also become a focal point for a broader debate about how products are designed. Critics argue that many modern devices are deliberately made difficult to open, with glued-in batteries and parts that are unavailable to the public. Manufacturers counter that such designs make products thinner, lighter and more resistant to water and dust. Nevertheless, a growing number of governments, including the European Union, have introduced rules that require spare parts and repair information to be made available for longer.",
+   "There is a cultural shift at work too. Mending was once a routine part of life — grandparents in Ukraine, as in Britain, darned socks, re-soled shoes and kept a drawer full of screws 'just in case'. Over a few decades, these habits came to look old-fashioned, even slightly embarrassing. Now, visible mending is enjoying something of a revival, with patched jeans and repaired ceramics celebrated online as a mark of character rather than of poverty.",
+   "None of this is likely to bring the throwaway economy to a halt. Repairing a phone still takes skill, patience and, often, money. Yet the movement has succeeded in reframing a basic question. Instead of asking, 'Is it worth fixing?', more people are beginning to ask, 'Is it worth throwing away?' That small change in perspective may prove more durable than any toaster."
+  ],
+  "glossary": [
+   {
+    "w": "wobbly",
+    "uk": "хиткий"
+   },
+   {
+    "w": "given up the ghost",
+    "en": "give up the ghost",
+    "uk": "віддати богові душу (зламатися назавжди)"
+   },
+   {
+    "w": "soldering irons",
+    "en": "soldering iron",
+    "uk": "паяльник"
+   },
+   {
+    "w": "free of charge",
+    "uk": "безкоштовно"
+   },
+   {
+    "w": "appeal",
+    "uk": "привабливість"
+   },
+   {
+    "w": "puzzling",
+    "uk": "дивний, незрозумілий"
+   },
+   {
+    "w": "takeaway",
+    "uk": "їжа на виніс"
+   },
+   {
+    "w": "regulars",
+    "en": "regular",
+    "uk": "постійний відвідувач"
+   },
+   {
+    "w": "focal point",
+    "uk": "центр уваги"
+   },
+   {
+    "w": "deliberately",
+    "uk": "навмисно"
+   },
+   {
+    "w": "glued-in",
+    "uk": "вклеєний"
+   },
+   {
+    "w": "counter",
+    "uk": "заперечувати"
+   },
+   {
+    "w": "spare parts",
+    "uk": "запчастини"
+   },
+   {
+    "w": "darned",
+    "en": "darn",
+    "uk": "штопати"
+   },
+   {
+    "w": "re-soled",
+    "en": "re-sole",
+    "uk": "міняти підошву"
+   },
+   {
+    "w": "revival",
+    "uk": "відродження"
+   },
+   {
+    "w": "patched",
+    "uk": "залатаний"
+   },
+   {
+    "w": "throwaway",
+    "uk": "одноразовий, «викинь і купи нове»"
+   },
+   {
+    "w": "reframing",
+    "en": "reframe",
+    "uk": "переосмислювати"
+   },
+   {
+    "w": "durable",
+    "uk": "довговічний"
+   }
+  ],
+  "questions": [
+   {
+    "q": "What happens at a repair café?",
+    "options": [
+     "Volunteers fix people's broken items for free",
+     "People sell second-hand goods",
+     "Shops offer discounts on new products",
+     "Visitors learn to build furniture"
+    ],
+    "why": "Volunteers… bringing things back to life, free of charge — волонтери безкоштовно лагодять речі."
+   },
+   {
+    "q": "Which reason for attending is NOT mentioned?",
+    "options": [
+     "Earning extra money",
+     "Concern for the environment",
+     "Curiosity about how things work",
+     "Meeting other people"
+    ],
+    "why": "У тексті: environmental concerns, satisfaction of understanding how things work, company — про заробіток ні слова."
+   },
+   {
+    "q": "How do manufacturers justify hard-to-open designs?",
+    "options": [
+     "They make devices thinner, lighter and more resistant",
+     "They are cheaper for customers to repair",
+     "They are required by law",
+     "They reduce electronic waste"
+    ],
+    "why": "Manufacturers counter that such designs make products thinner, lighter and more resistant to water and dust."
+   },
+   {
+    "q": "What does the writer say about visible mending today?",
+    "options": [
+     "It is increasingly seen as a sign of character",
+     "It is still considered embarrassing",
+     "It is only popular among older people",
+     "It is banned in some shops"
+    ],
+    "why": "Celebrated online as a mark of character rather than of poverty — ознака характеру."
+   },
+   {
+    "q": "What is the main achievement of the repair movement, according to the writer?",
+    "options": [
+     "It has changed the way people think about throwing things away",
+     "It has ended the throwaway economy",
+     "It has made phones easy to repair",
+     "It has lowered the price of new goods"
+    ],
+    "why": "The movement has succeeded in reframing a basic question… 'Is it worth throwing away?'"
+   }
+  ]
+ },
+ {
+  "id": "c1-sleep",
+  "level": "C1",
+  "topic": "health",
+  "title": "The Most Underrated Habit",
+  "titleUk": "Найбільш недооцінена звичка",
+  "text": [
+   "Few things are as widely praised and as routinely neglected as sleep. We admire people who claim to get by on five hours a night and treat a long lie-in as a guilty pleasure. Yet sleep scientists are close to unanimous: most adults need between seven and nine hours, and the number of people who can genuinely thrive on less is vanishingly small. The rest of us are simply accustomed to feeling tired.",
+   "Far from being a passive state, sleep is a period of intense activity. During the night the brain sorts and stores the day's experiences, strengthening some memories and discarding others. It also appears to clear away waste products that build up while we are awake. Deprive it of that opportunity, and the consequences are felt almost immediately: concentration slips, reactions slow down and we become noticeably more irritable and impulsive.",
+   "The long-term picture is more troubling still. Chronic lack of sleep has been associated with weight gain, heart disease and a greater risk of depression. Crucially, the damage is not easily undone by a weekend of catching up. Sleep debt, as researchers call it, accumulates quietly, and the people carrying the most of it are often the least aware of their own impairment.",
+   "Teenagers are a case in point. During adolescence, the body clock shifts by up to two hours, so that falling asleep before midnight becomes genuinely difficult. Expecting a sixteen-year-old to be alert at eight in the morning is, biologically speaking, a bit like asking an adult to sit an exam at six. Some schools that have experimented with later start times report better attendance, improved results and, perhaps unsurprisingly, fewer arguments at the breakfast table.",
+   "So what can be done? Experts tend to recommend unglamorous habits rather than gadgets: going to bed and getting up at roughly the same time, keeping the bedroom cool and dark, and putting the phone away an hour before sleep. Perhaps the hardest change, however, is a cultural one. As long as exhaustion is worn as a badge of honour, sleep will continue to be the first thing we sacrifice — and one of the last things we can afford to lose."
+  ],
+  "glossary": [
+   {
+    "w": "routinely",
+    "uk": "постійно, як звичайно"
+   },
+   {
+    "w": "neglected",
+    "en": "neglect",
+    "uk": "занедбаний, нехтуваний"
+   },
+   {
+    "w": "get by",
+    "uk": "обходитися, перебиватися"
+   },
+   {
+    "w": "lie-in",
+    "uk": "довгий сон уранці"
+   },
+   {
+    "w": "unanimous",
+    "uk": "одностайний"
+   },
+   {
+    "w": "thrive",
+    "uk": "процвітати, почуватися чудово"
+   },
+   {
+    "w": "vanishingly small",
+    "uk": "мізерно малий"
+   },
+   {
+    "w": "accustomed to",
+    "uk": "звиклий до"
+   },
+   {
+    "w": "discarding",
+    "en": "discard",
+    "uk": "відкидати"
+   },
+   {
+    "w": "deprive",
+    "uk": "позбавляти"
+   },
+   {
+    "w": "irritable",
+    "uk": "дратівливий"
+   },
+   {
+    "w": "chronic",
+    "uk": "хронічний"
+   },
+   {
+    "w": "accumulates",
+    "en": "accumulate",
+    "uk": "накопичуватися"
+   },
+   {
+    "w": "impairment",
+    "uk": "погіршення, порушення"
+   },
+   {
+    "w": "a case in point",
+    "uk": "яскравий приклад"
+   },
+   {
+    "w": "adolescence",
+    "uk": "підлітковий вік"
+   },
+   {
+    "w": "sit an exam",
+    "uk": "складати іспит"
+   },
+   {
+    "w": "unglamorous",
+    "uk": "непоказний, буденний"
+   },
+   {
+    "w": "a badge of honour",
+    "uk": "знак доблесті"
+   },
+   {
+    "w": "sacrifice",
+    "uk": "жертвувати"
+   }
+  ],
+  "questions": [
+   {
+    "q": "What does the writer suggest about people who sleep very little?",
+    "options": [
+     "Very few can truly thrive on so little sleep",
+     "Most of them are healthier than average",
+     "They usually need more exercise",
+     "They are more successful at work"
+    ],
+    "why": "The number of people who can genuinely thrive on less is vanishingly small."
+   },
+   {
+    "q": "What does the brain do during sleep, according to the text?",
+    "options": [
+     "It sorts memories and clears away waste products",
+     "It stops working almost completely",
+     "It only rests the body",
+     "It forgets everything from the day"
+    ],
+    "why": "The brain sorts and stores the day's experiences… clear away waste products."
+   },
+   {
+    "q": "Why is sleep debt particularly dangerous?",
+    "options": [
+     "It builds up unnoticed and can't easily be repaid",
+     "It only affects teenagers",
+     "It can be fixed with one long weekend",
+     "It makes people sleep too much"
+    ],
+    "why": "Not easily undone by a weekend of catching up… the least aware of their own impairment."
+   },
+   {
+    "q": "Why do teenagers find early mornings difficult?",
+    "options": [
+     "Their body clock shifts later during adolescence",
+     "They spend too much time on their phones",
+     "They don't eat breakfast",
+     "They have too much homework"
+    ],
+    "why": "During adolescence, the body clock shifts by up to two hours."
+   },
+   {
+    "q": "What does the writer see as the biggest obstacle to better sleep?",
+    "options": [
+     "A culture that treats exhaustion as something to be proud of",
+     "The high cost of sleep gadgets",
+     "A lack of scientific research",
+     "Noisy neighbours"
+    ],
+    "why": "As long as exhaustion is worn as a badge of honour… — культурне ставлення."
+   }
+  ]
+ },
+ {
+  "id": "c1-nostalgia",
+  "level": "C1",
+  "topic": "culture",
+  "title": "In Praise of Nostalgia",
+  "titleUk": "На захист ностальгії",
+  "text": [
+   "For much of its history, nostalgia had a terrible reputation. The word was coined in the seventeenth century by a Swiss doctor to describe a medical condition afflicting soldiers who longed for home, and for the next two hundred years it was regarded as a kind of illness. Even today, calling someone nostalgic can sound faintly dismissive, as if they were unable to cope with the present.",
+   "Recent research paints a rather different picture. When psychologists ask people to recall a cherished memory — a family holiday, a grandmother's kitchen, the songs of their teenage years — most report feeling not sad but warmer, more connected to others and more optimistic about the future. Nostalgia, it turns out, tends to be bittersweet rather than gloomy: the sense of loss is real, but it is outweighed by gratitude for what was.",
+   "Interestingly, nostalgia seems to strike most often when we need it. People report more nostalgic feelings on cold days, during periods of change such as moving house or starting university, and when they feel lonely or uncertain. Some researchers describe it as a psychological resource, a reservoir of meaning we draw on to remind ourselves who we are and that our lives have continuity.",
+   "Nostalgia is also big business. Television studios revive old series, brands reissue packaging from decades ago and vinyl records, once written off, now sell in their millions. For many Ukrainians living abroad, the smell of freshly baked paska at Easter or a familiar song from home can carry an emotional charge out of all proportion to its size. Advertisers, of course, are well aware of this and are not above exploiting it.",
+   "Like most powerful emotions, nostalgia can be misused. A rose-tinted view of the past can make us dismiss the present unfairly or forget that the 'good old days' were not good for everyone. Yet in moderation, looking back appears to help us move forward. The trick, perhaps, is to visit the past rather than to live there."
+  ],
+  "glossary": [
+   {
+    "w": "coined",
+    "en": "coin",
+    "uk": "вигадати (слово)"
+   },
+   {
+    "w": "afflicting",
+    "en": "afflict",
+    "uk": "вражати, мучити"
+   },
+   {
+    "w": "longed for",
+    "en": "long for",
+    "uk": "тужити за"
+   },
+   {
+    "w": "regarded as",
+    "en": "regard as",
+    "uk": "вважати (чимось)"
+   },
+   {
+    "w": "faintly",
+    "uk": "ледь, трохи"
+   },
+   {
+    "w": "dismissive",
+    "uk": "зневажливий"
+   },
+   {
+    "w": "cherished",
+    "uk": "дорогий серцю"
+   },
+   {
+    "w": "gloomy",
+    "uk": "похмурий"
+   },
+   {
+    "w": "outweighed",
+    "en": "outweigh",
+    "uk": "переважати"
+   },
+   {
+    "w": "strike",
+    "uk": "наставати, охоплювати"
+   },
+   {
+    "w": "reservoir",
+    "uk": "запас, джерело"
+   },
+   {
+    "w": "continuity",
+    "uk": "безперервність"
+   },
+   {
+    "w": "revive",
+    "uk": "відроджувати"
+   },
+   {
+    "w": "reissue",
+    "uk": "перевипускати"
+   },
+   {
+    "w": "written off",
+    "en": "write off",
+    "uk": "списати з рахунків"
+   },
+   {
+    "w": "out of all proportion",
+    "uk": "непропорційно"
+   },
+   {
+    "w": "exploiting",
+    "en": "exploit",
+    "uk": "використовувати (на свою користь)"
+   },
+   {
+    "w": "rose-tinted",
+    "uk": "крізь рожеві окуляри"
+   },
+   {
+    "w": "in moderation",
+    "uk": "в міру"
+   }
+  ],
+  "questions": [
+   {
+    "q": "How was nostalgia originally understood?",
+    "options": [
+     "As a medical condition",
+     "As a pleasant memory",
+     "As a form of art",
+     "As a sign of intelligence"
+    ],
+    "why": "Coined… to describe a medical condition… regarded as a kind of illness."
+   },
+   {
+    "q": "How do most people feel after recalling a cherished memory?",
+    "options": [
+     "Warmer, more connected and more optimistic",
+     "Mainly sad and regretful",
+     "Angry about the present",
+     "Indifferent"
+    ],
+    "why": "Most report feeling not sad but warmer, more connected… more optimistic."
+   },
+   {
+    "q": "When is nostalgia most likely to occur?",
+    "options": [
+     "In times of change, loneliness or uncertainty",
+     "Only on holidays",
+     "Mostly in old age",
+     "When people are very busy"
+    ],
+    "why": "During periods of change… when they feel lonely or uncertain."
+   },
+   {
+    "q": "What point does the writer make about advertisers?",
+    "options": [
+     "They use nostalgia to sell products",
+     "They avoid references to the past",
+     "They are unaware of nostalgia's power",
+     "They criticise nostalgic consumers"
+    ],
+    "why": "Advertisers… are not above exploiting it — охоче цим користуються."
+   },
+   {
+    "q": "What is the writer's overall conclusion?",
+    "options": [
+     "Nostalgia is helpful if we don't get stuck in the past",
+     "Nostalgia should be avoided",
+     "The past was better than the present",
+     "Nostalgia is only a marketing trick"
+    ],
+    "why": "In moderation, looking back appears to help us move forward… visit the past rather than to live there."
+   }
+  ]
+ },
+ {
   "id": "work-a2-first-day",
   "level": "A2",
   "topic": "work",
