@@ -43,6 +43,8 @@
   --bg:#E1E6EF; --surface:#FFFFFF; --surface-2:#E7EBF2; --line:#D3D9E4;
   --ink:#0B1530; --ink-dim:#5B6680;
   --accent:#1E3A8A; --accent-hover:#172E6E; --accent-ink:#1E3A8A; --accent-soft:#E5EBFA; --on-accent:#FFFFFF;
+  /* іконки в рядках і плитках (2026-12-06): акцентна марка — ніжний синій квадрат з тонким контуром, іконка — акцент */
+  --ico-ink:#1E3A8A; --ico-sq:linear-gradient(150deg,#EEF2FC 0%,#E2E9F9 100%); --ico-edge:inset 0 0 0 1px rgba(30,58,138,.07);
   --hero:#1E3A8A; --hero-edge:#1E3A8A; --hero-dim:#C7D3F5;
   /* глибина: головна дія і синя картка — м'який градієнт того ж акценту */
   --accent-grad:linear-gradient(135deg,#2A4DAE 0%,#1E3A8A 55%,#19317A 100%);
@@ -78,7 +80,7 @@
     color-scheme:dark;
     --bg:#070B15; --surface:#111A2C; --surface-2:#18233A; --line:#243049;
     --ink:#E9EEF8; --ink-dim:#97A3BF;
-    --accent:#3556C9; --accent-hover:#3F62DA; --accent-ink:#A3B8FF; --accent-soft:#1B2A55; --on-accent:#FFFFFF;
+    --accent:#3556C9; --accent-hover:#3F62DA; --accent-ink:#A3B8FF; --accent-soft:#1B2A55; --on-accent:#FFFFFF; --ico-ink:#AFC2FF; --ico-sq:linear-gradient(150deg,#1F2F5E 0%,#172449 100%); --ico-edge:inset 0 0 0 1px rgba(163,184,255,.10);
     --hero:#16275F; --hero-edge:#24397F; --hero-dim:#BCC8EE;
     --good:#4CC98A; --warn:#E8B54D; --bad:#F2806B;
     --good-soft:#113322; --warn-soft:#3A2D12; --bad-soft:#3D1C17;
@@ -103,7 +105,7 @@
   color-scheme:dark;
   --bg:#070B15; --surface:#111A2C; --surface-2:#18233A; --line:#243049;
   --ink:#E9EEF8; --ink-dim:#97A3BF;
-  --accent:#3556C9; --accent-hover:#3F62DA; --accent-ink:#A3B8FF; --accent-soft:#1B2A55; --on-accent:#FFFFFF;
+  --accent:#3556C9; --accent-hover:#3F62DA; --accent-ink:#A3B8FF; --accent-soft:#1B2A55; --on-accent:#FFFFFF; --ico-ink:#AFC2FF; --ico-sq:linear-gradient(150deg,#1F2F5E 0%,#172449 100%); --ico-edge:inset 0 0 0 1px rgba(163,184,255,.10);
   --hero:#16275F; --hero-edge:#24397F; --hero-dim:#BCC8EE;
   --good:#4CC98A; --warn:#E8B54D; --bad:#F2806B;
   --good-soft:#113322; --warn-soft:#3A2D12; --bad-soft:#3D1C17;

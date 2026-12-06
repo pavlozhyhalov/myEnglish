@@ -362,3 +362,9 @@ h1,h2,h3,.tx-l,.gx-res-t,.td-title,.app-header .title,.set-l,.drawer .tn-label{l
 @media (max-width:360px){.app-header .title.long{font-size:12.5px}}
 /* 320 px з кнопкою мови: на назву лишалось 80 px (слова рвались) — бокові колонки за вмістом, назва по центру між кнопками */
 @media (max-width:360px){.app-header:has(.lang-wrap){grid-template-columns:auto minmax(0,1fr) auto;column-gap:4px}.app-header .title{-webkit-line-clamp:3;line-clamp:3;line-height:1.08}}
+
+/* Іконки — єдиний стиль (власник 2026-12-06: «щоб виглядало люксово»): у рядках і результатах — акцентна марка
+   (ніжний синій квадрат, іконка в акценті), у меню — та сама акцентна іконка без квадрата (плитка сама є рамкою).
+   Стани (on/good/warn/bad, синя картка) — свої кольори, вони специфічніші й перекривають це правило. */
+.tx-sq,.list-row > .emo:first-child,.list-row > .ico:first-child,.emoji-circle,.gx-res-ic,.hero .emo.xl,.empty .emo.xl,
+.pp-set .dnd-row > .ico:nth-child(2){background:var(--ico-sq);box-shadow:var(--ico-edge);color:var(--ico-ink)}

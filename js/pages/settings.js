@@ -98,7 +98,8 @@ export default function settings(view) {
         ['friendly but demanding', 'Доброзичливий, вимогливий', 'Вимогливий'], ['warm and patient', 'Теплий, терплячий', 'Терплячий'],
         ['strict and concise', 'Строгий, лаконічний', 'Строгий'], ['humorous and relaxed', 'З гумором', 'З гумором'],
       ], 'Тон вчителя')),
-      block('translate', 'Мова пояснень', segOf('explainLang', [['uk', isBase() ? 'Українська' : langName()], ['en', 'English'], ['mix', 'Змішано']])),
+      // інтерфейс англійською — пояснення й так англійською: вибір з двох однакових «English» не показуємо
+      lang() === 'en' ? null : block('translate', 'Мова пояснень', segOf('explainLang', [['uk', isBase() ? 'Українська' : langName()], ['en', 'English'], ['mix', 'Змішано']])),
       block('check-circle', 'Виправлення', segOf('strictness', [['important', 'Лише важливе'], ['all', 'Усе']])),
       row('microphone', 'Голос вчителя', pick('voice', LIVE_VOICES.map(v => [v, v]), 'Голос вчителя'), 'Gemini Live'),
       block('hourglass', 'Пауза в голосі', segOf('voicePause', [['auto', 'Авто'], ['normal', 'Звичайна'], ['long', 'Довга']]), 'Перебиває — оберіть «Довга»'),

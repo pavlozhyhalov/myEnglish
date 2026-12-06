@@ -630,3 +630,7 @@ body.has-subnav main#view{padding-top:calc(var(--header-h) + var(--safe-t) + 60p
 .drawer .tn-ico,:root[data-theme="dark"] .drawer .tn-ico{background:transparent;box-shadow:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .drawer .tn-ico{background:transparent;box-shadow:none}}
 .drawer .tile-nav[aria-current="page"] .tn-ico{background:var(--accent-grad);box-shadow:var(--accent-glow)}
+/* меню: іконки в акценті (2026-12-06), активна — біла на синьому квадраті */
+.drawer .tile-nav .tn-ico{color:var(--ico-ink)}
+.drawer .tile-nav[aria-current="page"] .tn-ico{color:#fff}
+.drawer .pc-btn{color:var(--ico-ink)}
