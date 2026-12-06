@@ -108,3 +108,47 @@
 
 **Монголія.** Закон про захист персональних даних (чинний з 01.05.2022), ст. 14: передача іноземним особам заборонена, крім випадків закону/договору або **за згодою** суб'єкта. Реєстрації для іноземців не знайдено. Попит низький (3,5 млн). Вердикт: так після W1, W2; низький пріоритет.
 Джерела: https://www.pwc.com/mn/en/tax_alerts/tax_alert_02_2022.html ; https://legalinfo.mn/en/edtl/16532053734461 ; https://www.mondaq.com/data-protection/1181270/new-law-on-protection-of-personal-data-in-mongolia
+
+### Близький Схід і Північна Африка
+
+**Ізраїль.** Поправка 13 до Закону про захист приватності чинна з 14.08.2025: від реєстрації баз перейшли до загальної рамки обробки; суди можуть присуджувати «показові» збитки до 10 000 шекелів без доведення шкоди. Застосування до іноземців — за практикою й позицією органу, «коли вони обробляють дані суб'єктів в Ізраїлі у великих обсягах» (Linklaters). Передача за кордон (Регламент 2001 р.): дозволена в країни з не гіршим захистом, **за згодою суб'єкта** або з письмовим зобов'язанням одержувача. Для Ізраїлю ЄС є адекватним, тож дані в ЄС — без проблем; США — згода (W2). Вимоги закону про захист споживачів щодо івриту для цифрових послуг — не перевірено. EF 2025: 524 (moderate). Попит: близько мільйона російськомовних, багато нових репатріантів з України, висока платоспроможність. Вердикт: так після W1, W2.
+Джерела: https://www.loc.gov/item/global-legal-monitor/2025-11-17/israel-amendment-to-privacy-protection-law-goes-into-effect/ ; https://www.linklaters.com/insights/data-protected/data-protected---israel ; https://resourcehub.bakermckenzie.com/en/resources/global-data-and-cyber-handbook/emea/israel/topics/international-data-transfer ; https://iapp.org/news/a/israel-marks-a-new-era-in-privacy-law-amendment-13-ushers-in-sweeping-reform
+
+**ОАЕ.** Федеральний декрет-закон 45/2021 (PDPL) формально діє й на іноземців, що обробляють дані жителів ОАЕ, але **виконавчих регламентів досі не опубліковано** (станом на середину 2026): порядок транскордонної передачі, реєстрації, DPO не визначено, а отже й не застосовується. У червні 2026 створено Федеральний орган з AI і даних — регламенти можуть з'явитися (стежити). Вільні зони DIFC/ADGM мають свої закони, але діють лише для зареєстрованих там. Попит: 9/10 населення — експати (Індія, Пакистан, Філіппіни, СНД, Україна), висока платоспроможність; арабська потрібна лише для громадян. Вердикт: так після W1.
+Джерела: https://www.morganlewis.com/pubs/2026/06/uae-establishes-federal-authority-for-artificial-intelligence-and-data ; https://www.stephensonharwood.com/insights/one-region-multiple-regimes-regulatory-divergence-in-gcc/ ; https://chambers.com/practice-guides/guides/data-protection-privacy-2026/uae/trends-and-developments
+
+**Катар.** Закон № 13/2016 (PDPPL). Chambers 2026: зосереджений на обробці в Катарі (на відміну від GDPR); інші огляди пишуть про охоплення іноземців, що «націлені на жителів» — джерела суперечать. Попит низький (близько 3 млн, переважно експати, англійська вже робоча). Вердикт: так після W1; низький пріоритет.
+Джерела: https://chambers.com/practice-guides/guides/data-protection-privacy-2026/qatar/law-and-practice ; https://www.clydeco.com/en/insights/2025/02/data-protection-privacy-landscape-in-me
+
+**Бахрейн.** Закон № 30/2018: діє на контролера без місця діяльності в Бахрейні, що обробляє дані «засобами, доступними в Бахрейні». Чи потрібен тоді представник і повідомлення органу — **не перевірено**. Попит низький. Вердикт: не вмикати до перевірки.
+Джерела: https://www.hfw.com/insights/personal-data-in-the-gcc/ ; https://www.iicom.org/wp-content/uploads/IIC-Whitepaper-Data-Protection-Regimes-in-the-GCC-26-02-25-combined-1.pdf
+
+**Оман.** PDPL (Королівський указ 6/2022) і виконавчий регламент (рішення 34/2024), повне застосування з 05.02.2026. Передача за кордон — за ст. 37 регламенту потрібна **явна згода** суб'єкта (або знеособлення); інші юрфірми описують оцінку рівня захисту одержувача. Дозвіл міністерства — лише для обробки чутливих даних (у нас нема: голос не використовується для ідентифікації). Попит низький. Вердикт: так після W1, W2; низький пріоритет.
+Джерела: https://www.clydeco.com/en/insights/2024/02/oman-issues-executive-regulations-to-pdpl ; https://www.tamimi.com/news/breaking-news-executive-regulation-of-the-omani-personal-data-protection-law-is-finally-released ; https://cms.law/en/omn/legal-updates/oman-personal-data-protection-law-entering-the-enforcement-phase
+
+**Кувейт.** Загального закону нема; Регламент CITRA 2024 про захист даних стосується лише ліцензіатів CITRA (телеком-провайдери) і не має екстериторіальної дії. Попит низький (арабська). Вердикт: так після W1; низький пріоритет.
+Джерела: https://www.clydeco.com/en/insights/2025/02/data-protection-privacy-landscape-in-me ; https://kennedyslaw.com/thought-leadership/article/an-overview-of-personal-data-protection-laws-in-the-member-states-of-the-cooperation-council-for-the-arab-states-of-the-gulf-gulf-cooperation-council-gcc
+
+**Йорданія.** Закон № 24/2023 (чинний з 03.2024): передача за кордон — лише якщо одержувач забезпечує адекватний захист; стандартні договірні умови як підстава не передбачені (Clyde & Co). Застосування до іноземців — не знайдено. Вердикт: ні (немає законної підстави передати дані в США).
+Джерела: https://www.clydeco.com/en/insights/2023/10/jordan-issues-first-personal-data-protection-law ; https://pwc.com/m1/en/publications/documents/2024/navigating-cross-border-data-transfers-key-regulations-in-the-middle-east.pdf
+
+**Марокко.** Закон 09-08: діє на іноземця, що використовує засоби обробки в Марокко; обробку треба задекларувати в CNDP, а **будь-яку передачу за кордон** — погодити з CNDP (на практиці — для всіх країн; строк розгляду до 2 місяців, з продовженням); порушення — штраф 20–200 тис. дирхамів і/або позбавлення волі 3–12 місяців. EF 2025: «low». Вердикт: ні.
+Джерела: https://www.dlapiperdataprotection.com/index.html?c=MA&t=law ; https://dataprotection.africa/?p=1336 ; https://lematin.ma/societe/le-maroc-affiche-un-faible-niveau-en-maitrise-de-langlais-en-2025/314733
+
+**Туніс.** Органічний закон 2004-63: попередня декларація в INPDP, передача за кордон — з дозволу INPDP; новий проєкт PLO 095/2025 у парламенті (не ухвалено), за коментарями — модель дозволів збережеться. Вердикт: ні.
+Джерела: https://globallawexperts.com/news/tunisia-moves-replace-its-twentyyearold-data ; https://fr.allafrica.com/stories/202507210438.html
+
+**Алжир** (додатково). Закон 18-07 (змінений законом 25-11 від 24.07.2025): передача в іноземну державу — лише з дозволу ANPDP; форми дозволу на практиці не було. Вердикт: ні.
+Джерела: https://www.gide.com/en/news-insights/protection-of-personal-data-focus-on-algerian-regulations/ ; https://algeriatech.news/?p=26670
+
+### Західні Балкани
+
+Усі шість мають закони за зразком GDPR із **обов'язком іноземного контролера, що пропонує послуги, призначити представника в країні** — та сама причина, з якої не вмикаємо Британію й Швейцарію. Вартість комерційного представника — не перевірялась (платна послуга юрфірм; власник не може бути представником, бо не перебуває там).
+- **Сербія** — закон 87/2018, ст. 3 (пропонування послуг) і ст. 44 (представник); штраф за відсутність представника, за IAPP, близько 850 € (давні дані). Джерела: https://iapp.org/news/a/serbian-law-on-personal-data-protection-law-after-two-years-of-implementation-and-harmonization-with-gdpr ; https://cms.law/en/int/expert-guides/the-impact-of-gdpr-in-non-eu-countries/serbia
+- **Чорногорія** — новий закон (106 статей; за одним джерелом ухвалено 04.09.2026, чинний з 19.09.2026 — дати суперечать CMS), екстериторіальність як у GDPR, представник; SCC ЄС не визнаються до вступу в ЄС. Джерела: https://ppc.land/firms-face-up-to-4-turnover-fines-under-montenegros-new-data-law/ ; https://www.mondaq.com/data-protection/1857076/gdpr-comes-to-montenegro-is-your-business-ready
+- **Північна Македонія** — закон 2020 (ст. 3(2), визначення представника — ст. 4(1)17); виняток — епізодична обробка без великих обсягів чутливих даних (теоретично може нас звільнити — не перевірено; EF 595 — попит і так малий). Джерела: https://rm.coe.int/lpdp-republic-of-north-macedonia-2020/1680a9ac8a ; https://cms.law/en/int/expert-guides/the-impact-of-gdpr-in-non-eu-countries/north-macedonia
+- **Албанія** — закон 124/2024: представник в Албанії й повідомлення Комісара. Джерела: https://idp.al/wp-content/uploads/2025/04/Law-no.124-2024-DP.pdf ; https://kpmg.com/al/en/insights/2025/02/new-law-on--personal-data-protection-.html
+- **Боснія і Герцеговина** — новий закон (Сл. вісник 12/25), застосування з 10.2025: представник письмово, зокрема при моніторингу поведінки. Джерела: https://bhas.gov.ba/data/Dokumenti/pdf/Zakon_o_zastiti_licnih_podataka_12-25_EN.pdf ; https://cms.law/en/int/expert-guides/cms-expert-guide-to-data-protection-and-cyber-security-laws/bosnia-and-herzegovina
+- **Косово** — закон 06/L-082 (з 13.02.2019): представник, зареєстрований у Косові. Джерело: https://www.dlapiperdataprotection.com/?c=XK&t=law
+
+Вердикт для всіх шести: ні (як Британія/Швейцарія). Попит невеликий: англійську тут уже знають на рівні moderate–high.
