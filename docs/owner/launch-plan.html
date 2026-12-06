@@ -73,7 +73,7 @@ code{font-family:Onest;background:var(--tile);padding:0 1mm;border-radius:1mm;fo
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
 </style>
 <h1>План запуску</h1>
-<div class="sub">Від особистого застосунку до App Store · стан на 30.11.2026. Етапи 0–5 закрито, етап 6 — майже; далі — гроші (платний Gemini й Premium) і App Store. <span class="pill p-you">ви</span> — дія ваша, <span class="pill p-me">Claude</span> — зробить Claude; ☑ — зроблено. Деталі — <code>SPEC.md</code> (розділ 10) і <code>docs/legal/plan.md</code>.</div>
+<div class="sub">Від особистого застосунку до App Store · стан на 06.12.2026. Етапи 0–5 закрито, етап 6 — майже; далі — гроші (платний Gemini й Premium) і App Store. <span class="pill p-you">ви</span> — дія ваша, <span class="pill p-me">Claude</span> — зробить Claude; ☑ — зроблено. Деталі — <code>SPEC.md</code> (розділ 10) і <code>docs/legal/plan.md</code>.</div>
 
 <div class="flow"><b>0 Зараз</b><i>✓</i><b>1 Розробник</b><i>✓</i><b>2 Назва</b><i>✓</i><b>3 Домен</b><i>✓</i><b>4 Переїзд</b><i>✓</i><b>5 Пошта</b><i>✓</i><b>6 Юридичне</b><i>→</i><b>7 Гроші</b><i>→</i><b>8 App Store</b><i>→</i><b>9 Після</b></div>
 
@@ -114,14 +114,17 @@ code{font-family:Onest;background:var(--tile);padding:0 1mm;border-radius:1mm;fo
 
 <div class="stage"><span class="who"><span class="pill p-me">Claude</span> <span class="pill p-you">ви</span></span><h3>5. Пошта на домені</h3>
 <div class="cb ok"><span>☑</span><span>support@ і privacy@speakavo.com → окрема скринька Speakavo (Cloudflare Email Routing; адреса скриньки не публікується).</span></div>
-<div class="cb ok"><span>☑</span><span>Листи Supabase через Gmail від support@speakavo.com, шаблони 7 мовами (<code>scripts/email-templates.py</code>).</span></div>
-<div class="cb"><span>☐</span><span><b>Claude:</b> розсилки за <code>email-plan.md</code> — за бажанням.</span></div>
+<div class="cb ok"><span>☑</span><span>Листи акаунта від support@speakavo.com, шаблони 7 мовами (<code>scripts/email-templates.py</code>); з 06.12 — через Brevo (hello@ теж на домені).</span></div>
+<div class="cb ok"><span>☑</span><span><b>Claude:</b> розсилки за <code>email-plan.md</code> — 10 листів × 7 мов, відписка, адмінка «Розсилки»; тексти схвалено 06.12; зараз пробний режим.</span></div>
+<div class="cb"><span>☐</span><span><b>Brevo:</b> активувати SMTP нового акаунта (запит надіслано 06.12) → тест «Забули пароль?» → через тиждень пробного режиму — «Справжні».</span></div>
 <div class="done">✔ Закрито 29.11.</div></div>
 
 <div class="stage"><span class="who"><span class="pill p-me">Claude</span> <span class="pill p-you">ви</span></span><h3>6. Юридичне завершення</h3>
 <div class="cb ok"><span>☑</span><span><b>Claude:</b> T1–T16 (18+, згоди, журнали, маркування AI, модерація); Умови й Політика — право України; дані розробника в документах.</span></div>
 <div class="cb"><span>☐</span><span><b>Ви:</b> прийняти DPA в Supabase, Google, Cloudflare, GitHub — покроково в <code>dpa.pdf</code>.</span></div>
-<div class="cb"><span>☐</span><span><b>Ви:</b> пошта для листів акаунта з DPA (звичайний Gmail його не має) — Brevo безкоштовно / Cloudflare ≈ $5 / Workspace ≈ $7; налаштує Claude. До відкриття реєстрації.</span></div>
+<div class="cb ok"><span>☑</span><span><b>Ви:</b> пошта для листів акаунта з DPA — Brevo (безкоштовно), підключено 06.12: домен, відправники, ключі, двофакторний вхід.</span></div>
+<div class="cb ok"><span>☑</span><span><b>Ви:</b> двофакторний вхід адмінки (06.12); договір передачі прав не потрібен — автор і розробник одна особа.</span></div>
+<div class="cb"><span>☐</span><span><b>Ви:</b> підписати доручення представника в ЄС (<code>eu-representative.pdf</code>).</span></div>
 <div class="cb"><span>☑</span><span><b>Claude:</b> реєстр обробки для представника (<code>ropa.pdf</code>), Політика з актуальними обробниками, процедура незаконного вмісту під Україну.</span></div>
 <div class="cb"><span>☐</span><span>Страхування (R7) — за потреби, після доходів.</span></div>
 </div>
@@ -157,7 +160,7 @@ code{font-family:Onest;background:var(--tile);padding:0 1mm;border-radius:1mm;fo
 <tr><td>eSIM службового номера</td><td>мінімальний тариф оператора</td><td>—</td></tr>
 <tr><td>Supabase Pro (при рості)</td><td>$25/міс</td><td>після запуску</td></tr>
 <tr><td>Cloudflare R2, пересилання пошти, GitHub</td><td>0 (безкоштовні межі)</td><td>—</td></tr>
-<tr><td>Пошта для листів акаунта з DPA</td><td>0 (Brevo) або ≈ $5–7/міс</td><td>до відкриття реєстрації</td></tr>
+<tr><td>Пошта Brevo (листи акаунта й розсилки, до 300/добу)</td><td>0 (Free)</td><td>підключено 06.12</td></tr>
 <tr><td>Представник у ЄС (GDPR ст. 27)</td><td>0 (ви, безоплатно)</td><td>—</td></tr>
 <tr><td>Торгова марка ЄС</td><td>≈ €850</td><td>після перших доходів</td></tr>
 </table>
