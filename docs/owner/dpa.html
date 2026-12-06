@@ -47,18 +47,19 @@ code{font-family:Onest;background:var(--tile);padding:0 1mm;border-radius:1mm;fo
 .copy{background:#E3E9FB;color:var(--acc);font-weight:600;padding:0 1.2mm;border-radius:1mm}
 </style></head><body>
 <h1>Договори обробки даних (DPA)</h1>
-<p class="sub">Що це, з ким і коли — 2 сторінки. Час: ~20 хвилин, безкоштовно.</p>
-<div class="box grn"><b class="t">Що це</b>Кожен сервіс, що зберігає чи обробляє дані учнів, має договір обробки (GDPR ст. 28). У великих сервісів він уже готовий — треба лише прийняти або зберегти копію. Підписує <b>розробник</b> (Anatolii Zhyhalov), бо він адміністратор даних. Тому робити це варто <b>після передачі акаунтів на розробника</b> (договір передачі прав, п. 7) або одразу вказувати в формах його ім'я.</div>
-<h2>Коли</h2>
+<p class="sub">Стан на 06.12.2026. Що це, з ким і коли. Час: ~20 хвилин, безкоштовно.</p>
+<div class="box grn"><b class="t">Що це</b>Кожен сервіс, що зберігає чи обробляє дані учнів, має договір обробки (GDPR ст. 28). У великих сервісів він уже готовий: його треба лише прийняти в панелі або зберегти копію. Сторона договору — <b>розробник</b> (адміністратор даних): у формах вказуйте ім'я розробника, як у Політиці приватності, і контакт <span class="copy">privacy@speakavo.com</span>.</div>
+<h2>Що зробити зараз (≈ 15 хв)</h2>
+<div class="step"><div class="n">1</div><div><b>Supabase</b> (база). supabase.com → <span class="path">Dashboard</span> → ваша організація → <span class="path">Organization settings → Documents</span> (або Legal Documents) → <span class="path">Data Processing Addendum</span> → «Request executable DPA» → лист з PandaDoc → заповнити (ім'я розробника, privacy@speakavo.com) і підписати. Якщо в листі просять надіслати підписаний примірник на адресу Supabase — надішліть.<br><span class="small">Якщо розділу немає — DPA діє разом з умовами Supabase: збережіть PDF з supabase.com/legal/dpa.</span></div></div>
+<div class="step"><div class="n">2</div><div><b>Brevo</b> (листи). DPA — додаток 3 до умов Brevo, діє з реєстрацією акаунта. Збережіть сторінку brevo.com/legal/termsofuse у PDF (у браузері: «Друк» → «Зберегти як PDF»). Підписаний примірник, якщо потрібен, — запитом у підтримку з акаунта.</div></div>
+<div class="step"><div class="n">3</div><div><b>Cloudflare</b> (сайт, пересилання пошти, резервні копії). DPA входить в умови самообслуговування. Збережіть PDF з cloudflare.com/cloudflare-customer-dpa. Якщо в панелі запропонують «Accept» — прийміть.</div></div>
+<div class="step"><div class="n">4</div><div><b>GitHub</b> (код, резервні копії). DPA — частина умов GitHub. Збережіть копію «GitHub Data Protection Agreement» з github.com/customer-terms.</div></div>
+<h2>Пізніше</h2>
 <table><tr><th>Сервіс</th><th>Коли</th><th>Що зробити</th></tr>
-<tr><td><b>Supabase</b> (база)</td><td>до відкриття реєстрації</td><td>Dashboard → ваша організація → Settings → <span class="path">Legal Documents</span> → DPA → запит на email → підписати в PandaDoc (ім'я — розробника). Якщо розділу немає — DPA діє разом з умовами Supabase; збережіть PDF з supabase.com/legal/dpa.</td></tr>
-<tr><td><b>Google</b> (Gemini)</td><td>одразу після підключення оплати</td><td>DPA діє <b>лише на платному тарифі</b>. Google Cloud Console → проєкт з ключем Gemini → IAM та адміністрування → <span class="path">Конфіденційність і безпека</span> (Privacy &amp; Security) → Data Processing Terms → переглянути й прийняти, вказати контакт privacy@speakavo.com.</td></tr>
-<tr><td><b>Cloudflare</b> (сайт, пошта, копії)</td><td>будь-коли</td><td>DPA входить в умови самообслуговування. Збережіть PDF з cloudflare.com/dpa. Якщо в панелі запропонують «Accept» — прийміть.</td></tr>
-<tr><td><b>GitHub</b> (код, копії)</td><td>будь-коли</td><td>DPA — частина умов GitHub. Збережіть копію GitHub Data Protection Agreement (github.com/customer-terms).</td></tr>
-<tr><td><b>Apple</b></td><td>при реєстрації Apple Developer</td><td>Нічого окремо: умови в угоді Apple Developer Program.</td></tr></table>
-<h2>Одна прогалина — пошта</h2>
-<div class="box amb"><b class="t">Gmail без DPA</b>Листи акаунта йдуть через звичайний Gmail, а в нього договору обробки немає (є лише в платному Google Workspace). Поки реєстрація закрита — не критично. <b>До відкриття реєстрації</b> треба вибрати: Google Workspace (≈ $7/міс, та сама пошта) або сервіс розсилки з DPA і серверами в ЄС (Brevo, Resend — є безкоштовні тарифи; налаштую я, від вас — лише реєстрація). Рішення — ваше, разом з оплатою Gemini.</div>
+<tr><td><b>Google</b> (Gemini)</td><td>одразу після підключення оплати Gemini</td><td>DPA діє <b>лише на платному тарифі</b> (проєкт з активним платіжним акаунтом), окремо підписувати не треба. Google Cloud Console → проєкт з ключем Gemini → <span class="path">IAM та адміністрування → Конфіденційність і безпека</span> → Data Processing Terms → якщо пропонують прийняти — прийняти, контакт privacy@speakavo.com.</td></tr>
+<tr><td><b>Apple</b></td><td>при реєстрації Apple Developer</td><td>Нічого окремо: умови — в угоді Apple Developer Program.</td></tr></table>
+<div class="box amb"><b class="t">Залишок — скринька підтримки в Gmail</b>Листи акаунта тепер ідуть через Brevo (з DPA, сервери в ЄС) — головну прогалину закрито. Звернення на support@ і privacy@ пересилаються у звичайну скриньку Gmail, а в неї DPA немає (є лише в Google Workspace, ≈ $7/міс). Поки учнів мало — прийнятно; переглянути з першими доходами.</div>
 <h2>Де зберігати</h2>
-<p>PDF-копії договорів — у вашому особистому хмарному сховищі, папка «Speakavo — DPA». У репозиторій не класти. Потім напишіть Claude «DPA прийнято» — я відмічу в <code>docs/legal/processors.md</code>.</p>
-<div class="box tile"><b class="t">Застереження</b>Шляхи в панелях могли змінитися — шукайте розділи «Legal», «Privacy», «DPA». Claude — не юрист; перелік сервісів — <code>docs/legal/processors.md</code>.</div>
+<p>PDF-копії договорів — у вашому особистому хмарному сховищі, папка «Speakavo — DPA». У репозиторій не класти. Потім напишіть Claude «DPA прийнято» — я відмічу в <code>docs/legal/processors.md</code> і в плані запуску.</p>
+<div class="box tile"><b class="t">Застереження</b>Шляхи в панелях могли змінитися — шукайте розділи «Legal», «Documents», «Privacy», «DPA». Claude — не юрист; перелік сервісів — <code>docs/legal/processors.md</code>.</div>
 </body></html>
