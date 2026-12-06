@@ -46,7 +46,9 @@ export const txKpis = (items, cols = 3) => h('div.tx-grid' + (cols === 2 ? '.c2'
 /** Сітка плиток (за замовчуванням 3 в ряд; неповний останній ряд — розтягується, як у меню) */
 export function txGrid(items, cols = 3) {
   const list = items.filter(Boolean);
-  const grid = h('div.tx-grid' + (cols === 2 ? '.c2' : cols === 4 ? '.c4' : ''), list);
+  const grid = h('div.tx-grid' + (cols === 1 ? '.c1' : cols === 2 ? '.c2' : cols === 4 ? '.c4' : ''), list);
+  // одна колонка — плитки рядком на всю ширину (іконка ліворуч), інакше текст ламався у вузькій колонці
+  if (cols === 1) list.forEach(el => { if (el.classList.contains('tx') && !el.classList.contains('tx-kpi')) el.classList.add('wide'); });
   if (cols === 3 && list.length % 3) {
     // 6-колонкова сітка: звичайна плитка займає 2, остання неповного ряду — розтягнута
     grid.style.gridTemplateColumns = 'repeat(6,minmax(0,1fr))';
