@@ -9,6 +9,7 @@ import { go } from '../router.js';
 import { setTitle } from '../ui/shell.js';
 import { lvLabel } from '../level.js';
 import { loc } from '../i18n.js';
+import { mailAdmin } from './adminmail.js';
 
 const CACHE = 'me:admin';
 const RECHECK_MS = 12 * 3600e3;
@@ -443,8 +444,14 @@ export default async function adminPage(view, r = {}) {
   // Адмінка — огляд із плитками, кожен розділ — окрема сторінка #/admin/<розділ> (власник 2026-11-29: «журнали окремими сторінками… компактно»)
   const PAGES = {
     feedback: 'Звернення', users: 'Користувачі', moderation: 'Модерація', errors: 'Помилки', ai: 'AI й собівартість', backups: 'Резервні копії', activity: 'Активність',
-    security: 'Безпека',
+    mail: 'Розсилки', security: 'Безпека',
   };
+  // Розсилки (функція mail, міграція 0062): той самий 2FA-повтор, що й для admin
+  const callMail = async (action, payload) => {
+    try { return await ai('mail', action, payload, { noConsent: true }); }
+    catch (e) { if (e.code === 'mfa_required' && await askCode()) return ai('mail', action, payload, { noConsent: true }); throw e; }
+  };
+  const mailUi = mailAdmin(callMail, () => render());
 
   // ---------- Безпека: двофакторний вхід (TOTP) ----------
   let enr = null, secBusy = false, secMsg = '', secOff = null;   // enr: { id, qr, secret } — підключення в процесі; secOff — id фактора, що вимикаємо
@@ -513,6 +520,7 @@ export default async function adminPage(view, r = {}) {
     if (sub === 'security') { const sec = securitySection(); return page(...(Array.isArray(sec) ? sec : [sec])); }
     if (sub === 'feedback') return page(fdata?.feedback ? feedbackSection(fdata.feedback) : h('p.xs.dim.adm-note', 'Звернень немає.'));
     if (sub === 'moderation') { if (!mod && !modErr) loadMod(); return page(modSection()); }
+    if (sub === 'mail') return page(...mailUi.render());
     if (sub === 'backups') { if (!bk && !bkBusy && !bkErr) loadBackups(); return page(backupSection()); }
     if (sub === 'users') {
       const people = udata?.users ? usersSection(udata.users, udata.limits || lim, udata.budget) : [];
@@ -612,6 +620,7 @@ export default async function adminPage(view, r = {}) {
         tile('ai', 'chart-line-up', `сьогодні ${t.text_today ?? 0} викл. · ${mins(t.voice_sec_today)}`),
         tile('backups', 'download-simple', 'копії й ключ'),
         tile('activity', 'chart-pie-slice', 'хто й чим займається'),
+        tile('mail', 'paper-plane-right', 'листи учням'),
         tile('security', no2fa ? 'warning' : 'key', !mfa ? 'двофакторний вхід' : no2fa ? '2FA вимкнено' : '2FA увімкнено', no2fa ? 'alert' : ''),
         tx({ icon: 'arrow-clockwise', label: 'Оновити', sub: `дані ${dtShort(s.generated_at)}`, onclick: () => load(true) })], 2));
   }
