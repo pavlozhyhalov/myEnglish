@@ -64,8 +64,9 @@ export function mailAdmin(call, rerender) {
         load({ mode: v });
       }),
       txRows([txRow({ icon: ready ? 'check-circle' : 'envelope-simple', label: `Провайдер: ${prov.name || 'Brevo'}`,
-        sub: ready ? 'ключ додано, справжні листи доступні' : 'листи лише в журнал',
-        pill: ready ? { text: 'готово', tone: 'good' } : { text: 'не підключено', tone: 'warn' }, chevron: false })]));
+        // три стани: немає ключа → «не підключено»; ключ є, секрет MAIL_MODE ще не live → «ключ додано»; обидва → «готово»
+        sub: ready ? 'ключ додано, справжні листи доступні' : prov.key ? 'ключ додано · справжні листи — після секрету MAIL_MODE=live' : 'листи лише в журнал',
+        pill: ready ? { text: 'готово', tone: 'good' } : prov.key ? { text: 'ключ додано', tone: 'good' } : { text: 'не підключено', tone: 'warn' }, chevron: false })]));
 
     const any = (tot.dry || 0) + (tot.sent || 0) + (tot.unsubscribed || 0) > 0;
     const nums = any

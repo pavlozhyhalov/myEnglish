@@ -4271,5 +4271,7 @@
  "тема для розмови": "a conversation topic",
  "тимчасова відмова": "soft bounce",
  "ще не говорив з вчителем": "hasn't talked to the teacher yet",
- "що нового й відписка": "what's new and unsubscribe"
+ "що нового й відписка": "what's new and unsubscribe",
+ "ключ додано · справжні листи — після секрету MAIL_MODE=live": "key added · real emails after the MAIL_MODE=live secret",
+ "ключ додано": "key added"
 }

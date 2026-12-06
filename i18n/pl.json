@@ -4273,5 +4273,7 @@
  "тема для розмови": "temat do rozmowy",
  "тимчасова відмова": "tymczasowe odrzucenie",
  "ще не говорив з вчителем": "jeszcze nie rozmawiał z nauczycielem",
- "що нового й відписка": "nowości i wypisanie"
+ "що нового й відписка": "nowości i wypisanie",
+ "ключ додано · справжні листи — після секрету MAIL_MODE=live": "klucz dodany · prawdziwe e-maile po sekrecie MAIL_MODE=live",
+ "ключ додано": "klucz dodany"
 }

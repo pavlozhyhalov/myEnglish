@@ -4272,5 +4272,7 @@
  "тема для розмови": "bir sohbet konusu",
  "тимчасова відмова": "geçici ret",
  "ще не говорив з вчителем": "öğretmenle henüz konuşmadı",
- "що нового й відписка": "yenilikler ve abonelikten çıkma"
+ "що нового й відписка": "yenilikler ve abonelikten çıkma",
+ "ключ додано · справжні листи — після секрету MAIL_MODE=live": "anahtar eklendi · gerçek e-postalar MAIL_MODE=live gizli değerinden sonra",
+ "ключ додано": "anahtar eklendi"
 }

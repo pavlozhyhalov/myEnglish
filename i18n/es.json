@@ -4272,5 +4272,7 @@
  "тема для розмови": "un tema de conversación",
  "тимчасова відмова": "rebote temporal",
  "ще не говорив з вчителем": "aún no ha hablado con el profesor",
- "що нового й відписка": "novedades y baja"
+ "що нового й відписка": "novedades y baja",
+ "ключ додано · справжні листи — після секрету MAIL_MODE=live": "clave añadida · correos reales tras el secreto MAIL_MODE=live",
+ "ключ додано": "clave añadida"
 }
