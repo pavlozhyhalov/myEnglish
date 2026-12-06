@@ -30,4 +30,4 @@
 - [x] 2 сценарії C1 (sincere-apology, hotel-overbooked) + 2 завдання письма C1 (letter-to-editor, reflective-essay)
 - [x] переклади es, pt, tr, pl, ru, en (check-i18n — усі мови ✓)
 - [ ] озвучка Kokoro (tts-kokoro.py) або звіт, чому ні
-- [ ] перевірка Playwright 390×844, світла/темна
+- [x] перевірка Playwright 390×844, світла/темна (колоди, 5 уроків + 10 вправ до результату, 4 тексти, 4 діалоги, 2 сценарії, 2 письма — без помилок консолі)
