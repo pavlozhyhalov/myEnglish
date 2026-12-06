@@ -6658,6 +6658,478 @@
      "answer": 1
     }
    ]
+  },
+  {
+   "title": "Книжковий клуб: суперечка про фінал",
+   "level": "C1",
+   "emoji": "books",
+   "speakers": [
+    "Kate",
+    "James"
+   ],
+   "lines": [
+    {
+     "speaker": 0,
+     "text": "So, before we open the wine — what did everyone make of the ending? James, you look like you've got strong feelings."
+    },
+    {
+     "speaker": 1,
+     "text": "I have, I'm afraid. I thought the first two hundred pages were superb, and then it just fell apart."
+    },
+    {
+     "speaker": 0,
+     "text": "Really? I found the ending rather moving. Fell apart in what way?"
+    },
+    {
+     "speaker": 1,
+     "text": "Well, the whole book builds up this tension between the two sisters, and then it's all resolved in a single conversation in a kitchen. It felt rushed, as if the author had run out of steam."
+    },
+    {
+     "speaker": 0,
+     "text": "I take your point about the pace, but I'm not sure 'resolved' is the right word. I didn't think they'd actually forgiven each other."
+    },
+    {
+     "speaker": 1,
+     "text": "Didn't you? They hug at the end."
+    },
+    {
+     "speaker": 0,
+     "text": "They do, but read the last line again. 'She said nothing, and that, for now, would have to do.' To me that suggests a truce rather than a reconciliation."
+    },
+    {
+     "speaker": 1,
+     "text": "Hmm. I hadn't read it like that. I suppose I was so irritated by the hug that I skimmed the last page."
+    },
+    {
+     "speaker": 0,
+     "text": "Which is rather ironic, given that you're the one who always tells us to read slowly!"
+    },
+    {
+     "speaker": 1,
+     "text": "Fair enough, guilty as charged. Even so, I'd still argue the ending is too neat for a book that's otherwise so messy and honest."
+    },
+    {
+     "speaker": 0,
+     "text": "That's a fair criticism, actually. Maybe the author wanted to leave a glimmer of hope without tying everything up."
+    },
+    {
+     "speaker": 1,
+     "text": "Possibly. Or the publisher wanted a happy ending. We'll never know."
+    },
+    {
+     "speaker": 0,
+     "text": "Shall we put it to the group? I suspect we're not the only two who are divided."
+    },
+    {
+     "speaker": 1,
+     "text": "Go on, then. But I'm warning you, I'm not giving up without a fight."
+    }
+   ],
+   "questions": [
+    {
+     "q": "What is James's main criticism of the novel?",
+     "options": [
+      "The characters are unrealistic",
+      "The ending feels rushed and too neat",
+      "The beginning is too slow"
+     ],
+     "answer": 1,
+     "explanation_uk": "It's all resolved in a single conversation… It felt rushed; the ending is too neat."
+    },
+    {
+     "q": "How does Kate interpret the sisters' final scene?",
+     "options": [
+      "As a temporary truce rather than full forgiveness",
+      "As a complete reconciliation",
+      "As the start of a new argument"
+     ],
+     "answer": 0,
+     "explanation_uk": "To me that suggests a truce rather than a reconciliation — перемир'я, а не примирення."
+    },
+    {
+     "q": "Why does Kate find James's reaction ironic?",
+     "options": [
+      "He usually dislikes happy endings",
+      "He didn't finish the book",
+      "He always tells others to read slowly, but skimmed the ending"
+     ],
+     "answer": 2,
+     "explanation_uk": "I skimmed the last page… you're the one who always tells us to read slowly!"
+    },
+    {
+     "q": "After Kate's explanation, James…",
+     "options": [
+      "completely changes his opinion",
+      "admits he misread it but keeps his main objection",
+      "refuses to listen"
+     ],
+     "answer": 1,
+     "explanation_uk": "I hadn't read it like that… Even so, I'd still argue the ending is too neat."
+    },
+    {
+     "q": "What do they decide to do next?",
+     "options": [
+      "Ask the rest of the group what they think",
+      "Read the book again",
+      "Choose a different book"
+     ],
+     "answer": 0,
+     "explanation_uk": "Shall we put it to the group? — винести питання на всіх."
+    }
+   ]
+  },
+  {
+   "title": "Сусіди й живопліт",
+   "level": "C1",
+   "emoji": "house",
+   "speakers": [
+    "Emma",
+    "Oliver"
+   ],
+   "lines": [
+    {
+     "speaker": 0,
+     "text": "Oliver, have you got a minute? I've been meaning to have a word about the hedge."
+    },
+    {
+     "speaker": 1,
+     "text": "Of course. Is it getting out of hand again? I know it's grown a lot this summer."
+    },
+    {
+     "speaker": 0,
+     "text": "It has, rather. The thing is, it's now blocking most of the light to my kitchen in the afternoons, and my tomatoes are suffering."
+    },
+    {
+     "speaker": 1,
+     "text": "Oh dear, I hadn't realised it was that bad from your side. I've been meaning to cut it back, but my shoulder's been playing up."
+    },
+    {
+     "speaker": 0,
+     "text": "I'm sorry to hear that. I wasn't trying to complain — I just thought it'd be better to mention it before it got any worse."
+    },
+    {
+     "speaker": 1,
+     "text": "No, no, I appreciate you telling me. I'd much rather know. How much lower would you need it to be?"
+    },
+    {
+     "speaker": 0,
+     "text": "Honestly, even a metre would make a huge difference. I don't want it gone — the birds love it, and it gives us both some privacy."
+    },
+    {
+     "speaker": 1,
+     "text": "That sounds perfectly reasonable. The problem is I can't really manage the ladder at the moment."
+    },
+    {
+     "speaker": 0,
+     "text": "What if we split the cost of a gardener? There's a chap my sister uses who's very reliable and doesn't charge the earth."
+    },
+    {
+     "speaker": 1,
+     "text": "That's generous of you, but it's my hedge, so I should really pay for it."
+    },
+    {
+     "speaker": 0,
+     "text": "Well, it's my tomatoes that benefit! Let's go halves — it's only fair."
+    },
+    {
+     "speaker": 1,
+     "text": "All right, if you insist. Could you give me his number? I'll ring him this evening."
+    },
+    {
+     "speaker": 0,
+     "text": "I'll text it to you now. And let me know if you need a hand with anything while your shoulder's on the mend."
+    },
+    {
+     "speaker": 1,
+     "text": "That's very kind. I might take you up on that — the bins are a bit of a struggle at the moment."
+    }
+   ],
+   "questions": [
+    {
+     "q": "Why does Emma want to talk to Oliver?",
+     "options": [
+      "His hedge is blocking light to her kitchen",
+      "His dog keeps barking",
+      "He parks in front of her house"
+     ],
+     "answer": 0,
+     "explanation_uk": "It's now blocking most of the light to my kitchen — живопліт затуляє світло."
+    },
+    {
+     "q": "Why hasn't Oliver cut the hedge?",
+     "options": [
+      "He likes it tall",
+      "He has a problem with his shoulder",
+      "He's been away"
+     ],
+     "answer": 1,
+     "explanation_uk": "My shoulder's been playing up — болить плече."
+    },
+    {
+     "q": "What does Emma say about the hedge?",
+     "options": [
+      "She wants it removed completely",
+      "She wants it lower but not gone",
+      "She wants to plant a new one"
+     ],
+     "answer": 1,
+     "explanation_uk": "Even a metre would make a huge difference. I don't want it gone."
+    },
+    {
+     "q": "How do they agree to pay for the gardener?",
+     "options": [
+      "Oliver pays everything",
+      "Emma pays everything",
+      "They share the cost equally"
+     ],
+     "answer": 2,
+     "explanation_uk": "Let's go halves — it's only fair."
+    },
+    {
+     "q": "What does Oliver say he might need help with?",
+     "options": [
+      "Taking out the bins",
+      "Shopping",
+      "Painting the fence"
+     ],
+     "answer": 0,
+     "explanation_uk": "The bins are a bit of a struggle at the moment."
+    }
+   ]
+  },
+  {
+   "title": "Залишитися чи поїхати: розмова друзів",
+   "level": "C1",
+   "emoji": "plane",
+   "speakers": [
+    "Oksana",
+    "Andrii"
+   ],
+   "lines": [
+    {
+     "speaker": 0,
+     "text": "So, have you made up your mind about Edinburgh yet? You said you'd decide by Friday."
+    },
+    {
+     "speaker": 1,
+     "text": "Not really. Every time I think I've settled on one option, I wake up the next morning convinced of the opposite."
+    },
+    {
+     "speaker": 0,
+     "text": "That's perfectly natural. It's a big step. What's the main thing holding you back?"
+    },
+    {
+     "speaker": 1,
+     "text": "Mum, mostly. She's on her own in Poltava now, and much as she insists she'll be fine, I know she'd miss me terribly."
+    },
+    {
+     "speaker": 0,
+     "text": "Have you actually talked to her about it, or are you second-guessing what she'd say?"
+    },
+    {
+     "speaker": 1,
+     "text": "Fair question. I suppose I've been avoiding it. I'm dreading the moment she tries to sound cheerful about it."
+    },
+    {
+     "speaker": 0,
+     "text": "For what it's worth, my mum was exactly the same when I went to Lisbon for a year. She ended up visiting twice and loving it."
+    },
+    {
+     "speaker": 1,
+     "text": "That's reassuring. And it's only a two-year programme. It's not as if I'm emigrating for good."
+    },
+    {
+     "speaker": 0,
+     "text": "Exactly. And you've wanted to do this course for ages. If you turn it down, I suspect you'll always wonder 'what if'."
+    },
+    {
+     "speaker": 1,
+     "text": "That's what worries me. I'd hate to look back in ten years and regret not going."
+    },
+    {
+     "speaker": 0,
+     "text": "Why not make a list — not pros and cons, but what you'd need to make each option work? Flights home, calls with your mum, that sort of thing."
+    },
+    {
+     "speaker": 1,
+     "text": "That's a good idea. It makes it feel less like an all-or-nothing choice."
+    },
+    {
+     "speaker": 0,
+     "text": "And talk to her this weekend. She might surprise you."
+    },
+    {
+     "speaker": 1,
+     "text": "You're right. I'll ring her on Saturday. Thanks, Oksana — I feel a lot clearer already."
+    }
+   ],
+   "questions": [
+    {
+     "q": "What decision is Andrii trying to make?",
+     "options": [
+      "Whether to study in Edinburgh",
+      "Whether to change jobs",
+      "Whether to buy a flat"
+     ],
+     "answer": 0,
+     "explanation_uk": "Have you made up your mind about Edinburgh? … a two-year programme."
+    },
+    {
+     "q": "What is the main thing holding him back?",
+     "options": [
+      "The cost of the course",
+      "Leaving his mother on her own",
+      "His poor English"
+     ],
+     "answer": 1,
+     "explanation_uk": "Mum, mostly. She's on her own in Poltava now."
+    },
+    {
+     "q": "What does Oksana suspect about the conversation with his mother?",
+     "options": [
+      "He has already had it",
+      "He has been guessing her reaction instead of asking",
+      "His mother has refused to talk"
+     ],
+     "answer": 1,
+     "explanation_uk": "Have you actually talked to her… or are you second-guessing what she'd say?"
+    },
+    {
+     "q": "Why does Oksana mention her year in Lisbon?",
+     "options": [
+      "To show that her mother adapted and even enjoyed visiting",
+      "To recommend studying in Portugal",
+      "To explain why she came back early"
+     ],
+     "answer": 0,
+     "explanation_uk": "She ended up visiting twice and loving it."
+    },
+    {
+     "q": "What does Oksana suggest Andrii write down?",
+     "options": [
+      "A list of pros and cons",
+      "What he would need to make each option work",
+      "Questions for the university"
+     ],
+     "answer": 1,
+     "explanation_uk": "Not pros and cons, but what you'd need to make each option work."
+    }
+   ]
+  },
+  {
+   "title": "Подкаст: цифровий детокс",
+   "level": "C1",
+   "emoji": "phone",
+   "speakers": [
+    "Lucy",
+    "Mark"
+   ],
+   "lines": [
+    {
+     "speaker": 0,
+     "text": "Welcome back to the show. My guest today spent a whole month without a smartphone — voluntarily. Mark, what on earth possessed you?"
+    },
+    {
+     "speaker": 1,
+     "text": "Ha! Well, I realised I was checking my phone about a hundred and fifty times a day. I'd pick it up to check the weather and surface forty minutes later knowing nothing about the weather."
+    },
+    {
+     "speaker": 0,
+     "text": "I think we've all been there. So what did you replace it with?"
+    },
+    {
+     "speaker": 1,
+     "text": "A very basic phone that only makes calls and sends texts. And a paper map, which was quite an adventure in itself."
+    },
+    {
+     "speaker": 0,
+     "text": "What was the hardest part? I imagine the first few days were rough."
+    },
+    {
+     "speaker": 1,
+     "text": "They were. I kept reaching for my pocket — almost a phantom limb. But the real surprise was how much I relied on it for little things: paying for parking, train tickets, even my bank."
+    },
+    {
+     "speaker": 0,
+     "text": "So it wasn't just about willpower; the world's built around these devices."
+    },
+    {
+     "speaker": 1,
+     "text": "Exactly. Some of it was genuinely inconvenient. Having said that, by the second week I was sleeping noticeably better and reading again — actual books."
+    },
+    {
+     "speaker": 0,
+     "text": "Did your friends cope with you being less available?"
+    },
+    {
+     "speaker": 1,
+     "text": "Most of them were fine. A couple were mildly offended that I wasn't in the group chat, but I ended up having far more phone calls, which were frankly more enjoyable."
+    },
+    {
+     "speaker": 0,
+     "text": "And now that the month's over, have you gone back to your old habits?"
+    },
+    {
+     "speaker": 1,
+     "text": "Partly, I'll admit. But I've deleted social media from my phone, and it stays in the hall when I go to bed. It's not about rejecting technology — it's about deciding when I use it, rather than the other way round."
+    },
+    {
+     "speaker": 0,
+     "text": "That's a lovely way to put it. Mark, thank you."
+    }
+   ],
+   "questions": [
+    {
+     "q": "What made Mark try the experiment?",
+     "options": [
+      "His doctor advised it",
+      "He realised how often he checked his phone",
+      "His phone was broken"
+     ],
+     "answer": 1,
+     "explanation_uk": "I was checking my phone about a hundred and fifty times a day."
+    },
+    {
+     "q": "What surprised Mark most during the first days?",
+     "options": [
+      "How often he depended on his phone for everyday tasks",
+      "How cheap the basic phone was",
+      "How quickly he forgot about his smartphone"
+     ],
+     "answer": 0,
+     "explanation_uk": "The real surprise was how much I relied on it for little things: paying for parking, train tickets…"
+    },
+    {
+     "q": "What positive change did he notice by the second week?",
+     "options": [
+      "He made new friends",
+      "He was sleeping better and reading books",
+      "He was earning more money"
+     ],
+     "answer": 1,
+     "explanation_uk": "I was sleeping noticeably better and reading again — actual books."
+    },
+    {
+     "q": "How did most of his friends react?",
+     "options": [
+      "They were very angry",
+      "They stopped calling him",
+      "They were fine with it"
+     ],
+     "answer": 2,
+     "explanation_uk": "Most of them were fine. A couple were mildly offended…"
+    },
+    {
+     "q": "What is Mark's main conclusion?",
+     "options": [
+      "Smartphones should be banned",
+      "He has gone back to exactly his old habits",
+      "He wants to control when he uses technology"
+     ],
+     "answer": 2,
+     "explanation_uk": "It's about deciding when I use it, rather than the other way round."
+    }
+   ]
   }
  ]
 }
