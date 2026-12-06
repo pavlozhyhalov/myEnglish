@@ -13,7 +13,13 @@
 - [ ] Інтеграція: `scripts/bump.sh`, перевірки (`check-i18n`, `check-done`), Playwright, push у `main`, деплой, CONTEXT.
 
 ### Агент «Розсилки» (`docs/launch/email-plan.md`) — лише dry_run до вибору провайдера власником
-- [ ] міграція `email_log`, `email_suppress`, перемикачі сценаріїв; функція `mail` (dry_run), шаблони 7 мов, відписка, адмінка «Розсилки»
+- [ ] 1. Міграція 0062: `email_log`, `email_suppress`, `mail_settings` (режим dry_run, перемикачі), `mail_candidates()`, pg_cron щогодини
+- [ ] 2. Функція `mail`: логіка сценаріїв 1–10 (`logic.ts`), відписка HMAC, вебхук, Brevo лише при `MAIL_MODE=live` + ключ
+- [ ] 3. Шаблони 7 мов (`templates.ts`): HTML 600 px + текст, сторінка відписки
+- [ ] 4. Адмінка `#/admin/mail` + переклади UI 6 мов
+- [ ] 5. Політика (`about.js`, 7 мов), `ropa.md`, `processors.md`, `email-plan.md` — стан реалізації
+- [ ] 6. Тести Deno (logic, templates) + Playwright адмінки 390/320, обидві теми
+- [ ] 7. Деплой: push → `deploy_edge_function` (SHA) → `apply_migration` → cron → перевірка `email_log`
 
 ### Агент «C1» — більше змісту C1 (7 мов + Kokoro)
 - [ ] колоди, граматика, читання, аудіювання, сценарії, письмо C1 — див. звіт агента
