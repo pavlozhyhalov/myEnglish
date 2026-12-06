@@ -285,7 +285,11 @@ function levelGroup(view, gIdx, lvl) {
     lpPct.textContent = lp.pct ? `${lp.pct}%` : '<1%';
     lpBar.firstChild.style.width = `${lp.pct}%`;
     lpBar.setAttribute('aria-valuenow', String(lp.pct));
-    if (lp.ready) { why.ready = true; drawSuggest(); }
+    if (lp.ready) {
+      why.ready = true; drawSuggest();
+      // сигнал для листа «Іспит рівня» (функція mail, сценарій 9): рівень опановано ≥ 80% — один раз на рівень
+      if (store.prof().levelReady?.level !== lvl) store.setProf({ levelReady: { level: lvl, at: new Date().toISOString() } });
+    }
   }).catch(e => console.warn('level', e));
   // рівень у розмовах — лише коли є ≥2 оцінені розмови (модуль аналізу вантажиться окремо)
   import('../analysis.js').then(({ conversationLevel }) => {
