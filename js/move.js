@@ -7,6 +7,11 @@ import * as store from './store.js';
 import { user } from './supa.js';
 
 export const NEW_SITE = 'https://speakavo.com/';
+// Шторка — лише на час переїзду: з 2026-12-29 (CONTEXT, «Стара адреса github.io»; власник 2026-12-06) — тільки перенаправлення.
+// Незбережене на пристрої все одно спершу пробуємо відправити в хмару; без мережі — нічого не робимо (перехід однаково не відкрився б).
+export const CURTAIN_UNTIL = '2026-12-29T00:00:00';
+const curtainOver = () => Date.now() >= new Date(CURTAIN_UNTIL).getTime();
+const fallback = (go) => { if (!curtainOver()) { checkMove(); return; } if (navigator.onLine !== false) go(); };
 export const onOldSite = () => /\.github\.io$/i.test(location.hostname);
 let shown = false, moving = false;
 
@@ -19,7 +24,7 @@ export async function autoMove() {
   // учень — на вхід (на новій адресі він ще не ввійшов; без входу там приклад гостя — не його дані); гість — та сама сторінка
   const go = () => location.replace(NEW_SITE + (user() ? '#/auth' : (location.hash || '')));
   // гість старого локального режиму з прогресом лише на цьому пристрої — шторка з попередженням (інакше прогрес загубився б)
-  if (!user()) { if (store.pendingCount()) { moving = false; checkMove(); } else go(); return; }
+  if (!user()) { if (store.pendingCount() && !curtainOver()) { moving = false; checkMove(); } else go(); return; }
   if (!store.pendingCount()) { go(); return; }
   try {
     const { getSupa } = await import('./supa.js');
@@ -28,11 +33,11 @@ export async function autoMove() {
   } catch { /* офлайн — шторка нижче */ }
   if (!store.pendingCount()) { go(); return; }
   moving = false;
-  checkMove();
+  fallback(go);
 }
 
 export function checkMove() {
-  if (shown || !onOldSite() || document.hidden) return;
+  if (shown || !onOldSite() || document.hidden || curtainOver()) return;
   if (/^#\/(auth|about)/.test(location.hash)) return;
   shown = true;
   import('./ui/sheet.js').then(({ sheet }) => {
