@@ -82,7 +82,8 @@
        "part": "spell"
       },
       {
-       "type": "grammar"
+       "type": "grammar",
+       "id": "a0-alphabet"
       },
       {
        "type": "words",
@@ -181,7 +182,8 @@
      "title": "Я, ти, він, вона",
      "steps": [
       {
-       "type": "grammar"
+       "type": "grammar",
+       "id": "a0-pronouns"
       },
       {
        "type": "words",
@@ -190,7 +192,8 @@
        "n": 11
       },
       {
-       "type": "read"
+       "type": "read",
+       "id": "a0-new-colleague"
       },
       {
        "type": "practice"
@@ -269,7 +272,8 @@
      "title": "Скільки коштує? Скільки вам років?",
      "steps": [
       {
-       "type": "grammar"
+       "type": "grammar",
+       "id": "a0-numbers-big"
       },
       {
        "type": "words",
@@ -291,7 +295,8 @@
      "title": "Великі числа",
      "steps": [
       {
-       "type": "grammar"
+       "type": "grammar",
+       "id": "a0-how-much"
       },
       {
        "type": "words",
@@ -363,7 +368,8 @@
      "title": "Брат Оксани: 's",
      "steps": [
       {
-       "type": "grammar"
+       "type": "grammar",
+       "id": "a0-question-words"
       },
       {
        "type": "words",
@@ -372,7 +378,8 @@
        "n": 9
       },
       {
-       "type": "listen"
+       "type": "listen",
+       "n": 43
       },
       {
        "type": "practice"
@@ -413,7 +420,8 @@
        "n": 11
       },
       {
-       "type": "read"
+       "type": "read",
+       "id": "a0-best-friend"
       },
       {
        "type": "talk",
@@ -489,7 +497,8 @@
        "n": 12
       },
       {
-       "type": "listen"
+       "type": "listen",
+       "n": 46
       },
       {
        "type": "practice"
@@ -511,7 +520,8 @@
        "n": 8
       },
       {
-       "type": "read"
+       "type": "read",
+       "id": "a0-where-are-my-keys"
       },
       {
        "type": "practice"
@@ -554,7 +564,8 @@
      "title": "Їжа й напої",
      "steps": [
       {
-       "type": "grammar"
+       "type": "grammar",
+       "id": "a0-countable"
       },
       {
        "type": "words",
@@ -576,7 +587,8 @@
      "title": "У кав'ярні: I'd like",
      "steps": [
       {
-       "type": "grammar"
+       "type": "grammar",
+       "id": "a0-some-any"
       },
       {
        "type": "words",
@@ -602,7 +614,8 @@
      "title": "У магазині: some, any",
      "steps": [
       {
-       "type": "grammar"
+       "type": "grammar",
+       "id": "a0-id-like"
       },
       {
        "type": "words",
@@ -659,7 +672,8 @@
      "title": "Котра година?",
      "steps": [
       {
-       "type": "grammar"
+       "type": "grammar",
+       "id": "a0-he-she-s"
       },
       {
        "type": "words",
@@ -700,7 +714,8 @@
      "title": "Він працює: -s",
      "steps": [
       {
-       "type": "grammar"
+       "type": "grammar",
+       "id": "a0-dont-doesnt"
       },
       {
        "type": "words",
@@ -722,7 +737,8 @@
      "title": "Do you…? I don't…",
      "steps": [
       {
-       "type": "grammar"
+       "type": "grammar",
+       "id": "a0-do-does"
       },
       {
        "type": "words",
@@ -744,7 +760,8 @@
      "title": "Мій тиждень",
      "steps": [
       {
-       "type": "grammar"
+       "type": "grammar",
+       "id": "a0-time"
       },
       {
        "type": "words",
@@ -753,7 +770,8 @@
        "n": 8
       },
       {
-       "type": "read"
+       "type": "read",
+       "id": "a0-toms-week"
       },
       {
        "type": "talk",
@@ -777,7 +795,8 @@
      "title": "Місто й транспорт",
      "steps": [
       {
-       "type": "grammar"
+       "type": "grammar",
+       "id": "a0-where-is"
       },
       {
        "type": "words",
@@ -799,7 +818,8 @@
      "title": "Де тут банк?",
      "steps": [
       {
-       "type": "grammar"
+       "type": "grammar",
+       "id": "a0-directions"
       },
       {
        "type": "words",
@@ -821,7 +841,8 @@
      "title": "Як пройти",
      "steps": [
       {
-       "type": "grammar"
+       "type": "grammar",
+       "id": "a0-next-to"
       },
       {
        "type": "words",
@@ -859,10 +880,12 @@
        "n": 9
       },
       {
-       "type": "read"
+       "type": "read",
+       "id": "a0-to-the-station"
       },
       {
-       "type": "write"
+       "type": "write",
+       "id": "a0-way-to-me"
       },
       {
        "type": "practice"
@@ -905,7 +928,8 @@
      "title": "Я люблю плавати",
      "steps": [
       {
-       "type": "grammar"
+       "type": "grammar",
+       "id": "a0-like-ing"
       },
       {
        "type": "words",
@@ -927,7 +951,8 @@
      "title": "Погода й пори року",
      "steps": [
       {
-       "type": "grammar"
+       "type": "grammar",
+       "id": "a0-frequency"
       },
       {
        "type": "words",
@@ -949,7 +974,8 @@
      "title": "Одяг",
      "steps": [
       {
-       "type": "grammar"
+       "type": "grammar",
+       "id": "a0-weather"
       },
       {
        "type": "words",
@@ -977,10 +1003,12 @@
        "n": 10
       },
       {
-       "type": "listen"
+       "type": "listen",
+       "n": 52
       },
       {
-       "type": "write"
+       "type": "write",
+       "id": "a0-postcard"
       },
       {
        "type": "practice"
@@ -1000,7 +1028,8 @@
      "title": "Учора: was, were",
      "steps": [
       {
-       "type": "grammar"
+       "type": "grammar",
+       "id": "a0-was-were"
       },
       {
        "type": "words",
@@ -1022,7 +1051,8 @@
      "title": "Мої плани: going to",
      "steps": [
       {
-       "type": "grammar"
+       "type": "grammar",
+       "id": "a0-going-to"
       },
       {
        "type": "words",
@@ -1031,7 +1061,8 @@
        "n": 10
       },
       {
-       "type": "read"
+       "type": "read",
+       "id": "a0-this-is-me"
       },
       {
        "type": "practice"
@@ -1049,7 +1080,8 @@
        "n": 10
       },
       {
-       "type": "listen"
+       "type": "listen",
+       "n": 55
       },
       {
        "type": "talk",
@@ -1071,7 +1103,8 @@
        "n": 15
       },
       {
-       "type": "write"
+       "type": "write",
+       "id": "a0-pen-friend"
       },
       {
        "type": "talk",

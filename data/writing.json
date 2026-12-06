@@ -1377,6 +1377,48 @@
   "unit": "u8-city"
  },
  {
+  "id": "a0-way-to-me",
+  "kind": "teams",
+  "kindLabel": "Повідомлення · друг",
+  "emoji": "house",
+  "title": "Як дійти до мене",
+  "task": "Друг приїжджає до вас уперше. Напишіть, як дійти від зупинки до вашого будинку: куди йти, де повернути, що поруч.",
+  "context": "Пишіть короткими командами: «Go…», «Turn left…». Назвіть одне-два місця поруч: банк, кафе, парк.",
+  "words": "15–35",
+  "placeholder": "Hi Anna! Take the bus…",
+  "phrases": [
+   {
+    "group": "Транспорт",
+    "items": [
+     "Take the bus number 5.",
+     "Get off at the park.",
+     "It's ten minutes on foot."
+    ]
+   },
+   {
+    "group": "Дорога",
+    "items": [
+     "Go straight on.",
+     "Turn left.",
+     "Turn right at the bank.",
+     "Cross the street."
+    ]
+   },
+   {
+    "group": "Де мій будинок",
+    "items": [
+     "My house is next to the café.",
+     "It's opposite the school.",
+     "It's a big blue house.",
+     "My flat is number 12."
+    ]
+   }
+  ],
+  "sample": "Hi Anna! Take the bus number 5 and get off at the park. Go straight on. Turn right at the bank. My house is next to a small café. It's a big blue house. My flat is number 12.\n\nSee you soon!\nTaras",
+  "level": "A0",
+  "unit": "u8-city"
+ },
+ {
   "id": "a0-shop-list",
   "kind": "other",
   "kindLabel": "Записка · покупки",
