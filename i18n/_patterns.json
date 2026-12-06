@@ -1135,6 +1135,21 @@
   "file": "js/pages/admin.js"
  },
  {
+  "re": "^Провайдер: (.+?)$",
+  "src": "Провайдер: ${prov.name || 'Brevo'}",
+  "file": "js/pages/adminmail.js"
+ },
+ {
+  "re": "^за 30 днів: (.+?)$",
+  "src": "за 30 днів: ${n}",
+  "file": "js/pages/adminmail.js"
+ },
+ {
+  "re": "^Дозволили листи: (.+?)$",
+  "src": "Дозволили листи: ${tot.consent}",
+  "file": "js/pages/adminmail.js"
+ },
+ {
   "re": "^тест: (.+?) · (.+?)$",
   "src": "тест: ${p.overall || '—'} · ${p.days > 0 ? `${p.days} ${plural(p.days, 'день', 'дні', 'днів')} тому` : 'сьогодні'}",
   "file": "js/pages/analysis.js"

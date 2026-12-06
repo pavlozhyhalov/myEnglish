@@ -3547,7 +3547,10 @@
   "^Акаунти · (.+?)$",
   "Contas · $1"
  ],
-  ["^додано (.+?)$", "adicionado em $1"],
+ [
+  "^додано (.+?)$",
+  "adicionado em $1"
+ ],
  [
   "^Курс: (.+?)$",
   "Curso: $1"
@@ -3700,7 +3703,28 @@
   "^Курс Pre-A1 · розділ (.+?)$",
   "Curso Pre-A1 · capítulo $1"
  ],
-  ["^Ваша слабка зона — (.+?): (.+?) (?:невиправлена помилка|невиправлені помилки|невиправлених помилок) \\(з повторами\\), (.+?) нових за 2 тижні\\.$", "Seu ponto mais fraco — $1: {$2|erro não corrigido|erros não corrigidos|erros não corrigidos|erros não corrigidos} (contando as repetições), $3 novos em 2 semanas."],
-  ["^· закрито (.+?) з (.+?)$", "· $1 de $2 concluídas"],
-  ["^(.+?) хв на сьогодні$", "$1 min para hoje"]
+ [
+  "^Ваша слабка зона — (.+?): (.+?) (?:невиправлена помилка|невиправлені помилки|невиправлених помилок) \\(з повторами\\), (.+?) нових за 2 тижні\\.$",
+  "Seu ponto mais fraco — $1: {$2|erro não corrigido|erros não corrigidos|erros não corrigidos|erros não corrigidos} (contando as repetições), $3 novos em 2 semanas."
+ ],
+ [
+  "^· закрито (.+?) з (.+?)$",
+  "· $1 de $2 concluídas"
+ ],
+ [
+  "^(.+?) хв на сьогодні$",
+  "$1 min para hoje"
+ ],
+ [
+  "^Провайдер: (.+?)$",
+  "Provedor: $1"
+ ],
+ [
+  "^за 30 днів: (.+?)$",
+  "últimos 30 dias: $1"
+ ],
+ [
+  "^Дозволили листи: (.+?)$",
+  "Permitiram e-mails: $1"
+ ]
 ]
