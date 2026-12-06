@@ -1,0 +1,338 @@
+{
+  "id": "comparison-advanced",
+  "title": "Порівняння: the more… the better, far, nowhere near",
+  "titleEn": "Advanced comparison: the… the…, far / slightly, nowhere near, twice as… as",
+  "unit": "Просунуті конструкції",
+  "level": "C1",
+  "mistakeType": "other",
+  "explanation": "**The + вищий ступінь** (+ підмет + дієслово), **the + вищий ступінь** …:\n*The more you practise, the easier it gets.* · коротко: *The sooner, the better.*\n\n**Наскільки більше / менше** — слово перед вищим ступенем:\n- багато: **far / much / a lot / considerably / significantly / a great deal**\n- трохи: **slightly / a bit / a little / marginally**\n- з найвищим: **by far** the best · **easily** the best · the best **by a mile** (розм.)\n\n**as … as** з уточненням:\n- **just / every bit as** — так само · **nearly / almost as** — майже\n- **not nearly / nowhere near / not quite as** — далеко не / не зовсім\n\n**Кратність:** **twice / three times / half as** + прикм. **as** · *twice as many people as*\n**Зростання:** вищий ступінь **and** вищий ступінь — *colder and colder* · *more and more expensive* · **increasingly**",
+  "guide": {
+    "idea": "На рівні C1 мало сказати «краще» чи «дорожче» — треба показати, наскільки: far better, slightly cheaper, nowhere near as good, twice as expensive. А зворот the more…, the more… пов'язує дві зміни: одна росте — росте й інша.",
+    "use": [
+      {
+        "when": "Дві зміни пов'язані",
+        "note": "The …, the … — коли одне зростає, змінюється й інше.",
+        "en": "The longer you wait, the harder it gets.",
+        "uk": "Що довше чекаєш, то важче стає."
+      },
+      {
+        "when": "Велика чи мала різниця",
+        "note": "far / much / considerably — велика; slightly / a bit — мала.",
+        "en": "The train is far more comfortable than the bus.",
+        "uk": "Потяг набагато зручніший за автобус."
+      },
+      {
+        "when": "Безперечний лідер",
+        "note": "by far / easily + найвищий ступінь — «безумовно найкращий».",
+        "en": "Borsch is by far the most popular dish in our family.",
+        "uk": "Борщ — безумовно найпопулярніша страва в нашій родині."
+      },
+      {
+        "when": "Далеко не такий",
+        "note": "nowhere near as / not nearly as — велике відставання, м'якше за «гірший».",
+        "en": "The sequel is nowhere near as good as the original film.",
+        "uk": "Продовження далеко не таке добре, як перший фільм."
+      },
+      {
+        "when": "У скільки разів",
+        "note": "twice / three times as … as — замість кальки «удвічі більш».",
+        "en": "A flat in London is twice as expensive as one in Leeds.",
+        "uk": "Квартира в Лондоні вдвічі дорожча, ніж у Лідсі."
+      },
+      {
+        "when": "Поступова зміна",
+        "note": "colder and colder / increasingly — процес, тенденція.",
+        "en": "It's getting harder and harder to find a cheap flat.",
+        "uk": "Знайти недорогу квартиру стає дедалі важче."
+      }
+    ],
+    "vs": [
+      {
+        "title": "much better чи very better?",
+        "a": {
+          "en": "This one is much better.",
+          "uk": "Цей набагато кращий.",
+          "note": "Вищий ступінь підсилюють much / far / a lot."
+        },
+        "b": {
+          "en": "This one is very good.",
+          "uk": "Цей дуже добрий.",
+          "note": "very — лише зі звичайним прикметником, не з better."
+        }
+      },
+      {
+        "title": "twice as expensive чи twice more expensive?",
+        "a": {
+          "en": "It's twice as expensive as the old one.",
+          "uk": "Він удвічі дорожчий за старий.",
+          "note": "Стандартна британська форма: twice as … as."
+        },
+        "b": {
+          "en": "It's twice the price of the old one.",
+          "uk": "Він коштує вдвічі більше за старий.",
+          "note": "Ще один природний варіант: twice / three times the price / size."
+        }
+      }
+    ],
+    "signals": [
+      "the … the …",
+      "far",
+      "much",
+      "considerably",
+      "slightly",
+      "by far",
+      "nowhere near",
+      "not nearly",
+      "every bit as",
+      "twice as",
+      "increasingly",
+      "more and more"
+    ],
+    "mistakes": [
+      {
+        "wrong": "The more it is expensive, the less I want it.",
+        "right": "The more expensive it is, the less I want it.",
+        "why": "Прикметник іде разом з the more: the more expensive it is."
+      },
+      {
+        "wrong": "The more you practise, the more it becomes easy.",
+        "right": "The more you practise, the easier it becomes.",
+        "why": "Короткий прикметник має форму -er: the easier."
+      },
+      {
+        "wrong": "It's very cheaper online.",
+        "right": "It's much cheaper online.",
+        "why": "very не вживається з вищим ступенем — much / far / a lot."
+      },
+      {
+        "wrong": "It's twice more expensive than the old one.",
+        "right": "It's twice as expensive as the old one.",
+        "why": "Калька з «удвічі дорожчий»: правильно twice as … as."
+      },
+      {
+        "wrong": "She's by far better than me.",
+        "right": "She's far better than me.",
+        "why": "by far — з найвищим ступенем (by far the best); з вищим — far / much."
+      }
+    ]
+  },
+  "formula": [
+    "**The** + comparative …, **the** + comparative … — *The sooner, the better.*",
+    "**far / much / slightly** + comparative · **by far** + superlative",
+    "**nowhere near / every bit / twice as** + adj + **as**"
+  ],
+  "table": {
+    "head": [
+      "Що хочемо сказати",
+      "Як",
+      "Приклад"
+    ],
+    "rows": [
+      [
+        "одне тягне інше",
+        "the … the …",
+        "The more I read, the less I know."
+      ],
+      [
+        "набагато",
+        "far / much / considerably",
+        "far cheaper, much quicker"
+      ],
+      [
+        "трохи",
+        "slightly / a bit / marginally",
+        "slightly warmer"
+      ],
+      [
+        "безумовно найкращий",
+        "by far / easily + the best",
+        "by far the best café"
+      ],
+      [
+        "так само",
+        "just / every bit as … as",
+        "every bit as good as"
+      ],
+      [
+        "далеко не",
+        "nowhere near / not nearly as",
+        "nowhere near as busy as"
+      ],
+      [
+        "у … разів",
+        "twice / three times as … as",
+        "three times as long as"
+      ],
+      [
+        "дедалі",
+        "-er and -er / more and more",
+        "more and more popular"
+      ]
+    ]
+  },
+  "examples": [
+    {
+      "en": "The sooner we leave, the sooner we'll get there.",
+      "uk": "Що раніше виїдемо, то раніше будемо на місці."
+    },
+    {
+      "en": "Lviv is considerably busier in December than in March.",
+      "uk": "У грудні у Львові значно людніше, ніж у березні."
+    },
+    {
+      "en": "This is easily the best fish and chips I've ever had.",
+      "uk": "Це безумовно найкраща риба з картоплею фрі, яку я куштував."
+    },
+    {
+      "en": "The new phone is only marginally faster than the old one.",
+      "uk": "Новий телефон лише трохи швидший за старий."
+    },
+    {
+      "en": "Homemade varenyky are every bit as good as my grandmother's.",
+      "uk": "Домашні вареники нічим не гірші за бабусині."
+    },
+    {
+      "en": "Fewer and fewer people buy newspapers these days.",
+      "uk": "Дедалі менше людей купують газети."
+    }
+  ],
+  "tip": "Українське «удвічі дорожчий» — це **twice as expensive as**, а не ~~twice more expensive~~. А «що більше…, то…» — **the more…, the…**: обидві частини починаються з **the**, а прикметник іде разом з ним: *the **more expensive** it is*, не ~~the more it is expensive~~.",
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "The more you read in English, ___ your vocabulary becomes.",
+      "options": [
+        "the richer",
+        "richer",
+        "the more rich",
+        "more richer"
+      ],
+      "answer": "the richer",
+      "explanation": "Друга частина теж з the; rich → richer."
+    },
+    {
+      "type": "choice",
+      "prompt": "The new route is ___ quicker — it saves us twenty minutes.",
+      "options": [
+        "far",
+        "very",
+        "by far",
+        "too"
+      ],
+      "answer": "far",
+      "explanation": "far + вищий ступінь — «набагато»."
+    },
+    {
+      "type": "choice",
+      "prompt": "Emma is ___ the most talented singer in the choir.",
+      "options": [
+        "by far",
+        "far",
+        "very",
+        "much"
+      ],
+      "answer": "by far",
+      "explanation": "by far + найвищий ступінь."
+    },
+    {
+      "type": "choice",
+      "prompt": "The film was nowhere ___ as scary as people said.",
+      "options": [
+        "near",
+        "close",
+        "nearly",
+        "far"
+      ],
+      "answer": "near",
+      "explanation": "nowhere near as … as — «далеко не такий»."
+    },
+    {
+      "type": "choice",
+      "prompt": "Flights in August are ___ as expensive as in May.",
+      "options": [
+        "twice",
+        "twice more",
+        "double more",
+        "two times more"
+      ],
+      "answer": "twice",
+      "explanation": "twice as … as."
+    },
+    {
+      "type": "input",
+      "prompt": "The ___ (soon) you book, the cheaper the tickets are.",
+      "answer": [
+        "sooner"
+      ],
+      "explanation": "The + вищий ступінь: the sooner."
+    },
+    {
+      "type": "input",
+      "prompt": "It's getting ___ (cold) and colder in the evenings.",
+      "answer": [
+        "colder"
+      ],
+      "explanation": "вищий ступінь + and + вищий ступінь."
+    },
+    {
+      "type": "input",
+      "prompt": "My new flat is every ___ as cosy as my old one in Kyiv.",
+      "answer": [
+        "bit"
+      ],
+      "explanation": "every bit as … as — «анітрохи не гірший»."
+    },
+    {
+      "type": "error",
+      "sentence": "This version is very better than the first one.",
+      "wrongIndex": 3,
+      "correction": "much",
+      "alt": [
+        "far",
+        "a lot",
+        "considerably"
+      ],
+      "explanation": "Вищий ступінь підсилюють much / far / a lot, а не very."
+    },
+    {
+      "type": "error",
+      "sentence": "The later it gets, more tired I feel.",
+      "wrongIndex": 4,
+      "correction": "the more",
+      "alt": [],
+      "explanation": "Обидві частини починаються з the: …, the more tired I feel."
+    },
+    {
+      "type": "order",
+      "prompt": "Що більше я про це думаю, то менше мені це подобається.",
+      "answer": [
+        "The more I think about it, the less I like it."
+      ],
+      "explanation": "The more …, the less …"
+    },
+    {
+      "type": "transform",
+      "prompt": "The bus is cheaper than the train, but only a little.",
+      "instruction": "slightly",
+      "answer": [
+        "The bus is slightly cheaper than the train.",
+        "The bus is only slightly cheaper than the train."
+      ],
+      "explanation": "slightly + вищий ступінь — «трохи»."
+    },
+    {
+      "type": "translate",
+      "uk": "Цей ресторан далеко не такий добрий, як той, що у Львові.",
+      "answer": [
+        "This restaurant is nowhere near as good as the one in Lviv.",
+        "This restaurant isn't nearly as good as the one in Lviv.",
+        "This restaurant is not nearly as good as the one in Lviv.",
+        "This restaurant is nowhere near as good as the one in Lviv is.",
+        "This restaurant isn't anywhere near as good as the one in Lviv.",
+        "This restaurant is not anywhere near as good as the one in Lviv.",
+        "This restaurant is nowhere near as good as that one in Lviv."
+      ],
+      "explanation": "nowhere near / not nearly as … as."
+    }
+  ]
+}

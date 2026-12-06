@@ -1278,5 +1278,55 @@
   "level": "C1",
   "mistakeType": "tenses",
   "summary": "It is said that, is believed to have V3, get stolen, having been done"
+ },
+ {
+  "id": "concession-advanced",
+  "n": 125,
+  "title": "Поступка: much as, however hard, tired as I was",
+  "titleEn": "Advanced concession: much as, however, adjective + as, for all",
+  "unit": "Просунуті конструкції",
+  "level": "C1",
+  "mistakeType": "word_order",
+  "summary": "Much as I like it, Tired as she was, However hard I try, for all, even so"
+ },
+ {
+  "id": "future-formal",
+  "n": 126,
+  "title": "Майбутнє: be about to, be due to, be to, be bound to",
+  "titleEn": "Future with be: be about to, be due to, be set to, be to, be bound to",
+  "unit": "Майбутнє",
+  "level": "C1",
+  "mistakeType": "tenses",
+  "summary": "be about to, be due to, be set to, be to, be bound to: розклад, прогноз, неминуче"
+ },
+ {
+  "id": "comparison-advanced",
+  "n": 127,
+  "title": "Порівняння: the more… the better, far, nowhere near",
+  "titleEn": "Advanced comparison: the… the…, far / slightly, nowhere near, twice as… as",
+  "unit": "Просунуті конструкції",
+  "level": "C1",
+  "mistakeType": "other",
+  "summary": "The more…, the better; far / slightly cheaper; by far the best; nowhere near as; twice as … as"
+ },
+ {
+  "id": "anticipatory-it",
+  "n": 128,
+  "title": "It і there на початку: it's no use, I find it hard",
+  "titleEn": "Anticipatory it and there: it's no use, there's no point, I find it hard to",
+  "unit": "Просунуті конструкції",
+  "level": "C1",
+  "mistakeType": "word_order",
+  "summary": "It's no use, There's no point in, It's worth, I find it hard to, I'd appreciate it if, It turns out"
+ },
+ {
+  "id": "modals-nuances",
+  "n": 129,
+  "title": "Модальні нюанси: needn't have, may as well, wouldn't",
+  "titleEn": "Modal nuances: needn't have vs didn't need to, may as well, would / wouldn't, might have",
+  "unit": "Модальні дієслова",
+  "level": "C1",
+  "mistakeType": "tenses",
+  "summary": "needn't have done vs didn't need to, may as well, wouldn't open, You might have told me!"
  }
 ]

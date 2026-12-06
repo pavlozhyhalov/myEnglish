@@ -1,0 +1,339 @@
+{
+  "id": "modals-nuances",
+  "title": "Модальні нюанси: needn't have, may as well, wouldn't",
+  "titleEn": "Modal nuances: needn't have vs didn't need to, may as well, would / wouldn't, might have",
+  "unit": "Модальні дієслова",
+  "level": "C1",
+  "mistakeType": "tenses",
+  "explanation": "**needn't have** + V3 — зробили, а виявилося, що не треба\n**didn't need to** + V — не було потреби (зазвичай і не робили)\n\n**may / might as well** + V — «можна й…», «нема кращого варіанту»\n- минуле: **might as well have** + V3 — «могли б і…»\n\n**would** + V — типова, часто дратівлива поведінка: *He **would** say that.* (наголос на would)\n**wouldn't** + V — щось «не хоче» працювати або хтось відмовляється: *The door **wouldn't** open.*\n- теперішнє: **won't** — *The car **won't** start.*\n\n**might / could have** + V3 — докір: «міг би й…»: *You **might have** told me!*\n\n**How dare you** + V! · **I daren't** + V — «не наважуюся» (брит.)",
+  "guide": {
+    "idea": "Модальні дієслова на рівні C1 — це не лише «можу» й «мушу», а й відтінки: марні зусилля (needn't have), байдужий вибір (may as well), впертість речей і людей (wouldn't), докір (might have). Саме такі нюанси роблять мову живою й природною.",
+    "use": [
+      {
+        "when": "Зробили даремно",
+        "note": "needn't have + V3 — дія відбулася, але потреби не було.",
+        "en": "I needn't have cooked so much — half the guests didn't come.",
+        "uk": "Даремно я стільки наготував — половина гостей не прийшла."
+      },
+      {
+        "when": "Потреби не було",
+        "note": "didn't need to + V — не треба було, і зазвичай не робили.",
+        "en": "I didn't need to take a taxi — Taras gave me a lift.",
+        "uk": "Мені не довелося брати таксі — Тарас підвіз мене."
+      },
+      {
+        "when": "Нема кращого варіанту",
+        "note": "may / might as well — «можна й», коли інші варіанти не кращі.",
+        "en": "The next bus isn't for an hour, so we might as well walk.",
+        "uk": "Наступний автобус лише за годину, тож можна й пішки піти."
+      },
+      {
+        "when": "Річ «не хоче» працювати",
+        "note": "wouldn't / won't — про техніку, двері, кришки, а також про відмову людей.",
+        "en": "The car wouldn't start this morning, so I was late.",
+        "uk": "Уранці машина не заводилася, тож я запізнився."
+      },
+      {
+        "when": "Типова поведінка",
+        "note": "would з наголосом — «це так на нього схоже», часто з роздратуванням.",
+        "en": "\"He says it wasn't his fault.\" — \"Well, he would say that.\"",
+        "uk": "«Він каже, що не винен». — «Ну, він би так і сказав»."
+      },
+      {
+        "when": "Докір",
+        "note": "might / could have + V3 — «міг би й…»: людина не зробила очевидного.",
+        "en": "You might have warned me that your parents were coming!",
+        "uk": "Міг би й попередити, що приїдуть твої батьки!"
+      }
+    ],
+    "vs": [
+      {
+        "title": "needn't have чи didn't need to?",
+        "a": {
+          "en": "I needn't have taken an umbrella.",
+          "uk": "Даремно я брав парасольку.",
+          "note": "Парасольку взяли, але дощу не було."
+        },
+        "b": {
+          "en": "I didn't need to take an umbrella.",
+          "uk": "Мені не треба було брати парасольку.",
+          "note": "Найчастіше — не взяли, бо знали, що дощу не буде."
+        }
+      },
+      {
+        "title": "wouldn't чи didn't want to?",
+        "a": {
+          "en": "The lid wouldn't come off.",
+          "uk": "Кришка ніяк не відкручувалася.",
+          "note": "Про речі — лише wouldn't."
+        },
+        "b": {
+          "en": "She didn't want to come.",
+          "uk": "Вона не хотіла приходити.",
+          "note": "Про бажання людини; wouldn't come — відмовилася, хоч просили."
+        }
+      }
+    ],
+    "signals": [
+      "needn't have",
+      "didn't need to",
+      "may as well",
+      "might as well",
+      "would (stressed)",
+      "wouldn't",
+      "won't",
+      "might have",
+      "could have",
+      "how dare",
+      "daren't"
+    ],
+    "mistakes": [
+      {
+        "wrong": "I needn't have to buy the tickets.",
+        "right": "I needn't have bought the tickets.",
+        "why": "needn't have + V3, без to."
+      },
+      {
+        "wrong": "We may as well to go home.",
+        "right": "We may as well go home.",
+        "why": "Після may / might as well — інфінітив без to."
+      },
+      {
+        "wrong": "The window didn't want to open.",
+        "right": "The window wouldn't open.",
+        "why": "Калька «не хотіло відчинятися»: про речі англійською — wouldn't."
+      },
+      {
+        "wrong": "You could told me earlier!",
+        "right": "You could have told me earlier!",
+        "why": "Докір про минуле — could / might have + V3."
+      },
+      {
+        "wrong": "I didn't need to bring food, but I brought it anyway, and nobody ate it.",
+        "right": "I needn't have brought food — nobody ate it.",
+        "why": "Якщо зробили даремно, природніше needn't have + V3."
+      }
+    ]
+  },
+  "formula": [
+    "**needn't have** + V3 — даремно зробили · **didn't need to** + V — не треба було",
+    "**may / might as well** + V — «можна й…»",
+    "**wouldn't / won't** + V — не хоче працювати · **might / could have** + V3 — докір"
+  ],
+  "table": {
+    "head": [
+      "Форма",
+      "Приклад",
+      "Значення"
+    ],
+    "rows": [
+      [
+        "needn't have + V3",
+        "You needn't have brought a present.",
+        "даремно (але приємно)"
+      ],
+      [
+        "didn't need to + V",
+        "I didn't need to queue.",
+        "потреби не було"
+      ],
+      [
+        "might as well + V",
+        "We might as well start without him.",
+        "можна й…"
+      ],
+      [
+        "wouldn't + V",
+        "My phone wouldn't charge.",
+        "не хотів працювати"
+      ],
+      [
+        "won't + V",
+        "The baby won't stop crying.",
+        "ніяк не (зараз)"
+      ],
+      [
+        "would (наголос)",
+        "She would forget her keys today of all days!",
+        "це так на неї схоже"
+      ],
+      [
+        "might have + V3",
+        "You might have asked first!",
+        "міг би й…"
+      ]
+    ]
+  },
+  "examples": [
+    {
+      "en": "You needn't have washed the dishes — we've got a dishwasher.",
+      "uk": "Не треба було мити посуд — у нас є посудомийка."
+    },
+    {
+      "en": "We didn't need to book; the restaurant was half empty.",
+      "uk": "Бронювати не довелося: ресторан був напівпорожній."
+    },
+    {
+      "en": "There's nothing on TV, so we might as well go to bed.",
+      "uk": "По телевізору нічого цікавого, тож можна й спати лягти."
+    },
+    {
+      "en": "The jar of honey wouldn't open, so Mykola used a towel.",
+      "uk": "Банка з медом ніяк не відкривалася, тож Микола взяв рушник."
+    },
+    {
+      "en": "You could have told me the meeting was cancelled!",
+      "uk": "Міг би й сказати, що зустріч скасували!"
+    },
+    {
+      "en": "I daren't tell my mum I've lost her scarf.",
+      "uk": "Я не наважуюся сказати мамі, що загубив її шарф."
+    }
+  ],
+  "tip": "Українське «не хотіло відчинятися» про речі — це **wouldn't open**, а не ~~didn't want to open~~: *The door **wouldn't** open*, *My laptop **won't** turn on*. А **needn't have done** — це завжди «зробили, а виявилося, що даремно».",
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "You ___ brought wine — we've got plenty. But thank you!",
+      "options": [
+        "needn't have",
+        "didn't need to",
+        "mustn't have",
+        "shouldn't"
+      ],
+      "answer": "needn't have",
+      "explanation": "Вино вже принесли, але потреби не було: needn't have + V3."
+    },
+    {
+      "type": "choice",
+      "prompt": "I ___ go to the bank after all — my sister lent me the money.",
+      "options": [
+        "didn't need to",
+        "needn't have",
+        "mustn't",
+        "couldn't"
+      ],
+      "answer": "didn't need to",
+      "explanation": "Не пішов, бо не було потреби: didn't need to + V."
+    },
+    {
+      "type": "choice",
+      "prompt": "The café's closed, so we ___ as well go home.",
+      "options": [
+        "might",
+        "should",
+        "must",
+        "would"
+      ],
+      "answer": "might",
+      "explanation": "might as well — «можна й»."
+    },
+    {
+      "type": "choice",
+      "prompt": "My laptop ___ turn on this morning, so I used my phone.",
+      "options": [
+        "wouldn't",
+        "didn't want to",
+        "mustn't",
+        "needn't"
+      ],
+      "answer": "wouldn't",
+      "explanation": "Про техніку, що «не хоче» працювати, — wouldn't."
+    },
+    {
+      "type": "choice",
+      "prompt": "You ___ have told me you were vegetarian — I made a meat pie!",
+      "options": [
+        "might",
+        "must",
+        "can",
+        "would"
+      ],
+      "answer": "might",
+      "explanation": "might have + V3 — докір: «міг би й сказати»."
+    },
+    {
+      "type": "input",
+      "prompt": "We needn't ___ (hurry) — the film started late. (2 слова)",
+      "answer": [
+        "have hurried"
+      ],
+      "explanation": "needn't have + V3."
+    },
+    {
+      "type": "input",
+      "prompt": "The kids ___ (not / stop) talking all the way to Odesa. (одне слово)",
+      "answer": [
+        "wouldn't",
+        "won't"
+      ],
+      "explanation": "wouldn't stop — ніяк не замовкали."
+    },
+    {
+      "type": "input",
+      "prompt": "Since we're already in Lviv, we may as ___ visit the Opera House.",
+      "answer": [
+        "well"
+      ],
+      "explanation": "may as well + V."
+    },
+    {
+      "type": "error",
+      "sentence": "We might as well to take the train.",
+      "wrongIndex": 4,
+      "correction": "",
+      "alt": [],
+      "explanation": "Після might as well — без to."
+    },
+    {
+      "type": "error",
+      "sentence": "We needn't have rush — the shop was open until ten.",
+      "wrongIndex": 3,
+      "correction": "rushed",
+      "alt": [],
+      "explanation": "needn't have + V3: needn't have rushed."
+    },
+    {
+      "type": "order",
+      "prompt": "Даремно ти чекав мене.",
+      "answer": [
+        "You needn't have waited for me.",
+        "You need not have waited for me."
+      ],
+      "explanation": "needn't have + V3 — даремно зробили."
+    },
+    {
+      "type": "transform",
+      "prompt": "The key didn't turn in the lock however hard I tried.",
+      "instruction": "wouldn't",
+      "answer": [
+        "The key wouldn't turn in the lock however hard I tried.",
+        "The key would not turn in the lock however hard I tried."
+      ],
+      "explanation": "wouldn't — річ «не хотіла» працювати."
+    },
+    {
+      "type": "translate",
+      "uk": "Міг би й подзвонити!",
+      "answer": [
+        "You could have called!",
+        "You might have called!",
+        "You could have phoned!",
+        "You might have phoned!",
+        "You could have rung!",
+        "You might have rung!",
+        "You could've called!",
+        "You might've called!",
+        "You could have called me!",
+        "You might have called me!",
+        "You could have phoned me!",
+        "You might have phoned me!",
+        "You could have rung me!",
+        "You might have rung me!",
+        "You could have given me a call!",
+        "You might have given me a call!"
+      ],
+      "explanation": "could / might have + V3 — докір."
+    }
+  ]
+}

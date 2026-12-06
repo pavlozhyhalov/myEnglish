@@ -1,0 +1,329 @@
+{
+  "id": "future-formal",
+  "title": "Майбутнє: be about to, be due to, be to, be bound to",
+  "titleEn": "Future with be: be about to, be due to, be set to, be to, be bound to",
+  "unit": "Майбутнє",
+  "level": "C1",
+  "mistakeType": "tenses",
+  "explanation": "Усі звороти — **be** (am / is / are / was / were) + слово + **to V**:\n\n- **be about to** + V — «ось-ось»\n- **be on the point / verge of** + V-ing — «на межі того, щоб»\n- **be due to** + V — за розкладом, планом · **be due** + іменник / *at / in*\n- **be set to** + V — новини, прогнози: «має намір», «очікується»\n- **be to** + V — офіційний план або розпорядження\n- **be bound / sure / certain to** + V — «неодмінно»\n- **be (un)likely to** + V — «імовірно / навряд чи»\n\n**Минуле:** *was about to*, *was due to*, *was to* — план у минулому (часто не здійснився)\n**−:** *isn't about to* — «і не збирається»: *I'm not about to give up.*",
+  "guide": {
+    "idea": "Окрім will і going to, англійська має низку зворотів із be, що уточнюють, ЯКЕ це майбутнє: за хвилину, за розкладом, за офіційним рішенням, за прогнозом чи неминуче. Їх постійно чути в новинах, оголошеннях і живій розмові.",
+    "use": [
+      {
+        "when": "Ось-ось, за мить",
+        "note": "be about to — дія почнеться зовсім скоро; без слів часу на кшталт in ten minutes.",
+        "en": "Hurry up — the film's about to start!",
+        "uk": "Швидше — фільм ось-ось почнеться!"
+      },
+      {
+        "when": "За розкладом чи планом",
+        "note": "be due to — потяги, рейси, дедлайни, народження дитини.",
+        "en": "The train to Odesa is due to leave at 9.15.",
+        "uk": "Потяг до Одеси має відправитися о 9:15."
+      },
+      {
+        "when": "Новини й прогнози",
+        "note": "be set to — заголовки й прогнози: «очікується, що…».",
+        "en": "Prices are set to rise again next year.",
+        "uk": "Очікується, що наступного року ціни знову зростуть."
+      },
+      {
+        "when": "Офіційні плани й розпорядження",
+        "note": "be to — оголошення, інструкції, накази: «має», «належить».",
+        "en": "The new bridge is to open in May.",
+        "uk": "Новий міст мають відкрити в травні."
+      },
+      {
+        "when": "Неминуче чи майже певне",
+        "note": "be bound to / be sure to — мовець переконаний, що так буде.",
+        "en": "Don't worry, Oksana is bound to find it.",
+        "uk": "Не хвилюйся, Оксана неодмінно це знайде."
+      },
+      {
+        "when": "План, що зірвався",
+        "note": "was about to / was to / was due to — збиралися, але не вийшло.",
+        "en": "I was about to call you when you walked in.",
+        "uk": "Я саме збирався тобі подзвонити, коли ти зайшов."
+      }
+    ],
+    "vs": [
+      {
+        "title": "due to + V чи due to + іменник?",
+        "a": {
+          "en": "The flight is due to land at six.",
+          "uk": "Літак має приземлитися о шостій.",
+          "note": "due to + дієслово — за розкладом."
+        },
+        "b": {
+          "en": "The flight was late due to the fog.",
+          "uk": "Рейс затримався через туман.",
+          "note": "due to + іменник — «через», причина."
+        }
+      },
+      {
+        "title": "be about to чи be going to?",
+        "a": {
+          "en": "I'm about to leave.",
+          "uk": "Я вже виходжу.",
+          "note": "Зараз-зараз, за лічені хвилини."
+        },
+        "b": {
+          "en": "I'm going to leave next month.",
+          "uk": "Я збираюся поїхати наступного місяця.",
+          "note": "Намір, час може бути будь-який."
+        }
+      }
+    ],
+    "signals": [
+      "be about to",
+      "be on the point of",
+      "be on the verge of",
+      "be due to",
+      "be set to",
+      "be to",
+      "be bound to",
+      "be sure to",
+      "be likely to",
+      "was about to"
+    ],
+    "mistakes": [
+      {
+        "wrong": "The concert is about to start in twenty minutes.",
+        "right": "The concert is due to start in twenty minutes.",
+        "why": "be about to — «ось-ось», з точним часом не вживається."
+      },
+      {
+        "wrong": "The shop is about closing.",
+        "right": "The shop is about to close.",
+        "why": "Після be about — to + V, а не -ing."
+      },
+      {
+        "wrong": "She is on the verge to cry.",
+        "right": "She is on the verge of crying.",
+        "why": "on the verge / on the point — of + V-ing."
+      },
+      {
+        "wrong": "He bound to be late.",
+        "right": "He's bound to be late.",
+        "why": "Без be конструкція не працює: is / are / was bound to."
+      }
+    ]
+  },
+  "formula": [
+    "**be about to** + V — ось-ось · **be on the verge of** + V-ing",
+    "**be due to / be set to / be to** + V — розклад, прогноз, офіційний план",
+    "**be bound to / be sure to** + V — неминуче"
+  ],
+  "table": {
+    "head": [
+      "Зворот",
+      "Приклад",
+      "Відтінок"
+    ],
+    "rows": [
+      [
+        "be about to",
+        "We're about to have dinner.",
+        "за мить"
+      ],
+      [
+        "be on the verge of",
+        "The band is on the verge of splitting up.",
+        "на межі"
+      ],
+      [
+        "be due to",
+        "The baby is due to arrive in March.",
+        "за планом"
+      ],
+      [
+        "be set to",
+        "Temperatures are set to fall.",
+        "прогноз, новини"
+      ],
+      [
+        "be to",
+        "Passengers are to remain seated.",
+        "розпорядження"
+      ],
+      [
+        "be bound to",
+        "It's bound to rain at the weekend.",
+        "неминуче"
+      ],
+      [
+        "was about to",
+        "I was about to go to bed.",
+        "збирався, але…"
+      ]
+    ]
+  },
+  "examples": [
+    {
+      "en": "Quick, take a photo — the sun's about to set.",
+      "uk": "Швидше, фотографуй — сонце ось-ось сяде."
+    },
+    {
+      "en": "The National Opera is to perform in Kharkiv next week.",
+      "uk": "Національна опера виступить у Харкові наступного тижня."
+    },
+    {
+      "en": "Our flight was due to leave at noon, but it was cancelled.",
+      "uk": "Наш рейс мав вилетіти опівдні, але його скасували."
+    },
+    {
+      "en": "The city's population is set to double by 2040.",
+      "uk": "Очікується, що до 2040 року населення міста подвоїться."
+    },
+    {
+      "en": "If you leave the cake there, the dog is bound to eat it.",
+      "uk": "Якщо залишиш торт там, пес неодмінно його з'їсть."
+    },
+    {
+      "en": "Emma was on the point of giving up when she finally got the job.",
+      "uk": "Емма вже була готова здатися, коли нарешті отримала роботу."
+    }
+  ],
+  "tip": "**be about to** не дружить зі словами часу: ~~about to leave in ten minutes~~ → *due to leave in ten minutes* або просто *about to leave*. А **be to** звучить офіційно: у новинах — *The festival is to take place in Lviv*, у правилах — *Guests are to check out by 11*.",
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "Turn the TV on — the match is ___ start!",
+      "options": [
+        "about to",
+        "about",
+        "due",
+        "bound"
+      ],
+      "answer": "about to",
+      "explanation": "be about to + V — «ось-ось»."
+    },
+    {
+      "type": "choice",
+      "prompt": "The next train is ___ arrive at platform 2 at 14.35.",
+      "options": [
+        "due to",
+        "about to",
+        "on the verge of",
+        "bound"
+      ],
+      "answer": "due to",
+      "explanation": "За розкладом, з точним часом — due to."
+    },
+    {
+      "type": "choice",
+      "prompt": "Fuel prices are ___ rise again this winter, experts say.",
+      "options": [
+        "set to",
+        "about",
+        "on the point of",
+        "due"
+      ],
+      "answer": "set to",
+      "explanation": "Прогноз у новинах — be set to."
+    },
+    {
+      "type": "choice",
+      "prompt": "All visitors ___ sign in at reception.",
+      "options": [
+        "are to",
+        "are about to",
+        "are bound",
+        "are set"
+      ],
+      "answer": "are to",
+      "explanation": "be to — правило, розпорядження."
+    },
+    {
+      "type": "choice",
+      "prompt": "She was on the verge ___ tears when they finally found her bag.",
+      "options": [
+        "of",
+        "to",
+        "for",
+        "about"
+      ],
+      "answer": "of",
+      "explanation": "on the verge of + іменник / V-ing."
+    },
+    {
+      "type": "input",
+      "prompt": "Take an umbrella — it's ___ (bound) rain later. (2 слова)",
+      "answer": [
+        "bound to"
+      ],
+      "explanation": "be bound to + V — неодмінно."
+    },
+    {
+      "type": "input",
+      "prompt": "I was ___ (about) ring you when your message came. (2 слова)",
+      "answer": [
+        "about to"
+      ],
+      "explanation": "was about to — «саме збирався»."
+    },
+    {
+      "type": "input",
+      "prompt": "Taras is on the point ___ (move) to Kyiv. (2 слова)",
+      "answer": [
+        "of moving"
+      ],
+      "explanation": "on the point of + V-ing."
+    },
+    {
+      "type": "error",
+      "sentence": "The film is about to begin in half an hour.",
+      "wrongIndex": 3,
+      "correction": "due",
+      "alt": [],
+      "explanation": "З точним часом — due to, а не about to."
+    },
+    {
+      "type": "error",
+      "sentence": "The bakery is about closing, so hurry up.",
+      "wrongIndex": 4,
+      "correction": "to close,",
+      "alt": [
+        "to close"
+      ],
+      "explanation": "be about + to V: about to close."
+    },
+    {
+      "type": "order",
+      "prompt": "Новий музей мають відкрити в червні.",
+      "answer": [
+        "The new museum is to open in June.",
+        "The new museum is due to open in June."
+      ],
+      "explanation": "be to / be due to — офіційний план."
+    },
+    {
+      "type": "transform",
+      "prompt": "It's very likely that he'll forget your birthday.",
+      "instruction": "bound",
+      "answer": [
+        "He's bound to forget your birthday.",
+        "He is bound to forget your birthday."
+      ],
+      "explanation": "be bound to + V — майже напевно."
+    },
+    {
+      "type": "translate",
+      "uk": "Я саме збиралася виходити, коли подзвонила Оксана.",
+      "answer": [
+        "I was about to leave when Oksana called.",
+        "I was about to go out when Oksana called.",
+        "I was just about to leave when Oksana called.",
+        "I was just about to go out when Oksana called.",
+        "I was about to leave when Oksana rang.",
+        "I was about to go out when Oksana rang.",
+        "I was just about to leave when Oksana rang.",
+        "I was about to head out when Oksana called.",
+        "I was on the point of leaving when Oksana called.",
+        "I was about to leave when Oksana phoned.",
+        "I was about to go out when Oksana phoned."
+      ],
+      "explanation": "was about to + V — план, що перервали."
+    }
+  ]
+}

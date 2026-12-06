@@ -1,0 +1,340 @@
+{
+  "id": "anticipatory-it",
+  "title": "It і there на початку: it's no use, I find it hard",
+  "titleEn": "Anticipatory it and there: it's no use, there's no point, I find it hard to",
+  "unit": "Просунуті конструкції",
+  "level": "C1",
+  "mistakeType": "word_order",
+  "explanation": "**It** стоїть на місці підмета, а справжній зміст — далі:\n- **It's** + прикметник + **to V** / **that** …: *It's important to rest.*\n- **It's no use / It's no good** + V-ing · **It's (not) worth** + V-ing\n- **There's no point (in)** + V-ing\n- **It's a shame / a pity / no wonder that** …\n- **It strikes / occurs to me that** … · **It turns out that** … · **It seems / appears that** …\n\n**It** як додаток — після дієслова, перед прикметником:\n- **find / consider / think it** + прикметник + **to V**: *I find it hard to say no.*\n- **I'd appreciate it if** you could … · **I can't stand / hate it when** …\n- **owe it to** sb **to V** · **take it (that)** …\n\n- Без **it** речення неграмотне: ~~Is important…~~, ~~I find hard…~~",
+  "guide": {
+    "idea": "Англійське речення не може бути без підмета, тож там, де українською кажемо «Важливо…», «Немає сенсу…», «Мені важко…», англійською з'являється «порожнє» it або there. Так довгу думку переносять у кінець, і речення звучить природно.",
+    "use": [
+      {
+        "when": "Оцінка дії",
+        "note": "It's + прикметник + to V — замість важкого підмета на початку.",
+        "en": "It's hard to believe we've known each other for twenty years.",
+        "uk": "Важко повірити, що ми знайомі двадцять років."
+      },
+      {
+        "when": "Марні зусилля",
+        "note": "It's no use / There's no point (in) + V-ing — «марно», «немає сенсу».",
+        "en": "There's no point in arguing — he never changes his mind.",
+        "uk": "Немає сенсу сперечатися — він ніколи не змінює думки."
+      },
+      {
+        "when": "Чи варто",
+        "note": "It's (not) worth + V-ing — порада, оцінка.",
+        "en": "It's worth visiting the Carpathians in autumn.",
+        "uk": "Карпати варто відвідати восени."
+      },
+      {
+        "when": "Власне ставлення",
+        "note": "find / consider it + прикметник + to V — «мені важко / зручно / дивно».",
+        "en": "I find it difficult to concentrate in open-plan offices.",
+        "uk": "Мені важко зосередитися у відкритих офісах."
+      },
+      {
+        "when": "Ввічливе прохання",
+        "note": "I'd appreciate it if you could… — тактовно, у листах і розмовах.",
+        "en": "I'd appreciate it if you could turn the music down a bit.",
+        "uk": "Я був би вдячний, якби ви трохи стишили музику."
+      },
+      {
+        "when": "Раптова думка чи відкриття",
+        "note": "It occurs to me / It strikes me / It turns out that… — про нові висновки.",
+        "en": "It turns out that Taras grew up in the same street as me.",
+        "uk": "Виявляється, Тарас виріс на тій самій вулиці, що й я."
+      }
+    ],
+    "vs": [
+      {
+        "title": "it чи there?",
+        "a": {
+          "en": "It's no use complaining.",
+          "uk": "Марно скаржитися.",
+          "note": "it + no use / no good / worth."
+        },
+        "b": {
+          "en": "There's no point complaining.",
+          "uk": "Немає сенсу скаржитися.",
+          "note": "there + no point / no need — «немає (чого)»."
+        }
+      },
+      {
+        "title": "I find it hard чи It's hard for me?",
+        "a": {
+          "en": "I find it hard to wake up early.",
+          "uk": "Мені важко рано прокидатися.",
+          "note": "Особисте відчуття — природно й розмовно."
+        },
+        "b": {
+          "en": "It's hard for me to wake up early.",
+          "uk": "Мені важко рано прокидатися.",
+          "note": "Теж правильно, але звучить простіше, менш виразно."
+        }
+      }
+    ],
+    "signals": [
+      "it's no use",
+      "it's no good",
+      "it's worth",
+      "there's no point",
+      "there's no need",
+      "I find it",
+      "I'd appreciate it if",
+      "it turns out",
+      "it occurs to me",
+      "it strikes me",
+      "no wonder"
+    ],
+    "mistakes": [
+      {
+        "wrong": "Is important to drink enough water.",
+        "right": "It's important to drink enough water.",
+        "why": "Англійське речення потребує підмета — «порожнє» it."
+      },
+      {
+        "wrong": "I find hard to say no to people.",
+        "right": "I find it hard to say no to people.",
+        "why": "Після find / consider перед прикметником — it."
+      },
+      {
+        "wrong": "There's no point to argue with him.",
+        "right": "There's no point (in) arguing with him.",
+        "why": "no point (in) + V-ing, а не to V."
+      },
+      {
+        "wrong": "It's no use to cry about it.",
+        "right": "It's no use crying about it.",
+        "why": "no use / no good / worth — з -ing."
+      },
+      {
+        "wrong": "I'd appreciate if you called me back.",
+        "right": "I'd appreciate it if you called me back.",
+        "why": "appreciate потребує додатка: appreciate it if…"
+      }
+    ]
+  },
+  "formula": [
+    "**It's** + adj + **to V / that** … — *It's essential to book early.*",
+    "**It's no use / not worth** + V-ing · **There's no point (in)** + V-ing",
+    "**find / consider it** + adj + **to V** · **I'd appreciate it if** …"
+  ],
+  "table": {
+    "head": [
+      "Українською",
+      "Англійською",
+      "Після"
+    ],
+    "rows": [
+      [
+        "Важливо…",
+        "It's important to / that…",
+        "to V / that"
+      ],
+      [
+        "Марно…",
+        "It's no use / no good…",
+        "V-ing"
+      ],
+      [
+        "Немає сенсу…",
+        "There's no point (in)…",
+        "V-ing"
+      ],
+      [
+        "Варто / не варто…",
+        "It's (not) worth…",
+        "V-ing"
+      ],
+      [
+        "Мені важко…",
+        "I find it hard to…",
+        "to V"
+      ],
+      [
+        "Я був би вдячний, якби…",
+        "I'd appreciate it if you could…",
+        "речення"
+      ],
+      [
+        "Виявляється, …",
+        "It turns out (that)…",
+        "речення"
+      ]
+    ]
+  },
+  "examples": [
+    {
+      "en": "It's a shame you can't come to the wedding.",
+      "uk": "Шкода, що ти не зможеш прийти на весілля."
+    },
+    {
+      "en": "It's no good shouting — she can't hear you.",
+      "uk": "Марно кричати — вона тебе не чує."
+    },
+    {
+      "en": "There's no need to bring anything, but a cake is always welcome.",
+      "uk": "Нічого приносити не треба, але торт — завжди доречно."
+    },
+    {
+      "en": "Oksana finds it relaxing to bake on Sunday mornings.",
+      "uk": "Для Оксани випікати в неділю вранці — це відпочинок."
+    },
+    {
+      "en": "It never occurred to me that he might be lonely.",
+      "uk": "Мені й на думку не спадало, що він може бути самотнім."
+    },
+    {
+      "en": "I owe it to my parents to finish my degree.",
+      "uk": "Я маю закінчити навчання — це мій обов'язок перед батьками."
+    }
+  ],
+  "tip": "Українською підмет «Важливо…», «Шкода…» часто не потрібен, англійською — завжди: **It's** important…, **It's** a pity… А «мені важко» — найприродніше **I find it hard to…**: не забувайте **it**, бо ~~I find hard~~ — помилка.",
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "___ no use waiting for the bus — let's walk.",
+      "options": [
+        "It's",
+        "It has",
+        "Is",
+        "This is"
+      ],
+      "answer": "It's",
+      "explanation": "It's no use + V-ing — «марно»."
+    },
+    {
+      "type": "choice",
+      "prompt": "There's no point ___ to him; he's already decided.",
+      "options": [
+        "talking",
+        "to talk",
+        "talk",
+        "talked"
+      ],
+      "answer": "talking",
+      "explanation": "no point (in) + V-ing."
+    },
+    {
+      "type": "choice",
+      "prompt": "I find ___ hard to believe that he's 70.",
+      "options": [
+        "it",
+        "that",
+        "this",
+        "—"
+      ],
+      "answer": "it",
+      "explanation": "find it + прикметник + to V."
+    },
+    {
+      "type": "choice",
+      "prompt": "I'd appreciate ___ if you didn't tell anyone.",
+      "options": [
+        "it",
+        "that",
+        "this",
+        "so"
+      ],
+      "answer": "it",
+      "explanation": "appreciate it if…"
+    },
+    {
+      "type": "choice",
+      "prompt": "The museum in Lviv is well worth ___.",
+      "options": [
+        "visiting",
+        "to visit",
+        "visit",
+        "being visited"
+      ],
+      "answer": "visiting",
+      "explanation": "worth + V-ing."
+    },
+    {
+      "type": "input",
+      "prompt": "___ (turn) out that we'd been to the same school. (2 слова)",
+      "answer": [
+        "It turned"
+      ],
+      "explanation": "It turns / turned out that… — «виявилося»."
+    },
+    {
+      "type": "input",
+      "prompt": "It's not worth ___ (repair) — buy a new one.",
+      "answer": [
+        "repairing"
+      ],
+      "explanation": "worth + V-ing."
+    },
+    {
+      "type": "input",
+      "prompt": "It never ___ (occur) to me to ask her. (одне слово)",
+      "answer": [
+        "occurred"
+      ],
+      "explanation": "It occurred to me… — «мені спало на думку»."
+    },
+    {
+      "type": "error",
+      "sentence": "Is essential to book a table in advance.",
+      "wrongIndex": 0,
+      "correction": "It's",
+      "alt": [
+        "It is"
+      ],
+      "explanation": "Потрібен формальний підмет: It's essential to…"
+    },
+    {
+      "type": "error",
+      "sentence": "I consider rude to check your phone during dinner.",
+      "wrongIndex": 2,
+      "correction": "it rude",
+      "alt": [],
+      "explanation": "consider it + прикметник + to V."
+    },
+    {
+      "type": "order",
+      "prompt": "Немає сенсу хвилюватися про це зараз.",
+      "answer": [
+        "There's no point worrying about it now.",
+        "There's no point in worrying about it now.",
+        "There is no point worrying about it now.",
+        "There is no point in worrying about it now."
+      ],
+      "explanation": "There's no point (in) + V-ing."
+    },
+    {
+      "type": "transform",
+      "prompt": "Learning a language without speaking it is difficult.",
+      "instruction": "It's…",
+      "answer": [
+        "It's difficult to learn a language without speaking it.",
+        "It is difficult to learn a language without speaking it."
+      ],
+      "explanation": "It's + прикметник + to V: довгий підмет — у кінець."
+    },
+    {
+      "type": "translate",
+      "uk": "Мені важко прокидатися рано взимку.",
+      "answer": [
+        "I find it hard to wake up early in winter.",
+        "I find it difficult to wake up early in winter.",
+        "I find it hard to get up early in winter.",
+        "I find it difficult to get up early in winter.",
+        "It's hard for me to wake up early in winter.",
+        "It's difficult for me to wake up early in winter.",
+        "It's hard for me to get up early in winter.",
+        "It's difficult for me to get up early in winter.",
+        "I find it hard to wake up early in the winter.",
+        "I find it difficult to wake up early in the winter.",
+        "I find it hard to get up early in the winter.",
+        "In winter I find it hard to wake up early.",
+        "In winter, I find it hard to wake up early.",
+        "In winter I find it hard to get up early."
+      ],
+      "explanation": "I find it hard to… — найприродніше."
+    }
+  ]
+}
