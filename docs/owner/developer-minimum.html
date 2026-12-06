@@ -1,0 +1,73 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><title>Speakavo — що робить розробник</title><style>
+@font-face{font-family:Onest;font-weight:400;src:url(../../fonts/onest-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:Onest;font-weight:400;src:url(../../fonts/onest-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Onest;font-weight:600;src:url(../../fonts/onest-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:Onest;font-weight:600;src:url(../../fonts/onest-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Head;src:url(../../fonts/days-one-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-04FF}
+@font-face{font-family:Head;src:url(../../fonts/days-one-latin-400-normal.woff2) format('woff2')}
+@page{size:A4;margin:16mm 15mm 16mm 15mm}
+:root{--ink:#0F1A2E;--dim:#55617A;--acc:#1E40AF;--line:#DCE1EA;--tile:#F1F4F9;--red:#B42318;--redbg:#FDECEA;--amb:#8A5A00;--ambbg:#FFF4DB;--grn:#11683A;--grnbg:#E6F5EC}
+*{box-sizing:border-box}
+body{font-family:Onest,sans-serif;color:var(--ink);font-size:10pt;line-height:1.45;margin:0}
+h1,h2,h3{font-family:Head,Onest,sans-serif;font-weight:400;letter-spacing:.01em}
+h1{font-size:22pt;margin:0 0 4mm;color:var(--acc)}
+h2{font-size:14pt;margin:8mm 0 3mm;padding-bottom:1.5mm;border-bottom:2px solid var(--acc);break-after:avoid}
+h3{font-size:11pt;margin:5mm 0 2mm;break-after:avoid}
+p{margin:0 0 2mm}
+.sub{color:var(--dim);font-size:10.5pt;margin-bottom:6mm}
+.box{border-radius:3mm;padding:3mm 4mm;margin:2mm 0 3mm;break-inside:avoid}
+.red{background:var(--redbg);border-left:3px solid var(--red)}
+.amb{background:var(--ambbg);border-left:3px solid var(--amb)}
+.grn{background:var(--grnbg);border-left:3px solid var(--grn)}
+.tile{background:var(--tile)}
+.box b.t{display:block;margin-bottom:1mm}
+table{width:100%;border-collapse:collapse;margin:2mm 0 4mm;font-size:9pt;break-inside:auto}
+tr{break-inside:avoid}
+th{text-align:left;background:var(--tile);font-weight:600;padding:1.6mm 2mm;border-bottom:1px solid var(--line)}
+td{padding:1.6mm 2mm;border-bottom:1px solid var(--line);vertical-align:top}
+.pill{display:inline-block;font-size:7.5pt;font-weight:600;padding:.3mm 1.8mm;border-radius:2mm;white-space:nowrap}
+.p-no{background:var(--redbg);color:var(--red)}
+.p-part{background:var(--ambbg);color:var(--amb)}
+.p-ok{background:var(--grnbg);color:var(--grn)}
+.p-me{background:#E3E9FB;color:var(--acc)}
+.p-you{background:#F3E8FF;color:#6B21A8}
+ul{margin:0 0 2mm;padding-left:5mm}
+li{margin:.6mm 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.small{font-size:8.5pt;color:var(--dim)}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm;margin:3mm 0 5mm}
+.kpi div{background:var(--tile);border-radius:3mm;padding:3mm}
+.kpi b{font-family:Head,Onest;font-weight:400;font-size:15pt;color:var(--acc);display:block}
+.kpi span{font-size:8.5pt;color:var(--dim)}
+.pb{break-before:page}
+code{font-family:Onest;background:var(--tile);padding:0 1mm;border-radius:1mm;font-size:9pt}
+.step{display:grid;grid-template-columns:8mm 1fr;gap:2mm;margin:2.5mm 0;break-inside:avoid}
+.step .n{font-family:Head,Onest;background:var(--acc);color:#fff;border-radius:50%;width:7mm;height:7mm;display:flex;align-items:center;justify-content:center;font-size:9.5pt}
+.path{font-weight:600}
+.copy{background:#E3E9FB;color:var(--acc);font-weight:600;padding:0 1.2mm;border-radius:1mm}
+</style></head><body>
+<h1>Що робить розробник — мінімум</h1>
+<p class="sub">Стан на 06.12.2026. Юридично все робить розробник (договори, рахунок, податки); операційно акаунти ведете ви за його дорученням (доручення представника, п. 5а). Мета — щоб розробнику треба було кілька разів, а не щодня.</p>
+<div class="box grn"><b class="t">Принцип</b>Акаунти, де стороною договору має бути розробник (Apple, оплата Google), відкриває він сам, а вас додає з правами адміністратора. Далі ви працюєте <b>зі своїм входом</b> — його паролі й коди вам не потрібні, і він не потрібен щодня.</div>
+
+<h2>Один раз (≈ 1–1,5 год розробника)</h2>
+<table><tr><th>Що</th><th>Робить розробник</th><th>Далі — ви</th></tr>
+<tr><td><b>Підпис доручення</b></td><td>Підписати <code>eu-representative.pdf</code> (2 примірники, скан)</td><td>Зберігаєте свій примірник</td></tr>
+<tr><td><b>Доларова картка</b></td><td>Приват24 → віртуальна картка USD до свого доларового рахунку; увімкнути платежі в інтернеті й за кордоном; поповнювати час від часу</td><td>—</td></tr>
+<tr><td><b>Оплата Gemini</b></td><td>У своєму Google-акаунті: <span class="path">console.cloud.google.com/billing</span> → створити платіжний акаунт (Ukraine, Individual, свої дані, доларова картка) → <span class="path">Account management → Add principal</span>: ваш Google-акаунт, роль <b>Billing Account Administrator</b></td><td>Прив'язуєте цей платіжний акаунт до проєкту з ключем Gemini, ставите бюджет-сповіщення (<code>gemini-billing.pdf</code>, кроки 4–6)</td></tr>
+<tr><td><b>Apple Developer</b></td><td>Свій Apple ID з двофакторним входом → застосунок <b>Apple Developer</b> на iPhone → Enroll → <b>Individual</b>, перевірка документа, оплата $99 доларовою карткою</td><td>—</td></tr>
+<tr><td><b>Доступ для вас</b></td><td><span class="path">App Store Connect → Users and Access → «+»</span>: ваш Apple ID, роль <b>Admin</b> (+ Finance)</td><td>Усе інше в App Store Connect: застосунок, тексти, ціни, підписки, TestFlight, подання</td></tr>
+<tr><td><b>Угода Paid Apps</b></td><td><span class="path">App Store Connect → Business</span>: прийняти угоду Paid Apps (приймає лише власник акаунта)</td><td>Банк (доларовий рахунок розробника — IBAN, SWIFT, кореспондент) і податкові форми — якщо Apple дозволить вашій ролі; інакше — розробник за вашою підказкою</td></tr>
+</table>
+
+<h2>Час від часу</h2>
+<table><tr><th>Що</th><th>Коли</th></tr>
+<tr><td>Прийняти оновлену угоду Apple (лист від Apple, кнопка в App Store Connect — лише власник акаунта)</td><td>кілька разів на рік, 2 хв</td></tr>
+<tr><td>Поповнити доларову картку (Gemini, Apple $99/рік, домен)</td><td>за потреби; бюджет-сповіщення прийде вам</td></tr>
+<tr><td>Річна декларація про доходи (виплати Apple) — ПДФО 18 % + військовий збір 5 % або ФОП</td><td>до 1 травня наступного року</td></tr>
+<tr><td>Код підтвердження, якщо Apple чи Google попросить саме власника</td><td>рідко</td></tr>
+</table>
+
+<div class="box amb"><b class="t">Чого не робити</b>Не передавати вам пароль і коди Apple ID розробника й не входити в його акаунт: це порушує умови Apple і Google та може заблокувати акаунт. Лише окремі входи з ролями.</div>
+<div class="box tile"><b class="t">Решта акаунтів</b>Supabase, Cloudflare (домен, сайт, пошта), GitHub, Brevo лишаються у ваших входах — ви ведете їх від імені розробника за п. 5а доручення. Перенесення на розробника чи організацію — пізніше (R8). Claude — не юрист; назви кнопок у сервісах можуть змінитися.</div>
+</body></html>
