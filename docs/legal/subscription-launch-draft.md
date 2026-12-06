@@ -24,7 +24,7 @@
 
 ## 4. Чекліст дня запуску (Claude)
 1. Покупки перевірено в Sandbox/TestFlight (`docs/ops/iap.md`).
-2. Розділ 1 і 2 — у `about.js`, `DOCS_VERSION` нова дата, переклади 6 мовами, `ropa.md`/`processors.md` (Apple — продавець).
+2. Розділ 1 і 2 — у `about.js`, `DOCS_VERSION` нова дата (вона ж покриє зміни Політики 2026-12-06: розділ «Якщо ви в Латинській Америці», Brevo в обробниках), переклади 6 мовами, `ropa.md`/`processors.md` (Apple — продавець).
 3. `PREMIUM.enabled = true` (`js/premium.js`), рядок «Premium» у налаштуваннях для всіх, bump.
 4. Push першим учням (розділ 3).
 5. Реєстрація відкрита (`#/admin` → «Модерація») — лише після платного Gemini й пошти з DPA.
