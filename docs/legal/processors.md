@@ -1,18 +1,18 @@
 # Процесори й договори обробки (GDPR ст. 28)
 
-Кожен сервіс, якому передаються персональні дані учнів, — «процесор». З кожним має бути договір обробки (DPA). У великих сервісів DPA — частина умов; його треба **прийняти в панелі** (⏳ — дія власника, раз).
+Кожен сервіс, якому передаються персональні дані учнів, — «процесор». З кожним має бути договір обробки (DPA). У великих сервісів DPA — частина умов; він діє автоматично з умовами сервісу (перевірено 06.12: Supabase у панелі — «No separate signed DPA is needed»). ⏳ — дія власника.
 
 | Процесор | Що обробляє | Де | DPA | Передача за межі ЄС | Дія |
 |---|---|---|---|---|---|
-| **Supabase Inc.** | база, файли, функції | AWS eu-central-1 (Франкфурт) | supabase.com/legal/dpa — підписується в Dashboard → Organization → Legal Documents (PandaDoc) | субпроцесори в США (DPF/SCC) | ⏳ підписати DPA |
-| **Google LLC** (Gemini API) | тексти, мовлення, озвучення | глобально | «Gemini API Additional Terms» + Google Cloud Data Processing Addendum (діє для платного тарифу) | так (DPF, SCC) | ⏳ **увімкнути оплату** (на безкоштовному тарифі Google — не процесор, а сам використовує дані; для ЄС дозволено лише платне) і прийняти Data Processing Addendum у Google Cloud Console → Account settings → Privacy & Security |
-| **Cloudflare Inc.** (R2) | зашифровані резервні копії, файли | R2 з юрисдикцією ЄС | cloudflare.com/cloudflare-customer-dpa — входить в умови самообслуговування автоматично | DPF, SCC | ⏳ створити бакет з «EU jurisdiction» |
+| **Supabase Inc.** | база, файли, функції | AWS eu-central-1 (Франкфурт) | supabase.com/legal/dpa (версія 2 від 2026-12-01) — входить в умови автоматично, окремий підпис не потрібен; TIA — Trust Center | субпроцесори в США (DPF/SCC) | ✅ 06.12 |
+| **Google LLC** (Gemini API) | тексти, мовлення, озвучення | глобально | «Gemini API Additional Terms» + Google Cloud Data Processing Addendum (діє для платного тарифу) | так (DPF, SCC) | ⏳ **увімкнути оплату** (на безкоштовному тарифі Google — не процесор, а сам використовує дані; для ЄС дозволено лише платне) — DPA діє з платним тарифом автоматично |
+| **Cloudflare Inc.** (R2) | зашифровані резервні копії, файли | R2 з юрисдикцією ЄС | cloudflare.com/cloudflare-customer-dpa — входить в умови самообслуговування автоматично | DPF, SCC | ✅ (бакет `speakavo-backups`, юрисдикція ЄС, 29.11) |
 | **GitHub Inc.** (Microsoft) | Pages — стара адреса на час переїзду (IP у журналах), Actions (транзит зашифрованих копій) | США | GitHub Data Protection Agreement — входить у умови для організацій / Customer Terms | DPF, SCC | ✅ (після домену — переглянути хостинг) |
 | **Apple Inc.** | APNs (адреса пристрою), App Store | США/ЄС | Apple Developer Program License Agreement (Schedule 2/3, Apple як агент продажу) | DPF | ⏳ при реєстрації Apple Developer |
 | Сервіси web push (Google FCM, Mozilla, Apple Web Push, Microsoft) | лише адреса підписки й зашифрований вміст сповіщення | різні | вміст шифрується end-to-end (RFC 8291) — сервіс не бачить тексту | — | ✅ |
 | **Google LLC** (Gmail) | вхідні звернення на support@/privacy@ (пересилання Cloudflare); листи акаунта з 06.12 — через Brevo | глобально | ⚠ звичайний Gmail — **без DPA** (DPA є лише в Google Workspace) | так | прийнятно, поки учнів мало; переглянути з першими доходами (Google Workspace ≈ $7/міс) |
 | **Cloudflare Inc.** (Pages, Email Routing) | сайт speakavo.com (IP у журналах), пересилання пошти support@/privacy@ | глобально | той самий DPA Cloudflare | DPF, SCC | ✅ з 29.11 |
-| **Brevo** (Sendinblue SAS, Франція) | листи акаунта (SMTP Supabase Auth), навчальні листи: email, ім'я для звертання, текст листів, статуси доставки | ЄС (Франція/Німеччина) | brevo.com/legal/termsofuse — DPA (додаток 3) входить в умови | ні (субпроцесори — список Brevo) | ✅ підключено 06.12; ⏳ власник: зберегти копію DPA (`docs/owner/dpa.pdf`) |
+| **Brevo** (Sendinblue SAS, Франція) | листи акаунта (SMTP Supabase Auth), навчальні листи: email, ім'я для звертання, текст листів, статуси доставки | ЄС (Франція/Німеччина) | brevo.com/legal/termsofuse — DPA (додаток 3) входить в умови | ні (субпроцесори — список Brevo) | ✅ 06.12 |
 
 Перевірка сертифікації DPF: dataprivacyframework.gov → List (Supabase, Google, Cloudflare, GitHub, Apple — усі мають чинну участь станом на 2026 рік; звіряти раз на рік).
 
