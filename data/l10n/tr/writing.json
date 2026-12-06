@@ -249,5 +249,15 @@
  "Друг приїжджає до вас уперше. Напишіть, як дійти від зупинки до вашого будинку: куди йти, де повернути, що поруч.": "Bir arkadaşınız sizi ilk kez ziyaret edecek. Duraktan evinize nasıl gelineceğini yazın: nereye gidilecek, nereden dönülecek, yakında ne var.",
  "Пишіть короткими командами: «Go…», «Turn left…». Назвіть одне-два місця поруч: банк, кафе, парк.": "Kısa komutlarla yazın: «Go…», «Turn left…». Yakındaki bir-iki yeri söyleyin: banka, kafe, park.",
  "Транспорт": "Ulaşım",
- "Як дійти до мене": "Bana nasıl gelinir"
+ "Як дійти до мене": "Bana nasıl gelinir",
+ "Есе · особисте": "Deneme · kişisel",
+ "Есе: досвід, що змінив мій погляд": "Deneme: bakış açımı değiştiren bir deneyim",
+ "Заперечення": "İtiraz",
+ "Зміна": "Değişim",
+ "Лист · редактору": "Mektup · editöre",
+ "Лист до редакції: відповідь на статтю": "Editöre mektup: bir makaleye yanıt",
+ "Місцевий англомовний журнал опублікував статтю «Бібліотеки віджили своє — їх варто закрити й заощадити гроші». Напишіть лист до редакції (200–250 слів): поясніть, на яку статтю відповідаєте, частково визнайте аргументи автора, переконливо заперечте головну думку з прикладами й запропонуйте альтернативу.": "Yerel bir İngilizce dergi «Kütüphanelerin devri geçti: kapatılıp para tasarruf edilmeli» başlıklı bir makale yayımladı. Editöre bir mektup yazın (200–250 kelime): hangi makaleye yanıt verdiğinizi açıklayın, yazarın argümanlarını kısmen kabul edin, ana fikre örneklerle ikna edici biçimde itiraz edin ve bir alternatif önerin.",
+ "Напишіть особисте есе для англомовного блогу (220–280 слів) про подію, людину чи місце, що змінили ваш погляд на щось важливе. Опишіть ситуацію яскраво, але стисло, поясніть, що саме змінилося і чому, і зробіть висновок, корисний читачам.": "İngilizce bir blog için önemli bir konudaki bakış açınızı değiştiren bir olay, kişi ya da yer hakkında kişisel bir deneme yazın (220–280 kelime). Durumu canlı ama kısa anlatın, tam olarak neyin ve neden değiştiğini açıklayın ve okurlar için faydalı bir sonuç çıkarın.",
+ "Опис": "Betimleme",
+ "Поступка": "Kabul"
 }
