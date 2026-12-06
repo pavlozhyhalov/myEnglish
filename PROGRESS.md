@@ -26,7 +26,7 @@
 - [x] 5 уроків граматики C1 (concession-advanced, future-formal, comparison-advanced, anticipatory-it, modals-nuances) + index.json
 - [x] 4 тексти читання C1 (c1-loneliness, c1-repair-culture, c1-sleep, c1-nostalgia)
 - [x] 4 діалоги аудіювання C1 (у кінці dialogues, n 56–59: книжковий клуб, сусіди й живопліт, залишитися чи поїхати, цифровий детокс)
-- [ ] 2 сценарії C1 (scenarios.json) + 2 завдання письма C1 (writing.json)
+- [x] 2 сценарії C1 (sincere-apology, hotel-overbooked) + 2 завдання письма C1 (letter-to-editor, reflective-essay)
 - [ ] переклади es, pt, tr, pl, ru, en (i18n-extract + check-i18n ✓)
 - [ ] озвучка Kokoro (tts-kokoro.py) або звіт, чому ні
 - [ ] перевірка Playwright 390×844, світла/темна

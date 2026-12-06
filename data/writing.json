@@ -1294,6 +1294,98 @@
   "level": "C1"
  },
  {
+  "id": "letter-to-editor",
+  "kind": "email",
+  "kindLabel": "Лист · редактору",
+  "emoji": "envelope",
+  "title": "Лист до редакції: відповідь на статтю",
+  "task": "Місцевий англомовний журнал опублікував статтю «Бібліотеки віджили своє — їх варто закрити й заощадити гроші». Напишіть лист до редакції (200–250 слів): поясніть, на яку статтю відповідаєте, частково визнайте аргументи автора, переконливо заперечте головну думку з прикладами й запропонуйте альтернативу.",
+  "context": "",
+  "words": "200–250",
+  "phrases": [
+   {
+    "group": "Вступ",
+    "items": [
+     "I am writing in response to your article…",
+     "…which appeared in last week's issue.",
+     "While I understand the writer's concerns, …"
+    ]
+   },
+   {
+    "group": "Поступка",
+    "items": [
+     "Granted, …",
+     "It is true that…; however, …",
+     "Much as I sympathise with…, …"
+    ]
+   },
+   {
+    "group": "Заперечення",
+    "items": [
+     "What the article fails to mention is…",
+     "Far from being…, libraries are…",
+     "To take just one example, …"
+    ]
+   },
+   {
+    "group": "Завершення",
+    "items": [
+     "Rather than closing…, the council might consider…",
+     "I would urge readers to…",
+     "Yours faithfully,"
+    ]
+   }
+  ],
+  "sample": "Dear Editor,\n\nI am writing in response to your article \"Libraries Have Had Their Day\", which appeared in last week's issue. While I understand the writer's concern about the council's budget, I believe the conclusion is deeply mistaken.\n\nGranted, fewer people borrow printed books than twenty years ago, and some branches are undoubtedly underused. However, the article treats libraries as little more than book warehouses. What it fails to mention is everything else they offer: free internet access for those who cannot afford it, a warm and quiet place to study, language classes, and story time for young children whose parents have nowhere else to take them.\n\nTo take just one example, our local branch runs a weekly conversation club for newcomers to the city. Many of its members, including several families from Ukraine, describe it as the place where they first felt at home. Far from being a luxury, such services are a lifeline, and replacing them would cost the council considerably more in the long run.\n\nRather than closing libraries, the council might consider sharing buildings with other services, extending opening hours in the evenings and inviting volunteers to run more events. These changes would cost relatively little and could attract a new generation of users.\n\nLibraries are not relics of the past; they are among the last truly public spaces we have. I would urge readers to visit their local branch before deciding whether it is worth saving.\n\nYours faithfully,\nO. Kovalenko",
+  "level": "C1"
+ },
+ {
+  "id": "reflective-essay",
+  "kind": "other",
+  "kindLabel": "Есе · особисте",
+  "emoji": "sparkles",
+  "title": "Есе: досвід, що змінив мій погляд",
+  "task": "Напишіть особисте есе для англомовного блогу (220–280 слів) про подію, людину чи місце, що змінили ваш погляд на щось важливе. Опишіть ситуацію яскраво, але стисло, поясніть, що саме змінилося і чому, і зробіть висновок, корисний читачам.",
+  "context": "",
+  "words": "220–280",
+  "phrases": [
+   {
+    "group": "Початок",
+    "items": [
+     "I used to believe that…",
+     "It was only when… that I realised…",
+     "Looking back, …"
+    ]
+   },
+   {
+    "group": "Опис",
+    "items": [
+     "What struck me most was…",
+     "I will never forget the moment when…",
+     "At first, I was sceptical; …"
+    ]
+   },
+   {
+    "group": "Зміна",
+    "items": [
+     "It made me question…",
+     "I have since come to understand that…",
+     "Little did I know that…"
+    ]
+   },
+   {
+    "group": "Висновок",
+    "items": [
+     "If there is one thing I have learnt, it is that…",
+     "I would encourage anyone who…",
+     "Perhaps the lesson is simply this: …"
+    ]
+   }
+  ],
+  "sample": "The Summer I Learnt to Slow Down\n\nI used to believe that a good holiday was a busy one. My trips were planned to the minute: three museums a day, a different city every other night, and a phone full of photos I never looked at again. It was only when I spent a summer helping my aunt in a small village in the Carpathians that I realised how much I had been missing.\n\nAt first, I was sceptical. There was no reliable signal, the nearest shop was a forty-minute walk away, and my aunt's idea of entertainment was watching the clouds roll over the mountains. For the first week, I was restless and, frankly, rather bored. Then something shifted. I began to notice things: the way the neighbours stopped to chat on the road, the smell of hay after rain, the pleasure of a meal that had taken all afternoon to prepare.\n\nWhat struck me most was how little I needed in order to feel content. Without a constant stream of new experiences, I was finally able to enjoy the ones in front of me. I have since come to understand that rest is not simply the absence of activity, but a skill — one that I had never bothered to learn.\n\nI still enjoy travelling, of course, but I now leave whole days empty and resist the urge to fill them. If there is one thing I have learnt, it is that seeing less can mean noticing more. Perhaps the lesson is simply this: the best moments are rarely the ones we schedule.",
+  "level": "C1"
+ },
+ {
   "id": "a0-intro-me",
   "kind": "other",
   "kindLabel": "Про себе",

@@ -880,6 +880,46 @@
   "level": "C1"
  },
  {
+  "id": "sincere-apology",
+  "group": "life",
+  "emoji": "heart",
+  "title": "Щире вибачення",
+  "short": "Ви забули про важливий день друга",
+  "situation": "Ви пообіцяли прийти на святкову вечерю з нагоди підвищення вашої близької подруги, але забули й не попередили. Вона чекала, замовила столик на двох і досі ображена. Ви зустрілися на каві, щоб поговорити.",
+  "myRole": "Друг, який підвів",
+  "tutorRole": "Ображена подруга: спершу стримана й холодна, не приймає відмовок і поступово відтаює, лише якщо вибачення щире",
+  "goal": "Вибачитися без виправдань, визнати її почуття, пояснити, що сталося, не перекладаючи провину, і запропонувати, як загладити вину й відновити довіру.",
+  "phrases": [
+   "I owe you a proper apology.",
+   "There's no excuse for what I did.",
+   "I can only imagine how hurt you must have felt.",
+   "It wasn't that I didn't care — but I should have…",
+   "I'd really like to make it up to you.",
+   "I completely understand if you need some time."
+  ],
+  "level": "C1"
+ },
+ {
+  "id": "hotel-overbooked",
+  "group": "travel",
+  "emoji": "key",
+  "title": "Номер віддали іншим",
+  "short": "Домогтися рівноцінної заміни й компенсації",
+  "situation": "Ви приїхали пізно ввечері до готелю в Единбурзі, де за три місяці забронювали номер на чотири ночі. На рецепції кажуть, що готель переповнений і вашого номера немає. Вам пропонують «щось знайти» в іншому районі.",
+  "myRole": "Втомлений гість з підтвердженим бронюванням",
+  "tutorRole": "Черговий менеджер готелю: ввічливий, але ухильний, спершу пропонує найдешевший варіант і посилається на правила",
+  "goal": "Спокійно, але твердо з'ясувати, що сталося, домогтися рівноцінного номера поблизу, оплати таксі й компенсації за незручності, отримати все письмово.",
+  "phrases": [
+   "I have a confirmed booking — here's the reference.",
+   "I'm sure you'll appreciate that this isn't acceptable.",
+   "What exactly are you able to offer me?",
+   "I'd expect a room of the same standard, in the same area.",
+   "Who will be covering the cost of the taxi?",
+   "Could I have that confirmed in writing, please?"
+  ],
+  "level": "C1"
+ },
+ {
   "id": "a0-neighbour",
   "group": "life",
   "emoji": "wave",
