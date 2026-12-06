@@ -1,0 +1,76 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><title>Speakavo — оплата Gemini</title><style>
+@font-face{font-family:Onest;font-weight:400;src:url(../../fonts/onest-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:Onest;font-weight:400;src:url(../../fonts/onest-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Onest;font-weight:600;src:url(../../fonts/onest-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:Onest;font-weight:600;src:url(../../fonts/onest-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Head;src:url(../../fonts/days-one-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-04FF}
+@font-face{font-family:Head;src:url(../../fonts/days-one-latin-400-normal.woff2) format('woff2')}
+@page{size:A4;margin:16mm 15mm 16mm 15mm}
+:root{--ink:#0F1A2E;--dim:#55617A;--acc:#1E40AF;--line:#DCE1EA;--tile:#F1F4F9;--red:#B42318;--redbg:#FDECEA;--amb:#8A5A00;--ambbg:#FFF4DB;--grn:#11683A;--grnbg:#E6F5EC}
+*{box-sizing:border-box}
+body{font-family:Onest,sans-serif;color:var(--ink);font-size:10pt;line-height:1.45;margin:0}
+h1,h2,h3{font-family:Head,Onest,sans-serif;font-weight:400;letter-spacing:.01em}
+h1{font-size:22pt;margin:0 0 4mm;color:var(--acc)}
+h2{font-size:14pt;margin:8mm 0 3mm;padding-bottom:1.5mm;border-bottom:2px solid var(--acc);break-after:avoid}
+h3{font-size:11pt;margin:5mm 0 2mm;break-after:avoid}
+p{margin:0 0 2mm}
+.sub{color:var(--dim);font-size:10.5pt;margin-bottom:6mm}
+.box{border-radius:3mm;padding:3mm 4mm;margin:2mm 0 3mm;break-inside:avoid}
+.red{background:var(--redbg);border-left:3px solid var(--red)}
+.amb{background:var(--ambbg);border-left:3px solid var(--amb)}
+.grn{background:var(--grnbg);border-left:3px solid var(--grn)}
+.tile{background:var(--tile)}
+.box b.t{display:block;margin-bottom:1mm}
+table{width:100%;border-collapse:collapse;margin:2mm 0 4mm;font-size:9pt;break-inside:auto}
+tr{break-inside:avoid}
+th{text-align:left;background:var(--tile);font-weight:600;padding:1.6mm 2mm;border-bottom:1px solid var(--line)}
+td{padding:1.6mm 2mm;border-bottom:1px solid var(--line);vertical-align:top}
+.pill{display:inline-block;font-size:7.5pt;font-weight:600;padding:.3mm 1.8mm;border-radius:2mm;white-space:nowrap}
+.p-no{background:var(--redbg);color:var(--red)}
+.p-part{background:var(--ambbg);color:var(--amb)}
+.p-ok{background:var(--grnbg);color:var(--grn)}
+.p-me{background:#E3E9FB;color:var(--acc)}
+.p-you{background:#F3E8FF;color:#6B21A8}
+ul{margin:0 0 2mm;padding-left:5mm}
+li{margin:.6mm 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.small{font-size:8.5pt;color:var(--dim)}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm;margin:3mm 0 5mm}
+.kpi div{background:var(--tile);border-radius:3mm;padding:3mm}
+.kpi b{font-family:Head,Onest;font-weight:400;font-size:15pt;color:var(--acc);display:block}
+.kpi span{font-size:8.5pt;color:var(--dim)}
+.pb{break-before:page}
+code{font-family:Onest;background:var(--tile);padding:0 1mm;border-radius:1mm;font-size:9pt}
+.step{display:grid;grid-template-columns:8mm 1fr;gap:2mm;margin:2.5mm 0;break-inside:avoid}
+.step .n{font-family:Head,Onest;background:var(--acc);color:#fff;border-radius:50%;width:7mm;height:7mm;display:flex;align-items:center;justify-content:center;font-size:9.5pt}
+.path{font-weight:600}
+.copy{background:#E3E9FB;color:var(--acc);font-weight:600;padding:0 1.2mm;border-radius:1mm}
+</style></head><body>
+<h1>Оплата Gemini</h1>
+<p class="sub">Стан на 06.12.2026. Покроково, ≈ 15 хвилин. Потрібна доларова картка розробника (до його доларового рахунку в ПриватБанку).</p>
+<div class="box grn"><b class="t">Навіщо</b>На безкоштовному тарифі Google використовує розмови учнів для навчання своїх моделей, і договір обробки даних не діє. З оплатою це припиняється, ліміти стають високими, і можна відкрити реєстрацію. Очікувані витрати зараз — кілька доларів на місяць (≈ $1–5 на активного учня).</div>
+
+<h2>0. Картка</h2>
+<div class="step"><div class="n">0</div><div>Приват24 → «Картки» → відкрити <b>віртуальну картку в USD</b> до доларового рахунку розробника. У налаштуваннях картки увімкнути <b>платежі в інтернеті</b> й <b>за кордоном</b>. Поповнити на ≈ $20–30 (купівля валюти в Приват24).</div></div>
+
+<h2>1. Увімкнути оплату</h2>
+<div class="step"><div class="n">1</div><div>Відкрийте <span class="path">aistudio.google.com</span> у тому Google-акаунті, де створено ключ Gemini для Speakavo → ліворуч <span class="path">API keys</span>. Біля ключа видно назву проєкту й тариф «Free».</div></div>
+<div class="step"><div class="n">2</div><div>Натисніть <span class="path">Set up billing</span> (або «Upgrade») біля цього проєкту. Відкриється Google Cloud — створення платіжного акаунта.</div></div>
+<div class="step"><div class="n">3</div><div>Платіжний профіль: країна <b>Ukraine</b>, тип <b>Individual</b> (фізична особа), ім'я й адреса — <b>розробника</b>, як у банку. Спосіб оплати — <b>доларова картка</b>. Google може тимчасово заблокувати на картці $1–10 для перевірки — це повернеться.</div></div>
+<div class="step"><div class="n">4</div><div>Поверніться в AI Studio → <span class="path">API keys</span>: тариф біля ключа має стати <b>«Tier 1»</b> (або «Paid»). Ключ не змінюється — нічого в застосунку міняти не треба.</div></div>
+
+<h2>2. Сповіщення про бюджет</h2>
+<div class="step"><div class="n">5</div><div><span class="path">console.cloud.google.com/billing</span> → ваш платіжний акаунт → <span class="path">Budgets &amp; alerts</span> → <span class="path">Create budget</span>.</div></div>
+<div class="step"><div class="n">6</div><div>Назва <span class="copy">Speakavo AI</span>; проєкти — проєкт ключа; сума <span class="copy">40</span> USD на місяць; пороги <b>50 %, 90 %, 100 %</b>; сповіщення на пошту — увімкнено. Зберегти.</div></div>
+<div class="box amb"><b class="t">Це сповіщення, а не обмеження</b>Google надішле лист, коли витрати дійдуть до порогу, але не зупинить сервіс. Від перевитрат захищають ліміти на нашому сервері: денні запобіжники й місячні «сили вчителя» кожного учня, загальний місячний бюджет AI.</div>
+
+<h2>3. Напишіть Claude «оплату Gemini увімкнено»</h2>
+<p>Далі зробить Claude:</p>
+<ul>
+<li>перевірить, що ключ на платному тарифі (пробний виклик) і що облік вартості в <code>#/admin</code> → «Собівартість AI» рахує правильно;</li>
+<li>оновить Політику приватності 7 мовами: прибере застереження про безкоштовний тариф, Google — обробник за договором (DPA діє з оплатою автоматично);</li>
+<li>відкриє реєстрацію нових людей (R4) — за вашим словом, до 10 нових акаунтів на добу;</li>
+<li>оновить план запуску.</li>
+</ul>
+<div class="box tile"><b class="t">Застереження</b>Після оплати безкоштовні квоти цього проєкту більше не діють — оплачується все використання (тому й сповіщення про бюджет). Google може додати до рахунку податок за правилами України. Назви кнопок у Google міняються — шукайте «Billing», «Upgrade», «Budgets». Реквізити картки й рахунку нікому не надсилайте, Claude вони не потрібні.</div>
+</body></html>
