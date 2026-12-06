@@ -254,7 +254,7 @@ function wordsStep(box, c, step, done, back) {
       let fresh = 0;
       for (const r of res.results) {
         const card = r.ex._card;
-        const row = store.get('cards', card.id) || srs.rowFromStarter(card.deck, card);
+        const row = srs.rowForStarter(card.deck, card);   // те саме слово з іншої колоди — спільний прогрес
         if (row.reps) continue;
         srs.grade(row, r.ok ? srs.Rating.Good : srs.Rating.Again);
         fresh++;
@@ -342,7 +342,7 @@ async function run(view, c, unit, isFinal) {
     // помилки в правилах — у «Мої помилки»; слова з помилкою — знову на вивчення
     for (const r of res.results) {
       if (r.ok) continue;
-      if (r.ex._card) { const row = store.get('cards', r.ex._card.id); if (row?.reps) srs.relearn(row); continue; }
+      if (r.ex._card) { const row = srs.rowForStarter(r.ex._card.deck, r.ex._card); if (row?.reps) srs.relearn(row); continue; }
       const right = Array.isArray(r.ex.answer) ? r.ex.answer[0] : typeof r.ex.answer === 'number' ? r.ex.options?.[r.ex.answer] : r.ex.answer;
       if (right && r.given) addMistake({ wrong: String(r.given), right: String(right), type: r.ex.mistakeType || 'other', explanation_uk: r.ex.explanation || '', source: 'test' });
     }

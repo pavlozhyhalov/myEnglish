@@ -149,7 +149,7 @@ function finish(view, ctx, gq, gres, wq, wres) {
   // слова: правильні — вивчені одразу; помилки — першими в черзі на вивчення
   let known = 0;
   for (const r of wres) {
-    const row = store.get('cards', r.it.id) || srs.rowFromStarter(r.it.deck, r.it.c);
+    const row = srs.rowForStarter(r.it.deck, r.it.c);   // те саме слово з іншої колоди — спільний прогрес
     if (r.ok) { srs.markKnown(row, { source: 'exam' }); known++; }
     else srs.relearn(row);
   }

@@ -96,6 +96,17 @@ export function rowFromStarter(deckId, c) {
   };
 }
 
+/**
+ * Рядок для стартової картки зі спільним прогресом: власний рядок колоди; якщо його ще немає, а те саме слово (en)
+ * вже вивчається з іншої колоди (курс Pre-A1 і тематичні колоди мають ~150 спільних слів) — той рядок; інакше новий.
+ */
+export function rowForStarter(deckId, c) {
+  const own = store.get('cards', starterId(deckId, c.en));
+  if (own) return own;
+  const en = String(c.en).trim().toLowerCase();
+  return store.all('cards').find(r => !r.deleted && r.reps > 0 && String(r.en).trim().toLowerCase() === en) || rowFromStarter(deckId, c);
+}
+
 // ---------- Ручний статус: «Я знаю це слово» / «Повернути до вивчення» ----------
 const KNOWN_DAYS = 45;          // ручне «вивчено»: перший контрольний повтор через ~1,5 міс (стабільність ≥ 21 — статус «вивчено»)
 const FSRS_KEYS = ['due', 'stability', 'difficulty', 'elapsed_days', 'scheduled_days', 'learning_steps', 'reps', 'lapses', 'state', 'last_review'];
