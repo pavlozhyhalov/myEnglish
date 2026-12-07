@@ -64,11 +64,33 @@ function varsFor(kind: Kind, c: Candidate, st: Settings, now: Date, topics: Topi
   return v;
 }
 
+/** Щомісячний службовий лист на support@ через Brevo API (2026-12-07): Brevo вимикає ключі після 90 днів без успішного листа.
+ *  Працює в будь-якому режимі, крім 'off' (лист — на нашу власну скриньку, не учням); раз на 25 днів, запис у email_log kind 'keepalive'. */
+async function keepalive(db: SupabaseClient, now: Date) {
+  const key = env().BREVO_API_KEY;
+  if (!key) return 'no_key';
+  const { data: last } = await db.from('email_log').select('sent_at').eq('kind', 'keepalive').eq('status', 'sent').gte('sent_at', new Date(now.getTime() - 25 * 864e5).toISOString()).limit(1);
+  if (last?.length) return 'recent';
+  const day = now.toISOString().slice(0, 10);
+  const text = `Щомісячна перевірка пошти Speakavo (${day}): ключ Brevo API працює. Відповідати не треба.\nКлюч SMTP для листів акаунта Brevo теж вимикає після 90 днів без листів — якщо прийде попередження Brevo, натисніть «Reactivate» у Settings → SMTP & API.`;
+  try {
+    const { messageId } = await sendBrevo(key, { to: REPLY_TO.email, kind: 'keepalive', oneClick: null,
+      mail: { subject: `Speakavo · перевірка пошти ${day}`, text, html: `<p>${text.replace(/\n/g, '<br>')}</p>` } });
+    await db.from('email_log').insert({ user_id: null, kind: 'keepalive', ref: day, service: true, status: 'sent', dry_run: false, provider_id: messageId.slice(0, 200) });
+    return 'sent';
+  } catch (e) {
+    console.error('mail keepalive', (e as Error).message?.slice(0, 200));
+    await db.from('email_log').insert({ user_id: null, kind: 'keepalive', ref: day, service: true, status: 'failed', dry_run: false });
+    return 'failed';
+  }
+}
+
 /** Щогодинний прохід: рішення для кожної людини → запис у журнал (dry_run) або відправка (live) */
 async function run(db: SupabaseClient, now = new Date()) {
   const st = await readSettings(db);
   const out = { mode: st.mode, live: false, candidates: 0, picked: 0, logged: 0, sent: 0, failed: 0, reasons: {} as Record<string, number> };
   if (st.mode === 'off') return out;
+  (out as Record<string, unknown>).keepalive = await keepalive(db, now);
   const live = liveReady(st, env());
   out.live = live;
   const [{ data: cands, error: ce }, logs, logs2, { data: sups, error: se }] = await Promise.all([
