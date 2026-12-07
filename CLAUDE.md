@@ -69,7 +69,7 @@
 - Шрифти: у Days One немає ʼ → і розширеної латиниці (малює Onest); у PDF-шрифтах немає ≈ ≥ ● ✗.
 - Зміна `en` картки змінює її id і губить прогрес — не міняти.
 - Повідомлення тригера при реєстрації Supabase ховає («Database error saving new user») — перевіряти RPC до спроби (`signup_open`).
-- Листи Supabase Auth — власний SMTP Brevo (`smtp-relay.brevo.com:587`, відправник support@speakavo.com, Free — 300/добу; з 2026-12-06, SMTP активовано й перевірено 2026-12-07; запасний — Gmail SMTP). Ключі Brevo (SMTP `supabase-auth`, API `speakavo-mail`, до 2027-12-06) вимикаються після 90 днів без листів; шаблони 7 мовами — `scripts/email-templates.py`, вставляються вручну в панелі (тема ≤ 255 символів).
+- Листи Supabase Auth — власний SMTP Brevo (`smtp-relay.brevo.com:587`, відправник support@speakavo.com, Free — 300/добу; з 2026-12-06, SMTP активовано й перевірено 2026-12-07; запасний — Gmail SMTP). Ключі Brevo (SMTP `supabase-auth`, API `speakavo-mail`, до 2027-12-06) вимикаються після 90 днів без листів (API — функція `mail` сама шле службовий лист на support@ раз на 25 днів, `email_log` kind `keepalive`; SMTP — живе від листів акаунта, Brevo попереджає за 7 днів → «Reactivate»); Brevo API не приймає порожній `headers`; шаблони 7 мовами — `scripts/email-templates.py`, вставляються вручну в панелі (тема ≤ 255 символів).
 
 ### Індекс рішень за темами
 
