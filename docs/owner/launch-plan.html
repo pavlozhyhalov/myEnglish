@@ -73,7 +73,7 @@ code{font-family:Onest;background:var(--tile);padding:0 1mm;border-radius:1mm;fo
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
 </style>
 <h1>План запуску</h1>
-<div class="sub">Від особистого застосунку до App Store · стан на 07.12.2026. Етапи 0–5 закрито, етап 6 — майже; далі — гроші (платний Gemini й Premium) і App Store. <span class="pill p-you">ви</span> — дія ваша, <span class="pill p-me">Claude</span> — зробить Claude; ☑ — зроблено. Деталі — <code>SPEC.md</code> (розділ 10) і <code>docs/legal/plan.md</code>.</div>
+<div class="sub">Від особистого застосунку до App Store · стан на 07.12.2026. Етапи 0–5 закрито, етап 6 — лишився підпис; далі — гроші (платний Gemini) і App Store: обидва чекають нової картки розробника. <span class="pill p-you">ви</span> — дія ваша, <span class="pill p-me">Claude</span> — зробить Claude; ☑ — зроблено. Деталі — <code>SPEC.md</code> (розділ 10) і <code>docs/legal/plan.md</code>.</div>
 
 <div class="flow"><b>0 Зараз</b><i>✓</i><b>1 Розробник</b><i>✓</i><b>2 Назва</b><i>✓</i><b>3 Домен</b><i>✓</i><b>4 Переїзд</b><i>✓</i><b>5 Пошта</b><i>✓</i><b>6 Юридичне</b><i>→</i><b>7 Гроші</b><i>→</i><b>8 App Store</b><i>→</i><b>9 Після</b></div>
 
@@ -132,17 +132,19 @@ code{font-family:Onest;background:var(--tile);padding:0 1mm;border-radius:1mm;fo
 
 <div class="stage"><span class="who"><span class="pill p-me">Claude</span> <span class="pill p-you">ви</span></span><h3>7. Гроші: платний AI і Premium</h3>
 <div class="cb ok"><span>☑</span><span><b>Claude:</b> облік собівартості AI; ліміти за рівнем на сервері (Plus 30 / Premium 120 / Max 300 хв на місяць); шкала «Сили вчителя» без цифр; перші 6 учнів — Premium назавжди.</span></div>
-<div class="cb"><span>☐</span><span><b>Ви:</b> оплата Gemini, бюджет-тривога $30–50/міс → відкрити реєстрацію.</span></div>
+<div class="cb"><span>☐</span><span><b>Розробник:</b> нова доларова картка у відділенні (до того самого рахунку, «Оплата в Інтернеті») — стару банк заблокував 06.12 через спроби з Польщі.</span></div>
+<div class="cb"><span>☐</span><span><b>Розробник → ви:</b> платіжний акаунт Google Cloud з його телефона (<code>developer-steps.pdf</code>) → вам роль адміністратора оплати → прив'язка до ключа, бюджет-тривога $40/міс → відкрити реєстрацію.</span></div>
 <div class="cb"><span>☑</span><span><b>Ви:</b> плани й ціни — вирішено 30.11 (<code>pricing-policy.pdf</code>, ред. 3.1): Plus / Premium / Max, ціни за країнами, акцент на Premium.</span></div>
-<div class="cb"><span>☐</span><span><b>Розробник:</b> Apple Small Business Program (комісія 15%) — заявка після Apple Developer. <b>Ви:</b> погодити ціни ред. 3.2 (маржа ≥ 20% з податком 23%).</span></div>
+<div class="cb"><span>☐</span><span><b>Розробник:</b> Apple Small Business Program (комісія 15%) — заявка після Apple Developer. </span></div>
+<div class="cb ok"><span>☑</span><span>Ціни ред. 3.2 (податок фізособи 23%, маржа ≥ 20%) — погоджено 06.12 (<code>pricing-policy.pdf</code>).</span></div>
 <div class="cb"><span>☑</span><span><b>Claude:</b> екран Premium з трьома рівнями й шкалою сил (<code>#/premium</code>, поки бачите лише ви), таблиця підписок.</span></div>
 <div class="cb"><span>☐</span><span><b>Claude:</b> покупка через App Store (5 підписок + «+30 хв»), перевірка на сервері, інструкція для App Store Connect — після Apple Developer.</span></div>
 </div>
 
 <div class="stage"><span class="who"><span class="pill p-me">Claude</span> <span class="pill p-you">ви</span></span><h3>8. App Store</h3>
 <div class="cb ok"><span>☑</span><span><b>Claude:</b> збірка iPhone, файл приватності, тексти й скріншоти 7 мовами, демо-акаунт (<code>docs/appstore/</code>).</span></div>
-<div class="cb"><span>☐</span><span><b>Розробник:</b> Apple Developer Program ($99/рік) — індивідуальний акаунт; угода Paid Apps, банк, податкова форма — сам (ви лише підказуєте; ваша роль — Admin, без Finance); дані трейдера (адреса, службовий номер, support@speakavo.com) — з платними функціями.</span></div>
-<div class="cb"><span>☐</span><span><b>Ви:</b> ключ API → секрети в GitHub; ключ APNs; застосунок в App Store Connect. <b>Claude:</b> підключає й заповнює.</span></div>
+<div class="cb"><span>☐</span><span><b>Розробник:</b> Apple Developer Program ($99/рік) — індивідуальний акаунт, заявка через сайт (застосунок вимагає iOS 26), оплата — лише з його телефона; угода Paid Apps, банк, податкова форма — сам (ви лише підказуєте; ваша роль — Admin, без Finance); дані трейдера (адреса, службовий номер, support@speakavo.com) — з платними функціями.</span></div>
+<div class="cb"><span>☐</span><span><b>Ви:</b> ключ API → секрети в GitHub; застосунок в App Store Connect. <b>Розробник:</b> Request Access до API, ключ APNs. <b>Claude:</b> підключає й заповнює.</span></div>
 <div class="cb ok"><span>☑</span><span><b>Claude:</b> Pre-A1 як повний курс з нуля до A1 — 8–10 розділів, ≈ 700–800 слів, ≈ 35–40 мікроуроків граматики, тексти, діалоги, сценарії, письмо, вимова, тести розділів і «Готові до A1?» (зроблено 05.12, <code>#/course</code>).</span></div>
 <div class="cb"><span>☐</span><span>TestFlight: перевірка на своєму iPhone і в знайомих. Потім «Submit for Review».</span></div>
 </div>
