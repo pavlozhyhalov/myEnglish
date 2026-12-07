@@ -73,7 +73,7 @@ code{font-family:Onest;background:var(--tile);padding:0 1mm;border-radius:1mm;fo
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
 </style>
 <h1>План запуску</h1>
-<div class="sub">Від особистого застосунку до App Store · стан на 06.12.2026. Етапи 0–5 закрито, етап 6 — майже; далі — гроші (платний Gemini й Premium) і App Store. <span class="pill p-you">ви</span> — дія ваша, <span class="pill p-me">Claude</span> — зробить Claude; ☑ — зроблено. Деталі — <code>SPEC.md</code> (розділ 10) і <code>docs/legal/plan.md</code>.</div>
+<div class="sub">Від особистого застосунку до App Store · стан на 07.12.2026. Етапи 0–5 закрито, етап 6 — майже; далі — гроші (платний Gemini й Premium) і App Store. <span class="pill p-you">ви</span> — дія ваша, <span class="pill p-me">Claude</span> — зробить Claude; ☑ — зроблено. Деталі — <code>SPEC.md</code> (розділ 10) і <code>docs/legal/plan.md</code>.</div>
 
 <div class="flow"><b>0 Зараз</b><i>✓</i><b>1 Розробник</b><i>✓</i><b>2 Назва</b><i>✓</i><b>3 Домен</b><i>✓</i><b>4 Переїзд</b><i>✓</i><b>5 Пошта</b><i>✓</i><b>6 Юридичне</b><i>→</i><b>7 Гроші</b><i>→</i><b>8 App Store</b><i>→</i><b>9 Після</b></div>
 
@@ -116,7 +116,8 @@ code{font-family:Onest;background:var(--tile);padding:0 1mm;border-radius:1mm;fo
 <div class="cb ok"><span>☑</span><span>support@ і privacy@speakavo.com → окрема скринька Speakavo (Cloudflare Email Routing; адреса скриньки не публікується).</span></div>
 <div class="cb ok"><span>☑</span><span>Листи акаунта від support@speakavo.com, шаблони 7 мовами (<code>scripts/email-templates.py</code>); з 06.12 — через Brevo (hello@ теж на домені).</span></div>
 <div class="cb ok"><span>☑</span><span><b>Claude:</b> розсилки за <code>email-plan.md</code> — 10 листів × 7 мов, відписка, адмінка «Розсилки»; тексти схвалено 06.12; зараз пробний режим.</span></div>
-<div class="cb"><span>☐</span><span><b>Brevo:</b> активувати SMTP нового акаунта (запит надіслано 06.12) → тест «Забули пароль?» → через тиждень пробного режиму — «Справжні».</span></div>
+<div class="cb ok"><span>☑</span><span><b>Brevo:</b> SMTP активовано, тест «Забули пароль?» 07.12 — лист у «Вхідних». </span></div>
+<div class="cb"><span>☐</span><span><b>Розсилки:</b> через тиждень пробного режиму — «Справжні».</span></div>
 <div class="done">✔ Закрито 29.11.</div></div>
 
 <div class="stage"><span class="who"><span class="pill p-me">Claude</span> <span class="pill p-you">ви</span></span><h3>6. Юридичне завершення</h3>
