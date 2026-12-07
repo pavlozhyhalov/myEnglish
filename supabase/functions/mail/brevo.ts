@@ -14,7 +14,7 @@ export function brevoBody(o: { to: string; mail: Mail; kind: string; oneClick: s
   return {
     sender: FROM, replyTo: REPLY_TO, to: [{ email: o.to }],
     subject: o.mail.subject, htmlContent: o.mail.html, textContent: o.mail.text,
-    headers, tags: [`speakavo-${o.kind}`],
+    ...(Object.keys(headers).length ? { headers } : {}), tags: [`speakavo-${o.kind}`],
   };
 }
 
