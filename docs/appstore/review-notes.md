@@ -36,6 +36,7 @@ AI TUTOR AND MICROPHONE
 - Chat: bottom bar → Tutor → Free chat.
 - Voice: bottom bar → Tutor → Voice chat → "Start conversation". The microphone permission is requested only after this tap. The microphone is used only to talk with the tutor and for pronunciation practice; audio is streamed to the AI for the reply and is not used for anything else.
 - Before the first AI request the app asks for consent to send data to Google Gemini. It can be revoked any time: Settings → Data → "Allow the AI tutor".
+- Report a tutor reply: the flag button under any tutor message (chat, lesson history, voice transcripts in history) or long-press a tutor message in a group → "Report this reply". Reports go to the same moderation queue as chat reports (reviewed within 24 hours). The tutor refuses romantic, flirtatious or sexual role-play and stays on English learning only.
 - AI-generated content is labelled: an "AI" badge next to every tutor reply (chat, voice, groups); AI audio files and the PDF progress report carry AI metadata. "How the AI tutor works": Settings → About.
 - The tutor only helps with learning English and declines unrelated requests.
 
@@ -62,6 +63,7 @@ OTHER
 - No ads, no tracking, no third-party analytics.
 - Notifications: local daily reminders; push notifications for chats (optional).
 - Background audio (UIBackgroundModes: audio): "Listen on the go" keeps playing word and dialogue audio with the screen locked (menu → Listening and reading → On the go).
+- Admin screens (moderation, statistics) open only for the developer's own account — the server checks the role; there are no other hidden or dormant features. Subscriptions are enabled in this build and submitted together with it.
 - Support: https://speakavo.com/support.html · support@speakavo.com
 ```
 
@@ -77,7 +79,7 @@ OTHER
 | 5.1.2(i) дані в AI | згода перед першим запитом, перемикач у «Налаштування → Дані», Gemini названо в Політиці |
 | 1.2 UGC | фільтр, «Поскаржитися», «Заблокувати», модерація ≤ 24 год, правила в Умовах |
 | 2.5.19 приховані функції | Premium і підписки увімкнені вже в збірці для рецензії й подані разом з версією; адмін-екрани відкриваються лише акаунту розробника (сервер перевіряє роль) — сказати про це в Notes |
-| 1.2 AI-контент | «Поскаржитися» на відповідь вчителя (додати до подання), фільтр `SAFETY` і тем (`scope.ts`), позначка «AI» |
+| 1.2 AI-контент | «Поскаржитися» на відповідь вчителя (є з 07.12), фільтр `SAFETY` і тем (`scope.ts`), позначка «AI» |
 | 2.5.14 запис голосу | мікрофон лише після «Почати розмову», видимий індикатор розмови, кнопка завершення |
 | 4.2 «лише веб-обгортка» | нативне: StoreKit 2, APNs, локальні нагадування, фонове аудіо («Слухати в дорозі»), мікрофон з Live-голосом, тактильний відгук; картки й уроки працюють без мережі |
 | 2.3.8 / 4.0 скріншоти | скріншоти — справжні екрани застосунку (`scripts/appstore-screens.mjs`) |
