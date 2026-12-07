@@ -12,6 +12,7 @@ import { speak, stop as stopSpeech, recognize, canRecognize } from '../speech.js
 import { activityTimer, addMistake, deleteChat, mistakeClose, ruleHit, disputeFix, isDisputed, today as localDay } from '../stats.js';
 import { ruleLabel } from '../rules.js';
 import { confirmSheet } from '../ui/sheet.js';
+import { reportAi } from '../ui/ai-report.js';
 import { scenarios as loadScenarios } from '../data.js';
 import { runExercises } from '../ui/exercises.js';
 import { toast } from '../ui/toast.js';
@@ -707,7 +708,8 @@ function chatUI(view, row, { scenario, ask, topic, resumed } = {}) {
         actBtn('speaker-high', '', 'Прослухати', listen(undefined)),
         actBtn(null, '0.8×', 'Прослухати повільніше', listen(0.8)),
         trBtn,
-        row.messages.includes(m) ? actBtn('text-aa', 'Простіше', 'Сказати простіше', () => simpler(parsed.body)) : null);
+        row.messages.includes(m) ? actBtn('text-aa', 'Простіше', 'Сказати простіше', () => simpler(parsed.body)) : null,
+        actBtn('flag', '', 'Поскаржитися на відповідь', () => reportAi({ text: parsed.body, id: row.id || '' })));
       bubble.append(acts);
     }
     out.push(bubble);

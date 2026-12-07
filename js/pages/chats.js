@@ -10,6 +10,7 @@ import { tx, txPrimary, txGroup, txRow, txRows, txPill, txBar, txLogin } from '.
 import { tutor, aiErrorText } from '../ai.js';
 import { disputeFix } from '../stats.js';
 import * as chat from '../chat.js';
+import { reportAi } from '../ui/ai-report.js';
 import * as duel from '../duel.js';
 import { sessionPlayback } from '../audiosession.js';
 import { tappable } from '../ui/wordtap.js';
@@ -968,6 +969,7 @@ export function chatRoom(view, roomId) {
     if (pinInfo?.can_pin && pinnable) rows.push(pinInfo.id === real.id
       ? txRow({ icon: 'push-pin', label: 'Відкріпити', onclick: () => { s.close(); setPin(null); } })
       : txRow({ icon: 'push-pin', label: 'Закріпити', sub: 'Зверху чату для всіх', onclick: () => { s.close(); setPin(real.id); } }));
+    if (!real.deleted_at && m.user_id === '__tutor__' && real.kind === 'text') rows.push(txRow({ icon: 'flag', label: 'Поскаржитися на відповідь', sub: 'Неприйнятне чи хибне від AI-вчителя', cls: 'ch-danger', onclick: () => { s.close(); reportAi({ target: 'msg', id: real.id, text: real.body || '' }); } }));
     if (!mine && !real.deleted_at && ['text', 'voice'].includes(real.kind) && m.user_id !== '__tutor__') rows.push(txRow({ icon: 'flag', label: 'Поскаржитися', sub: 'Образи, спам, неприйнятне', cls: 'ch-danger', onclick: () => { s.close(); reportSheet({ target: 'msg', id: real.id, text: real.body || '(голосове)', name: nameOf(real.user_id), userId: real.user_id }); } }));
     if (mine) rows.push(txRow({ icon: 'trash', label: 'Видалити', sub: 'Зникне в усіх', cls: 'ch-danger', onclick: async () => {
       s.close();

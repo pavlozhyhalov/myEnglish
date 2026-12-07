@@ -365,11 +365,11 @@ export function needsDecode(path) {
 // ---------- Скарги (2026-11-26, App Store 1.2 / DSA; міграція 0039) ----------
 // Скарга — звернення kind 'report' у feedback: адміністратор отримує push і бачить її на #/admin (там же — «Сховати повідомлення»)
 export const REPORT_REASONS = [['abuse', 'Образи чи погрози'], ['spam', 'Спам або реклама'], ['sexual', 'Неприйнятний вміст'], ['other', 'Інше']];
-export async function report({ target, id, text = '', name = '', reason = 'other', note = '' }) {
+export async function report({ target, id, text = '', name = '', reason = 'other', note = '', label = '' }) {
   const c = await getSupa();
   const uid = user()?.id;
   if (!c || !uid) throw new Error('need_login');
-  const why = (REPORT_REASONS.find(r => r[0] === reason) || REPORT_REASONS[3])[1];
+  const why = label || (REPORT_REASONS.find(r => r[0] === reason) || REPORT_REASONS[3])[1];
   const body = [`Скарга: ${why}`, name ? `Хто: ${name}` : '', text ? `Повідомлення: «${String(text).slice(0, 600)}»` : '', note ? `Коментар: ${note.slice(0, 600)}` : ''].filter(Boolean).join('\n');
   const { error } = await c.from('feedback').insert({ user_id: uid, kind: 'report', body, route: `report:${target}:${id}`, build: BUILD, ua: navigator.userAgent });
   if (error) throw error;
