@@ -170,7 +170,7 @@ Deno.test('Brevo: відправник, reply-to, відписка одним к
   eq(b.sender.email, 'hello@speakavo.com'); eq(b.replyTo.email, 'support@speakavo.com');
   eq(b.headers['List-Unsubscribe-Post'], 'List-Unsubscribe=One-Click');
   eq(b.headers['List-Unsubscribe'].startsWith('<https://fn/mail/unsubscribe?t=T>'), true);
-  eq(Object.keys(brevoBody({ to: 'a@b.c', mail, kind: 'welcome', oneClick: null }).headers).length, 0);
+  eq('headers' in brevoBody({ to: 'a@b.c', mail, kind: 'welcome', oneClick: null }), false);
   let called = '';
   const fake = (async (url: string, init: RequestInit) => { called = `${url} ${(init.headers as any)['api-key']}`; return new Response(JSON.stringify({ messageId: '<m1>' }), { status: 201 }); }) as unknown as typeof fetch;
   eq(await sendBrevo('KEY', { to: 'a@b.c', mail, kind: 'back3', oneClick: null }, fake), { messageId: '<m1>' });
