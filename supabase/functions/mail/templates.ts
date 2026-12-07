@@ -2,7 +2,7 @@
 // Мова — settings.lang учня. Без особистого з розмов: лише ім'я для звертання, числа занять і назва теми. Ліміти AI не згадуються.
 // Тексти: українська — база; ru — для російськомовних українців і всіх, крім Росії (scripts/i18n-guide.md).
 import type { UiLang } from '../_shared/prompts.ts';
-import type { Kind } from './logic.ts';
+import type { MailKind as Kind } from './logic.ts';
 
 export const SITE = 'https://speakavo.com/';
 export const FROM = { email: 'hello@speakavo.com', name: 'Speakavo' };
@@ -137,10 +137,29 @@ const TX: Record<Kind, Record<UiLang, T>> = {
     pl: { s: 'Nowości w Speakavo', p: 'Kilka nowych możliwości', h: 'Co nowego', b: ['Kilka nowych możliwości, które warto wypróbować:'], c: 'Wypróbuj' },
     ru: { s: 'Новинки Speakavo', p: 'Несколько новых возможностей', h: 'Что нового', b: ['Несколько новых возможностей, которые стоит попробовать:'], c: 'Попробовать' },
   },
+  support_reply: {
+    uk: { s: 'Розробник відповів на ваше повідомлення', p: 'Відповідь чекає в застосунку', h: 'Є відповідь', b: ['Розробник Speakavo відповів на ваше повідомлення. Відповідь — у застосунку, у розділі «Написати розробнику».'], c: 'Прочитати відповідь' },
+    en: { s: 'The developer replied to your message', p: 'The reply is waiting in the app', h: 'You have a reply', b: ['The Speakavo developer replied to your message. You can read it in the app, under “Write to the developer”.'], c: 'Read the reply' },
+    es: { s: 'El desarrollador respondió a tu mensaje', p: 'La respuesta te espera en la app', h: 'Tienes una respuesta', b: ['El desarrollador de Speakavo respondió a tu mensaje. Puedes leerla en la app, en «Escribir al desarrollador».'], c: 'Leer la respuesta' },
+    pt: { s: 'O desenvolvedor respondeu à sua mensagem', p: 'A resposta está esperando no app', h: 'Você tem uma resposta', b: ['O desenvolvedor do Speakavo respondeu à sua mensagem. Você pode lê-la no app, em “Escrever ao desenvolvedor”.'], c: 'Ler a resposta' },
+    tr: { s: 'Geliştirici mesajınızı yanıtladı', p: 'Yanıt uygulamada sizi bekliyor', h: 'Bir yanıtınız var', b: ['Speakavo geliştiricisi mesajınızı yanıtladı. Yanıtı uygulamada, “Geliştiriciye yaz” bölümünde okuyabilirsiniz.'], c: 'Yanıtı oku' },
+    pl: { s: 'Deweloper odpowiedział na twoją wiadomość', p: 'Odpowiedź czeka w aplikacji', h: 'Masz odpowiedź', b: ['Deweloper Speakavo odpowiedział na twoją wiadomość. Przeczytasz ją w aplikacji, w sekcji „Napisz do dewelopera”.'], c: 'Przeczytaj odpowiedź' },
+    ru: { s: 'Разработчик ответил на ваше сообщение', p: 'Ответ ждёт в приложении', h: 'Есть ответ', b: ['Разработчик Speakavo ответил на ваше сообщение. Ответ — в приложении, в разделе «Написать разработчику».'], c: 'Прочитать ответ' },
+  },
+  account_deleted: {
+    uk: { s: 'Ваш акаунт Speakavo видалено', p: 'Акаунт і дані видалено на ваш запит', h: 'Акаунт видалено', b: ['Ваш акаунт Speakavo і всі дані в ньому видалено на ваш запит. Зашифровані резервні копії стираються автоматично протягом 35 днів і не використовуються.', 'Якщо акаунт видалили не ви — напишіть нам на support@speakavo.com. Дякуємо, що були з нами.'], c: '' },
+    en: { s: 'Your Speakavo account has been deleted', p: 'Your account and data were deleted at your request', h: 'Account deleted', b: ['Your Speakavo account and all its data were deleted at your request. Encrypted backups are erased automatically within 35 days and are not used.', 'If you did not delete the account, write to us at support@speakavo.com. Thank you for learning with us.'], c: '' },
+    es: { s: 'Tu cuenta de Speakavo ha sido eliminada', p: 'Tu cuenta y tus datos se eliminaron a tu solicitud', h: 'Cuenta eliminada', b: ['Tu cuenta de Speakavo y todos sus datos se eliminaron a tu solicitud. Las copias de seguridad cifradas se borran automáticamente en un plazo de 35 días y no se utilizan.', 'Si no fuiste tú quien eliminó la cuenta, escríbenos a support@speakavo.com. Gracias por aprender con nosotros.'], c: '' },
+    pt: { s: 'Sua conta Speakavo foi excluída', p: 'Sua conta e seus dados foram excluídos a seu pedido', h: 'Conta excluída', b: ['Sua conta Speakavo e todos os dados dela foram excluídos a seu pedido. Os backups criptografados são apagados automaticamente em até 35 dias e não são usados.', 'Se não foi você quem excluiu a conta, escreva para support@speakavo.com. Obrigado por aprender com a gente.'], c: '' },
+    tr: { s: 'Speakavo hesabınız silindi', p: 'Hesabınız ve verileriniz isteğiniz üzerine silindi', h: 'Hesap silindi', b: ['Speakavo hesabınız ve içindeki tüm veriler isteğiniz üzerine silindi. Şifreli yedekler 35 gün içinde otomatik olarak silinir ve kullanılmaz.', 'Hesabı siz silmediyseniz bize support@speakavo.com adresinden yazın. Bizimle öğrendiğiniz için teşekkürler.'], c: '' },
+    pl: { s: 'Twoje konto Speakavo zostało usunięte', p: 'Konto i dane usunięto na twoją prośbę', h: 'Konto usunięte', b: ['Twoje konto Speakavo i wszystkie jego dane zostały usunięte na twoją prośbę. Zaszyfrowane kopie zapasowe są automatycznie kasowane w ciągu 35 dni i nie są używane.', 'Jeśli to nie ty usunąłeś(-ęłaś) konto, napisz do nas: support@speakavo.com. Dziękujemy, że uczyłeś(-aś) się z nami.'], c: '' },
+    ru: { s: 'Ваш аккаунт Speakavo удалён', p: 'Аккаунт и данные удалены по вашему запросу', h: 'Аккаунт удалён', b: ['Ваш аккаунт Speakavo и все данные в нём удалены по вашему запросу. Зашифрованные резервные копии стираются автоматически в течение 35 дней и не используются.', 'Если аккаунт удалили не вы — напишите нам на support@speakavo.com. Спасибо, что были с нами.'], c: '' },
+  },
 };
 /** Куди веде кнопка листа */
 export const ROUTE: Record<Kind, string> = {
   welcome: '#/home', day1: '#/tutor', day3: '#/today', week1: '#/home', back3: '#/today', back7: '#/tutor', back21: '#/home', monthly: '#/report', exam: '#/tests/level', news: '#/home',
+  support_reply: '#/feedback', account_deleted: '',
 };
 const LOCALE: Record<UiLang, string> = { uk: 'uk-UA', en: 'en-GB', es: 'es-ES', pt: 'pt-BR', tr: 'tr-TR', pl: 'pl-PL', ru: 'ru-UA' };
 const NEXT: Record<string, string> = { A0: 'A1', A1: 'A2', A2: 'B1', B1: 'B2', B2: 'C1' };
@@ -200,7 +219,7 @@ export function render(kind: Kind, lang: UiLang, vars: Vars, links: { unsubUrl?:
     ...(list.length ? [...list.map((x, i) => `${kind === 'news' ? '•' : `${i + 1}.`} ${x}`), ''] : []),
     ...(stats.length ? [...stats.map(([k, n]) => `${k}: ${n}`), ''] : []),
     ...after.flatMap(p => [p, '']),
-    `${t.c}: ${url}`, '', '—',
+    ...(t.c ? [`${t.c}: ${url}`, ''] : []), '—',
     links.service ? c.whySrv : c.whyMkt,
     ...(links.service ? [] : [`${c.unsub}: ${links.unsubUrl}`, `${c.manage}: ${manageUrl}`]),
     'Speakavo · speakavo.com · support@speakavo.com',
@@ -247,8 +266,8 @@ body{margin:0;padding:0}
 ${before.map(P).join('\n')}
 ${listHtml}${statHtml}
 ${after.map(P).join('\n')}
-<table role="presentation" cellpadding="0" cellspacing="0" style="margin:8px 0 4px"><tr><td class="btn" style="border-radius:14px;background:#1E40AF">
-<a href="${url}" class="btn" style="display:inline-block;padding:14px 26px;font:600 16px Onest,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#ffffff;text-decoration:none;border-radius:14px">${esc(t.c)}</a></td></tr></table>
+${t.c ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:8px 0 4px"><tr><td class="btn" style="border-radius:14px;background:#1E40AF">
+<a href="${url}" class="btn" style="display:inline-block;padding:14px 26px;font:600 16px Onest,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#ffffff;text-decoration:none;border-radius:14px">${esc(t.c)}</a></td></tr></table>` : ''}
 </td></tr>
 <tr><td style="padding:18px 8px 0;font-family:Onest,-apple-system,'Segoe UI',Roboto,Arial,sans-serif">${foot}
 <p class="dim" style="margin:10px 0 0;font-size:12px;color:#55617A">Speakavo · <a href="${SITE}" class="lnk" style="color:#1E40AF">speakavo.com</a> · <a href="mailto:support@speakavo.com" class="lnk" style="color:#1E40AF">support@speakavo.com</a></p>

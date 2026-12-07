@@ -17,7 +17,10 @@ const KIND = {
   monthly: ['Місячний звіт', '1–3 числа', 'notebook'],
   exam: ['Іспит рівня', 'рівень опановано на 80%', 'graduation-cap'],
   news: ['Новини продукту', 'не частіше разу на місяць', 'rocket-launch'],
+  support_reply: ['Відповідь розробника', 'службовий · відповідь не побачено за 30 хв', 'chat-centered-text'],
+  account_deleted: ['Акаунт видалено', 'службовий · одразу після видалення', 'trash'],
 };
+const PREVIEW = [...KINDS, 'support_reply', 'account_deleted'];
 const STATUS = {
   dry_run: ['пробний', ''], sent: ['надіслано', 'accent'], delivered: ['доставлено', 'good'], opened: ['відкрито', 'good'], clicked: ['перехід', 'good'],
   soft_bounce: ['тимчасова відмова', 'warn'], bounced: ['відмова', 'bad'], complained: ['скарга', 'bad'], unsubscribed: ['відписка', 'warn'], failed: ['збій', 'bad'],
@@ -105,7 +108,7 @@ export function mailAdmin(call, rerender) {
   function pick() {
     import('../ui/sheet.js').then(({ sheet }) => {
       let s = null;
-      s = sheet('Переглянути листи', txRows(KINDS.map(k => txRow({ icon: KIND[k][2], label: KIND[k][0], sub: KIND[k][1], onclick: () => { s.close(); setTimeout(() => preview(k), 250); } }))));
+      s = sheet('Переглянути листи', txRows(PREVIEW.map(k => txRow({ icon: KIND[k][2], label: KIND[k][0], sub: KIND[k][1], onclick: () => { s.close(); setTimeout(() => preview(k), 250); } }))));
     });
   }
 

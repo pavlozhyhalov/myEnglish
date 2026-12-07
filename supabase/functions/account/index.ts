@@ -5,6 +5,7 @@
 import { handler, json, HttpError } from '../_shared/http.ts';
 import { authenticate } from '../_shared/auth.ts';
 import { deleteAccountCompletely } from '../_shared/accountdelete.ts';
+import { sendService } from '../mail/service.ts';
 
 Deno.serve(handler(async (req) => {
   const ctx = await authenticate(req);
@@ -24,7 +25,15 @@ Deno.serve(handler(async (req) => {
   if (p.action === 'delete') {
     if (p.confirm !== 'DELETE') throw new HttpError(400, 'bad_request');
     // файли, журнал видалень (T5), потім користувач — каскадом усі його рядки (_shared/accountdelete.ts)
+    // адресу й мову беремо до видалення — для службового листа «Акаунт видалено» (журнал без user_id: акаунта вже немає)
+    const { data: prof } = await ctx.admin.from('profiles').select('data').eq('user_id', uid).maybeSingle();
+    const pd = (prof?.data || {}) as { settings?: { lang?: string }; about?: { name?: string } };
+    const email = ctx.user.email || '';
     try { await deleteAccountCompletely(ctx.admin, uid); } catch (e) { console.error('delete', (e as Error).message); throw new HttpError(503, 'server', 'Delete failed'); }
+    if (email && ctx.user.email_confirmed_at) {
+      await sendService(ctx.admin, { kind: 'account_deleted', ref: new Date().toISOString().slice(0, 10), email, lang: pd.settings?.lang || null,
+        name: pd.about?.name || null, userId: null, logUser: null }).catch(e => console.error('deleted mail', (e as Error).message));
+    }
     return json({ ok: true });
   }
   throw new HttpError(400, 'bad_action');

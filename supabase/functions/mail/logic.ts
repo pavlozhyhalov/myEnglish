@@ -6,6 +6,17 @@ export { localParts };
 
 export const KINDS = ['welcome', 'day1', 'day3', 'week1', 'back3', 'back7', 'back21', 'monthly', 'exam', 'news'] as const;
 export type Kind = typeof KINDS[number];
+/** Службові листи поза розкладом (2026-12-07): відповідь розробника на звернення, підтвердження видалення акаунта */
+export const SERVICE_EXTRA = ['support_reply', 'account_deleted'] as const;
+export type MailKind = Kind | typeof SERVICE_EXTRA[number];
+/** Відповідь розробника — листом, лише якщо людина не побачила її в застосунку за 30 хв і відповідь не старша за 3 дні */
+export function replyDue(r: { replied_at: string | null; reply_seen_at: string | null }, now: Date) {
+  const at = Date.parse(r.replied_at || '');
+  if (!at) return false;
+  const seen = Date.parse(r.reply_seen_at || '') || 0;
+  const age = now.getTime() - at;
+  return seen < at && age >= 30 * 60e3 && age < 3 * 864e5;
+}
 /** Службові листи — без згоди, не рахуються в ліміти частоти (welcome — «як почати», надсилається всім новим) */
 export const SERVICE: ReadonlySet<Kind> = new Set(['welcome']);
 /** Пріоритет у день, коли спрацьовує кілька: службовий → іспит → повернення → перші дні → тижневий/місячний → новини */

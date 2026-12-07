@@ -14,6 +14,8 @@ import {
   KINDS, SERVICE, decide, deriveKey, signToken, verifyToken, sha256hex, webhookStatus, nextStatus, liveReady, mailLang, greetName,
   weekStats, monthStats, prevMonth, localParts, type Candidate, type LogRow, type Suppress, type Settings, type Kind,
 } from './logic.ts';
+import { replyDue, SERVICE_EXTRA, type MailKind } from './logic.ts';
+import { sendService } from './service.ts';
 import { render, monthName, FROM, REPLY_TO, type Vars } from './templates.ts';
 import { sendBrevo } from './brevo.ts';
 
@@ -139,13 +141,24 @@ async function run(db: SupabaseClient, now = new Date()) {
       await db.from('email_log').update({ status: 'failed', updated_at: new Date().toISOString() }).eq('id', row.id);
     }
   }
+  // «Розробник відповів» — службовий, якщо відповідь не побачено в застосунку за 30 хв (один лист на звернення)
+  const { data: fbs } = await db.from('feedback').select('id, user_id, replied_at, reply_seen_at').not('reply', 'is', null)
+    .gte('replied_at', new Date(now.getTime() - 3 * 864e5).toISOString()).limit(500);
+  const replies: Record<string, number> = {};
+  for (const f of (fbs || []).filter(r => replyDue(r, now))) {
+    const c = list.find(x => x.user_id === f.user_id);
+    if (!c) continue;
+    const r = await sendService(db, { kind: 'support_reply', ref: f.id, email: c.email, lang: c.lang, name: c.name, userId: c.user_id, logUser: c.user_id });
+    replies[r] = (replies[r] || 0) + 1;
+  }
+  (out as Record<string, unknown>).replies = replies;
   console.info('mail run', JSON.stringify(out));
   return out;
 }
 
 /** Службові листи (без згоди, не рахуються в ліміти): скелет для майбутніх — безпека входу, зміна пароля, видалення акаунта,
  *  суттєві зміни Умов/Політики, відповідь розробника. Листи пароля й підтвердження шле Supabase Auth (scripts/email-templates.py). */
-export const SERVICE_KINDS = ['security_signin', 'password_changed', 'account_deleted', 'terms_changed', 'support_reply'] as const;
+export const SERVICE_KINDS = ['security_signin', 'password_changed', 'terms_changed'] as const;   // support_reply, account_deleted — готові (service.ts)
 
 // ---------- Відписка ----------
 async function unsubscribe(req: Request, db: SupabaseClient) {
@@ -221,11 +234,11 @@ async function adminAction(req: Request, p: Record<string, unknown>) {
     await db.from('moderation_log').insert({ admin_id: ctx.user.id, action: 'note', target: 'mail', reason: `Розсилки: ${JSON.stringify(patch).slice(0, 300)}` });
   }
   if (p.action === 'admin_preview') {
-    const kind = String(p.kind) as Kind, lang = mailLang({ lang: String(p.lang || 'uk') });
-    if (!(KINDS as readonly string[]).includes(kind)) throw new HttpError(400, 'bad_request');
+    const kind = String(p.kind) as MailKind, lang = mailLang({ lang: String(p.lang || 'uk') });
+    if (![...KINDS, ...SERVICE_EXTRA].includes(kind)) throw new HttpError(400, 'bad_request');
     const v: Vars = { name: lang === 'uk' ? 'Олено' : 'Emma', level: 'A2', due: 12, topic: 'Morning routines', month: monthName(prevMonth(new Date().toISOString().slice(0, 10)), lang),
       stats: { min: 74, days: 5, words: 18, fixed: 3, level: kind === 'monthly' ? 'A2' : undefined }, news: ['Course for beginners (Pre-A1)', 'Listen on the go', 'Monthly PDF report'] };
-    const m = render(kind, lang, v, { service: SERVICE.has(kind), unsubUrl: `${PAGE_URL}?t=preview&l=${lang}` });
+    const m = render(kind, lang, v, { service: SERVICE.has(kind as Kind) || (SERVICE_EXTRA as readonly string[]).includes(kind), unsubUrl: `${PAGE_URL}?t=preview&l=${lang}` });
     return json({ subject: m.subject, html: m.html, text: m.text });
   }
   if (p.action !== 'admin_stats' && p.action !== 'admin_settings') throw new HttpError(400, 'bad_action');

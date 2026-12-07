@@ -1,7 +1,7 @@
 // deno test supabase/functions/mail/logic_test.ts — логіка розсилок, шаблони, токен відписки, тіло Brevo (без мережі)
 import {
   decide, eligible, marketingAllowed, softBounceStop, vocativeUk, greetName, signToken, verifyToken, deriveKey, webhookStatus, nextStatus,
-  liveReady, prevMonth, monthStats, weekStats, KINDS, type Candidate, type LogRow, type Settings,
+  liveReady, prevMonth, monthStats, weekStats, KINDS, SERVICE_EXTRA, replyDue, type Candidate, type LogRow, type Settings,
 } from './logic.ts';
 import { render, monthName, _TX, _C } from './templates.ts';
 import { brevoBody, sendBrevo } from './brevo.ts';
@@ -168,8 +168,8 @@ Deno.test('Brevo: відправник, reply-to, відписка одним к
   const mail = render('back3', 'en', {}, { service: false, unsubUrl: 'u' });
   const b = brevoBody({ to: 'a@b.c', mail, kind: 'back3', oneClick: 'https://fn/mail/unsubscribe?t=T' });
   eq(b.sender.email, 'hello@speakavo.com'); eq(b.replyTo.email, 'support@speakavo.com');
-  eq(b.headers['List-Unsubscribe-Post'], 'List-Unsubscribe=One-Click');
-  eq(b.headers['List-Unsubscribe'].startsWith('<https://fn/mail/unsubscribe?t=T>'), true);
+  eq(b.headers!['List-Unsubscribe-Post'], 'List-Unsubscribe=One-Click');
+  eq(b.headers!['List-Unsubscribe'].startsWith('<https://fn/mail/unsubscribe?t=T>'), true);
   eq('headers' in brevoBody({ to: 'a@b.c', mail, kind: 'welcome', oneClick: null }), false);
   let called = '';
   const fake = (async (url: string, init: RequestInit) => { called = `${url} ${(init.headers as any)['api-key']}`; return new Response(JSON.stringify({ messageId: '<m1>' }), { status: 201 }); }) as unknown as typeof fetch;
@@ -177,4 +177,21 @@ Deno.test('Brevo: відправник, reply-to, відписка одним к
   eq(called, 'https://api.brevo.com/v3/smtp/email KEY');
   let threw = false; try { await sendBrevo('', { to: 'a', mail, kind: 'x', oneClick: null }, fake); } catch { threw = true; }
   eq(threw, true, 'no key → no send');
+});
+
+Deno.test('службові листи: відповідь розробника й видалення акаунта', () => {
+  const at = (min: number) => new Date(NOW.getTime() - min * 60e3).toISOString();
+  eq(replyDue({ replied_at: at(10), reply_seen_at: null }, NOW), false, '< 30 хв — чекаємо, раптом прочитає в застосунку');
+  eq(replyDue({ replied_at: at(45), reply_seen_at: null }, NOW), true);
+  eq(replyDue({ replied_at: at(45), reply_seen_at: at(40) }, NOW), false, 'побачено');
+  eq(replyDue({ replied_at: at(45), reply_seen_at: at(600) }, NOW), true, 'побачено попередню відповідь');
+  eq(replyDue({ replied_at: at(5 * 1440), reply_seen_at: null }, NOW), false, 'старша за 3 дні');
+  for (const k of SERVICE_EXTRA) for (const l of ['uk', 'en', 'es', 'pt', 'tr', 'pl', 'ru'] as const) {
+    const m = render(k, l, { name: null }, { service: true });
+    eq(m.subject.length > 5 && !/\{\w+\}/.test(m.html + m.text), true, `${k}/${l}`);
+    eq(m.text.includes('Unsubscribe') || m.html.includes('unsubscribe.html'), false, `${k}/${l} без відписки`);
+  }
+  const del = render('account_deleted', 'en', {}, { service: true });
+  eq(del.html.includes('class="btn"'), false, 'без кнопки');
+  eq(render('support_reply', 'pl', {}, { service: true }).html.includes('https://speakavo.com/#/feedback'), true);
 });
