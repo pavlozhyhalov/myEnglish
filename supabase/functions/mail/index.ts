@@ -80,7 +80,7 @@ async function keepalive(db: SupabaseClient, now: Date) {
     return 'sent';
   } catch (e) {
     console.error('mail keepalive', (e as Error).message?.slice(0, 200));
-    await db.from('email_log').insert({ user_id: null, kind: 'keepalive', ref: day, service: true, status: 'failed', dry_run: false });
+    await db.from('email_log').insert({ user_id: null, kind: 'keepalive', ref: day, service: true, status: 'failed', dry_run: false, provider_id: String((e as Error).message || 'error').slice(0, 200) });
     return 'failed';
   }
 }
