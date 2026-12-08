@@ -1,0 +1,163 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><title>Speakavo — умови доступу: що бачить учень і що бачите ви</title><style>
+@font-face{font-family:Onest;font-weight:400;src:url(../../fonts/onest-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:Onest;font-weight:400;src:url(../../fonts/onest-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Onest;font-weight:600;src:url(../../fonts/onest-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:Onest;font-weight:600;src:url(../../fonts/onest-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Head;src:url(../../fonts/days-one-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-04FF}
+@font-face{font-family:Head;src:url(../../fonts/days-one-latin-400-normal.woff2) format('woff2')}
+@page{size:A4;margin:16mm 15mm 16mm 15mm}
+:root{--ink:#0F1A2E;--dim:#55617A;--acc:#1E40AF;--line:#DCE1EA;--tile:#F1F4F9;--red:#B42318;--redbg:#FDECEA;--amb:#8A5A00;--ambbg:#FFF4DB;--grn:#11683A;--grnbg:#E6F5EC}
+*{box-sizing:border-box}
+body{font-family:Onest,sans-serif;color:var(--ink);font-size:11pt;line-height:1.55;margin:0}
+h1,h2,h3{font-family:Head,Onest,sans-serif;font-weight:400;letter-spacing:.01em}
+h1{font-size:22pt;margin:0 0 4mm;color:var(--acc)}
+h2{font-size:14pt;margin:8mm 0 3mm;padding-bottom:1.5mm;border-bottom:2px solid var(--acc);break-after:avoid}
+h3{font-size:11pt;margin:5mm 0 2mm;break-after:avoid}
+p{margin:0 0 2mm}
+.sub{color:var(--dim);font-size:10.5pt;margin-bottom:6mm}
+.box{border-radius:3mm;padding:3mm 4mm;margin:2mm 0 3mm;break-inside:avoid}
+.red{background:var(--redbg);border-left:3px solid var(--red)}
+.amb{background:var(--ambbg);border-left:3px solid var(--amb)}
+.grn{background:var(--grnbg);border-left:3px solid var(--grn)}
+.tile{background:var(--tile)}
+.box b.t{display:block;margin-bottom:1mm}
+table{width:100%;border-collapse:collapse;margin:2mm 0 4mm;font-size:10pt;break-inside:auto}
+tr{break-inside:avoid}
+th{text-align:left;background:var(--tile);font-weight:600;padding:1.6mm 2mm;border-bottom:1px solid var(--line)}
+td{padding:1.6mm 2mm;border-bottom:1px solid var(--line);vertical-align:top}
+.pill{display:inline-block;font-size:7.5pt;font-weight:600;padding:.3mm 1.8mm;border-radius:2mm;white-space:nowrap}
+.p-no{background:var(--redbg);color:var(--red)}
+.p-part{background:var(--ambbg);color:var(--amb)}
+.p-ok{background:var(--grnbg);color:var(--grn)}
+.p-me{background:#E3E9FB;color:var(--acc)}
+.p-you{background:#F3E8FF;color:#6B21A8}
+ul{margin:0 0 2mm;padding-left:5mm}
+li{margin:.6mm 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.small{font-size:8.5pt;color:var(--dim)}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm;margin:3mm 0 5mm}
+.kpi div{background:var(--tile);border-radius:3mm;padding:3mm}
+.kpi b{font-family:Head,Onest;font-weight:400;font-size:15pt;color:var(--acc);display:block}
+.kpi span{font-size:8.5pt;color:var(--dim)}
+.pb{break-before:page}
+code{font-family:Onest;background:var(--tile);padding:0 1mm;border-radius:1mm;font-size:9pt}
+.step{display:grid;grid-template-columns:8mm 1fr;gap:2mm;margin:2.5mm 0;break-inside:avoid}
+.step .n{font-family:Head,Onest;background:var(--acc);color:#fff;border-radius:50%;width:7mm;height:7mm;display:flex;align-items:center;justify-content:center;font-size:9.5pt}
+.path{font-weight:600}
+.copy{background:#E3E9FB;color:var(--acc);font-weight:600;padding:0 1.2mm;border-radius:1mm}
+.num td{text-align:right}.num td:first-child{text-align:left}
+.num td small{color:var(--dim);display:block;font-size:7.5pt}
+
+.part{font-family:Head,Onest;font-size:9pt;color:#fff;background:var(--acc);display:inline-block;padding:1mm 3mm;border-radius:2mm;margin:0 0 2mm;letter-spacing:.04em}
+.bar{display:inline-flex;gap:1mm;vertical-align:middle}.bar i{width:3.2mm;height:2.6mm;border-radius:.6mm;background:var(--line)}.bar i.on{background:var(--acc)}
+.q{font-style:italic;color:#24324d}
+.pb{break-before:page}
+</style></head><body>
+<h1>Умови доступу Speakavo</h1>
+<p class="sub">Стан на 08.12.2026 · дві частини: <b>A</b> — що бачить учень (дослівно, як у застосунку), <b>B</b> — що бачите лише ви (цифри, ліміти, ціни, де змінювати).</p>
+
+<div class="box tile"><b class="t">Коротко</b>
+<ul>
+<li>Курс <b>без AI безкоштовний</b> повністю. Платне — лише AI-вчитель.</li>
+<li>Платні рівні <b>Plus / Premium / Max</b> мають <b>однакові можливості</b> — різниця тільки в тому, скільки вчитель встигає за місяць («сили вчителя»).</li>
+<li>Учень <b>ніколи не бачить цифр лімітів</b> — лише шкалу й слова. Цифри — тільки вам (адміністратору).</li>
+<li>Зараз підписка ще <b>не продається</b>: реєстрацію закрито, наявні учні — на Premium назавжди.</li>
+</ul></div>
+
+<span class="part">ЧАСТИНА A · ЩО БАЧИТЬ УЧЕНЬ</span>
+<h2>1. Без входу (гість)</h2>
+<p>Видно всі розділи, приклад учня (Emma) і екскурсію на 6 кроків. Будь-яка дія — заняття, AI, збереження — відкриває шторку <span class="q">«Зареєструйтеся»</span>.</p>
+
+<h2>2. Безкоштовно (після реєстрації)</h2>
+<table><tr><th style="width:45%">Доступно повністю</th><th>З AI — трохи</th></tr>
+<tr><td>Картки, граматика, читання й книги, аудіювання, алфавіт, фразник, ігри, тести, прогрес, друзі й чати</td>
+<td>Кілька коротких AI-дій на день. Живої голосової розмови немає. Коли сили закінчились — учень бачить шкалу «Вчитель відпочиває».</td></tr></table>
+<p class="small">Перед першою AI-дією — окрема згода на AI (умова Gemini, лише 18+). Без згоди AI-функції не запускаються.</p>
+
+<h2>3. Екран Premium</h2>
+<p>Заголовок: <span class="q">«Більше практики з AI-вчителем»</span> · підпис: <span class="q">«Курс без AI лишається безкоштовним»</span>.</p>
+<h3>Скільки сил у вчителя (шкала без цифр)</h3>
+<table><tr><th style="width:22%">Рівень</th><th style="width:28%">Підпис</th><th>Шкала</th></tr>
+<tr><td><b>Plus</b></td><td>Для старту</td><td><span class="bar"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></td></tr>
+<tr><td><b>Premium</b> <span class="pill p-me">Найчастіше обирають</span></td><td>Щоденна практика</td><td><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span></td></tr>
+<tr><td><b>Max</b></td><td>Найбільше розмов</td><td><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></td></tr></table>
+<p class="q">«Можливості в усіх рівнях однакові — різниця лише в тому, скільки вчитель встигає за місяць.»</p>
+<p>Перемикач: <b>Місяць</b> / <b>Рік · вигідніше</b> (у Plus — <span class="q">«Лише помісячно»</span>). Ціну показує App Store мовою й валютою учня.</p>
+
+<h3>Що входить у кожен рівень</h3>
+<table>
+<tr><td style="width:42%"><b>Жива розмова голосом</b></td><td>Вчитель слухає, відповідає й виправляє наживо</td></tr>
+<tr><td><b>AI-вчитель у чаті</b></td><td>Виправлення, варіанти відповіді, «Поясни правило»</td></tr>
+<tr><td><b>Підсумок розмови з оцінкою рівня</b></td><td>Рівень CEFR з прикладами з ваших слів</td></tr>
+<tr><td><b>Сценарії й місії з життя</b></td><td>Рольові розмови з вчителем</td></tr>
+<tr><td><b>Перевірка письма й щоденника</b></td><td>Детальний розбір кожної помилки</td></tr>
+<tr><td><b>AI-аналіз і план на 14 днів</b></td><td>Що тренувати далі — саме вам</td></tr>
+<tr><td><b>Вимова з оцінкою</b></td><td>Звуки й слова, де ви помиляєтесь</td></tr>
+<tr><td><b>Слухати в дорозі</b></td><td>З озвучкою перекладу, навіть з вимкненим екраном</td></tr>
+<tr><td><b>Вчитель у групах з друзями</b></td><td>Домашнє завдання й тема дня</td></tr>
+<tr><td><b>Іспит рівня з розмовою</b></td><td>Перехід на наступний рівень</td></tr>
+<tr><td><b>Місячний звіт «тоді й зараз»</b></td><td>З вашим голосом на початку й тепер</td></tr>
+<tr><td><b>PDF-звіт вчителя</b></td><td>Сторінки з діаграмами — роздрукувати чи поділитися</td></tr></table>
+
+<h3>Умови підписки (дрібним текстом під кнопкою)</h3>
+<p class="q">«Підписка поновлюється автоматично за ту саму ціну, якщо не скасувати її щонайменше за 24 години до кінця періоду. Оплата — з вашого Apple ID після підтвердження покупки. Скасувати можна будь-коли: Налаштування iPhone → ваше ім'я → Підписки.»</p>
+<p>Кнопки: <b>Оформити підписку</b> (оплата через App Store) · <b>Відновити покупки</b> · <b>Керувати підпискою</b> (змінити план або скасувати — в App Store) · посилання на Умови й Політику.</p>
+<p>Пробний період 7 днів — як Premium, але з малим запасом сил; шкала підказує, що в повній версії сил більше. Окремо можна докупити <b>«+30 хв»</b> живої розмови до кінця місяця.</p>
+<div class="box amb"><b class="t">Зараз (до запуску продажу)</b>Учень бачить <span class="q">«Premium скоро · Увесь курс доступний безкоштовно»</span>. Повний екран бачать лише адміністратори.</div>
+
+<h2>4. Шкала «Сили вчителя» (у чаті й голосі)</h2>
+<p>Місячна, без цифр. Слова залежать від того, скільки сил лишилось:</p>
+<table><tr><th style="width:24%">Лишилось</th><th style="width:30%">Заголовок</th><th>Підпис</th></tr>
+<tr><td>понад 60%</td><td>Вчитель повний сил</td><td>Цього місяця — з запасом</td></tr>
+<tr><td>25–60%</td><td>Сил ще вистачить</td><td>На кілька розмов цього місяця</td></tr>
+<tr><td>до 25%</td><td>Сили закінчуються</td><td>Цього місяця вистачить ненадовго</td></tr>
+<tr><td>денний запас вичерпано</td><td>Вчитель відпочиває</td><td>Сили повернуться завтра</td></tr>
+<tr><td>місячний вичерпано</td><td>Вчитель відпочиває</td><td>Сили повернуться на початку місяця</td></tr></table>
+
+<h2>5. Інші правила, які відчуває учень</h2>
+<ul>
+<li><b>Лише англійська.</b> На запитання не про англійську вчитель коротко повертає до уроку; після кількох таких за день — відповідає лише кількома реченнями.</li>
+<li><b>Лише 18+</b>: реєстрація з датою народження й окремими згодами (Умови, Політика, 18+; за бажанням — AI, листи).</li>
+<li><b>Усе, що створив AI, позначено</b> «AI» (тексти, аудіо, PDF).</li>
+<li><b>Скасування й повернення</b> (Політика, розділ «Як скасувати підписку чи повернути гроші»): «Параметри» iPhone → ваше ім'я → «Підписки» → Speakavo; повернення — reportaproblem.apple.com; видалення застосунку підписку не скасовує.</li>
+</ul>
+
+<div class="pb"></div>
+<span class="part">ЧАСТИНА B · ЩО БАЧИТЕ ЛИШЕ ВИ</span>
+<h2>6. Сили вчителя в цифрах (на місяць)</h2>
+<table><tr><th style="width:22%">Рівень</th><th>Жива розмова</th><th>Бюджет AI*</th><th>Денні обмеження</th></tr>
+<tr><td><b>Безкоштовно</b></td><td>немає</td><td>$0,15</td><td>3 AI-дії, 10 озвучень</td></tr>
+<tr><td><b>Пробний 7 днів</b></td><td>близько 5 хв за тиждень</td><td>$0,25</td><td>5 AI-дій, 10 озвучень, 4 голосові сесії</td></tr>
+<tr><td><b>Plus</b></td><td>до 30 хв</td><td>$1,6</td><td rowspan="3">спільні запобіжники — розділ 7</td></tr>
+<tr><td><b>Premium</b></td><td>до 120 хв</td><td>$5,5</td></tr>
+<tr><td><b>Max</b></td><td>до 300 хв</td><td>$11</td></tr>
+<tr><td><b>«+30 хв»</b> (разово)</td><td>+30 хв до кінця місяця</td><td>—</td><td>—</td></tr></table>
+<p class="small">* Бюджет — фактична вартість Gemini: текст і озвучення за токенами, голос за часом (близько $0,033 за хвилину). Понад бюджет AI до 1-го числа недоступний, крім підсумку розмови. Адміністратори — без місячного бюджету. Перші учні й службові акаунти — Premium назавжди.</p>
+
+<h2>7. Денні запобіжники платних рівнів (на учня)</h2>
+<table><tr><th style="width:40%">Що</th><th style="width:18%">Ліміт</th><th>Секрет Supabase для зміни</th></tr>
+<tr><td>Текстові AI-виклики</td><td>150</td><td><code>LIMIT_TEXT_CALLS</code></td></tr>
+<tr><td>Голос</td><td>45 хв</td><td><code>LIMIT_VOICE_MINUTES</code></td></tr>
+<tr><td>Озвучення Gemini</td><td>60</td><td><code>LIMIT_TTS_CALLS</code></td></tr>
+<tr><td>Голосові сесії (по 15 хв)</td><td>30</td><td><code>LIMIT_LIVE_TOKENS</code></td></tr>
+<tr><td>Виклики сильних моделей</td><td>8</td><td><code>LIMIT_STRONG_CALLS</code> — понад ліміт та сама дія йде на lite-модель, без відмови</td></tr></table>
+<p class="small">Місячні бюджети рівнів: <code>PLUS_/PREMIUM_/MAX_MONTH_USD</code>, хвилини — <code>…_VOICE_MONTH_MINUTES</code>, пробний — <code>TRIAL_MONTH_USD</code>, <code>TRIAL_VOICE_MINUTES</code>. Джерело правди — <code>supabase/functions/_shared/config.ts</code>.</p>
+
+<h2>8. Ціни за місяць (ред. 3.2)</h2>
+<table><tr><th>Ринок</th><th>Plus</th><th>Premium</th><th>Max</th></tr>
+<tr><td>США</td><td>$8.99</td><td>$14.99</td><td>$29.99</td></tr>
+<tr><td>Захід ЄС</td><td>€8.99</td><td>€14.99</td><td>€32.99</td></tr>
+<tr><td>Південь і схід ЄС</td><td>€6.99</td><td>€12.99</td><td>€29.99</td></tr>
+<tr><td>Польща</td><td>29.99 zł</td><td>54.99 zł</td><td>129.99 zł</td></tr>
+<tr><td>Україна</td><td>₴249</td><td>₴549</td><td>₴1299</td></tr>
+<tr><td>Бразилія</td><td>R$34.9</td><td>R$69.9</td><td>R$164.9</td></tr>
+<tr><td>Мексика</td><td>MX$119</td><td>MX$239</td><td>MX$559</td></tr>
+<tr><td>Інша Латинська Америка</td><td>$5.99</td><td>$12.99</td><td>$31.99</td></tr></table>
+<p>Рік = 10 місяців (Premium і Max); Plus — лише помісячно. Маржа найактивнішого учня — не менше 20% на місячній підписці. Повні таблиці й маржі — <code>docs/owner/pricing-policy.pdf</code>.</p>
+
+<h2>9. Що діє зараз і що треба для запуску продажу</h2>
+<table><tr><th style="width:45%">Стан</th><th>Що змінить</th></tr>
+<tr><td>Реєстрацію закрито</td><td>Платний ключ Gemini → перемикач у «Модерації»</td></tr>
+<tr><td>Екран Premium бачать лише адміністратори</td><td>Продукти в App Store Connect → <code>PREMIUM.enabled = true</code> у <code>js/premium.js</code></td></tr>
+<tr><td>Наявні учні — Premium назавжди</td><td>Діє й після запуску (перші учні)</td></tr></table>
+</body></html>
