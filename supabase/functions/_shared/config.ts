@@ -55,10 +55,11 @@ export const LIMITS = {
 };
 /** Рівні (власник 2026-11-30: «не треба переставляти — давай лімітами показувати»): можливості однакові в усіх платних рівнях,
  *  різниця — лише місячні «сили вчителя» (жива розмова + текстовий AI; однаково для всіх країн). Перші учні й службові акаунти — premium.
- *  Безкоштовно: курс без AI + кілька коротких AI-дій на день, без живої розмови. */
+ *  Безкоштовно: курс без AI і без збереження прогресу (що збережено в пробному — лишається), без живої розмови. */
 export type Plan = 'free' | 'trial' | 'plus' | 'premium' | 'max';
 export const PLANS: Record<Plan, { monthUsd: number; voiceMonthMinutes: number; textCalls?: number; ttsCalls?: number; liveTokens?: number }> = {
-  free: { monthUsd: 0.15, voiceMonthMinutes: 0, textCalls: 3, ttsCalls: 10, liveTokens: 0 },
+  // безкоштовно — без AI зовсім (власник 2026-12-08: «AI нуль»; checkMonth відмовляє кодом premium); прогрес не зберігається (міграція 0063)
+  free: { monthUsd: 0, voiceMonthMinutes: 0, textCalls: 0, ttsCalls: 0, liveTokens: 0 },
   // пробні 7 днів (вступна пропозиція App Store; власник 2026-11-30: «ліміти ШІ на пробний період дуже низькі»):
   // ≈5 хв живої розмови за пробний тиждень і 5 AI-дій на день
   trial: { monthUsd: Number(env('TRIAL_MONTH_USD')) || 0.25, voiceMonthMinutes: Number(env('TRIAL_VOICE_MINUTES')) || 5, textCalls: 5, ttsCalls: 10, liveTokens: 4 },

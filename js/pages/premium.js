@@ -12,6 +12,7 @@ import { checkAdmin } from './admin.js';
 
 // спільне для всіх платних рівнів — усе, що вміє AI-вчитель
 const FEATURES = [
+  ['arrow-clockwise', 'Прогрес зберігається', 'На всіх пристроях — продовжуйте з того ж місця'],
   ['microphone', 'Жива розмова голосом', 'Вчитель слухає, відповідає й виправляє наживо'],
   ['chat-circle-dots', 'AI-вчитель у чаті', 'Виправлення, варіанти відповіді, «Поясни правило»'],
   ['seal-check', 'Підсумок розмови з оцінкою рівня', 'Рівень CEFR з прикладами з ваших слів'],
@@ -50,7 +51,7 @@ export default function premium(view) {
   (async () => {
     // доки Premium не запущено — сторінку бачать лише адміністратори
     if (!PREMIUM.enabled && !(await checkAdmin().catch(() => false))) {
-      if (alive) view.replaceChildren(h('div.stack-lg', txResult({ icon: 'hourglass', title: 'Premium скоро', sub: 'Увесь курс доступний безкоштовно' })));
+      if (alive) view.replaceChildren(h('div.stack-lg', txResult({ icon: 'hourglass', title: 'Premium скоро', sub: 'Підписка з\'явиться в застосунку для iPhone' })));
       return;
     }
     const [plan, prices] = await Promise.all([myPlan({ force: true }), storePrices()]);
@@ -120,7 +121,7 @@ export default function premium(view) {
     } }) : null;
 
     view.replaceChildren(h('div.stack-lg.pm',
-      txResult({ icon: 'star', tone: 'accent', label: 'Premium', title: 'Більше практики з AI-вчителем', sub: 'Курс без AI лишається безкоштовним' }),
+      txResult({ icon: 'star', tone: 'accent', label: 'Premium', title: 'Більше практики з AI-вчителем', sub: 'Прогрес зберігається, а вчитель завжди поруч' }),
       txGroup('Скільки сил у вчителя', [
         periodSeg,
         tiersBox,

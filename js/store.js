@@ -26,6 +26,25 @@ let dirty = new Set();            // "table|id" або "profile"
 let meta = { lastPull: {}, userId: null, v: 2 };
 const listeners = new Set();
 
+// ---------- Безкоштовний рівень: прогрес не зберігається (власник 2026-12-08) ----------
+// «Зберігся на пробному, а потім не зберігається без према; купив прем — все продовжується». У цьому режимі заняття працюють,
+// але зміни живуть лише в пам'яті до перезапуску: без IndexedDB, черги й відправки (сервер теж відкидає — міграція 0063).
+// Те, що вже збережено (пробний період), читається як завжди; профіль і налаштування зберігаються. Вмикає js/freeze.js за рівнем.
+let frozen = false;
+export const frozenActive = () => frozen;
+/** Увімкнути/вимкнути «заморожений» режим. Вимкнення (купив Premium) — таблиці заново з пристрою (без змін цієї сесії) і синхронізація */
+export async function setFrozen(v) {
+  v = !!v;
+  if (v === frozen) return;
+  frozen = v;
+  if (v) { emit('frozen'); return; }
+  const [m, ...tables] = await Promise.all([kvGet('meta'), ...TABLES.map(t => kvGet('t:' + t))]);
+  if (m) meta = { lastPull: {}, ...m, v: 2 };
+  TABLES.forEach((t, i) => { data[t].clear(); for (const row of tables[i] || []) data[t].set(row.id, row); });
+  TABLES.forEach(emit); emit('frozen');
+  queueSync(100);
+}
+
 // ---------- IndexedDB (key-value) ----------
 let dbp = null;
 function idb() {
@@ -50,6 +69,8 @@ async function kvGet(key) {
 const pendingSave = new Set();
 let saveTimer = null;
 function scheduleSave(key) {
+  // безкоштовний рівень: прогрес (таблиці й курсор синхронізації) на пристрій не пишеться — лише профіль і черга
+  if (frozen && key !== 'profile' && key !== 'dirty') return;
   pendingSave.add(key);
   clearTimeout(saveTimer);
   saveTimer = setTimeout(flush, 100);
@@ -189,6 +210,7 @@ export function count(table) { let n = 0; for (const r of rows(table).values()) 
 function touch(table, row) {
   row.updated_at = nowIso();
   data[table].set(row.id, row);
+  if (frozen) return;
   dirty.add(table + '|' + row.id);
   journalRows.set(table + '|' + row.id, row);
   scheduleSave(table); scheduleSave('dirty');
@@ -201,7 +223,7 @@ export function put(table, row) {
   if (!row.created_at && COLUMNS[table].includes('created_at')) row.created_at = nowIso();
   touch(table, row);
   emit(table);
-  queueSync();
+  if (!frozen) queueSync();
   return row;
 }
 export function putMany(table, rows) {
@@ -212,12 +234,13 @@ export function putMany(table, rows) {
     if (!row.created_at && COLUMNS[table].includes('created_at')) row.created_at = nowIso();
     touch(table, row);
   }
-  emit(table); queueSync();
+  emit(table); if (!frozen) queueSync();
 }
 export function remove(table, id) {
   if (demo) { const d = demo.data[table].get(id); if (d) { d.deleted = true; d.updated_at = nowIso(); emit(table); } return; }
   const r = data[table].get(id);
   if (!r) return;
+  if (frozen) { r.deleted = true; emit(table); return; }
   if (COLUMNS[table].includes('deleted')) { r.deleted = true; touch(table, r); }
   else { data[table].delete(id); dirty.add(table + '|' + id + '|del'); scheduleSave(table); scheduleSave('dirty'); }
   emit(table); queueSync();
@@ -310,7 +333,8 @@ async function adoptServerProfile() {
 }
 
 async function push(userId) {
-  const items = [...dirty];
+  // безкоштовний рівень — лише профіль; старі незбережені зміни (з пробного) чекають у черзі до покупки
+  const items = [...dirty].filter(k => !frozen || k === 'profile');
   if (!items.length) return;
   const byTable = {};
   const deletes = {};
@@ -449,10 +473,12 @@ export async function importJson(obj) {
   TABLES.forEach(emit); queueSync(100);
 }
 export async function wipeLocal() {
+  const fz = frozen; frozen = false;   // очищення пристрою (інший акаунт) — завжди записується
   TABLES.forEach(t => data[t].clear());
   profile = { data: {}, updated_at: null }; dirty.clear(); journalRows.clear(); meta = { lastPull: {}, userId: null, v: 2 };
   ['profile', 'dirty', 'meta', ...TABLES].forEach(scheduleSave);
   await flush();
+  frozen = fz;
   // чернетки письма, лог голосу та інші локальні дрібниці
   try { for (const k of Object.keys(localStorage)) if (k.startsWith('me:')) localStorage.removeItem(k); } catch { /* */ }
   try { for (const k of Object.keys(sessionStorage)) if (k.startsWith('me:')) sessionStorage.removeItem(k); } catch { /* */ }

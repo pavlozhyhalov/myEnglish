@@ -50,7 +50,7 @@ async function deliver(t) {
   const finish = () => (t.transactionId ? p.finish({ transactionId: String(t.transactionId) }).catch(() => {}) : null);
   try {
     await ai('iap', 'verify', { jws: t.jws }, { noConsent: true });   // покупка — не AI: згода на AI не потрібна
-    planCache = null; tierCache = null;
+    planCache = null; tierCache = null; window.dispatchEvent(new Event('me:tier'));   // збереження прогресу — знову (js/freeze.js)
     await finish();
     return true;
   } catch (e) {

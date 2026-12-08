@@ -104,6 +104,8 @@ export function monthOver(m: { usd: number; voiceMin: number } | null, kind: 'te
 }
 export async function checkMonth(ctx: Ctx, kind: 'text' | 'tts' | 'live') {
   if (isAdmin(ctx.user)) return;
+  // безкоштовний рівень — без AI (власник 2026-12-08: «AI нуль»); окремий код, щоб клієнт показав «з Premium», а підсумок не пройшов як виняток з quota
+  if (await planOf(ctx) === 'free') throw new HttpError(403, 'premium', 'Premium required');
   if (monthOver(await monthUsage(ctx), kind, await planLimits(ctx))) throw new HttpError(429, 'quota', 'month');
 }
 

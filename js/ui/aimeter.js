@@ -40,6 +40,13 @@ export function aiMeter({ plan = 'free', premiumOn = false } = {}) {
     h('div.am-row', h('span.tx-sq', ic('lightning', { size: 18 })), h('span.tx-body', title, sub)), bar, more);
   const paint = (m) => {
     if (!m) return;
+    // безкоштовний рівень — AI немає (власник 2026-12-08): замість шкали — «з Premium»
+    if (m.locked) {
+      title.textContent = 'AI-вчитель — з Premium'; sub.textContent = 'Розмови, перевірка й аналіз — у підписці';
+      fill.style.width = '0%'; el.dataset.level = 'low'; bar.setAttribute('aria-label', `${title.textContent}. ${sub.textContent}`);
+      more.hidden = !premiumOn; more.textContent = 'Про Premium'; el.hidden = false;
+      return;
+    }
     const { v, dayOut } = left(m);
     const [t, s] = words(v, dayOut);
     title.textContent = t; sub.textContent = s;

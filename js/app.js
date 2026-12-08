@@ -9,6 +9,7 @@ import { initQuickbar, setActive as qbActive } from './ui/quickbar.js';
 import { toast } from './ui/toast.js';
 import { route, fallback, onRoute, start, go, parse, setGuard, render as renderRoute } from './router.js';
 import { guestBlocked, guestRule, guestGate, initGuestReader } from './guest.js';
+import { initFreeze, refreshTier, applyCachedTier } from './freeze.js';
 import { sectionFor, menuItemOf, tabsetOf } from './nav.js';
 import { initAuth, onAuth, onClient, recoveryPending, user as authUser } from './supa.js';
 import { initErrlog } from './errlog.js';
@@ -255,6 +256,8 @@ async function boot() {
   // гість лише переглядає (2026-11-29): заняття — екран «Зареєструйтеся» (js/guest.js)
   setGuard(guestBlocked, guestGate);
   initGuestReader(onRoute, onAuth);
+  // безкоштовний рівень — прогрес не зберігається (js/freeze.js); рівень з кешу — до першої синхронізації
+  initFreeze(onRoute); applyCachedTier();
   fallback((view) => { view.replaceChildren(h('div.empty', emo('magnifier', 'xl'), h('p', 'Сторінку не знайдено'), h('a.btn.soft', { href: '#/' }, S.nav.home))); });
   onRoute((r) => {
     const sec = sectionFor(r.path);
@@ -273,6 +276,7 @@ async function boot() {
   // клієнт Supabase вантажиться ліниво (js/supa.js); синхронізація — щойно він готовий
   onClient((c) => { store.attachSupabase(c); store.sync().catch(e => console.warn('sync', e)); });
   try { await initAuth(); } catch (e) { console.warn('auth', e); }
+  refreshTier().catch(e => console.warn('tier', e));
   // перейшли за посиланням «змінити пароль» з листа — одразу форма нового пароля
   if (recoveryPending() && authUser() && !location.hash.startsWith('#/auth/reset')) location.hash = '#/auth/reset';
   renderProfile();

@@ -626,7 +626,9 @@ Deno.serve(handler(async (req) => {
     const frac = (v: number) => Math.round(Math.max(0, Math.min(1, v)) * 20) / 20;
     const meter = {
       day: frac(Math.max((u.text_calls || 0) / LIMITS.textCalls, (u.voice_seconds || 0) / LIMITS.voiceSeconds, (u.tts_calls || 0) / LIMITS.ttsCalls)),
-      month: isAdmin(ctx.user) || !m ? 0 : await planLimits(ctx).then(pl => frac(Math.max(m.usd / pl.monthUsd, pl.voiceMonthMinutes ? m.voiceMin / pl.voiceMonthMinutes : 0))),
+      month: isAdmin(ctx.user) || !m ? 0 : await planLimits(ctx).then(pl => pl.monthUsd > 0 ? frac(Math.max(m.usd / pl.monthUsd, pl.voiceMonthMinutes ? m.voiceMin / pl.voiceMonthMinutes : 0)) : 1),
+      // безкоштовний рівень — AI немає (шкала показує «з Premium»)
+      locked: !isAdmin(ctx.user) && (await planOf(ctx)) === 'free',
     };
     if (!isAdmin(ctx.user)) return json({ ok: true, meter, plan: await planOf(ctx) });
     return json({ ...u, limits: LIMITS, month: m, meter });
