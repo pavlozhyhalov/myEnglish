@@ -86,7 +86,7 @@ function situationView(view, sit) {
     fill(body, 
       h('div.row.ph-head', h('a.icon-btn', { href: '#/phrases', 'aria-label': 'До фразника' }, ic('arrow-left')),
         h('span.tx-sq', ic(sit.icon, { size: 20 })),
-        h('span.ph-eyebrow.grow', `Фразник · ${list.length ? nPhrases(list.length) : 'поки порожньо'}`)),
+        h('span.ph-eyebrow.grow', list.length ? `Фразник · ${nPhrases(list.length)}` : 'Фразник')),
       list.length ? txPrimary({ href: `#/phrases/${sit.id}/prepare`, icon: 'play', label: 'Підготуватися', sub: `${nPhrases(Math.min(15, list.length))} · скажіть і перевірте себе` }) : null,
       list.length ? txGroup('Фрази · дотик — прослухати', h('div.tx-rows.ph-list', list.map(c => row(c, known(c)))))
         : txGroup('Поки порожньо', tx({ icon: 'flag', label: 'Місії вчителя', sub: 'рольові ігри з фразами для цієї ситуації', href: '#/tutor', wide: true })),

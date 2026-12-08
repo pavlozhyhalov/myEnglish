@@ -3011,7 +3011,7 @@
  },
  {
   "re": "^Фразник · (.+?)$",
-  "src": "Фразник · ${list.length ? nPhrases(list.length) : 'поки порожньо'}",
+  "src": "Фразник · ${nPhrases(list.length)}",
   "file": "js/pages/phrases.js"
  },
  {

@@ -57,7 +57,7 @@ async function patchedDemo() {
   let s = await readFile(join(ROOT, 'js/demo.js'), 'utf8');
   s = s.replace(/if \(user\(\)\) return;/g, '').replace(/if \(!user\(\) && store\.demoActive\(\)\)/g, 'if (store.demoActive())')
     .replace(/if \(s\) \{ if \(store\.demoActive\(\)\) \{ store\.setDemo\(null\); rerender\(\); \} \}/, 'if (s) {}')
-    .replace('profile: { level: LEVEL,', "profile: { about: { name: 'Emma', address: 'Emma' }, aiConsent: { v: 1, at: placedAt }, level: LEVEL,")
+    .replace('profile: { level: LEVEL,', "profile: { about: { name: 'Emma', address: 'Emma' }, aiConsent: { v: 2, at: placedAt, age18: true }, level: LEVEL,")
     .replace('reviews: reviews(cardRows, sess, rng(7)),', 'reviews: reviews(cardRows, sess, rng(7)), tutor_chats: [' + JSON.stringify(CHAT) + '],');
   if (!s.includes('shot-chat')) throw new Error('js/demo.js змінився — оновіть підміну (як у scripts/appstore-screens.mjs)');
   return s;

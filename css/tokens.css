@@ -41,7 +41,7 @@
   /* День: темно-синій акцент на світлих нейтральних поверхнях */
   color-scheme:light;
   --bg:#E1E6EF; --surface:#FFFFFF; --surface-2:#E7EBF2; --line:#D3D9E4;
-  --ink:#0B1530; --ink-dim:#5B6680;
+  --ink:#0B1530; --ink-dim:#56617A;
   --accent:#1E3A8A; --accent-hover:#172E6E; --accent-ink:#1E3A8A; --accent-soft:#E5EBFA; --on-accent:#FFFFFF;
   /* іконки в рядках і плитках (2026-12-06): акцентна марка — ніжний синій квадрат з тонким контуром, іконка — акцент */
   --ico-ink:#1E3A8A; --ico-sq:linear-gradient(150deg,#EEF2FC 0%,#E2E9F9 100%); --ico-edge:inset 0 0 0 1px rgba(30,58,138,.07);

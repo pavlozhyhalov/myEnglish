@@ -113,7 +113,7 @@ export default function welcome(view, r) {
   // ---------- в) час на день ----------
   function stepLang() {
     const cur = lang();
-    const tiles = readyLangs().map(l => tx({ label: l.name, sub: l.id === cur ? '✓' : '', cls: 'wl-opt wl-lang', on: l.id === cur, attrs: { 'aria-pressed': String(l.id === cur), lang: l.id, 'data-noi18n': '' }, onclick: () => {
+    const tiles = readyLangs().map(l => tx({ label: l.name, cls: 'wl-opt wl-lang', on: l.id === cur, attrs: { 'aria-pressed': String(l.id === cur), lang: l.id, 'data-noi18n': '' }, onclick: () => {
       store.setSetting('lang', l.id);
       if (l.id === cur) { next(); return; }
       // нова мова: запам'ятати й одразу на наступний крок уже новою мовою

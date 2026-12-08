@@ -81,11 +81,11 @@ html.kbd .mk-gact:focus-visible{outline:2px solid var(--accent-ink);outline-offs
 .mk-others>summary::after{content:'';flex:none;width:7px;height:7px;border-right:2px solid var(--ink-dim);border-bottom:2px solid var(--ink-dim);transform:rotate(45deg);margin:0 6px 3px 0;transition:transform var(--dur)}
 .mk-others[open]>summary::after{transform:rotate(225deg);margin-bottom:-3px}
 html.kbd .mk-others>summary:focus-visible{outline:2px solid var(--accent-ink);outline-offset:2px;border-radius:var(--r-tile)}
-.mk-others-body{padding:4px 10px 14px;opacity:.9}
+.mk-others-body{padding:4px 10px 14px}
 .mk-others-body .tx-row,.mk-others-body .tx{background:var(--tile-sq)}
 .mk-others-body .tx-row:not(.good):not(.warn):not(.bad):not(.on) .tx-sq{background:transparent}
 .mk-others-body .tx-row .tx-no{background:var(--tile)}
-.mk-archive-body{padding:4px 10px 14px;opacity:.9}
+.mk-archive-body{padding:4px 10px 14px}
 .mk-archive-body .tx-row{background:var(--tile-sq)}
 .mk-archive-body .tx-row .tx-no{background:var(--tile)}
 /* прогрес помилок — компактний ряд показників угорі (2026-11-09) */

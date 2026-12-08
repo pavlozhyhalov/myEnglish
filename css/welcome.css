@@ -25,6 +25,7 @@ html.kbd .wl-skip:focus-visible{outline:2px solid var(--accent-ink);outline-offs
 
 .wl-grid .tx-grid{gap:10px}
 .wl-opt{min-height:96px;justify-content:flex-start}
+.wl-opt.wl-lang{min-height:56px;justify-content:center}   /* лише назва мови — без порожньої плитки (аудит 2026-12-08) */
 .wl-time{min-height:84px;align-items:flex-start}
 .wl-time .tx-l{font-family:var(--font-head);font-size:22px;font-weight:400;line-height:1.1}
 .wl-time .tx-body{gap:4px}

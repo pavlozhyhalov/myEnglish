@@ -22,7 +22,7 @@
 .hm-st:active{transform:scale(.96);background:rgba(255,255,255,.16)}
 .hm-st-ico{display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:rgba(255,255,255,.12);color:#fff;margin-bottom:2px}
 .hm-st-t{font-weight:600;font-size:12.5px;line-height:1.2;overflow-wrap:normal}
-.hm-st-m{font-size:11px;font-weight:500;color:var(--hero-dim);font-variant-numeric:tabular-nums;line-height:1.2}
+.hm-st-m{font-size:11px;font-weight:500;color:#E2E9FB;font-variant-numeric:tabular-nums;line-height:1.2}
 .hm-st.done .hm-st-ico{background:#7CE3AE;color:#0B3B24}
 .hm-st.done .hm-st-m{color:#7CE3AE}
 .hm-st.next{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.38)}

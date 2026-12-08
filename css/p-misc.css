@@ -152,7 +152,7 @@ body .sel-pop-more::after{inset:-2px}
 /* Реєстрація (2026-11-28): переваги, вимоги до пароля, згоди, підказка email */
 .auth-perks{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px}
 .auth-perks li{display:flex;align-items:center;gap:6px;font-size:.84rem;color:var(--ink-dim)}
-.auth-perks li svg{color:var(--accent)}
+.auth-perks li svg{color:var(--accent-ink)}
 .auth-rules{list-style:none;margin:-4px 0 0;padding:0;display:grid;gap:3px}
 .auth-rules li{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--ink-dim)}
 .auth-ok{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--line-strong);flex:none;position:relative}
@@ -163,10 +163,10 @@ body .sel-pop-more::after{inset:-2px}
 .auth-consents legend{padding:0;margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em}
 .auth-agree input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--accent)}
 .auth-tip{margin-top:4px;color:var(--ink-dim)}
-.auth-tip .linkbtn{background:none;border:0;padding:0;color:var(--accent);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
+.auth-tip .linkbtn{background:none;border:0;padding:0;color:var(--accent-ink);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
 .auth-card input[type="date"]{min-height:44px}
 .adm-alert .tx-s{color:var(--bad);font-weight:600}
-.auth-consents .linkbtn{background:none;border:0;padding:0 0 0 6px;color:var(--accent);font:inherit;font-weight:600;text-transform:none;letter-spacing:0;cursor:pointer;text-decoration:underline}
+.auth-consents .linkbtn{background:none;border:0;padding:0 0 0 6px;color:var(--accent-ink);font:inherit;font-weight:600;text-transform:none;letter-spacing:0;cursor:pointer;text-decoration:underline}
 
 /* Документи «Про застосунок» по полочках (2026-11-29): шапка з датою редакції й «Розгорнути все», розділи — згорнуті плитки */
 .about-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}

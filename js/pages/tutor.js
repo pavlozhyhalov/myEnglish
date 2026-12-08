@@ -709,7 +709,7 @@ function chatUI(view, row, { scenario, ask, topic, resumed } = {}) {
         actBtn(null, '0.8×', 'Прослухати повільніше', listen(0.8)),
         trBtn,
         row.messages.includes(m) ? actBtn('text-aa', 'Простіше', 'Сказати простіше', () => simpler(parsed.body)) : null,
-        actBtn('flag', '', 'Поскаржитися на відповідь', () => reportAi({ text: parsed.body, id: row.id || '' })));
+        Object.assign(actBtn('flag', '', 'Поскаржитися на відповідь', () => reportAi({ text: parsed.body, id: row.id || '' })), { className: 'mact mact-flag' }));
       bubble.append(acts);
     }
     out.push(bubble);

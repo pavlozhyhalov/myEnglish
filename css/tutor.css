@@ -239,6 +239,9 @@ html.kbd button.tu-say:focus-visible{outline:2px solid var(--accent-ink);outline
 .msg-acts{gap:6px;margin:10px 0 0}
 .mact{background:var(--tile-sq);border-radius:10px;min-height:34px;padding:4px 10px;color:var(--ink-dim)}
 .mact:hover{background:var(--tile-sq);color:var(--ink)}
+/* скарга — праворуч у тому ж рядку, не окремим рядком (аудит 2026-12-08) */
+.msg-acts .mact{padding:4px 5px;min-width:32px}
+.msg-acts .mact-flag{margin-left:auto}
 .msg-tr{background:var(--tile-sq);border-radius:12px}
 /* корисні слова — рядки з квадратиком «+» */
 .msg-words{gap:6px}

@@ -2,7 +2,7 @@
 .cs-head{display:flex;flex-direction:column;gap:6px;padding:2px 2px 0}
 .cs-head .tx-bar{margin-top:4px}
 .cs-step-card{display:flex;align-items:center;gap:12px;padding:14px;min-width:0}
-.cs-step-card .tx-sq{width:44px;height:44px;border-radius:13px;background:var(--accent-soft);color:var(--accent)}
+.cs-step-card .tx-sq{width:44px;height:44px;border-radius:13px;background:var(--accent-soft);color:var(--accent-ink)}
 .cs-step-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
 .cs-step-t{font-weight:600;font-size:var(--fs-md);line-height:1.25;overflow-wrap:anywhere}
 .cs-step-b .tx-s{overflow-wrap:anywhere}

@@ -10,6 +10,7 @@ import { toast } from '../ui/toast.js';
 import { md } from '../ui/md.js';
 import { tutor, aiErrorText } from '../ai.js';
 import { user } from '../supa.js';
+import { hasAiConsent } from '../aiconsent.js';
 import { streak, lastNDays, totalSeconds, weekSeconds, todaySeconds, skillLevels, MISTAKE_TYPES, week as weekDays, secondsByDay, dayKey } from '../stats.js';
 import { loc } from '../i18n.js';
 
@@ -250,7 +251,7 @@ function weeklyCard() {
   // автоспроба — не частіше раз на день: якщо генерація впала, кожне відкриття сторінки не має знову витрачати ліміт
   const TRIED = 'me:weekly-tried', todayKey = new Date().toDateString();
   let tried = null; try { tried = localStorage.getItem(TRIED); } catch { /* недоступно */ }
-  if (user() && navigator.onLine && !cached() && last7() && tried !== todayKey) {
+  if (user() && hasAiConsent() && navigator.onLine && !cached() && last7() && tried !== todayKey) {   // без згоди на AI — лише кнопка, без помилки
     try { localStorage.setItem(TRIED, todayKey); } catch { /* недоступно */ }
     setTimeout(() => { if (card.isConnected) generate(); }, 0);
   }
