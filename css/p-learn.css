@@ -60,8 +60,6 @@ button.tx-sq.lr-spk:active{transform:scale(.94)}
 .vw-fbadge{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--accent);color:#fff;font-size:12px;font-weight:700;line-height:20px;text-align:center}
 .vw-filters[hidden]{display:none}
 .vw-filters{gap:8px;padding:10px;border-radius:16px;background:var(--tile);border:1px solid var(--tile-edge)}
-.vw-sortrow{gap:10px;justify-content:space-between}
-.vw-sort{width:auto;min-height:36px;padding:4px 10px}
 .vw-page>.xs.dim{margin:0 4px}
 @media (max-width:360px){ .vw-fbtn span:not(.vw-fbadge){display:none} .vw-fbtn{padding:0 12px} }
 /* 2026-11-08: перемикачі колод — компактні, не перетягують увагу */

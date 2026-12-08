@@ -90,11 +90,10 @@ export default async function vocab(view, r) {
   }
 
   const topics = [['all', 'Усі теми'], ...idx.map(d => [d.id, d.name]), ['my', 'Мої слова']];
-  const sortSel = h('select.input.vw-sort', { 'aria-label': 'Сортування', style: { width: 'auto', minHeight: '36px', padding: '4px 10px' }, onchange: (e) => { sort = e.target.value; paintFilters(); draw(); } }, SORTS.map(([v, t]) => h('option', { value: v }, t)));
   const filters = h('div.stack.vw-filters', { id: 'vw-filters', hidden: true },
     chipRow(topics, () => topic, v => { topic = v; }, 'Тема'),
     chipRow([['all', 'Усе'], ['phrasal', 'Фразові дієслова'], ['colloc', 'Колокації']], () => tag, v => { tag = v; }, 'Вид'),
-    h('label.row.vw-sortrow', h('span.xs.dim', 'Сортування'), sortSel));
+    chipRow(SORTS, () => sort, v => { sort = v; }, 'Сортування'));
   filtBtn.addEventListener('click', () => { const open = filters.hidden; filters.hidden = !open; filtBtn.setAttribute('aria-expanded', String(open)); });
   paintFilters();
   view.replaceChildren(h('div.stack.vw-page',

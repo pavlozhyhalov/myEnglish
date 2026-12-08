@@ -115,12 +115,14 @@ function addSheet(sitId, onSaved) {
   const en = h('input.input', { type: 'text', lang: 'en', placeholder: 'Could I book an appointment, please?', autocomplete: 'off', autocapitalize: 'sentences', 'aria-label': 'Фраза англійською' });
   const uk = h('input.input', { type: 'text', placeholder: 'Можна записатися на прийом?', autocomplete: 'off', 'aria-label': 'Переклад (необов\'язково)' });
   let picked = sitId;
-  const sel = sitId ? null : h('select.input', { 'aria-label': 'Ситуація' }, SITUATIONS.map(s => h('option', { value: s.id }, s.uk)));
-  let touched = false;
+  // ситуація — чіпи, без системного select (рішення про дизайн 2026-11-16); вгадується з фрази, доки людина не обрала сама
+  let cur = 'other', touched = false;
+  const sel = sitId ? null : h('div.chips', { role: 'group', 'aria-label': 'Ситуація' }, SITUATIONS.map(x => h('button.chip', { type: 'button', dataset: { v: x.id },
+    onclick: () => { touched = true; setSit(x.id); } }, x.uk)));
+  const setSit = (v) => { cur = v; sel?.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.v === v))); };
   if (sel) {
-    sel.value = 'other';
-    sel.addEventListener('change', () => { touched = true; });
-    en.addEventListener('input', () => { if (!touched) sel.value = guessSituation(en.value); });
+    setSit('other');
+    en.addEventListener('input', () => { if (!touched) setSit(guessSituation(en.value)); });
   }
   const err = h('div.xs.ph-err', { role: 'alert' });
   const save = h('button.btn.primary.block', { type: 'button' }, ic('plus', { size: 18 }), 'Зберегти');
@@ -133,7 +135,7 @@ function addSheet(sitId, onSaved) {
   save.addEventListener('click', async () => {
     const v = en.value.trim();
     if (!/[a-z]/i.test(v)) { err.textContent = 'Напишіть фразу англійською.'; en.focus(); return; }
-    picked = sel ? sel.value : picked;
+    picked = sel ? cur : picked;
     save.disabled = true;
     save.replaceChildren(ic('hourglass', { size: 18 }), uk.value.trim() ? 'Зберігаю…' : 'Перекладаю…');
     const res = await savePhrases([{ en: v, uk: uk.value.trim() }], { situation: picked, source: 'manual' }).catch(() => null);
