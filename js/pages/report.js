@@ -2,6 +2,8 @@
 // Усе рахується локально (js/analysis.js monthPart); записи голосу — лише після входу (підписані посилання Supabase Storage).
 import { h, ic } from '../ui/dom.js';
 import { tx, txPrimary, txKpis, txRow, txGroup } from '../ui/tiles.js';
+import { premiumGate, premiumRow } from '../ui/premiumlock.js';
+import { hasPremiumFeature } from '../freeze.js';
 import { S, plural } from '../strings.js';
 import { toast } from '../ui/toast.js';
 import { user, getSupa } from '../supa.js';
@@ -22,6 +24,7 @@ const block = (icon, title, sub, ...kids) => fold({ icon, label: title, sub }, .
 const tcard = (...kids) => h('div.card.stack.tx-card', ...kids);
 
 export default async function reportPage(view, r) {
+  if (premiumGate(view, { icon: 'calendar-blank', title: 'Звіт за місяць — у Premium' })) return;
   const months = reportMonths();
   let ym = isMonthKey(r?.query?.m) && r.query.m <= monthKey() ? r.query.m : months[0];
   if (!months.includes(ym)) { months.push(ym); months.sort().reverse(); }
@@ -262,6 +265,7 @@ async function share(M) {
 
 /** «Завантажити PDF»: справжній PDF-звіт за місяць (js/pdfreport.js — вантажиться лише при натисканні) */
 export function pdfRow(ym, label = 'Завантажити PDF') {
+  if (!hasPremiumFeature()) return premiumRow('download-simple', label);
   let busy = false;
   const row = txRow({ icon: 'download-simple', label, sub: 'звіт за місяць — зберегти у Файли чи надіслати', onclick: async () => {
     if (busy) return;

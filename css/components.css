@@ -538,6 +538,9 @@ html.kbd .drawer .tile-nav:focus-visible{outline:2px solid var(--accent-ink);out
 .drawer .pc-me .level-badge{width:38px;height:38px;border-radius:11px}
 .drawer .pc-me > svg{display:none}
 .drawer .pc-name{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.drawer .pc-sub{display:flex;align-items:center;gap:5px;min-width:0}
+.drawer .pc-n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.drawer .pc-tier{font-size:10px;padding:3px 6px}
 .drawer .pc-row{display:flex;gap:4px;flex:none}
 .drawer .pc-btn{display:grid;place-items:center;width:40px;height:40px;border-radius:11px;border:0;background:var(--surface);color:var(--ink-dim);cursor:pointer;text-decoration:none}
 .drawer .pc-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -567,7 +570,7 @@ body.has-subnav main#view{padding-top:calc(var(--header-h) + var(--safe-t) + 60p
 .drawer .tile-nav[aria-current="page"]{background:color-mix(in srgb,var(--accent) 9%,var(--surface));border-color:color-mix(in srgb,var(--accent) 28%,transparent)}
 .drawer .tile-nav[aria-current="page"] .tn-ico{background:var(--accent-grad);box-shadow:var(--accent-glow)}
 .drawer .brand .logo{background:var(--accent-grad);box-shadow:var(--accent-glow);border-radius:11px}
-.drawer .pc-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.drawer .pc-sub{white-space:nowrap;overflow:hidden}
 .drawer .profile-card{border-radius:18px}
 @media (max-width:360px){
   .drawer{padding-left:10px;padding-right:10px}
@@ -591,7 +594,7 @@ body.has-subnav main#view{padding-top:calc(var(--header-h) + var(--safe-t) + 60p
   .drawer .tn-ico svg{width:16px;height:16px}
   .drawer .nav-group-label{font-size:10px}
   .drawer .profile{padding-top:4px}
-  .drawer .pc-sub{display:none}
+  .drawer .pc-sub .pc-n{display:none}   /* тариф лишається видно */
 }
 
 /* ---------- Меню: один вид плиток, без переносів, рівномірна висота (2026-11-08, скріншот власника з iPhone) ---------- */

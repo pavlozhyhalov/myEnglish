@@ -3,7 +3,7 @@
 // щоденник, вправи на власні помилки, тижнева порада.
 import { handler, json, HttpError, cors } from '../_shared/http.ts';
 import { offTopic, scopeGuard } from '../_shared/scope.ts';
-import { authenticate, charge, chargeStrong, usage, isAdmin, monthUsage, planLimits, planOf } from '../_shared/auth.ts';
+import { authenticate, charge, chargeStrong, usage, isAdmin, monthUsage, planLimits, planOf, requirePremiumFeature } from '../_shared/auth.ts';
 import { generate, generateJson, streamText, tts, createLiveToken, useCooldownStore, coolDown, isCooled, type Content, type GenOpts } from '../_shared/gemini.ts';
 import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2.118.0';
 import { RULE_IDS, RULES_PROMPT } from '../_shared/rules.ts';
@@ -722,6 +722,9 @@ Deno.serve(handler(async (req) => {
   // отримував «ліміт вичерпано». Голосові репліки обмежені секундами голосу — у загальний ліміт не йдуть (запобіжник — 3× ліміту);
   // підсумок розмови й аналіз ліміт не блокує ніколи (ключова дія; рахується, якщо є місце)
   const voiceTurn = action === 'transcribe' && (p.hint === 'learner' || p.hint === 'fluency');
+  if (action === 'analysis') await requirePremiumFeature(ctx);   // AI-аналіз і план — лише Premium і Max (2026-12-09)
+  // голосові репліки не йдуть через charge — безкоштовному рівню AI немає й тут (2026-12-08)
+  if (voiceTurn && !isAdmin(ctx.user) && (await planOf(ctx)) === 'free') throw new HttpError(403, 'premium', 'Premium required');
   if (voiceTurn) { const u = await usage(ctx); if ((u.text_calls || 0) >= LIMITS.textCalls * 3) throw new HttpError(429, 'quota'); }
   else if (action === 'summary' || action === 'analysis') { try { await charge(ctx, 'text'); } catch (e) { if ((e as HttpError).code !== 'quota') throw e; } }
   else await charge(ctx, 'text');

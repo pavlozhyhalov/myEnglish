@@ -102,6 +102,13 @@ export function monthOver(m: { usd: number; voiceMin: number } | null, kind: 'te
   if (kind === 'live' && lim.voiceMonthMinutes <= 0) return true;
   return m.usd >= lim.monthUsd || (kind === 'live' && m.voiceMin >= lim.voiceMonthMinutes);
 }
+/** Функції лише для Premium і Max (власник 2026-12-09): AI-аналіз і план на 14 днів. Пробний — як Premium; Plus і безкоштовний — ні */
+export async function requirePremiumFeature(ctx: Ctx) {
+  if (isAdmin(ctx.user)) return;
+  const p = await planOf(ctx);
+  if (p === 'free') throw new HttpError(403, 'premium', 'Premium required');
+  if (p !== 'premium' && p !== 'max' && p !== 'trial') throw new HttpError(403, 'premium_feature', 'Premium feature');
+}
 export async function checkMonth(ctx: Ctx, kind: 'text' | 'tts' | 'live') {
   if (isAdmin(ctx.user)) return;
   // безкоштовний рівень — без AI (власник 2026-12-08: «AI нуль»); окремий код, щоб клієнт показав «з Premium», а підсумок не пройшов як виняток з quota

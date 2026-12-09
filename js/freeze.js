@@ -9,6 +9,20 @@ import { h, ic } from './ui/dom.js';
 const KEY = 'me:tier';
 const HIDE = new Set(['premium', 'auth', 'about', 'support']);
 let curRoute = null, bar = null, seq = 0;
+let tier = null;   // останній відомий рівень учня ('free' | 'trial' | 'plus' | 'premium' | 'max'); null — невідомо / гість
+
+/** Назви рівнів для показу (бокове меню, налаштування, екран Premium) */
+export const TIER_NAME = { free: 'Безкоштовно', trial: 'Пробний', plus: 'Plus', premium: 'Premium', max: 'Max' };
+/** Поточний рівень учня (null — гість або ще невідомо) */
+export const tierNow = () => (user() ? tier : null);
+/** Функції лише для Premium і Max (власник 2026-12-09: Plus — без місячного звіту й PDF, AI-аналізу й іспиту рівня).
+ *  Пробний — як Premium. Гість (приклад учня) і невідомий рівень — не замикаємо. */
+export const hasPremiumFeature = () => { const t = tierNow(); return !t || t === 'premium' || t === 'max' || t === 'trial'; };
+function setTier(t) {
+  if (t === tier) return;
+  tier = t;
+  window.dispatchEvent(new Event('me:tier-changed'));
+}
 
 function cached() { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } }
 
@@ -28,9 +42,9 @@ function paint() {
 export async function refreshTier() {
   const my = ++seq;
   const u = user();
-  if (!u) { await store.setFrozen(false); paint(); return; }
+  if (!u) { setTier(null); await store.setFrozen(false); paint(); return; }
   const c = cached();
-  if (c && c.u === u.id) await store.setFrozen(c.t === 'free');
+  if (c && c.u === u.id) { setTier(c.t); await store.setFrozen(c.t === 'free'); }
   paint();
   try {
     const { data, error } = await (await getSupa()).rpc('my_tier');
@@ -38,6 +52,7 @@ export async function refreshTier() {
     if (my !== seq) return;
     const t = ['free', 'trial', 'plus', 'premium', 'max'].includes(data) ? data : 'free';
     try { localStorage.setItem(KEY, JSON.stringify({ u: u.id, t })); } catch { /* приватний режим */ }
+    setTier(t);
     await store.setFrozen(t === 'free');
   } catch (e) { console.warn('tier', e); }
   paint();

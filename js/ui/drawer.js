@@ -8,6 +8,7 @@ import { user, signOut } from '../supa.js';
 import { go } from '../router.js';
 import { pushModal } from './modal.js';
 import { markVisited, newMenuKeys } from '../start.js';
+import { tierNow, TIER_NAME } from '../freeze.js';
 
 let drawer, scrim, list, profileBox, current = 'home', listLevel = null;
 const COURSE_ITEM = { id: 'course', label: 'Курс Pre-A1', icon: 'graduation-cap', href: '#/course', ids: ['course'] };
@@ -94,6 +95,14 @@ function paintActive() {
   });
 }
 
+/** Тариф учня — пілюля біля імені (власник 2026-12-09: «щоб видно було, який в тебе тариф») */
+function tierPill() {
+  const t = tierNow();
+  if (!t) return null;
+  return h('span.tx-pill.pc-tier' + (t === 'premium' || t === 'max' || t === 'trial' ? '.accent' : ''), TIER_NAME[t]);
+}
+window.addEventListener('me:tier-changed', () => renderProfile());
+
 export function renderProfile() {
   if (!profileBox) return;
   const u = user();
@@ -104,7 +113,7 @@ export function renderProfile() {
       h('div.level-badge', ic('user', { size: 22 })),
       h('div.grow', { style: { minWidth: 0 } },
         h('div.pc-name', name || (u ? (u.email || '').split('@')[0] : 'Гість')),
-        h('div.xs.dim.pc-sub', `${S.weekTime}: ${Math.round(weekSeconds() / 60)} хв`)),
+        h('div.xs.dim.pc-sub', tierPill(), h('span.pc-n', `${S.weekTime}: ${Math.round(weekSeconds() / 60)} хв`))),
       ic('caret-right', { size: 16 })),
     h('div.pc-row',
       Object.assign(mini('#/friends', 'users', 'Друзі'), { id: 'pc-friends' }),

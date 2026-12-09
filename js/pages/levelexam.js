@@ -18,6 +18,7 @@ import { onLeave } from '../router.js';
 import { setFocus } from '../ui/shell.js';
 import { toast } from '../ui/toast.js';
 import { tx, txPrimary, txGroup, txKpis, txRow, txRows, txResult, txPill } from '../ui/tiles.js';
+import { premiumGate } from '../ui/premiumlock.js';
 import { loc } from '../i18n.js';
 
 export const PASS = 80;
@@ -48,6 +49,7 @@ export async function levelWords(level) {
 }
 
 export default async function levelExam(view) {
+  if (premiumGate(view, { icon: 'seal-check', title: 'Іспит рівня — у Premium' })) return;
   const level = myLevel();
   const next = nextLevel(level);
   const last = level === LEVELS[LEVELS.length - 1];

@@ -10,7 +10,7 @@ import { loc, t } from '../i18n.js';
 import { PREMIUM, canBuy, isNative, storePrices, buy, restore, myPlan, mySubscription, tierOf } from '../premium.js';
 import { checkAdmin } from './admin.js';
 
-// спільне для всіх платних рівнів — усе, що вміє AI-вчитель
+// усе, що вміє AI-вчитель; 4-й елемент true — лише Premium і Max (власник 2026-12-09), решта — в усіх платних рівнях
 const FEATURES = [
   ['arrow-clockwise', 'Прогрес зберігається', 'На всіх пристроях — продовжуйте з того ж місця'],
   ['microphone', 'Жива розмова голосом', 'Вчитель слухає, відповідає й виправляє наживо'],
@@ -18,13 +18,13 @@ const FEATURES = [
   ['seal-check', 'Підсумок розмови з оцінкою рівня', 'Рівень CEFR з прикладами з ваших слів'],
   ['users-three', 'Сценарії й місії з життя', 'Рольові розмови з вчителем'],
   ['pencil-line', 'Перевірка письма й щоденника', 'Детальний розбір кожної помилки'],
-  ['chart-line-up', 'AI-аналіз і план на 14 днів', 'Що тренувати далі — саме вам'],
   ['waveform', 'Вимова з оцінкою', 'Звуки й слова, де ви помиляєтесь'],
   ['headphones', 'Слухати в дорозі', 'З озвучкою перекладу, навіть з вимкненим екраном'],
   ['users', 'Вчитель у групах з друзями', 'Домашнє завдання й тема дня'],
-  ['exam', 'Іспит рівня з розмовою', 'Перехід на наступний рівень'],
-  ['calendar-blank', 'Місячний звіт «тоді й зараз»', 'З вашим голосом на початку й тепер'],
-  ['notebook', 'PDF-звіт вчителя', 'Сторінки з діаграмами — роздрукувати чи поділитися'],
+  ['chart-line-up', 'AI-аналіз і план на 14 днів', 'Що тренувати далі — саме вам', true],
+  ['exam', 'Іспит рівня з розмовою', 'Перехід на наступний рівень', true],
+  ['calendar-blank', 'Місячний звіт «тоді й зараз»', 'З вашим голосом на початку й тепер', true],
+  ['notebook', 'PDF-звіт вчителя', 'Сторінки з діаграмами — роздрукувати чи поділитися', true],
 ];
 
 /** Шкала сил: 10 поділок, заповнено power (без цифр) */
@@ -33,7 +33,7 @@ const powerBar = (power, label) => h('span.pm-power', { role: 'img', 'aria-label
 
 /** Список можливостей: 6 видно, решта — «Показати всі» */
 function featureList() {
-  const rows = FEATURES.map(([icon, label, s]) => txRow({ icon, label, sub: s, chevron: false }));
+  const rows = FEATURES.map(([icon, label, s, pm]) => txRow({ icon, label, sub: s, chevron: false, pill: pm ? { text: 'Premium і Max', tone: 'accent' } : null }));
   const list = txRows(rows.slice(0, 6));
   const more = txRow({ icon: 'caret-down', label: `${t('Показати всі')} · ${FEATURES.length}`, chevron: false, cls: 'tx-showall',
     attrs: { 'aria-expanded': 'false' },
@@ -91,7 +91,7 @@ export default function premium(view) {
       return txRow({
         icon: on ? 'check-circle' : 'circle-half', on, label: x.name,
         // Plus — лише помісячно: у «Рік» видно, але вибір перемикає на «Місяць»
-        sub: [x.tag, pp ? (pr ? pr.price : null) : t('Лише помісячно')].filter(Boolean).join(' · '),
+        sub: [x.tag, x.id === 'plus' ? t('без звіту, аналізу й іспиту') : null, pp ? (pr ? pr.price : null) : t('Лише помісячно')].filter(Boolean).join(' · '),
         end: h('span.pm-end', x.popular ? txPill('Найчастіше обирають', 'accent') : null, powerBar(x.power, `${x.name}: ${x.tag}`)),
         chevron: false, cls: 'pm-tier',
         onclick: () => { tier = x.id; if (!pp) { period = 'month'; periodSeg.querySelector('[data-v="month"]')?.click(); } paintTiers(); },
@@ -125,8 +125,8 @@ export default function premium(view) {
       txGroup('Скільки сил у вчителя', [
         periodSeg,
         tiersBox,
-        h('p.xs.dim', 'Можливості в усіх рівнях однакові — різниця лише в тому, скільки вчитель встигає за місяць.')]),
-      txGroup('Що входить у кожен рівень', featureList()),
+        h('p.xs.dim', 'Plus — розмови, чат і перевірка. Premium і Max — ще місячний звіт, AI-аналіз та іспит рівня, і в учителя більше сил.')]),
+      txGroup('Що входить', featureList()),
       h('div.stack', go, restoreRow ? txRows([restoreRow]) : null),
       // Apple 3.1.2: автопродовження, ціна за період, як скасувати, посилання на Умови й Політику
       h('div.stack',

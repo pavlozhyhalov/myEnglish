@@ -2,6 +2,8 @@
 // і вхід у «Консультацію» (режим вчителя 'coach') з кожного розділу.
 import { h, ic } from '../ui/dom.js';
 import { tx, txPrimary, txKpis, txRow, txRows, txLogin } from '../ui/tiles.js';
+import { premiumRow } from '../ui/premiumlock.js';
+import { hasPremiumFeature } from '../freeze.js';
 import { S, plural } from '../strings.js';
 import * as store from '../store.js';
 import { md, mdInline } from '../ui/md.js';
@@ -87,6 +89,8 @@ function overviewCard(A, primary = true) {
 // ---------- Глибокий аналіз від вчителя ----------
 const AN_TRIED = 'me:analysis-tried';
 function deepCard(A) {
+  // AI-аналіз і план на 14 днів — лише Premium і Max (2026-12-09)
+  if (!hasPremiumFeature()) return h('section.tx-group', { 'aria-labelledby': 'an-deep' }, h('h2.tx-label#an-deep', 'Глибокий аналіз від вчителя'), h('div.tx-rows', premiumRow('brain', 'Аналіз і план на 14 днів')));
   const box = h('div.card.stack.tx-card.an-deep');
   let busy = false, err = '';
   const cached = () => { const a = store.prof().analysis; return a && a.data && a.at ? a : null; };
