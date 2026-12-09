@@ -113,7 +113,7 @@ export function renderProfile() {
       h('div.level-badge', ic('user', { size: 22 })),
       h('div.grow', { style: { minWidth: 0 } },
         h('div.pc-name', name || (u ? (u.email || '').split('@')[0] : 'Гість')),
-        h('div.xs.dim.pc-sub', tierPill(), h('span.pc-n', `${S.weekTime}: ${Math.round(weekSeconds() / 60)} хв`))),
+        tierPill() ? h('div.pc-sub', tierPill()) : h('div.xs.dim.pc-sub', h('span.pc-n', `${S.weekTime}: ${Math.round(weekSeconds() / 60)} хв`))),
       ic('caret-right', { size: 16 })),
     h('div.pc-row',
       Object.assign(mini('#/friends', 'users', 'Друзі'), { id: 'pc-friends' }),
