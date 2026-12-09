@@ -11,6 +11,7 @@ import { go } from '../router.js';
 import { setTitle } from '../ui/shell.js';
 import { txGroup, txRow, txRows, txPrimary, txResult } from '../ui/tiles.js';
 import { DOCS_VERSION } from './about.js';
+import { PREMIUM } from '../premium.js';
 import { exportMyData, deleteAccount } from '../account.js';
 import { setAiConsent, AI_CONSENT_V } from '../aiconsent.js';
 import { logConsent, needsTransferConsent, XFER_V } from '../consent.js';
@@ -254,7 +255,7 @@ function loginView(view, initial) {
   const agree = h('div.stack.auth-consents',
     h('fieldset.auth-consents', h('legend.xs.dim', h('span', 'Обов\'язково'), ' ', all), termsB.el, privB.el, ageB.el, xferB ? xferB.el : null),
     h('fieldset.auth-consents', h('legend.xs.dim', 'За бажанням'), aiB.el, mailB.el));
-  const perks = h('ul.auth-perks', ...[['seal-check', 'Безкоштовно'], ['chalkboard-teacher', 'AI-вчитель текстом і голосом'], ['arrow-clockwise', 'Прогрес на всіх пристроях']]
+  const perks = h('ul.auth-perks', ...[['seal-check', PREMIUM.enabled ? 'Пробний період безкоштовно' : 'Безкоштовно'], ['chalkboard-teacher', 'AI-вчитель текстом і голосом'], ['arrow-clockwise', 'Прогрес на всіх пристроях']]
     .map(([i, t]) => h('li', ic(i, { size: 16 }), h('span', t))));
 
   const checkMatch = () => {
@@ -278,7 +279,7 @@ function loginView(view, initial) {
     tabs.querySelectorAll('[role=tab]').forEach(b => { const on = b.id === `tab-${t}`; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
     form.setAttribute('aria-labelledby', `tab-${t}`);
     const up = t === 'up';
-    heading.textContent = up ? 'Новий акаунт — безкоштовно' : 'Раді бачити знову';
+    heading.textContent = up ? (PREMIUM.enabled ? 'Новий акаунт' : 'Новий акаунт — безкоштовно') : 'Раді бачити знову';
     lead.textContent = up ? 'Акаунт потрібен для AI-вчителя й синхронізації між пристроями.' : 'Ваші слова, помилки й розмови — на всіх пристроях.';
     pass.input.autocomplete = up ? 'new-password' : 'current-password';
     pass.input.minLength = up ? MIN_LEN : 1;

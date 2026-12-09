@@ -1,6 +1,6 @@
 # App Review Information — нотатки для перевірки Apple
 
-Редакція 2026-12-05. Куди: App Store Connect → застосунок → версія → **App Review Information**.
+Редакція 2026-12-09 (тарифи: без підписки — без AI і без збереження; Plus — без звіту, аналізу й іспиту). Куди: App Store Connect → застосунок → версія → **App Review Information**.
 
 | Поле | Що вписати |
 |---|---|
@@ -24,29 +24,29 @@
 Speakavo is an English-learning app (course from zero to C1) with an AI tutor that talks by voice and in chat.
 
 DEMO ACCOUNT
-The demo account (credentials in the fields above) is a sample learner, Emma (level B1), with progress, lessons, mistakes and a chat with another demo learner, Oliver. It has full AI access, so you do not need to buy anything to test the AI tutor.
+Sample learner Emma (B1) with progress, mistakes and a chat with demo learner Oliver. It has full Premium access, so no purchase is needed to test the AI tutor.
 
 LANGUAGE
-The app follows the device language (English, Ukrainian, Spanish, Portuguese, Turkish, Polish, Russian). To switch, tap the language code at the top-left of the header (e.g. "EN").
+Follows the device language (7 languages); to switch, tap the language code at the top-left (e.g. "EN").
 
 PREVIEW MODE (NO ACCOUNT)
-Without signing in, the app opens in "Preview mode": all sections can be browsed with a sample learner marked "Example", and any action (exercise, tutor, chat) asks the user to sign in or create an account. Learning, the AI tutor and sync need an account.
+Without signing in, all sections can be browsed with a sample learner marked "Example"; any action asks to sign in or create an account.
 
 AI TUTOR AND MICROPHONE
 - Chat: bottom bar → Tutor → Free chat.
-- Voice: bottom bar → Tutor → Voice chat → "Start conversation". The microphone permission is requested only after this tap. The microphone is used only to talk with the tutor and for pronunciation practice; audio is streamed to the AI for the reply and is not used for anything else.
+- Voice: bottom bar → Tutor → Voice chat → "Start conversation". The microphone permission is requested only after this tap; audio is used only for the tutor's reply and pronunciation practice.
 - Before the first AI request the app asks for consent to send data to Google Gemini. It can be revoked any time: Settings → Data → "Allow the AI tutor".
-- Report a tutor reply: the flag button under any tutor message (chat, lesson history, voice transcripts in history) or long-press a tutor message in a group → "Report this reply". Reports go to the same moderation queue as chat reports (reviewed within 24 hours). The tutor refuses romantic, flirtatious or sexual role-play and stays on English learning only.
-- AI-generated content is labelled: an "AI" badge next to every tutor reply (chat, voice, groups); AI audio files and the PDF progress report carry AI metadata. "How the AI tutor works": Settings → About.
+- Report a tutor reply: the flag button under any tutor message, or long-press it in a group → "Report this reply" (moderated within 24 hours). The tutor refuses romantic or sexual role-play.
+- AI content is labelled: an "AI" badge on every tutor reply; AI audio and the PDF report carry AI metadata.
 - The tutor only helps with learning English and declines unrelated requests.
 
 AGE 18+
 The app is for adults only (Google Gemini API terms). Sign-up asks for the date of birth and separate consents (Terms, Privacy Policy, 18+); under-18s cannot register.
 
 SUBSCRIPTIONS (In-App Purchase)
-- The course itself is free with a few AI actions a day. Speakavo Plus (monthly), Premium and Max (monthly or yearly; 1-week free trial for new subscribers) are auto-renewable subscriptions in one group. All tiers have the same features; they differ only in monthly live-conversation time and tutor work (shown as a "Teacher's energy" bar, without numbers). "+30 min" is a consumable add-on for extra live conversation in the current month.
+- Without a subscription the course can be browsed and tried, but progress is not saved and the AI tutor is off; a new account gets a short trial with a small AI allowance (what is saved in the trial stays). Plus (monthly), Premium and Max (monthly or yearly; 1-week free trial) are auto-renewable subscriptions in one group. Plus: AI conversations, chat and checking. Premium and Max: also the monthly progress report (with PDF), AI analysis with a 14-day plan and the level exam; tiers also differ in monthly tutor time (a "Teacher's energy" bar, no numbers). The current tier is shown in the side menu and in Settings. "+30 min" is a consumable: extra voice time this month.
 - Where: Settings → Premium, or Tutor → "Teacher's energy" bar → Premium.
-- The subscription screen shows the price and period from the App Store, auto-renewal terms, links to the Terms of Use and Privacy Policy, and "Restore purchases".
+- The subscription screen shows App Store prices and periods, auto-renewal terms, Terms and Privacy links, and "Restore purchases".
 - Purchases are verified on our server from the signed App Store transaction (StoreKit 2) and App Store Server Notifications V2.
 - The demo account already has full access as a service account; to test a purchase, please use your Sandbox Apple ID.
 

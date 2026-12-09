@@ -73,7 +73,7 @@ code{font-family:Onest;background:var(--tile);padding:0 1mm;border-radius:1mm;fo
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
 </style>
 <h1>План запуску</h1>
-<div class="sub">Від особистого застосунку до App Store · стан на 07.12.2026. Етапи 0–5 закрито, етап 6 — лишився підпис; далі — гроші (платний Gemini) і App Store: обидва чекають нової картки розробника. <span class="pill p-you">ви</span> — дія ваша, <span class="pill p-me">Claude</span> — зробить Claude; ☑ — зроблено. Деталі — <code>SPEC.md</code> (розділ 10) і <code>docs/legal/plan.md</code>.</div>
+<div class="sub">Від особистого застосунку до App Store · стан на 09.12.2026. Етапи 0–5 закрито, етап 6 — лишився підпис; далі — гроші (платний Gemini) і App Store: обидва чекають нової картки розробника. <span class="pill p-you">ви</span> — дія ваша, <span class="pill p-me">Claude</span> — зробить Claude; ☑ — зроблено. Деталі — <code>SPEC.md</code> (розділ 10) і <code>docs/legal/plan.md</code>.</div>
 
 <div class="flow"><b>0 Зараз</b><i>✓</i><b>1 Розробник</b><i>✓</i><b>2 Назва</b><i>✓</i><b>3 Домен</b><i>✓</i><b>4 Переїзд</b><i>✓</i><b>5 Пошта</b><i>✓</i><b>6 Юридичне</b><i>→</i><b>7 Гроші</b><i>→</i><b>8 App Store</b><i>→</i><b>9 Після</b></div>
 
@@ -153,13 +153,14 @@ code{font-family:Onest;background:var(--tile);padding:0 1mm;border-radius:1mm;fo
 <p class="small">Починається, щойно оплачено Gemini й Apple Developer. Робить Claude; ваше — лише позначене «Ви».</p>
 <p><b>А. Після оплати Gemini</b></p>
 <div class="cb"><span>☐</span><span>Перевірити платний рівень Gemini (Tier 1), квоти моделей і облік собівартості в <code>#/admin</code> за реальними цінами.</span></div>
-<div class="cb"><span>☐</span><span>Політика 7 мовами: прибрати застереження про безкоштовний ключ; Google — обробник за DPA. Нова версія документів — разом з текстами підписки (одна повторна згода).</span></div>
+<div class="cb"><span>☐</span><span>Політика 7 мовами без застереження про безкоштовний ключ — <b>текст готовий (09.12)</b>, вмикається перемикачем <code>LAUNCH.geminiPaid</code> після оплати Gemini; Google — обробник за DPA.</span></div>
 <div class="cb"><span>☐</span><span><b>Ви:</b> слово «відкрити реєстрацію» → Claude відкриває (R4, до 10 нових на добу) і стежить за першими днями.</span></div>
 <p><b>Б. Після Apple Developer</b></p>
 <div class="cb"><span>☐</span><span>Ключ API → секрети GitHub → перша збірка в TestFlight; ключ APNs → сповіщення чатів.</span></div>
 <div class="cb"><span>☐</span><span>Продукти в App Store Connect: 6 підписок (Plus / Premium / Max, місяць і рік) + «+30 хв», ціни ред. 3.2 за країнами, пробний тиждень; адреса сповіщень Apple → функція <code>iap</code>; покупка, відновлення й скасування в Sandbox.</span></div>
 <div class="cb"><span>☐</span><span>Premium увімкнено вже в збірці для рецензії (правило Apple 2.5.19 — без функцій, що вмикаються після схвалення); підписки подаються разом з першою версією.</span></div>
-<div class="cb"><span>☐</span><span>Тексти підписки в Умовах і Політиці (7 мов, <code>subscription-launch-draft.md</code>), повторна згода; Premium назавжди першим 6 учням і повідомлення їм.</span></div>
+<div class="cb ok"><span>☑</span><span><b>Claude (09.12):</b> тексти підписки в Умовах і Політиці 7 мовами, повторна згода, тексти реєстрації — готові за перемикачем <code>LAUNCH.subscriptions</code>; нотатки для Apple, опис підписок і скріншот Premium — під нові тарифи.</span></div>
+<div class="cb"><span>☐</span><span>У день подання: увімкнути перемикач; Premium назавжди першим 6 учням і повідомлення їм.</span></div>
 <p><b>В. Доробки за правилами Apple (знайдено при перевірці 07.12)</b></p>
 <div class="cb ok"><span>☑</span><span>«Поскаржитися» на відповідь AI-вчителя (правило 1.2 тепер охоплює AI-контент) — скарга йде в модерацію, як у чатах. <i>Зроблено 07.12.</i></span></div>
 <div class="cb ok"><span>☑</span><span>Вчитель відмовляє в романтичних і сексуальних рольових іграх (нова позначка віку «Dating and Relationships» — у нас «Ні»; правило в <code>SAFETY</code>). <i>Зроблено 07.12.</i></span></div>

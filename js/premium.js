@@ -2,12 +2,13 @@
 // Ціни не зашиваються: їх віддає App Store (StoreKit) мовою й валютою учня. Покупка — лише через App Store (In-App Purchase).
 // Готово (2026-11-30): нативний модуль StoreKit 2 (native/ios/App/App/SpeakavoPurchases.swift), функція iap — перевірка підпису Apple
 // й сповіщення App Store → subscriptions / ai_extra (міграція 0060), ліміти за рівнем (_shared/config.ts). Опис — docs/ops/iap.md.
-// Лишилось: власник — продукти в App Store Connect з цими id, URL сповіщень; Умови: розділ про підписку; PREMIUM.enabled = true.
+// Лишилось: власник — продукти в App Store Connect з цими id, URL сповіщень; потім LAUNCH.subscriptions = true (js/config.js) — Умови з підпискою вже готові.
 import { getSupa, user, onAuth } from './supa.js';
 import { ai } from './ai.js';
+import { LAUNCH } from './config.js';
 
 export const PREMIUM = {
-  enabled: false,           // доки false — сторінку бачать лише адміністратори (перевірка вигляду)
+  enabled: LAUNCH.subscriptions, // перемикач — js/config.js; доки false — сторінку бачать лише адміністратори (перевірка вигляду)
   // рівні (власник 2026-11-30: «не треба переставляти — давай лімітами показувати»): можливості однакові, різниця — «сили вчителя»;
   // power — частка сил відносно Max (шкала без цифр: 30 / 120 / 300 хв → 1 / 4 / 10 поділок)
   tiers: [

@@ -79,10 +79,10 @@
 
 ## 7a. Сповіщення про чати (APNs)
 developer.apple.com → Certificates, Identifiers & Profiles → **Keys** → «+» → назва «Speakavo push», галочка **Apple Push Notifications service (APNs)** → Continue → Register → **Download** `.p8` (один раз). Запишіть Key ID.
-Потім скажіть Claude «ключ APNs готовий» і передайте файл через захищену форму — Claude додасть секрети функції `push`: `APNS_KEY_P8`, `APNS_KEY_ID`, `APNS_TEAM_ID`. Без них працюють лише локальні щоденні нагадування.
+Потім самі внесіть секрети функцій у Supabase → Edge Functions → Secrets: `APNS_KEY_P8` (увесь вміст .p8), `APNS_KEY_ID`, `APNS_TEAM_ID`, і скажіть Claude «ключ APNs внесено» (ключ у чат не передавати). Без них працюють лише локальні щоденні нагадування.
 
 ## 8. Перед «Submit for Review»
 Покроково — `docs/owner/appstore-submit.pdf`. Коротко:
 1. TestFlight на своєму iPhone: вхід демо-акаунтом, згода на AI, голосова розмова, картки, чат зі скаргою, покупка в Sandbox, «Відновити покупки», видалення тестового акаунта.
-2. Claude у день подання: Умови з розділом про підписку (`docs/legal/subscription-launch-draft.md`), `PREMIUM.enabled = true`, рядок Premium у налаштуваннях, збірка.
+2. Claude у день подання: `LAUNCH.subscriptions = true` у `js/config.js` (Умови з підпискою, повторна згода, Premium, тексти реєстрації — уже готові 7 мовами), збірка.
 3. Платний Gemini і пошта акаунта з DPA — до відкриття реєстрації (R4).

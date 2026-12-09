@@ -126,8 +126,10 @@ async function raw(lang, shot) {
   const dj = shot.id === 'course' ? demoJs.replace("const LEVEL = 'B1';", "const LEVEL = 'A0';") : demoJs;
   await ctx.route(/\/js\/demo\.js(\?|$)/, r => r.fulfill({ contentType: 'text/javascript', body: dj }));
   if (shot.id === 'premium') {
-    const pj = (await readFile(join(ROOT, 'js/premium.js'), 'utf8')).replace('enabled: false', 'enabled: true');
-    await ctx.route(/\/js\/premium\.js(\?|$)/, r => r.fulfill({ contentType: 'text/javascript', body: pj }));
+    // як у збірці для Apple: перемикач запуску (js/config.js LAUNCH.subscriptions) увімкнено
+    const cj = (await readFile(join(ROOT, 'js/config.js'), 'utf8')).replace('subscriptions: false', 'subscriptions: true');
+    if (!cj.includes('subscriptions: true')) throw new Error('LAUNCH.subscriptions не знайдено в js/config.js');
+    await ctx.route(/\/js\/config\.js(\?|$)/, r => r.fulfill({ contentType: 'text/javascript', body: cj }));
   }
   // як у застосунку iPhone: Capacitor без справжніх плагінів; покупки — товари без цін (ціни в скріншотах Apple не радить)
   await ctx.addInitScript(() => {

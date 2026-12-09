@@ -1,6 +1,11 @@
 // Версія збірки: той самий рядок у sw.js (назва кешу) і в ?v= у index.html.
 // Піднімати скриптом scripts/bump.sh після будь-якої зміни фронтенду.
-export const BUILD = '20261209091745';
+// Перемикачі дня запуску (2026-12-09; порядок — docs/owner/appstore-submit.pdf, docs/legal/subscription-launch-draft.md). subscriptions — покупки App Store і розділ «Підписка й ціна» в Умовах і Політиці;
+// geminiPaid — платний ключ Gemini (Політика без застереження про безкоштовний тариф). Будь-який перемикач → docsVersion = дата ввімкнення
+// (нова редакція документів, усі учні один раз підтверджують її); увімкнули другий пізніше — дату docsVersion знову підняти.
+export const LAUNCH = { subscriptions: false, geminiPaid: false, docsVersion: '2026-12-15' };
+
+export const BUILD = '20261209170629';
 
 // Supabase (окремий проєкт myEnglish — внутрішня назва). Publishable-ключ публічний за задумом:
 // доступ до даних обмежує RLS (кожен бачить лише свої рядки); AI — будь-якому користувачу, що увійшов, з денними лімітами на кожного.
