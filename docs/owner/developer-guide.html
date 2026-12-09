@@ -1,0 +1,122 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><title>Speakavo — інструкція розробника: картка, Apple, Google</title><style>
+@font-face{font-family:Onest;font-weight:400;src:url(../../fonts/onest-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:Onest;font-weight:400;src:url(../../fonts/onest-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Onest;font-weight:600;src:url(../../fonts/onest-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:Onest;font-weight:600;src:url(../../fonts/onest-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Head;src:url(../../fonts/days-one-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-04FF}
+@font-face{font-family:Head;src:url(../../fonts/days-one-latin-400-normal.woff2) format('woff2')}
+@page{size:A4;margin:16mm 15mm 16mm 15mm}
+:root{--ink:#0F1A2E;--dim:#55617A;--acc:#1E40AF;--line:#DCE1EA;--tile:#F1F4F9;--red:#B42318;--redbg:#FDECEA;--amb:#8A5A00;--ambbg:#FFF4DB;--grn:#11683A;--grnbg:#E6F5EC}
+*{box-sizing:border-box}
+body{font-family:Onest,sans-serif;color:var(--ink);font-size:14pt;line-height:1.5;margin:0}
+h1,h2,h3{font-family:Head,Onest,sans-serif;font-weight:400;letter-spacing:.01em}
+h1{font-size:22pt;margin:0 0 4mm;color:var(--acc)}
+h2{font-size:14pt;margin:8mm 0 3mm;padding-bottom:1.5mm;border-bottom:2px solid var(--acc);break-after:avoid}
+h3{font-size:11pt;margin:5mm 0 2mm;break-after:avoid}
+p{margin:0 0 2mm}
+.sub{color:var(--dim);font-size:10.5pt;margin-bottom:6mm}
+.box{border-radius:3mm;padding:3mm 4mm;margin:2mm 0 3mm;break-inside:avoid}
+.red{background:var(--redbg);border-left:3px solid var(--red)}
+.amb{background:var(--ambbg);border-left:3px solid var(--amb)}
+.grn{background:var(--grnbg);border-left:3px solid var(--grn)}
+.tile{background:var(--tile)}
+.box b.t{display:block;margin-bottom:1mm}
+table{width:100%;border-collapse:collapse;margin:2mm 0 4mm;font-size:9pt;break-inside:auto}
+tr{break-inside:avoid}
+th{text-align:left;background:var(--tile);font-weight:600;padding:1.6mm 2mm;border-bottom:1px solid var(--line)}
+td{padding:1.6mm 2mm;border-bottom:1px solid var(--line);vertical-align:top}
+.pill{display:inline-block;font-size:7.5pt;font-weight:600;padding:.3mm 1.8mm;border-radius:2mm;white-space:nowrap}
+.p-no{background:var(--redbg);color:var(--red)}
+.p-part{background:var(--ambbg);color:var(--amb)}
+.p-ok{background:var(--grnbg);color:var(--grn)}
+.p-me{background:#E3E9FB;color:var(--acc)}
+.p-you{background:#F3E8FF;color:#6B21A8}
+ul{margin:0 0 2mm;padding-left:5mm}
+li{margin:.6mm 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.small{font-size:8.5pt;color:var(--dim)}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm;margin:3mm 0 5mm}
+.kpi div{background:var(--tile);border-radius:3mm;padding:3mm}
+.kpi b{font-family:Head,Onest;font-weight:400;font-size:15pt;color:var(--acc);display:block}
+.kpi span{font-size:8.5pt;color:var(--dim)}
+.pb{break-before:page}
+code{font-family:Onest;background:var(--tile);padding:0 1mm;border-radius:1mm;font-size:9pt}
+.step{display:grid;grid-template-columns:8mm 1fr;gap:2mm;margin:2.5mm 0;break-inside:avoid}
+.step .n{font-family:Head,Onest;background:var(--acc);color:#fff;border-radius:50%;width:7mm;height:7mm;display:flex;align-items:center;justify-content:center;font-size:9.5pt}
+.path{font-weight:600}
+.copy{background:#E3E9FB;color:var(--acc);font-weight:600;padding:0 1.2mm;border-radius:1mm}
+.step{display:grid;grid-template-columns:12mm 1fr;gap:3mm;margin:0 0 3mm;break-inside:avoid}
+.n{font-family:Head,Onest;font-size:18pt;color:#fff;background:var(--acc);border-radius:50%;width:11mm;height:11mm;display:flex;align-items:center;justify-content:center}
+.btn{display:inline-block;border:2px solid var(--acc);color:var(--acc);border-radius:2mm;padding:0 2mm;font-weight:600;white-space:nowrap}
+h2{font-size:17pt}
+.box{font-size:13pt}
+
+.chk{display:inline-block;width:5mm;height:5mm;border:2px solid var(--acc);border-radius:1mm;margin-right:2mm;vertical-align:-1mm}
+.qa{width:100%;border-collapse:collapse;font-size:12pt;margin:2mm 0 4mm}
+.qa td{padding:2.5mm 2mm;border-bottom:1px solid var(--line);vertical-align:top}
+.qa td:first-child{width:38%;font-weight:600;color:var(--dim)}
+.say{background:var(--grnbg);border-radius:2mm;padding:1mm 2mm;display:block}
+.fill{display:inline-block;border-bottom:1.5px solid var(--ink);min-width:60mm}
+</style></head><body>
+<h1>Інструкція розробника: картка, Apple, Google</h1>
+<div class="sub">Стан на 09.12.2026. Усе робите самі на своєму телефоні, в Україні. Помічник потрібен лише в кроках, позначених «з помічником». Кожен крок — один раз; якщо щось не так — зупиніться й напишіть помічнику.</div>
+<div class="box tile"><b class="t">Що оплачуємо</b>
+<ul>
+<li><b>Apple Developer</b> — 99 доларів <b>раз на рік</b>. Без нього застосунок не потрапить в App Store.</li>
+<li><b>Google Cloud (Gemini)</b> — оплата за роботу AI-вчителя, <b>щомісяця за фактом</b>. Спершу кілька доларів; тривога спрацює, якщо наблизиться до 40 доларів. Google може списати й одразу повернути невелику суму — це перевірка картки.</li>
+</ul></div>
+<div class="box red"><b class="t">Чотири правила безпеки</b>
+<ul>
+<li>Номер картки, термін, CVV, коди з SMS і Приват24, паролі — <b>не кажіть і не пересилайте нікому</b>, навіть помічнику.</li>
+<li>Не фотографуйте картку й екран з її номером.</li>
+<li>Оплачуйте <b>лише зі свого телефона, перебуваючи в Україні</b>. Платіж з іншої країни банк знову заблокує.</li>
+<li>Якщо під час відеодзвінка показуєте екран — <b>перед введенням картки вимкніть показ</b>, потім увімкніть знову.</li>
+</ul></div>
+<div class="box tile"><b class="t">Що підготувати</b>
+<ul><li>Нова доларова картка ПриватБанку (вже є).</li><li>Закордонний паспорт — Apple попросить його сфотографувати.</li><li>Телефон заряджений, інтернет, 40 хвилин спокійного часу.</li><li>Адреса так, як записана в банку (вулиця, будинок, квартира, місто, індекс).</li></ul></div>
+<h2>Крок 1. Картка готова до оплат (Приват24, 5 хвилин)</h2>
+<div class="step"><div class="n">1</div><div>Відкрийте <b>Приват24</b> → натисніть нову <b>доларову картку</b>.</div></div>
+<div class="step"><div class="n">2</div><div><span class="btn">Керування карткою</span> → <span class="btn">Ліміти</span> → <span class="btn">Оплата в Інтернеті</span> — перемикач <b>увімкнений</b>.</div></div>
+<div class="step"><div class="n">3</div><div>Там же <b>інтернет-ліміт</b> на день поставте <b>10 000 грн</b> (на час оплат; потім можна зменшити).</div></div>
+<div class="step"><div class="n">4</div><div>Перевірте, що на доларовому рахунку є <b>не менше 130 доларів</b>.</div></div>
+<div class="box amb">Сповіщення Приват24 мають бути увімкнені: банк надсилає запит «Підтвердити оплату» — підтверджуйте лише ті оплати, які робите саме зараз.</div>
+<h2>Крок 2. Картка в Apple ID (3 хвилини)</h2>
+<div class="step"><div class="n">5</div><div><b>Параметри</b> (сіра шестерня) → <b>своє ім'я</b> вгорі → <b>«Оплата й доставка»</b>.</div></div>
+<div class="step"><div class="n">6</div><div>Стару картку — <span class="btn">Вилучити</span>. <span class="btn">Додати спосіб оплати</span> → нова картка. Адреса — <b>як у банку</b>.</div></div>
+<h2>Крок 3. Чи підходить телефон (2 хвилини)</h2>
+<div class="step"><div class="n">7</div><div><b>Параметри</b> → <b>Загальні</b> → <b>Оновлення ПЗ</b>. Застосунку Apple Developer потрібна <b>iOS 26</b> (є на iPhone 11 і новіших). Якщо пропонує оновлення до iOS 26 — оновіть (телефон на зарядці, 30 хвилин).</div></div>
+<div class="box amb"><b class="t">Телефон не оновлюється до iOS 26?</b>
+Візьміть новіший iPhone або iPad рідних — <b>ви поруч, в Україні</b>. На ньому: App Store → застосунок <b>Apple Developer</b> → увійти <b>своїм</b> Apple ID <b>лише в цьому застосунку</b> (не в Параметрах телефону). Пройдіть крок 4, оплатіть своєю карткою. Після оплати: Account → <b>Sign Out</b>.</div>
+<h2>Крок 4. Акаунт Apple Developer (15 хвилин, 99 доларів)</h2>
+<div class="step"><div class="n">8</div><div>App Store → <b>Пошук</b> → <b>Apple Developer</b> → Завантажити → відкрити.</div></div>
+<div class="step"><div class="n">9</div><div>Унизу <span class="btn">Account</span> → <span class="btn">Sign In</span> → ваш Apple ID → підтвердіть обличчям або кодом.</div></div>
+<div class="step"><div class="n">10</div><div><span class="btn">Enroll Now</span> → <span class="btn">Continue</span>.</div></div>
+<div class="step"><div class="n">11</div><div>Ім'я й прізвище — <b>латиницею, точно як у закордонному паспорті</b>. Адреса — як у банку. Телефон — ваш.</div></div>
+<div class="step"><div class="n">12</div><div>Тип — <span class="btn">Individual / Sole Proprietor</span> (фізична особа).</div></div>
+<div class="step"><div class="n">13</div><div>Коли попросить — сфотографуйте <b>закордонний паспорт</b>: рівне світло, без відблисків, усі кути видно.</div></div>
+<div class="step"><div class="n">14</div><div>Угода — <span class="btn">Agree</span>. Оплата — <span class="btn">Purchase</span> → підтвердіть. У Приват24 прийде запит — <span class="btn">Підтвердити</span>.</div></div>
+<div class="box grn"><b class="t">Готово</b>Apple перевіряє від 1–2 днів до 2 тижнів. Прийде лист <b>«Welcome to the Apple Developer Program»</b> — напишіть помічнику. Якщо прийшла відмова в перевірці — <b>не пробуйте вдруге</b>, напишіть помічнику.</div>
+<h2>Крок 5. Google: оплата AI (15 хвилин, з помічником)</h2>
+<div class="box amb">Робіть <b>один раз</b> і разом з помічником на дзвінку. Червона помилка «OR-…» — нічого не натискайте вдруге, напишіть помічнику.</div>
+<div class="step"><div class="n">15</div><div>Safari → вгорі наберіть <b>payments.google.com</b> → увійдіть у <b>свою</b> Google-пошту.</div></div>
+<div class="step"><div class="n">16</div><div><span class="btn">Способи оплати</span> → стару заблоковану картку — <span class="btn">Видалити</span> → <span class="btn">Додати спосіб оплати</span> → нова картка (показ екрана вимкнено). Адреса — як у банку.</div></div>
+<div class="step"><div class="n">17</div><div>Safari → <b>console.cloud.google.com/billing</b> → <span class="btn">Створити платіжний акаунт</span> (або Create account). Назва — <b>Speakavo</b>. Країна — <b>Україна</b>. Тип — <b>фізична особа</b>. Картка — нова. <span class="btn">Підтвердити</span>.</div></div>
+<div class="step"><div class="n">18</div><div>Відкрийте створений акаунт → <span class="btn">Керування акаунтом</span> (Account management) → <span class="btn">Додати учасника</span> (Add principal) → <b>пошта помічника</b> (він надішле в Telegram) → роль <b>Billing Account Administrator</b> → <span class="btn">Зберегти</span>.</div></div>
+<div class="box grn">Далі все робить помічник: підключає оплату до застосунку й ставить тривогу на 40 доларів.</div>
+<h2>Крок 6. Доступ помічнику в Apple (5 хвилин, після листа «Welcome»)</h2>
+<div class="step"><div class="n">19</div><div>Safari → <b>appstoreconnect.apple.com</b> → увійдіть своїм Apple ID.</div></div>
+<div class="step"><div class="n">20</div><div><span class="btn">Users and Access</span> → <span class="btn">+</span> → пошта помічника → роль <b>лише Admin</b> (Finance — <b>ні</b>) → <span class="btn">Invite</span>.</div></div>
+<div class="step"><div class="n">21</div><div>Там же вкладка <span class="btn">Integrations</span> → <span class="btn">Request Access</span> (дозвіл на ключі, один раз).</div></div>
+<div class="step"><div class="n">22</div><div>На дзвінку помічник проведе через ключ для сповіщень (developer.apple.com → Keys). Файл ключа передаєте лише помічнику.</div></div>
+<h2>Крок 7. Гроші від Apple (пізніше, лише ви)</h2>
+<p>Коли помічник скаже: в App Store Connect → <b>Business</b> — прийняти угоду <b>Paid Apps</b>, вказати <b>свій банк</b> для виплат, податкову форму <b>W-8BEN</b> (фізична особа, Україна), подати заявку <b>Small Business Program</b> (комісія Apple 15% замість 30%). Гроші, банк і податки — <b>лише ви</b>; помічник у них не входить. Раз на рік — податкова декларація (18% + 5% військовий збір з виплат Apple).</p>
+<h2>Якщо щось пішло не так</h2>
+<table class="qa">
+<tr><td>Оплата не проходить</td><td>Перевірте крок 1: «Оплата в Інтернеті», ліміт, залишок. Не пробуйте більше 2 разів поспіль — банк може заблокувати картку. Подзвоніть 3700.</td></tr>
+<tr><td>Картку заблокували</td><td>Подзвоніть 3700 (номер на звороті картки) → «Я сам робив оплату Apple / Google, прошу розблокувати». Відповіді — у файлі «Якщо дзвонить банк».</td></tr>
+<tr><td>Apple відмовив у перевірці</td><td>Не повторюйте. Напишіть помічнику — разом напишемо в підтримку Apple.</td></tr>
+<tr><td>Google: помилка OR-…</td><td>Нічого не натискайте. Напишіть помічнику — він підкаже звернення в підтримку Google Payments.</td></tr>
+<tr><td>Прийшов лист «прийміть нові умови»</td><td>Напишіть помічнику — він скаже, куди натиснути.</td></tr>
+</table>
+<h2>Чек-лист</h2><p><span class="chk"></span>Крок 1: Приват24 — оплата в інтернеті, ліміт, 130 доларів<br><span class="chk"></span>Крок 2: картка в Apple ID<br><span class="chk"></span>Крок 3: iOS 26 або новіший iPhone рідних<br><span class="chk"></span>Крок 4: Apple Developer оплачено (99 доларів)<br><span class="chk"></span>Лист «Welcome to the Apple Developer Program» прийшов<br><span class="chk"></span>Крок 5: Google — картка, платіжний акаунт, помічник доданий<br><span class="chk"></span>Крок 6: помічник — Admin в App Store Connect, Request Access, ключ<br><span class="chk"></span>Крок 7: Paid Apps, банк, W-8BEN, Small Business Program</p>
+</body></html>
