@@ -899,13 +899,18 @@ ${langStyle(st)}`;
       // підказка розпізнаванню: остання репліка вчителя (від клієнта) + власні назви й слова учня (з профілю й пам'яті)
       const ctxText = (learner || fluency) ? recognitionContext(st, str(p.context?.tutor ?? p.tutor, 300)) : '';
       // 2026-11-17: одна lite-модель інколи висла до 20 с — учень бачив «уточнюю» до 44 с. Тайм-аут за довжиною звуку (8–18 с), разом ≤ 30 с
+      // 2026-12-10: клієнт (js/live/voice.js) чекає 15 с — бюджет 14 с і модель ≤ 9 с, щоб запасна модель встигла в межах очікування
+      // (8.12 перша модель висла, клієнт обривав на 15 с раніше, ніж сервер переходив до запасної, — 7 реплік поспіль без уточнення)
       const audioSec = audio.length * 0.75 / 32000;
-      const tOut = Math.round(Math.min(18_000, 8_000 + audioSec * 150));
+      // жива розмова (js/live/voice.js завжди шле check) — тісні межі; інші записи (вимова, плавність, хвилина) довші — як було: модель ≤ 18 с, разом ≤ 30 с
+      const live = learner && p.check !== undefined;
+      const tOut = live ? Math.round(Math.min(9_000, 6_000 + audioSec * 100)) : Math.round(Math.min(18_000, 8_000 + audioSec * 150));
+      const tBudget = live ? 14_000 : 30_000;
       // голос: точний текст репліки + до 2 миттєвих виправлень одним викликом
       if (learner && p.check) {
         const r = await generateJson(LIGHT_MODELS, {
           contents: [{ role: 'user', parts: [{ inlineData: { mimeType: String(p.mime || 'audio/webm').split(';')[0], data: audio } }, { text: voiceCheckPrompt(st.level, st.disputes, ctxText, st.uiLang) }] }],
-          schema: VOICE_CHECK_SCHEMA, temperature: 0, thinking: 'off', maxTokens: 1500, timeoutMs: tOut, budgetMs: 30_000,
+          schema: VOICE_CHECK_SCHEMA, temperature: 0, thinking: 'off', maxTokens: 1500, timeoutMs: tOut, budgetMs: tBudget,
         });
         return json(cleanVoiceCheck(r, st.disputes));
       }
@@ -913,7 +918,7 @@ ${langStyle(st)}`;
         : 'Transcribe this speech exactly as spoken: do not correct mistakes, do not translate, do not answer it. Return only the transcript text (empty if there is no speech).';
       const text = await generate(LIGHT_MODELS, {
         contents: [{ role: 'user', parts: [{ inlineData: { mimeType: String(p.mime || 'audio/webm'), data: audio } }, { text: instr }] }],
-        temperature: 0, thinking: 'off', timeoutMs: tOut, budgetMs: 30_000,
+        temperature: 0, thinking: 'off', timeoutMs: tOut, budgetMs: tBudget,
       });
       return json({ text: text.trim() });
     }
