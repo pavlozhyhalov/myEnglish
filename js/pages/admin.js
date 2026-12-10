@@ -178,12 +178,12 @@ function usersSection(ud, limits = {}, budget = {}) {
     const top = (week.length ? ['тиждень: ' + week.slice(0, 3).map(t => `${typeName(t.type)} ${dur(t.sec7)}`).join(' · ')]
       : (u.by_type || []).filter(t => t.sec >= 60).sort((x, y) => y.sec - x.sec).slice(0, 3).map(t => `${typeName(t.type)} ${dur(t.sec)} усього`)).join(' · ');
     const lvl = u.level || u.placement?.level;
-    const wrapEl = h('div', { style: { borderRadius: 'var(--r-row)', background: 'var(--tile)', boxShadow: 'var(--tile-shadow)' } });
+    const wrapEl = h('div.adm-user'); // фон і тінь — у обгортки (css/p-misc.css): при натисканні зменшується вся картка, а не лише кнопка всередині
     const draw = () => {
       const on = open.has(u.id);
       const btn = h('button.tx-row', {
         type: 'button', 'aria-expanded': String(on),
-        style: { width: '100%', textAlign: 'left', boxShadow: on ? 'none' : null },
+        style: { width: '100%', textAlign: 'left' },
         onclick: () => { on ? open.delete(u.id) : open.add(u.id); draw(); },
       },
         h('span.tx-body',

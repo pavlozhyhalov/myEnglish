@@ -177,3 +177,10 @@ body .sel-pop-more::after{inset:-2px}
 /* Адмінка «Активність»: смужка частки виду занять */
 .adm-meter{height:6px;border-radius:3px;background:var(--track);overflow:hidden}
 .adm-meter>i{display:block;height:100%;border-radius:3px;background:var(--accent-ink)}
+
+/* #/admin «Користувачі»: картка = обгортка (рядок + розгорнуті подробиці); натискання зменшує всю картку (2026-12-10: під зменшеною кнопкою лишався фон) */
+.adm-user{border-radius:var(--r-row);background:var(--tile);border:1px solid var(--tile-edge);box-shadow:var(--tile-shadow);transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s ease}
+.adm-user > button.tx-row,.adm-user > button.tx-row:hover{background:transparent;border-color:transparent;box-shadow:none}
+.adm-user > button.tx-row:active{transform:none;box-shadow:none}
+.adm-user:has(> button.tx-row:active){transform:scale(.985);box-shadow:var(--tile-shadow-press)}
+@media (prefers-reduced-motion:reduce){.adm-user{transition:none}.adm-user:has(> button.tx-row:active){transform:none}}
