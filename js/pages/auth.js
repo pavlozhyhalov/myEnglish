@@ -336,8 +336,8 @@ function loginView(view, initial) {
           if (await mfa.needsCode()) { mfaStep(view, mfa); return; }
           await afterLogin('Вітаю! Синхронізую дані…');
         } else {
-          // реєстрацію могли тимчасово закрити (#/admin → «Модерація», R4) — питаємо до спроби
-          try { const { getSupa } = await import('../supa.js'); const c = await getSupa(); const { data: open } = await c.rpc('signup_open'); if (open === false) throw new Error('Signups are closed'); }
+          // реєстрацію могли тимчасово закрити (#/admin → «Модерація», R4) — питаємо до спроби; запрошені адреси (signup_invites, міграція 0064) проходять
+          try { const { getSupa } = await import('../supa.js'); const c = await getSupa(); const { data: open } = await c.rpc('signup_allowed', { p_email: email }); if (open === false) throw new Error('Signups are closed'); }
           catch (e2) { if (/closed/.test(String(e2?.message))) throw e2; }
           if ((await pwnedCount(p1)) > 0) throw new Error('leaked password');
           const res = await signUp(email, p1);
