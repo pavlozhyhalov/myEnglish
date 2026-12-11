@@ -30,7 +30,7 @@ LANGUAGE
 Follows the device language (7 languages); to switch, tap the language code at the top-left (e.g. "EN").
 
 PREVIEW MODE (NO ACCOUNT)
-Without signing in, all sections can be browsed with a sample learner marked "Example"; any action asks to sign in or create an account.
+Without signing in, all sections can be browsed with a sample learner ("Preview mode"); any action asks to sign in or create an account.
 
 AI TUTOR AND MICROPHONE
 - Chat: bottom bar → Tutor → Free chat.
@@ -67,6 +67,14 @@ OTHER
 ```
 
 ---
+
+
+**Якщо подаємо із закритою реєстрацією** (R4: Gemini ще безкоштовний) — у Notes замінити рядок під «PREVIEW MODE (NO ACCOUNT)» на цей (довжина майже та сама, ліміт 4000 тримається):
+
+```
+Without signing in, all sections can be browsed with a sample learner ("Preview mode"). New accounts are invite-only for now, so please use the demo account.
+```
+Застосунок у цьому стані пише «Нові акаунти — поки за запрошенням» (не «скоро»), а спроба реєстрації — «лише за запрошенням, support@speakavo.com».
 
 ## Якщо Apple відхилить — типові причини й відповіді
 

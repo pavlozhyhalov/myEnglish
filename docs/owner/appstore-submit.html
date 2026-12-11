@@ -53,7 +53,7 @@ code{font-family:Onest;background:var(--tile);padding:0 1mm;border-radius:1mm;fo
 </style>
 <body>
 <h1>Подання в App Store: покроково</h1>
-<div class="sub">Стан на 11.12.2026. Усе, що могли, підготовлено в репозиторії; лишились дії, які робить лише власник акаунта Apple. Робіть по порядку; після кожного етапу напишіть Claude слово з рамки «Далі». Паролі й ключі в чат не пишіть.</div>
+<div class="sub">Стан на 12.12.2026. Усе, що могли, підготовлено в репозиторії; лишились дії, які робить лише власник акаунта Apple. Робіть по порядку; після кожного етапу напишіть Claude слово з рамки «Далі». Паролі й ключі в чат не пишіть.</div>
 <div class="kpi"><div><b>A</b><span>Гроші й договори · ~1 день (Apple перевіряє)</span></div><div><b>B</b><span>App Store Connect · ~1,5 год</span></div><div><b>C</b><span>TestFlight · ~1 год</span></div><div><b>D</b><span>Подання · ~30 хв + 1–3 дні перевірки</span></div></div>
 <div class="box grn"><b class="t">Уже готово Claude (оновлено 11.12)</b>
 <ul>
@@ -112,7 +112,7 @@ code{font-family:Onest;background:var(--tile);padding:0 1mm;border-radius:1mm;fo
 <li><b>Paid Apps Agreement — статус Active</b> (розробник: договір, W-8BEN, банк). Інакше App Store не віддає ціни — рецензент бачить порожній екран покупки (відмова 2.1).</li>
 <li>Усі 5 підписок і «+30 хв» — у статусі <b>Ready to Submit</b>, кожна з Review Screenshot, і <b>додані до версії 1.0</b> (розділ «In-App Purchases and Subscriptions» на сторінці версії).</li>
 <li>Пароль демо-акаунта перевірено входом того ж дня.</li>
-<li>Рекомендовано: платний Gemini й відкрита реєстрація до подання — інакше рецензент, що спробує зареєструватися, побачить «реєстрацію тимчасово закрито», а голос на безкоштовному ключі може впертися в ліміт Google.</li></ul></div>
+<li>Рекомендовано: платний Gemini й відкрита реєстрація до подання — інакше голос на безкоштовному ключі може впертися в ліміт Google. Якщо подаємо із закритою — застосунок пише «нові акаунти поки за запрошенням», а в Notes замінити рядок «PREVIEW MODE» готовим варіантом з <code>docs/appstore/review-notes.md</code> (Claude підставить сам).</li></ul></div>
 <div class="step"><div class="n">15</div><div>Версія 1.0 → вибрати збірку з TestFlight. <b>Export Compliance</b> не спитає (у збірці вже «лише звичайне шифрування»); якщо спитає — «exempt / No».</div></div>
 <div class="step"><div class="n">16</div><div><b>App Review Information</b>: Sign-in required — Yes; логін <span class="copy">appreview.demo@myenglish.app</span>; пароль — <b>вписати самостійно</b>; Notes — англійський блок з <code>review-notes.md</code> дослівно; контакт — ваш (бачить лише Apple).</div></div>
 <div class="step"><div class="n">17</div><div>Для кожної підписки й «+30 хв» — Review Screenshot: <code>screens/en-iap-review.png</code> (оновлено 11.12), рядок Review Notes — <code>listing.md</code>, кінець файлу; додати їх до цієї версії («In-App Purchases and Subscriptions» на сторінці версії) — інакше Apple не перевірить їх разом із застосунком.</div></div>
