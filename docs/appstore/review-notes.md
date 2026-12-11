@@ -21,7 +21,7 @@
 ## Notes (вставити дослівно)
 
 ```
-Speakavo is an English-learning app (course from zero to C1) with an AI tutor that talks by voice and in chat.
+Speakavo is an English course (zero to C1) with an AI tutor by voice and chat.
 
 DEMO ACCOUNT
 Sample learner Emma (B1) with progress, mistakes and a chat with demo learner Oliver. It has full Premium access, so no purchase is needed to test the AI tutor.
@@ -45,10 +45,10 @@ The app is for adults only (Google Gemini API terms). Sign-up asks for the date 
 
 SUBSCRIPTIONS (In-App Purchase)
 - Without a subscription the course can be browsed and tried, but progress is not saved and the AI tutor is off; a new account gets a short trial with a small AI allowance (what is saved in the trial stays). Plus (monthly), Premium and Max (monthly or yearly; 1-week free trial) are auto-renewable subscriptions in one group. Plus: AI conversations, chat and checking. Premium and Max: also the monthly progress report (with PDF), AI analysis with a 14-day plan and the level exam; tiers also differ in monthly tutor time (a "Teacher's energy" bar, no numbers). The current tier is shown in the side menu and in Settings. "+30 min" is a consumable: extra voice time this month.
-- Where: Settings → Premium, or Tutor → "Teacher's energy" bar → Premium.
+- Where: side menu → plan badge under your name (e.g. "Premium ›"), Settings → Plan, or Tutor → under "Teacher's energy".
 - The subscription screen shows App Store prices and periods, auto-renewal terms, Terms and Privacy links, and "Restore purchases".
-- Purchases are verified on our server from the signed App Store transaction (StoreKit 2) and App Store Server Notifications V2.
-- The demo account has service Premium, so Settings → Premium shows "Premium active"; "All plans" (every subscription) and "30 more minutes" are right below; buy with your Sandbox Apple ID.
+- Purchases are verified on our server (StoreKit 2 signed transactions, Server Notifications V2).
+- The demo account has service Premium, so the Premium screen shows "Premium active"; "All plans" (every subscription) and "30 more minutes" are right below; buy with your Sandbox Apple ID.
 
 USER-GENERATED CONTENT (chats and groups)
 - Chat with Oliver: menu → Me → Friends → Chats → Oliver.
