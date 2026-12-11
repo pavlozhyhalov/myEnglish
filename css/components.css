@@ -637,3 +637,10 @@ body.has-subnav main#view{padding-top:calc(var(--header-h) + var(--safe-t) + 60p
 .drawer .tile-nav .tn-ico{color:var(--ico-ink)}
 .drawer .tile-nav[aria-current="page"] .tn-ico{color:#fff}
 .drawer .pc-btn{color:var(--ico-ink)}
+/* 2026-12-11: картка профілю в меню — аватар та ім'я ведуть у профіль, пілюля тарифу — на сторінку тарифів */
+.drawer .pc-ava{display:block;flex:none;border-radius:11px;text-decoration:none;color:inherit}
+.drawer a.pc-name{display:block;color:inherit;text-decoration:none}
+.drawer a.pc-tier{display:inline-flex;align-items:center;gap:2px;text-decoration:none;cursor:pointer}
+.drawer a.pc-tier .ico{flex:none;opacity:.7}
+.drawer a.pc-tier{position:relative}
+.drawer a.pc-tier::after{content:"";position:absolute;inset:-8px -6px}

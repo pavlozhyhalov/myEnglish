@@ -9,6 +9,7 @@ import { go } from '../router.js';
 import { pushModal } from './modal.js';
 import { markVisited, newMenuKeys } from '../start.js';
 import { tierNow, TIER_NAME } from '../freeze.js';
+import { t } from '../i18n.js';
 
 let drawer, scrim, list, profileBox, current = 'home', listLevel = null;
 const COURSE_ITEM = { id: 'course', label: 'Курс Pre-A1', icon: 'graduation-cap', href: '#/course', ids: ['course'] };
@@ -97,9 +98,11 @@ function paintActive() {
 
 /** Тариф учня — пілюля біля імені (власник 2026-12-09: «щоб видно було, який в тебе тариф») */
 function tierPill() {
-  const t = tierNow();
-  if (!t) return null;
-  return h('span.tx-pill.pc-tier' + (t === 'premium' || t === 'max' || t === 'trial' ? '.accent' : ''), TIER_NAME[t]);
+  const tier = tierNow();
+  if (!tier) return null;
+  // 2026-12-11 (власник: «щоб тарифний план був легко доступний»): пілюля — посилання на сторінку тарифів
+  return h('a.tx-pill.pc-tier' + (tier === 'premium' || tier === 'max' || tier === 'trial' ? '.accent' : ''),
+    { href: '#/premium', onclick: close, 'aria-label': `${t('Тариф')}: ${TIER_NAME[tier]}` }, TIER_NAME[tier], ic('caret-right', { size: 10 }));
 }
 window.addEventListener('me:tier-changed', () => renderProfile());
 
@@ -109,12 +112,12 @@ export function renderProfile() {
   const name = (store.prof().about?.name || '').trim();
   const mini = (href, icon, label) => h('a.pc-btn', { href, onclick: close, 'aria-label': label, title: label }, ic(icon, { size: 20 }), h('span', label));
   clear(profileBox).append(h('div.profile-card.pc',
-    h('a.pc-me', { href: '#/profile', onclick: close },
-      h('div.level-badge', ic('user', { size: 22 })),
+    // аватар та ім'я — профіль; пілюля тарифу під ім'ям — окреме посилання на тарифи (вкладені посилання неможливі — тому не один <a>)
+    h('div.pc-me',
+      h('a.pc-ava', { href: '#/profile', onclick: close, 'aria-label': t('Профіль') }, h('div.level-badge', ic('user', { size: 22 }))),
       h('div.grow', { style: { minWidth: 0 } },
-        h('div.pc-name', name || (u ? (u.email || '').split('@')[0] : 'Гість')),
-        tierPill() ? h('div.pc-sub', tierPill()) : h('div.xs.dim.pc-sub', h('span.pc-n', `${S.weekTime}: ${Math.round(weekSeconds() / 60)} хв`))),
-      ic('caret-right', { size: 16 })),
+        h('a.pc-name', { href: '#/profile', onclick: close }, name || (u ? (u.email || '').split('@')[0] : 'Гість')),
+        tierPill() ? h('div.pc-sub', tierPill()) : h('div.xs.dim.pc-sub', h('span.pc-n', `${S.weekTime}: ${Math.round(weekSeconds() / 60)} хв`)))),
     h('div.pc-row',
       Object.assign(mini('#/friends', 'users', 'Друзі'), { id: 'pc-friends' }),
       mini('#/settings', 'gear-six', 'Налаштування'),

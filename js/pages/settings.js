@@ -71,7 +71,8 @@ export default function settings(view) {
       user() ? row('microphone', 'Зберігати мій голос для звіту', toggle(store.prof().clipConsent?.on === true, (v) => setClip(v), 'Зберігати мій голос для звіту'), 'Одна найдовша репліка розмови — щоб почути «тоді й зараз» у місячному звіті') : null,
       user() ? row('envelope-simple', 'Листи на пошту', toggle(!!store.prof().emailConsent?.on, (v) => setMail(v), 'Листи на пошту'), 'Поради й нагадування про заняття; службові листи (пароль, безпека) приходять завжди') : null,
       row('user', 'Акаунт', h('a.btn.sm.soft', { href: '#/auth' }, user() ? 'Керувати' : 'Увійти'), user() ? user().email : 'Локальний режим'),
-      tierNow() ? row('star', 'Тариф', h('a.btn.sm.soft', { href: '#/premium' }, 'Детальніше'), TIER_NAME[tierNow()]) : null,
+      // тарифи — завжди під рукою (власник 2026-12-11), і до входу: ціни й що входить
+      row('star', 'Тариф', h('a.btn.sm.soft', { href: '#/premium' }, 'Детальніше'), tierNow() ? TIER_NAME[tierNow()] : 'Plus, Premium і Max'),
       row('download-simple', 'Експорт',
         h('button.btn.sm.soft', { type: 'button', onclick: exportData }, ic('download-simple', { size: 16 }), 'Експорт'), 'JSON: картки, прогрес, розмови'),
       row('upload-simple', 'Імпорт',

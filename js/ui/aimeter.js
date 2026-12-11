@@ -55,8 +55,9 @@ export function aiMeter({ plan = 'free', premiumOn = false } = {}) {
     bar.setAttribute('aria-label', `${t}. ${s}`);
     // пробний період — завжди підказка, що в Premium сил більше; безкоштовний — коли сили закінчуються
     const offer = premiumOn && plan !== 'premium' && (plan === 'trial' || v <= 0.25);
-    more.hidden = !offer;
-    more.textContent = plan === 'trial' ? 'Це пробний період — у Premium у вчителя значно більше сил' : 'Більше сил у вчителя — з Premium';
+    // з підпискою — завжди посилання на тарифи (власник 2026-12-11: «щоб не шукати по всьому сайту»)
+    more.hidden = !premiumOn;
+    more.textContent = !offer ? 'Тариф і сили вчителя' : plan === 'trial' ? 'Це пробний період — у Premium у вчителя значно більше сил' : 'Більше сил у вчителя — з Premium';
     el.hidden = false;
   };
   aiUsage().then(paint);
