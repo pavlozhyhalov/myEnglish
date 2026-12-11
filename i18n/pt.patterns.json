@@ -1,5 +1,21 @@
 [
  [
+  "^(.+?) безкоштовно, потім (.+?) на рік$",
+  "$1 grátis, depois $2 por ano"
+ ],
+ [
+  "^(.+?) безкоштовно, потім (.+?) на місяць$",
+  "$1 grátis, depois $2 por mês"
+ ],
+ [
+  "^(.+?) на рік$",
+  "$1 por ano"
+ ],
+ [
+  "^(.+?) на місяць$",
+  "$1 por mês"
+ ],
+ [
   "^Почати: (.+?) питань\\. Питання з'явиться на екрані — за (.+?) секунди почніть відповідь фразою і говоріть близько 10 секунд\\. Мікрофон увімкнеться одразу\\.$",
   "Começar: $1 perguntas. A pergunta aparece na tela — em $2 segundos comece a resposta com uma frase e fale cerca de 10 segundos. O microfone liga na hora."
  ],

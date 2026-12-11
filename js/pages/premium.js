@@ -70,12 +70,28 @@ export default function premium(view) {
       txResult({ icon: 'star', tone: 'good', label: tier.name, title: `${tier.name} ${t('активний')}`,
         sub: founder ? 'Назавжди — дякуємо, що ви з нами від самого початку' : until ? `${t('Наступне поновлення')}: ${until}` : null }),
       txGroup('Сили вчителя', txRows([txRow({ icon: 'lightning', label: tier.tag, chevron: false, end: powerBar(tier.power, tier.tag) })])),
-      txGroup('Що входить', featureList()),
       // хочеться більше — доплатити (власник 2026-11-30: «як хотітимуть збільшити — доплатять»)
       higher.length && PREMIUM.enabled ? txGroup('Більше сил', txRows(higher.map(x => txRow({ icon: 'rocket-launch', label: x.name, sub: x.tag,
         end: powerBar(x.power, x.tag), onclick: () => paintOffer(prices || {}, x.id) })))) : null,
-      founder ? null : txGroup('Підписка', txRows([
-        txRow({ icon: 'gear-six', label: 'Керувати підпискою', sub: 'Змінити план або скасувати — в App Store', href: PREMIUM.manageUrl, attrs: { target: '_blank', rel: 'noopener' } })]))));
+      // 2026-12-11 (App Review 2.1): з активним рівнем видно всі плани й ціни та «Відновити покупки» — і в службових акаунтів (демо для Apple)
+      txGroup('Підписка', txRows([
+        PREMIUM.enabled ? txRow({ icon: 'list', label: 'Усі плани', sub: 'Plus, Premium і Max — ціни й періоди', onclick: () => paintOffer(prices || {}, tier.id) }) : null,
+        // «+30 хв» (разова покупка, власник 2026-11-30: «як хотітимуть збільшити — доплатять»); App Review 2.1 — покупку видно в застосунку
+        PREMIUM.enabled && canBuy() && prices?.[PREMIUM.voice30]?.price ? txRow({ icon: 'microphone', label: 'Ще 30 хвилин розмови', sub: 'Жива розмова — до кінця цього місяця',
+          end: h('span.small', prices[PREMIUM.voice30].price), onclick: async () => {
+            try { await buy(PREMIUM.voice30); toast('Додано 30 хвилин розмови'); } catch { toast('Покупку не завершено'); }
+          } }) : null,
+        founder ? null : txRow({ icon: 'gear-six', label: 'Керувати підпискою', sub: 'Змінити план або скасувати — в App Store', href: PREMIUM.manageUrl, attrs: { target: '_blank', rel: 'noopener' } }),
+        restoreRow(prices)].filter(Boolean))),
+      txGroup('Що входить', featureList())));
+  }
+
+  // Apple 3.1.1 — «Відновити покупки» на екрані покупки і з активним рівнем
+  function restoreRow(prices) {
+    return isNative() ? txRow({ icon: 'arrow-clockwise', label: 'Відновити покупки', sub: 'Якщо підписку вже оплачено з цього Apple ID', onclick: async () => {
+      try { toast(await restore() ? 'Підписку відновлено' : 'Активних покупок не знайдено'); if (await myPlan() === 'premium') paintActive(await mySubscription(), prices); }
+      catch { toast('Не вдалося відновити — спробуйте пізніше'); }
+    } }) : null;
   }
 
   function paintOffer(prices, startTier = 'premium') {
@@ -94,31 +110,38 @@ export default function premium(view) {
         sub: [x.tag, x.id === 'plus' ? t('без звіту, аналізу й іспиту') : null, pp ? (pr ? pr.price : null) : t('Лише помісячно')].filter(Boolean).join(' · '),
         end: h('span.pm-end', x.popular ? txPill('Найчастіше обирають', 'accent') : null, powerBar(x.power, `${x.name}: ${x.tag}`)),
         chevron: false, cls: 'pm-tier',
-        onclick: () => { tier = x.id; if (!pp) { period = 'month'; periodSeg.querySelector('[data-v="month"]')?.click(); } paintTiers(); },
+        onclick: () => { tier = x.id; if (!pp) { period = 'month'; periodSeg.querySelector('[data-v="month"]')?.click(); } repaint(); },
         attrs: { 'aria-pressed': String(on) },
       });
     }));
     const periodSeg = seg([['month', 'Місяць'], ['year', 'Рік · вигідніше']], period, (v) => {
       period = v;
       if (!prod(tier, period)) tier = 'premium';   // у «Рік» немає Plus — найближчий рівень з річною
-      paintTiers();
+      repaint();
     });
-    paintTiers();
 
+    // Apple 3.1.2 (2026-12-11): сума списання й період (і пробний тиждень, якщо Apple його пропонує) — на самій кнопці покупки
+    const priceLine = () => {
+      const p = prod(tier, period) || prod(tier, 'month');
+      const pr = prices[p.id];
+      if (!pr?.price) return 'Оплата через App Store';
+      if (p.period === 'year') return pr.trial ? `${pr.trial} безкоштовно, потім ${pr.price} на рік` : `${pr.price} на рік`;
+      return pr.trial ? `${pr.trial} безкоштовно, потім ${pr.price} на місяць` : `${pr.price} на місяць`;
+    };
     let busy = false;
-    const go = ready
-      ? txPrimary({ icon: 'star', label: 'Оформити підписку', sub: 'Оплата через App Store', onclick: async () => {
+    const goBox = h('div');
+    const paintGo = () => goBox.replaceChildren(ready
+      ? txPrimary({ icon: 'star', label: 'Оформити підписку', sub: priceLine(), onclick: async () => {
           if (busy) return; busy = true;
           try { if (await buy(pid())) { toast('Підписку оформлено'); paintActive(await mySubscription(), prices); } }
           catch { toast('Покупку не завершено'); }
           finally { busy = false; }
         } })
-      : tx({ wide: true, icon: 'hourglass', label: 'Скоро', sub: isNative() ? 'Premium з\'явиться в оновленні застосунку' : 'Premium буде доступний у застосунку для iPhone' });
+      : tx({ wide: true, icon: 'hourglass', label: 'Скоро', sub: isNative() ? 'Premium з\'явиться в оновленні застосунку' : 'Premium буде доступний у застосунку для iPhone' }));
+    const repaint = () => { paintTiers(); paintGo(); };
+    repaint();
 
-    const restoreRow = isNative() ? txRow({ icon: 'arrow-clockwise', label: 'Відновити покупки', sub: 'Якщо підписку вже оплачено з цього Apple ID', onclick: async () => {
-      try { toast(await restore() ? 'Підписку відновлено' : 'Активних покупок не знайдено'); if (await myPlan() === 'premium') paintActive(await mySubscription(), prices); }
-      catch { toast('Не вдалося відновити — спробуйте пізніше'); }
-    } }) : null;
+    const restore1 = restoreRow(prices);
 
     view.replaceChildren(h('div.stack-lg.pm',
       txResult({ icon: 'star', tone: 'accent', label: 'Premium', title: 'Більше практики з AI-вчителем', sub: 'Прогрес зберігається, а вчитель завжди поруч' }),
@@ -126,12 +149,12 @@ export default function premium(view) {
         periodSeg,
         tiersBox,
         h('p.xs.dim', 'Plus — розмови, чат і перевірка. Premium і Max — ще місячний звіт, AI-аналіз та іспит рівня, і в учителя більше сил.')]),
-      txGroup('Що входить', featureList()),
-      h('div.stack', go, restoreRow ? txRows([restoreRow]) : null),
-      // Apple 3.1.2: автопродовження, ціна за період, як скасувати, посилання на Умови й Політику
+      // Apple 3.1.2: кнопка, автопродовження, як скасувати, Умови й Політика — одразу під вибором плану, до переліку можливостей
+      h('div.stack', goBox, restore1 ? txRows([restore1]) : null),
       h('div.stack',
         h('p.xs.dim', 'Підписка поновлюється автоматично за ту саму ціну, якщо не скасувати її щонайменше за 24 години до кінця періоду. Оплата — з вашого Apple ID після підтвердження покупки. Скасувати можна будь-коли: Налаштування iPhone → ваше ім\'я → Підписки.'),
-        h('p.xs', h('a', { href: '#/about/terms' }, 'Умови користування'), ' · ', h('a', { href: '#/about/privacy' }, 'Політика приватності')))));
+        h('p.xs', h('a', { href: '#/about/terms' }, 'Умови користування'), ' · ', h('a', { href: '#/about/privacy' }, 'Політика приватності'))),
+      txGroup('Що входить', featureList())));
   }
   return done;
 }

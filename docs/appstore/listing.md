@@ -419,5 +419,5 @@ Speakavo — полный курс английского, построенны�
 ## Підписки в App Store Connect (назви й описи продуктів)
 
 Назви рівнів і короткі описи 7 мовами — `docs/owner/appstore-subscriptions.html` (крок 12). Назва групи підписок — «Speakavo».
-Для кожного продукту в **Review Information** — скріншот екрана Premium (`docs/appstore/screens/<мова>-premium.jpg`) і рядок:
+Для кожного продукту в **Review Information** — скріншот екрана покупки без підпису — `docs/appstore/screens/en-iap-review.png` (1320×2868, однаковий для всіх продуктів; перезняти: `node scripts/appstore-screens.mjs en premium`) і рядок:
 «Plus: AI tutor conversations, chat and checking. Premium and Max: also the monthly progress report, AI analysis and the level exam; tiers also differ in monthly tutor time. Without a subscription progress is not saved and the AI tutor is off. Restore Purchases: Settings → Premium → Restore Purchases.»

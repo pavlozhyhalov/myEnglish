@@ -3045,6 +3045,26 @@
   "file": "js/pages/phrases.js"
  },
  {
+  "re": "^(.+?) безкоштовно, потім (.+?) на рік$",
+  "src": "${pr.trial} безкоштовно, потім ${pr.price} на рік",
+  "file": "js/pages/premium.js"
+ },
+ {
+  "re": "^(.+?) на рік$",
+  "src": "${pr.price} на рік",
+  "file": "js/pages/premium.js"
+ },
+ {
+  "re": "^(.+?) безкоштовно, потім (.+?) на місяць$",
+  "src": "${pr.trial} безкоштовно, потім ${pr.price} на місяць",
+  "file": "js/pages/premium.js"
+ },
+ {
+  "re": "^(.+?) на місяць$",
+  "src": "${pr.price} на місяць",
+  "file": "js/pages/premium.js"
+ },
+ {
   "re": "^Що вчитель пам'ятає(.+?)$",
   "src": "Що вчитель пам'ятає${facts.length ? ` · ${facts.length} з ${MEM_CAP}` : ''}",
   "file": "js/pages/profile.js"

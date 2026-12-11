@@ -36,7 +36,7 @@ export async function storePrices() {
   const p = iap();
   if (!p) return {};
   try {
-    const r = await p.getProducts({ ids: PREMIUM.products.map(x => x.id) });
+    const r = await p.getProducts({ ids: [...PREMIUM.products.map(x => x.id), PREMIUM.voice30] });   // + «+30 хв» (разова)
     return Object.fromEntries((r?.products || []).map(x => [x.id, { price: x.displayPrice, trial: x.trial || null, trialDays: x.trialDays || 0 }]));
   } catch { return {}; }
 }

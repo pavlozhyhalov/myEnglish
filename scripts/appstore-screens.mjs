@@ -117,7 +117,7 @@ const browser = await pw.chromium.launch();
 await mkdir(OUT, { recursive: true });
 const demoJs = await patchedDemo();
 
-async function raw(lang, shot) {
+async function raw(lang, shot, prices = null) {
   const ctx = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: DPR, serviceWorkers: 'block', colorScheme: 'light',
     locale: lang === 'pt' ? 'pt-BR' : lang, timezoneId: 'Europe/Warsaw', isMobile: true, hasTouch: true,
     userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1' });
@@ -137,7 +137,7 @@ async function raw(lang, shot) {
     const ids = ['plus.monthly', 'premium.monthly', 'premium.yearly', 'max.monthly', 'max.yearly'].map(x => 'com.speakavo.app.' + x);
     window.Capacitor = { isNativePlatform: () => true, getPlatform: () => 'ios', Plugins: {
       Haptics: { impact: ok }, StatusBar: { setStyle: ok },
-      SpeakavoPurchases: { getProducts: async () => ({ products: ids.map(id => ({ id })) }), pending: async () => ({ transactions: [] }), addListener: () => ({ remove() {} }), finish: ok },
+      SpeakavoPurchases: { getProducts: async () => ({ products: ids.map(id => ({ id, ...(window.__shotPrices?.[id] || {}) })) }), pending: async () => ({ transactions: [] }), addListener: () => ({ remove() {} }), finish: ok },
     } };
   });
   await ctx.addInitScript(([sess, lang]) => {
@@ -147,6 +147,7 @@ async function raw(lang, shot) {
       localStorage.setItem('me:notify-off', new Date().toISOString());   // картка «Увімкнути нагадування» — не для магазину
     } catch { /* */ }
   }, [SESSION, lang]);
+  if (prices) await ctx.addInitScript((p) => { window.__shotPrices = p; }, prices);
   const page = await ctx.newPage();
   await page.goto(`http://localhost:${PORT}/${shot.hash}`, { waitUntil: 'networkidle' }).catch(() => {});
   await page.waitForTimeout(2500);
@@ -213,6 +214,15 @@ for (const lang of LANGS) {
     if (ONLY && !ONLY.has(shot.id)) continue;
     const png = await raw(lang, shot);
     console.log(await compose(lang, shot, png));
+    // App Store Connect → кожна підписка й «+30 хв» → Review Information → Screenshot: простий знімок екрана покупки, без підпису (2026-12-11)
+    if (shot.id === 'premium' && lang === 'en') {
+      const { writeFile } = await import('node:fs/promises');
+      // ціни — базові США з docs/owner/pricing-policy.pdf (рецензент Apple бачить ціни свого Sandbox-магазину); пробний тиждень — як у Premium і Max
+      const P = (price, trial) => ({ displayPrice: price, ...(trial ? { trial: '1 week', trialDays: 7 } : {}) });
+      const iapPng = await raw(lang, shot, { 'com.speakavo.app.plus.monthly': P('$8.99'), 'com.speakavo.app.premium.monthly': P('$14.99', 1),
+        'com.speakavo.app.premium.yearly': P('$149.99', 1), 'com.speakavo.app.max.monthly': P('$29.99', 1), 'com.speakavo.app.max.yearly': P('$299.99', 1) });
+      const iap = join(OUT, 'en-iap-review.png'); await writeFile(iap, iapPng); console.log(iap);
+    }
   }
 }
 await browser.close();

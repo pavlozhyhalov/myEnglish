@@ -48,7 +48,7 @@ SUBSCRIPTIONS (In-App Purchase)
 - Where: Settings → Premium, or Tutor → "Teacher's energy" bar → Premium.
 - The subscription screen shows App Store prices and periods, auto-renewal terms, Terms and Privacy links, and "Restore purchases".
 - Purchases are verified on our server from the signed App Store transaction (StoreKit 2) and App Store Server Notifications V2.
-- The demo account already has full access as a service account; to test a purchase, please use your Sandbox Apple ID.
+- The demo account has service Premium, so Settings → Premium shows "Premium active"; "All plans" (every subscription) and "30 more minutes" are right below; buy with your Sandbox Apple ID.
 
 USER-GENERATED CONTENT (chats and groups)
 - Chat with Oliver: menu → Me → Friends → Chats → Oliver.
@@ -60,11 +60,10 @@ ACCOUNT
 - Download my data: the same Account screen → Download my data.
 
 OTHER
-- No ads, no tracking, no third-party analytics.
-- Notifications: local daily reminders; push notifications for chats (optional).
+- No ads, no tracking, no third-party analytics. Notifications: daily reminders; push for chats (optional).
 - Background audio (UIBackgroundModes: audio): "Listen on the go" keeps playing word and dialogue audio with the screen locked (menu → Listening and reading → On the go).
 - Admin screens (moderation, statistics) open only for the developer's own account — the server checks the role; there are no other hidden or dormant features. Subscriptions are enabled in this build and submitted together with it.
-- Support: https://speakavo.com/support.html · support@speakavo.com
+- Support: https://speakavo.com/support · support@speakavo.com
 ```
 
 ---
