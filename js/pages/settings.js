@@ -1,9 +1,9 @@
 // Налаштування
 import { readyLangs, lang, setLang, isBase, langName } from '../i18n.js';
-import { plural } from '../strings.js';
+import { plural, nativeApp } from '../strings.js';
 import { h, ic, seg, toggle, clear } from '../ui/dom.js';
 import * as store from '../store.js';
-import { BUILD, DEFAULTS, LIVE_VOICES } from '../config.js';
+import { BUILD, DEFAULTS, LIVE_VOICES, APP_VERSION } from '../config.js';
 import { SECTIONS, byId } from '../nav.js';
 import { applyTheme } from '../ui/shell.js';
 import { toast } from '../ui/toast.js';
@@ -59,20 +59,19 @@ export default function settings(view) {
       row('eye', 'Показувати, що я в мережі', presenceToggle(), 'І «Переглянуто». Вимкнете — не бачитимете й чужих'),
     ]) : null,
     group('Озвучення й вчитель', [
-      block('waveform', 'Рушій озвучення', segOf('ttsEngine', [['gemini', 'Gemini · природний'], ['browser', 'Браузер · офлайн']]), 'Без мережі чи коли Gemini недоступний — голос браузера'),
+      // у застосунку iOS — «голос пристрою», не «браузер» (App Review 4.2)
+      nativeApp() ? block('waveform', 'Рушій озвучення', segOf('ttsEngine', [['gemini', 'Gemini · природний'], ['browser', 'Пристрій · офлайн']]), 'Без мережі чи коли Gemini недоступний — голос пристрою')
+        : block('waveform', 'Рушій озвучення', segOf('ttsEngine', [['gemini', 'Gemini · природний'], ['browser', 'Браузер · офлайн']]), 'Без мережі чи коли Gemini недоступний — голос браузера'),
       row('play', 'Перевірити голос',
-        h('button.btn.sm.soft', { type: 'button', onclick: () => speak('Hi! This is how I sound. Shall we practise some English today?') }, ic('play', { size: 16, fill: true }), 'Тест'), `Голосів браузера: ${englishVoices().length}`),
+        h('button.btn.sm.soft', { type: 'button', onclick: () => speak('Hi! This is how I sound. Shall we practise some English today?') }, ic('play', { size: 16, fill: true }), 'Тест'), nativeApp() ? null : `Голосів браузера: ${englishVoices().length}`),
       row('chalkboard-teacher', "Ім'я вчителя", text('tutorName', "Ім'я")),
-      row('list', 'Закріпити меню', toggle(st.pinDrawer !== false, (v) => { store.setSetting('pinDrawer', v); document.body.classList.toggle('drawer-pinned', v); }, 'Закріпити меню'), 'На екрані від 1100 px'),
+      nativeApp() ? null : row('list', 'Закріпити меню', toggle(st.pinDrawer !== false, (v) => { store.setSetting('pinDrawer', v); document.body.classList.toggle('drawer-pinned', v); }, 'Закріпити меню'), 'На екрані від 1100 px'),
     ]),
     txGroup('Нижня панель', quickbarEditor()),
     group('Дані', [
       user() ? row('sparkle', 'Дозволити AI-вчителя', aiToggle(), 'Дані розмов ідуть у Google Gemini — політика в «Про застосунок»') : null,
       user() ? row('microphone', 'Зберігати мій голос для звіту', toggle(store.prof().clipConsent?.on === true, (v) => setClip(v), 'Зберігати мій голос для звіту'), 'Одна найдовша репліка розмови — щоб почути «тоді й зараз» у місячному звіті') : null,
       user() ? row('envelope-simple', 'Листи на пошту', toggle(!!store.prof().emailConsent?.on, (v) => setMail(v), 'Листи на пошту'), 'Поради й нагадування про заняття; службові листи (пароль, безпека) приходять завжди') : null,
-      row('user', 'Акаунт', h('a.btn.sm.soft', { href: '#/auth' }, user() ? 'Керувати' : 'Увійти'), user() ? user().email : 'Локальний режим'),
-      // тарифи — завжди під рукою (власник 2026-12-11), і до входу: ціни й що входить
-      row('star', 'Тариф', h('a.btn.sm.soft', { href: '#/premium' }, 'Детальніше'), tierNow() ? TIER_NAME[tierNow()] : 'Plus, Premium і Max'),
       row('download-simple', 'Експорт',
         h('button.btn.sm.soft', { type: 'button', onclick: exportData }, ic('download-simple', { size: 16 }), 'Експорт'), 'JSON: картки, прогрес, розмови'),
       row('upload-simple', 'Імпорт',
@@ -82,7 +81,7 @@ export default function settings(view) {
     txGroup('Службове', [
       txRows([txRow({ icon: 'info', label: 'Про застосунок', sub: 'Приватність, умови, ліцензії', href: '#/about' }),
         globalThis.Capacitor?.isNativePlatform?.() ? null : txRow({ icon: 'flask', label: 'Лабораторія Live', sub: 'Діагностика голосу', href: '#/lab/live' })]),
-      h('p.xs.dim.center.set-build', `Speakavo · збірка ${BUILD}`)]));
+      h('p.xs.dim.center.set-build', `Speakavo ${APP_VERSION} (${BUILD})`)]));
   const moreRow = txRow({ icon: 'gear-six', label: 'Ще', sub: 'Автоматика, панель, озвучення, дані', chevron: false, cls: 'set-more-row',
     end: ic('caret-down', { size: 16 }), attrs: { 'aria-expanded': 'false', 'aria-controls': 'set-more' },
     onclick: () => { more.hidden = !more.hidden; moreRow.setAttribute('aria-expanded', String(!more.hidden)); } });
@@ -111,14 +110,18 @@ export default function settings(view) {
     group('Вигляд і звук', [
       // мова застосунку (js/i18n.js): назви мов — власними мовами, щоб кожен знайшов свою; зміна — перезавантаження
       readyLangs().length > 1 ? row('translate', 'Мова застосунку', pickerBtn('Мова застосунку', readyLangs().map(l => [l.id, l.name]), lang(), (v) => { store.setSetting('lang', v); setLang(v); }), 'Інтерфейс і переклади') : null,
-      block('circle-half', 'Тема', (() => { const sg = seg([['auto', 'Авто'], ['light', 'Світла'], ['dark', 'Темна']], st.theme, (v) => { store.setSetting('theme', v); applyTheme(v); }); sg.classList.add('set-theme-seg'); return sg; })()),
+      block('circle-half', 'Тема оформлення', (() => { const sg = seg([['auto', 'Авто'], ['light', 'Світла'], ['dark', 'Темна']], st.theme, (v) => { store.setSetting('theme', v); applyTheme(v); }); sg.classList.add('set-theme-seg'); return sg; })()),
       block('flag', 'Акцент', seg([['US', 'Акцент US'], ['UK', 'Акцент UK']], st.accent, set('accent'))),
       range('rate', 0.6, 1.3, 0.05, v => `${Number(v).toFixed(2)}×`, 'timer', 'Швидкість озвучення'),
       row('speaker-high', 'Автоозвучення карток', toggle(st.autoSpeak !== false, set('autoSpeak'), 'Автоозвучення')),
     ]),
     remindersGroup(),
     // підтримка — завжди на видноті, не в «Ще» (власник 2026-11-29: «якщо мені важко знайти — як знайде клієнт?»)
-    txRows([txRow({ icon: 'question', label: 'Підтримка', sub: 'Пошта, телефон, написати в застосунку', href: '#/support' })]),
+    // акаунт і тариф — на першому екрані, не в «Ще» (власник 2026-12-11: «тарифи під рукою»; шляхи в нотатках для App Review — коротші)
+    txRows([
+      txRow({ icon: 'user', label: 'Акаунт', sub: user() ? user().email : 'Увійти або створити акаунт', href: '#/auth' }),
+      txRow({ icon: 'star', label: 'Тариф', sub: tierNow() ? TIER_NAME[tierNow()] : 'Plus, Premium і Max', href: '#/premium' }),
+      txRow({ icon: 'question', label: 'Підтримка', sub: 'Пошта, телефон, написати в застосунку', href: '#/support' })]),
     h('div.stack', moreRow, more)));
 }
 

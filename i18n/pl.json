@@ -4341,5 +4341,9 @@
  "Перевірка вимови — після входу в акаунт": "Sprawdzanie wymowy — po zalogowaniu",
  "Параметри iPhone → Speakavo → Мікрофон → увімкнути, потім перезапустіть Speakavo.": "Ustawienia iPhone’a → Speakavo → Mikrofon → włącz, potem uruchom Speakavo ponownie.",
  "Пропустити аудіювання?": "Pominąć słuchanie?",
- "Ця частина не врахується в рівні.": "Ta część nie wliczy się do poziomu."
+ "Ця частина не врахується в рівні.": "Ta część nie wliczy się do poziomu.",
+ "Без мережі чи коли Gemini недоступний — голос пристрою": "Bez sieci lub gdy Gemini jest niedostępny — głos urządzenia",
+ "Пристрій · офлайн": "Urządzenie · offline",
+ "Тема оформлення": "Motyw",
+ "Увійти або створити акаунт": "Zaloguj się lub załóż konto"
 }

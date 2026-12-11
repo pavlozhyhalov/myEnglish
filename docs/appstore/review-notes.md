@@ -35,7 +35,7 @@ Without signing in, all sections can be browsed with a sample learner marked "Ex
 AI TUTOR AND MICROPHONE
 - Chat: bottom bar → Tutor → Free chat.
 - Voice: bottom bar → Tutor → Voice chat → "Start conversation". The microphone permission is requested only after this tap; audio is used only for the tutor's reply and pronunciation practice.
-- Before the first AI request the app asks for consent to send data to Google Gemini. It can be revoked any time: Settings → Data → "Allow the AI tutor".
+- Before the first AI request the app asks for consent to send data to Google Gemini. It can be revoked any time: Settings → More → Data → "Allow the AI tutor".
 - Report a tutor reply: the flag button under any tutor message, or long-press it in a group → "Report this reply" (moderated within 24 hours). The tutor refuses romantic or sexual role-play.
 - AI content is labelled: an "AI" badge on every tutor reply; AI audio and the PDF report carry AI metadata.
 - The tutor only helps with learning English and declines unrelated requests.
@@ -51,17 +51,17 @@ SUBSCRIPTIONS (In-App Purchase)
 - The demo account has service Premium, so the Premium screen shows "Premium active"; "All plans" (every subscription) and "30 more minutes" are right below; buy with your Sandbox Apple ID.
 
 USER-GENERATED CONTENT (chats and groups)
-- Chat with Oliver: menu → Me → Friends → Chats → Oliver.
+- Chat with Oliver: side menu → Friends → Chats → Oliver.
 - Report a message: long-press a message → Report. Report or block a person: open the chat or group info → member → Report / Block.
-- Offensive words are filtered before sending; reports reach the moderator within 24 hours; the moderator can hide messages and remove users. Community rules: About → Terms and community rules.
+- Offensive words are filtered before sending; reports reach the moderator within 24 hours; the moderator can hide messages and remove users. Community rules: Settings → Account → About → Terms and community rules.
 
 ACCOUNT
-- Delete account (in the app, permanent, with all data and files): Settings → Data → Account → Manage → Other → Delete account.
+- Delete account (in the app, permanent, with all data and files): Settings → Account → Delete account.
 - Download my data: the same Account screen → Download my data.
 
 OTHER
 - No ads, no tracking, no third-party analytics. Notifications: daily reminders; push for chats (optional).
-- Native iOS features: StoreKit 2, APNs push, haptics, background audio ("Listen on the go" plays with the screen locked: menu → Listening and reading → On the go).
+- Native iOS features: StoreKit 2, APNs push, haptics, background audio ("Listen on the go" plays with the screen locked: menu → Listening and reading → Listen on the go).
 - Admin screens (moderation, statistics) open only for the developer's own account — the server checks the role; there are no other hidden or dormant features. Subscriptions are enabled in this build and submitted together with it.
 - Support: https://speakavo.com/support · support@speakavo.com
 ```

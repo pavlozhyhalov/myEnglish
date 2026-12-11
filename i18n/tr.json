@@ -4340,5 +4340,9 @@
  "Перевірка вимови — після входу в акаунт": "Telaffuz kontrolü giriş yaptıktan sonra kullanılabilir",
  "Параметри iPhone → Speakavo → Мікрофон → увімкнути, потім перезапустіть Speakavo.": "iPhone Ayarlar → Speakavo → Mikrofon → açın, ardından Speakavo’yu yeniden başlatın.",
  "Пропустити аудіювання?": "Dinleme bölümü atlansın mı?",
- "Ця частина не врахується в рівні.": "Bu bölüm seviyenize sayılmaz."
+ "Ця частина не врахується в рівні.": "Bu bölüm seviyenize sayılmaz.",
+ "Без мережі чи коли Gemini недоступний — голос пристрою": "Çevrimdışıyken veya Gemini kullanılamadığında — cihaz sesi",
+ "Пристрій · офлайн": "Cihaz · çevrimdışı",
+ "Тема оформлення": "Tema",
+ "Увійти або створити акаунт": "Giriş yapın veya hesap oluşturun"
 }

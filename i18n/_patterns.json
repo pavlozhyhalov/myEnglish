@@ -3490,11 +3490,6 @@
   "file": "js/pages/settings.js"
  },
  {
-  "re": "^Speakavo · збірка (.+?)$",
-  "src": "Speakavo · збірка ${BUILD}",
-  "file": "js/pages/settings.js"
- },
- {
   "re": "^(.+?) хв на день$",
   "src": "${v} хв на день",
   "file": "js/pages/settings.js"

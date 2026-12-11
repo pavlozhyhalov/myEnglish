@@ -4,7 +4,7 @@
 import { h } from '../ui/dom.js';
 import { setTitle } from '../ui/shell.js';
 import { txGroup, txRow, txRows } from '../ui/tiles.js';
-import { BUILD, LAUNCH } from '../config.js';
+import { BUILD, LAUNCH, APP_VERSION } from '../config.js';
 import { DEVELOPER, hasDeveloper, developerLine, EU_REP, hasEuRep, euRepLine } from '../legal.js';
 import { user } from '../supa.js';
 import { loc, t } from '../i18n.js';
@@ -173,7 +173,8 @@ export default function about(view, r) {
   setTitle('Про застосунок');
   view.replaceChildren(h('div.stack-lg',
     txGroup('Speakavo', txRows([
-      txRow({ icon: 'info', label: 'Версія', sub: BUILD, chevron: false }),
+      // «1.0 · 11 грудня 2026», а не службовий номер збірки (він — у підказці для підтримки)
+      txRow({ icon: 'info', label: 'Версія', sub: `${APP_VERSION} · ${new Date(Date.UTC(+BUILD.slice(0, 4), +BUILD.slice(4, 6) - 1, +BUILD.slice(6, 8))).toLocaleDateString(loc(), { day: 'numeric', month: 'long', year: 'numeric' })}`, chevron: false, attrs: { title: BUILD } }),
       txRow({ icon: 'sparkle', label: 'Штучний інтелект', sub: 'Вчитель, перевірка й оцінка — Google Gemini; голоси озвучення — синтетичні (Gemini, Kokoro)', chevron: false })])),
     txGroup('Документи', txRows([
       txRow({ icon: 'seal-check', label: 'Політика приватності', href: '#/about/privacy' }),

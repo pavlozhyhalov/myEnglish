@@ -20,3 +20,9 @@ jobs:
         run: node scripts/check-guide.js
       - name: Синтаксис JS
         run: for f in $(git ls-files 'js/*.js' 'js/**/*.js'); do node --input-type=module --check < "$f" || { echo "::error file=$f::syntax"; exit 1; }; done
+      - name: Версія застосунку збігається з iOS
+        run: |
+          a=$(grep -oE "APP_VERSION = '[^']+'" js/config.js | cut -d"'" -f2)
+          for v in $(grep -oE "MARKETING_VERSION = [^;]+" native/ios/App/App.xcodeproj/project.pbxproj | awk '{print $3}' | sort -u); do
+            [ "$v" = "$a" ] || { echo "::error::APP_VERSION $a ≠ MARKETING_VERSION $v"; exit 1; }
+          done

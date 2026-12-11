@@ -4340,5 +4340,9 @@
  "Перевірка вимови — після входу в акаунт": "La revisión de pronunciación está disponible tras iniciar sesión",
  "Параметри iPhone → Speakavo → Мікрофон → увімкнути, потім перезапустіть Speakavo.": "Ajustes del iPhone → Speakavo → Micrófono → activar, y reinicia Speakavo.",
  "Пропустити аудіювання?": "¿Saltar la comprensión auditiva?",
- "Ця частина не врахується в рівні.": "Esta parte no contará para tu nivel."
+ "Ця частина не врахується в рівні.": "Esta parte no contará para tu nivel.",
+ "Без мережі чи коли Gemini недоступний — голос пристрою": "Sin conexión o si Gemini no está disponible: la voz del dispositivo",
+ "Пристрій · офлайн": "Dispositivo · sin conexión",
+ "Тема оформлення": "Tema",
+ "Увійти або створити акаунт": "Inicia sesión o crea una cuenta"
 }

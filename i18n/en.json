@@ -1778,7 +1778,7 @@
  "Поле спроб": "Guess board",
  "Політика приватності": "Privacy Policy",
  "Політику приватності": "Privacy Policy",
- "Помилка": "Mistake",
+ "Помилка": "Error",
  "Помилка «закрита», коли учень правильно вжив цю форму кілька разів у різні дні (лексичні — 2 рази, граматичні — 3).": "A mistake is “closed” when the learner has used the correct form several times on different days (vocabulary — 2 times, grammar — 3).",
  "Помилка була тут": "The mistake was here",
  "Помилка завантаження сторінки:": "Page loading error:",
@@ -4339,5 +4339,9 @@
  "Перевірка вимови — після входу в акаунт": "Pronunciation check is available after you sign in",
  "Параметри iPhone → Speakavo → Мікрофон → увімкнути, потім перезапустіть Speakavo.": "iPhone Settings → Speakavo → Microphone → turn on, then restart Speakavo.",
  "Пропустити аудіювання?": "Skip listening?",
- "Ця частина не врахується в рівні.": "This part won’t count towards your level."
+ "Ця частина не врахується в рівні.": "This part won’t count towards your level.",
+ "Без мережі чи коли Gemini недоступний — голос пристрою": "Offline or when Gemini is unavailable — the device voice",
+ "Пристрій · офлайн": "Device · offline",
+ "Тема оформлення": "Theme",
+ "Увійти або створити акаунт": "Sign in or create an account"
 }
