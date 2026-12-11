@@ -35,9 +35,23 @@ jobs:
             CODE_SIGNING_ALLOWED=NO build | tail -40
           test ${PIPESTATUS[0]} -eq 0
 
-  testflight:
-    needs: build
+  # без ключів App Store Connect Mac-сервер навіть не запитуємо: інакше job годинами чекає вільний macOS-раннер і скасовується (11.12)
+  keys:
     if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    outputs:
+      ok: ${{ steps.k.outputs.ok }}
+    steps:
+      - id: k
+        env:
+          A: ${{ secrets.ASC_KEY_ID }}
+          B: ${{ secrets.ASC_ISSUER_ID }}
+          C: ${{ secrets.ASC_KEY_P8 }}
+          D: ${{ secrets.APPLE_TEAM_ID }}
+        run: if [ -n "$A" ] && [ -n "$B" ] && [ -n "$C" ] && [ -n "$D" ]; then echo ok=1 >> "$GITHUB_OUTPUT"; else echo ok=0 >> "$GITHUB_OUTPUT"; echo "Ключів App Store Connect ще немає — TestFlight пропущено"; fi
+  testflight:
+    needs: [build, keys]
+    if: github.ref == 'refs/heads/main' && needs.keys.outputs.ok == '1'
     runs-on: macos-15
     timeout-minutes: 60
     env:
