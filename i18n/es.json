@@ -4322,5 +4322,18 @@
  "Жива розмова — до кінця цього місяця": "Conversación en vivo hasta final de este mes",
  "Додано 30 хвилин розмови": "Se añadieron 30 minutos de conversación",
  "Plus, Premium і Max": "Plus, Premium y Max",
- "Тариф і сили вчителя": "Tu plan y la energía del profesor"
+ "Тариф і сили вчителя": "Tu plan y la energía del profesor",
+ "Забагато запитів до AI-вчителя одночасно. Спробуйте за хвилину.": "Demasiadas solicitudes al profesor con IA a la vez. Inténtalo en un minuto.",
+ "Запис звуку недоступний на цьому пристрої. Оновіть iOS і перезапустіть застосунок.": "La grabación de audio no está disponible en este dispositivo. Actualiza iOS y reinicia la aplicación.",
+ "Оновіть iOS і перезапустіть застосунок.": "Actualiza iOS y reinicia la aplicación.",
+ "Параметри iPhone → Speakavo → Мікрофон — або напишіть речення.": "Ajustes del iPhone → Speakavo → Micrófono, o escribe la frase.",
+ "Параметри iPhone → Speakavo → Мікрофон → увімкнути, і спробуйте ще раз.": "Ajustes del iPhone → Speakavo → Micrófono → activar, y vuelve a intentarlo.",
+ "Перевірте, що мікрофон дозволено (Параметри iPhone → Speakavo → Мікрофон), і спробуйте ще раз — краще в навушниках.": "Comprueba que el micrófono esté permitido (Ajustes del iPhone → Speakavo → Micrófono) y vuelve a intentarlo, mejor con auriculares.",
+ "Розпізнавання мовлення недоступне на цьому пристрої.": "El reconocimiento de voz no está disponible en este dispositivo.",
+ "Увійти й оформити": "Inicia sesión para suscribirte",
+ "Ціни не завантажились": "No se cargaron los precios",
+ "Перевірте інтернет і торкніться, щоб спробувати ще раз": "Comprueba tu conexión y toca para reintentar",
+ "App Store не відповідає — спробуйте за хвилину": "App Store no responde: inténtalo en un minuto",
+ "Оформлення — у застосунку для iPhone": "Suscríbete en la app para iPhone",
+ "Підписка оформлюється через App Store": "La suscripción se compra en App Store"
 }

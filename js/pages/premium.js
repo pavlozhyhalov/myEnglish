@@ -45,7 +45,13 @@ export default function premium(view) {
   setTitle('Premium');
   let alive = true;
   const done = () => { alive = false; };
-  if (!user()) { view.replaceChildren(h('div.stack-lg', txLogin('Premium — після входу'))); return done; }
+  // гість: плани й ціни видно й без входу, оформлення — після входу (App Review 3.1.2 / 5.1.1, 2026-12-11)
+  if (!user()) {
+    if (!PREMIUM.enabled) { view.replaceChildren(h('div.stack-lg', txLogin('Premium — після входу'))); return done; }
+    view.replaceChildren(h('p.small.dim', 'Завантаження…'));
+    storePrices().then(p => { if (alive) paintOffer(p); });
+    return done;
+  }
   view.replaceChildren(h('p.small.dim', 'Завантаження…'));
 
   (async () => {
@@ -130,18 +136,25 @@ export default function premium(view) {
     };
     let busy = false;
     const goBox = h('div');
-    const paintGo = () => goBox.replaceChildren(ready
+    const paintGo = () => goBox.replaceChildren(!user()
+      ? txPrimary({ icon: 'key', label: 'Увійти й оформити', sub: priceLine(), href: '#/auth' })
+      : ready
       ? txPrimary({ icon: 'star', label: 'Оформити підписку', sub: priceLine(), onclick: async () => {
           if (busy) return; busy = true;
           try { if (await buy(pid())) { toast('Підписку оформлено'); paintActive(await mySubscription(), prices); } }
           catch { toast('Покупку не завершено'); }
           finally { busy = false; }
         } })
-      : tx({ wide: true, icon: 'hourglass', label: 'Скоро', sub: isNative() ? 'Premium з\'явиться в оновленні застосунку' : 'Premium буде доступний у застосунку для iPhone' }));
+      // App Store не віддав ціни (немає мережі, збій) — повторити, а не «скоро» (App Review 2.1: без заглушок)
+      : isNative() ? tx({ wide: true, icon: 'arrow-clockwise', label: 'Ціни не завантажились', sub: 'Перевірте інтернет і торкніться, щоб спробувати ще раз', onclick: async () => {
+          const again = await storePrices();
+          if (Object.keys(again).length) paintOffer(again, tier); else toast('App Store не відповідає — спробуйте за хвилину');
+        } })
+      : tx({ wide: true, icon: 'phone', label: 'Оформлення — у застосунку для iPhone', sub: 'Підписка оформлюється через App Store' }));
     const repaint = () => { paintTiers(); paintGo(); };
     repaint();
 
-    const restore1 = restoreRow(prices);
+    const restore1 = user() ? restoreRow(prices) : null;   // відновлення прив'язує покупку до акаунта — після входу
 
     view.replaceChildren(h('div.stack-lg.pm',
       txResult({ icon: 'star', tone: 'accent', label: 'Premium', title: 'Більше практики з AI-вчителем', sub: 'Прогрес зберігається, а вчитель завжди поруч' }),

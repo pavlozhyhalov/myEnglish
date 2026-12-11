@@ -5,7 +5,7 @@
 // «Не можу говорити» — те саме письмово; без входу (немає AI) — лише письмово. Маршрут: #/tutor/redo?chat=<id> (js/pages/tutor.js).
 import { h, ic } from './ui/dom.js';
 import * as store from './store.js';
-import { plural } from './strings.js';
+import { plural, nativeApp } from './strings.js';
 import { mdInline } from './ui/md.js';
 import { tutor, aiErrorText } from './ai.js';
 import { user } from './supa.js';
@@ -225,7 +225,7 @@ export function redoPage(view, chatId) {
         const denied = n === 'NotAllowedError' || n === 'SecurityError';
         fb.replaceChildren(h('div.tx.wide.redo-res.bad', { role: 'alert' }, h('span.tx-sq', ic('microphone-slash', { size: 20 })),
           h('span.tx-body', h('span.tx-l', denied ? 'Немає доступу до мікрофона' : 'Мікрофон недоступний'),
-            h('span.tx-s', denied ? 'Дозвольте мікрофон у налаштуваннях браузера або напишіть речення.' : 'Спробуйте ще раз або напишіть речення.'))));
+            h('span.tx-s', denied ? (nativeApp() ? 'Параметри iPhone → Speakavo → Мікрофон — або напишіть речення.' : 'Дозвольте мікрофон у налаштуваннях браузера або напишіть речення.') : 'Спробуйте ще раз або напишіть речення.'))));
         return;
       } finally { recAc = null; }
       if (disposed) return;

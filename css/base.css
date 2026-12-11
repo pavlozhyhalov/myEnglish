@@ -84,3 +84,9 @@ body.focus-mode .quickbar{transform:translateY(120%);visibility:hidden;transitio
 @keyframes pageIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.page-enter{animation:none}}
 @media (max-width:360px){.app-header .title{font-size:15px}}
+
+/* Застосунок iOS (Capacitor, html.native — js/native.js): поводиться як нативний, а не як сторінка (App Review 4.2, 2026-12-11) —
+   без виділення підписів і меню довгого натискання, без «гумової» прокрутки всієї сторінки й сірого підсвічування дотику; поля вводу — як завжди */
+html.native{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+html.native body{overscroll-behavior:none}
+html.native input,html.native textarea,html.native [contenteditable="true"]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}

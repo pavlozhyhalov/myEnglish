@@ -4322,5 +4322,18 @@
  "Жива розмова — до кінця цього місяця": "Canlı konuşma, bu ayın sonuna kadar",
  "Додано 30 хвилин розмови": "30 dakika konuşma eklendi",
  "Plus, Premium і Max": "Plus, Premium ve Max",
- "Тариф і сили вчителя": "Planınız ve öğretmenin enerjisi"
+ "Тариф і сили вчителя": "Planınız ve öğretmenin enerjisi",
+ "Забагато запитів до AI-вчителя одночасно. Спробуйте за хвилину.": "AI öğretmene aynı anda çok fazla istek gönderildi. Bir dakika sonra tekrar deneyin.",
+ "Запис звуку недоступний на цьому пристрої. Оновіть iOS і перезапустіть застосунок.": "Bu cihazda ses kaydı kullanılamıyor. iOS'u güncelleyin ve uygulamayı yeniden başlatın.",
+ "Оновіть iOS і перезапустіть застосунок.": "iOS'u güncelleyin ve uygulamayı yeniden başlatın.",
+ "Параметри iPhone → Speakavo → Мікрофон — або напишіть речення.": "iPhone Ayarlar → Speakavo → Mikrofon veya cümleyi yazın.",
+ "Параметри iPhone → Speakavo → Мікрофон → увімкнути, і спробуйте ще раз.": "iPhone Ayarlar → Speakavo → Mikrofon → açın ve tekrar deneyin.",
+ "Перевірте, що мікрофон дозволено (Параметри iPhone → Speakavo → Мікрофон), і спробуйте ще раз — краще в навушниках.": "Mikrofona izin verildiğinden emin olun (iPhone Ayarlar → Speakavo → Mikrofon) ve tercihen kulaklıkla tekrar deneyin.",
+ "Розпізнавання мовлення недоступне на цьому пристрої.": "Bu cihazda konuşma tanıma kullanılamıyor.",
+ "Увійти й оформити": "Abone olmak için giriş yapın",
+ "Ціни не завантажились": "Fiyatlar yüklenemedi",
+ "Перевірте інтернет і торкніться, щоб спробувати ще раз": "İnternetinizi kontrol edip tekrar denemek için dokunun",
+ "App Store не відповідає — спробуйте за хвилину": "App Store yanıt vermiyor — bir dakika sonra deneyin",
+ "Оформлення — у застосунку для iPhone": "Aboneliği iPhone uygulamasından alın",
+ "Підписка оформлюється через App Store": "Abonelik App Store üzerinden alınır"
 }

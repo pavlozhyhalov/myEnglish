@@ -4321,5 +4321,18 @@
  "Жива розмова — до кінця цього місяця": "Live conversation, until the end of this month",
  "Додано 30 хвилин розмови": "30 minutes of conversation added",
  "Plus, Premium і Max": "Plus, Premium and Max",
- "Тариф і сили вчителя": "Your plan and teacher energy"
+ "Тариф і сили вчителя": "Your plan and teacher energy",
+ "Забагато запитів до AI-вчителя одночасно. Спробуйте за хвилину.": "Too many requests to the AI tutor at once. Try again in a minute.",
+ "Запис звуку недоступний на цьому пристрої. Оновіть iOS і перезапустіть застосунок.": "Audio recording is not available on this device. Update iOS and restart the app.",
+ "Оновіть iOS і перезапустіть застосунок.": "Update iOS and restart the app.",
+ "Параметри iPhone → Speakavo → Мікрофон — або напишіть речення.": "iPhone Settings → Speakavo → Microphone, or type the sentence.",
+ "Параметри iPhone → Speakavo → Мікрофон → увімкнути, і спробуйте ще раз.": "iPhone Settings → Speakavo → Microphone → turn on, then try again.",
+ "Перевірте, що мікрофон дозволено (Параметри iPhone → Speakavo → Мікрофон), і спробуйте ще раз — краще в навушниках.": "Make sure the microphone is allowed (iPhone Settings → Speakavo → Microphone) and try again, ideally with headphones.",
+ "Розпізнавання мовлення недоступне на цьому пристрої.": "Speech recognition is not available on this device.",
+ "Увійти й оформити": "Sign in to subscribe",
+ "Ціни не завантажились": "Prices didn’t load",
+ "Перевірте інтернет і торкніться, щоб спробувати ще раз": "Check your connection and tap to try again",
+ "App Store не відповідає — спробуйте за хвилину": "App Store isn’t responding — try again in a minute",
+ "Оформлення — у застосунку для iPhone": "Subscribe in the iPhone app",
+ "Підписка оформлюється через App Store": "Subscriptions are purchased through the App Store"
 }

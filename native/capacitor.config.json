@@ -6,6 +6,7 @@
     "contentInset": "never",
     "scheme": "Speakavo",
     "backgroundColor": "#070B15",
-    "limitsNavigationsToAppBoundDomains": false
+    "limitsNavigationsToAppBoundDomains": false,
+    "allowsLinkPreview": false
   }
 }

@@ -1,6 +1,6 @@
 // Голосовий режим: Gemini Live у реальному часі + запасний режим «рація»
 import { h, ic, emo, aiBadge } from '../ui/dom.js';
-import { S } from '../strings.js';
+import { S, nativeApp } from '../strings.js';
 import * as store from '../store.js';
 import { LiveClient, AudioIO } from './client.js';
 import { tutor, aiErrorText } from '../ai.js';
@@ -786,9 +786,9 @@ export async function voiceSession(view, opts = {}) {
       view.replaceChildren(h('div.stack-lg.vc-end',
         h('div.tu-sumhead', h('span.tx-sq', ic('microphone-slash', { size: 26 })), h('div.tx-body', h('h1.tu-sumh1', 'Розмову завершено'),
           h('span.tx-s', row.messages.length ? 'Вашої відповіді не було чути.' : 'Розмова не почалася: не вдалося з\'єднатися із вчителем.'))),
-        row.messages.length ? h('p.tu-note', 'Перевірте, що браузеру дозволено мікрофон (на iPhone: Налаштування → Safari → Мікрофон), і спробуйте ще раз — краще в навушниках.') : null,
+        row.messages.length ? h('p.tu-note', nativeApp() ? 'Перевірте, що мікрофон дозволено (Параметри iPhone → Speakavo → Мікрофон), і спробуйте ще раз — краще в навушниках.' : 'Перевірте, що браузеру дозволено мікрофон (на iPhone: Налаштування → Safari → Мікрофон), і спробуйте ще раз — краще в навушниках.') : null,
         txPrimary({ icon: 'arrow-clockwise', label: 'Спробувати ще раз', sub: 'нова голосова розмова', href: '#/tutor?mode=voice', onclick: (e) => { e.preventDefault(); const nv = h('div'); view.replaceChildren(nv); voiceSession(nv, opts); } }),
-        txRows([txRow({ icon: 'chat-circle-dots', label: 'До вчителя', href: '#/tutor' }), txRow({ icon: 'wrench', label: 'Діагностика голосу', sub: 'лог останньої сесії', href: '#/lab/live' })])));
+        txRows([txRow({ icon: 'chat-circle-dots', label: 'До вчителя', href: '#/tutor' }), nativeApp() ? null : txRow({ icon: 'wrench', label: 'Діагностика голосу', sub: 'лог останньої сесії', href: '#/lab/live' })].filter(Boolean))));   // у застосунку iOS — без службових екранів (App Review 2.1)
       return;
     }
     // репліки для оцінки вимови на екрані підсумку: лише в пам'яті, текст — уточнений, до 200 символів

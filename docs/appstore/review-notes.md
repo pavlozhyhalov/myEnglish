@@ -1,6 +1,6 @@
 # App Review Information — нотатки для перевірки Apple
 
-Редакція 2026-12-09 (тарифи: без підписки — без AI і без збереження; Plus — без звіту, аналізу й іспиту). Куди: App Store Connect → застосунок → версія → **App Review Information**.
+Редакція 2026-12-11 (тарифи: без підписки — без AI і без збереження; Plus — без звіту, аналізу й іспиту). Куди: App Store Connect → застосунок → версія → **App Review Information**.
 
 | Поле | Що вписати |
 |---|---|
@@ -61,7 +61,7 @@ ACCOUNT
 
 OTHER
 - No ads, no tracking, no third-party analytics. Notifications: daily reminders; push for chats (optional).
-- Background audio (UIBackgroundModes: audio): "Listen on the go" keeps playing word and dialogue audio with the screen locked (menu → Listening and reading → On the go).
+- Native iOS features: StoreKit 2, APNs push, haptics, background audio ("Listen on the go" plays with the screen locked: menu → Listening and reading → On the go).
 - Admin screens (moderation, statistics) open only for the developer's own account — the server checks the role; there are no other hidden or dormant features. Subscriptions are enabled in this build and submitted together with it.
 - Support: https://speakavo.com/support · support@speakavo.com
 ```

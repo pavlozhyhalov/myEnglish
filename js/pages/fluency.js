@@ -1,7 +1,7 @@
 // Тренажер плавності (#/fluency): головна тренажера, «4-3-2» (#/fluency/432), фрази «замість uh» (#/fluency/gambits),
 // тренування «почни з фрази» (#/fluency/drill). Метрики й запис — js/fluency.js; AI — лише транскрипція й один відгук.
 import { h, ic } from '../ui/dom.js';
-import { plural } from '../strings.js';
+import { plural, nativeApp, NATIVE_MIC } from '../strings.js';
 import { tutor, aiErrorText } from '../ai.js';
 import { speak, stop as stopSpeech, blobToBase64 } from '../speech.js';
 import { setTitle, setFocus } from '../ui/shell.js';
@@ -67,6 +67,8 @@ const MIC_ERR = {
   missing: ['Мікрофон не знайдено', ['Під\'єднайте навушники з мікрофоном або перевірте, чи мікрофон не вимкнено в системі.']],
   busy: ['Мікрофон зайнятий', ['Його використовує інша програма — дзвінок, диктофон, інша вкладка. Закрийте її і спробуйте ще раз.']],
   unsupported: ['Запис звуку недоступний', ['Цей браузер не вміє записувати звук. Оновіть iOS або відкрийте застосунок у Safari чи Chrome.']],
+  // застосунок iOS: дозвіл — у Параметрах самого застосунку, без порад про Safari й Chrome
+  ...(nativeApp() ? { denied: ['Немає дозволу на мікрофон', [NATIVE_MIC]], unsupported: ['Запис звуку недоступний', ['Оновіть iOS і перезапустіть застосунок.']] } : {}),
   other: ['Не вдалося ввімкнути мікрофон', ['Спробуйте ще раз. Якщо не допоможе — перезапустіть застосунок.']],
 };
 function micErrorCard(e, onRetry) {
