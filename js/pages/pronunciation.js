@@ -1,6 +1,6 @@
 // Вимова: shadowing, мінімальні пари, проблемні звуки
 import { h, ic, seg, progress } from '../ui/dom.js';
-import { plural } from '../strings.js';
+import { plural, nativeApp } from '../strings.js';
 import { tx, txKpis, txPrimary, txRow, txResult } from '../ui/tiles.js';
 import { moreRows } from './grammar.js';
 import { pronunciation as loadData } from '../data.js';
@@ -18,7 +18,7 @@ async function listen(onInterim) {
 }
 function errText(e) {
   if (e.code === 'mic' || e.name === 'NotAllowedError') return 'Немає доступу до мікрофона';
-  if (e.code === 'unsupported') return 'Розпізнавання недоступне: потрібен Chrome/Edge або вхід в акаунт (транскрипція Gemini)';
+  if (e.code === 'unsupported') return nativeApp() ? 'Перевірка вимови — після входу в акаунт' : 'Розпізнавання недоступне: потрібен Chrome/Edge або вхід в акаунт (транскрипція Gemini)';
   return 'Не вдалося розпізнати. Спробуйте ще раз.';
 }
 

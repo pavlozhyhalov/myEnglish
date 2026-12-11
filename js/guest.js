@@ -7,6 +7,7 @@ import { h, ic } from './ui/dom.js';
 import { user } from './supa.js';
 import { SUPABASE_URL, SUPABASE_KEY } from './config.js';
 import { demoActive } from './store.js';
+import { nativeApp } from './strings.js';
 
 // Без акаунта на цих сторінках нічого показати — замість них картка-запрошення
 const HARD = new Set(['friends', 'profile', 'feedback', 'premium', 'welcome', 'lab', 'session']);
@@ -53,7 +54,8 @@ const DEFAULT = ['sparkle', 'Speakavo', 'Англійська для життя 
 const PERKS = [
   ['microphone', 'AI-вчитель голосом і в чаті', 'Виправляє одразу й пояснює простими словами'],
   ['chart-line-up', 'Ваш рівень і план', 'Від Pre-A1 до C1 — без зайвого й без повторів'],
-  ['arrow-clockwise', 'Прогрес на всіх пристроях', 'iPhone, Android і браузер — усе синхронізується'],
+  // у застосунку iOS — без назв інших платформ (App Review 2.3.10)
+  ['arrow-clockwise', 'Прогрес на всіх пристроях', nativeApp() ? 'Увійдіть на іншому пристрої — продовжите з того ж місця' : 'iPhone, Android і браузер — усе синхронізується'],
 ];
 
 let openP = null;

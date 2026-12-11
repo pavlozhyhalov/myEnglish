@@ -4335,5 +4335,8 @@
  "Перевірте інтернет і торкніться, щоб спробувати ще раз": "İnternetinizi kontrol edip tekrar denemek için dokunun",
  "App Store не відповідає — спробуйте за хвилину": "App Store yanıt vermiyor — bir dakika sonra deneyin",
  "Оформлення — у застосунку для iPhone": "Aboneliği iPhone uygulamasından alın",
- "Підписка оформлюється через App Store": "Abonelik App Store üzerinden alınır"
+ "Підписка оформлюється через App Store": "Abonelik App Store üzerinden alınır",
+ "Увійдіть на іншому пристрої — продовжите з того ж місця": "Başka bir cihazda giriş yapın, kaldığınız yerden devam edin",
+ "Перевірка вимови — після входу в акаунт": "Telaffuz kontrolü giriş yaptıktan sonra kullanılabilir",
+ "Параметри iPhone → Speakavo → Мікрофон → увімкнути, потім перезапустіть Speakavo.": "iPhone Ayarlar → Speakavo → Mikrofon → açın, ardından Speakavo’yu yeniden başlatın."
 }
