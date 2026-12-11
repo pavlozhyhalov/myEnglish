@@ -53,10 +53,13 @@ code{font-family:Onest;background:var(--tile);padding:0 1mm;border-radius:1mm;fo
 </style>
 <body>
 <h1>Подання в App Store: покроково</h1>
-<div class="sub">Стан на 09.12.2026. Усе, що могли, підготовлено в репозиторії; лишились дії, які робить лише власник акаунта Apple. Робіть по порядку; після кожного етапу напишіть Claude слово з рамки «Далі». Паролі й ключі в чат не пишіть.</div>
+<div class="sub">Стан на 11.12.2026. Усе, що могли, підготовлено в репозиторії; лишились дії, які робить лише власник акаунта Apple. Робіть по порядку; після кожного етапу напишіть Claude слово з рамки «Далі». Паролі й ключі в чат не пишіть.</div>
 <div class="kpi"><div><b>A</b><span>Гроші й договори · ~1 день (Apple перевіряє)</span></div><div><b>B</b><span>App Store Connect · ~1,5 год</span></div><div><b>C</b><span>TestFlight · ~1 год</span></div><div><b>D</b><span>Подання · ~30 хв + 1–3 дні перевірки</span></div></div>
-<div class="box grn"><b class="t">Уже готово Claude (оновлено 09.12)</b>
+<div class="box grn"><b class="t">Уже готово Claude (оновлено 11.12)</b>
 <ul>
+<li><b>Екран покупки — за правилами Apple 3.1.2:</b> кнопка «Оформити» з сумою й періодом (і «1 тиждень безкоштовно, потім …»), умови автопродовження, Умови й Політика — одразу під вибором плану. З активним рівнем (і в демо-акаунта) — «Усі плани», «Ще 30 хвилин розмови» з ціною, «Відновити покупки». Раніше «+30 хв» не можна було купити в застосунку — Apple відхилила б.</li>
+<li>Знімок для перевірки покупок — <code>docs/appstore/screens/en-iap-review.png</code> (екран покупки без рамки, 1320×2868).</li>
+<li>Перевірено: лише iPhone, тексти дозволів (мікрофон, камера, фото, розпізнавання мовлення), іконка 1024×1024 без прозорості, мікрофон питається один раз, застосунок не тягне код із сайту, демо-акаунт заповнений (28 занять, уроки, помилки, чат з Oliver).</li>
 <li><b>Один перемикач дня подання</b> (<code>LAUNCH</code> у <code>js/config.js</code>): Умови з розділом «Підписка й ціна», дані підписки в Політиці, нова редакція документів і повторна згода, екран Premium, тексти реєстрації — 7 мовами, перевірено в браузері. Окремий перемикач — Політика без застереження про безкоштовний Gemini.</li>
 <li>Нотатки для Apple, опис підписок 7 мовами й скріншот Premium оновлено під тарифи 08–09.12 (без підписки — без AI і без збереження; Plus — без звіту, аналізу й іспиту). Нотатки вкладаються в ліміт Apple 4000 символів (було 4368).</li>
 <li>Тексти сторінки 7 мовами під поточний продукт: перегляд без входу, курс з нуля до A1, AI-вчитель, Plus / Premium / Max, обов'язкові рядки Apple про автопродовження й посилання на Умови й Політику — <code>docs/appstore/listing.md</code> (ліміти перевірено: <code>node scripts/appstore-listing-check.mjs</code>).</li>
@@ -96,7 +99,8 @@ code{font-family:Onest;background:var(--tile);padding:0 1mm;border-radius:1mm;fo
 <tr><td>Згода на AI і чат з вчителем</td><td>Вчитель → Вільна розмова; біля відповіді — позначка AI</td><td>☐</td></tr>
 <tr><td>Голос</td><td>Вчитель → Розмова голосом → «Почати розмову»; дозвіл мікрофона — лише після дотику</td><td>☐</td></tr>
 <tr><td>Курс з нуля</td><td>меню → Курс Pre-A1 → перше заняття</td><td>☐</td></tr>
-<tr><td>Покупка в Sandbox</td><td>Settings → App Store → Sandbox Account; Premium → оформити → «Сили вчителя» змінилась</td><td>☐</td></tr>
+<tr><td>Покупка в Sandbox</td><td>Settings → App Store → Sandbox Account; Premium → на кнопці видно ціну → оформити → «Сили вчителя» змінилась</td><td>☐</td></tr>
+<tr><td>Демо-акаунт: покупки</td><td>демо-акаунтом Налаштування → Premium → «Усі плани» показує ціни всіх 5 підписок; «Ще 30 хвилин розмови» — з ціною</td><td>☐</td></tr>
 <tr><td>Відновлення</td><td>«Відновити покупки» на екрані Premium</td><td>☐</td></tr>
 <tr><td>Чат і скарга</td><td>Друзі → Чати → Oliver → утримати повідомлення → Поскаржитися; Заблокувати</td><td>☐</td></tr>
 <tr><td>Видалення акаунта</td><td>тестовим акаунтом: Налаштування → Дані → Акаунт → Керувати → Видалити акаунт</td><td>☐</td></tr>
@@ -104,9 +108,14 @@ code{font-family:Onest;background:var(--tile);padding:0 1mm;border-radius:1mm;fo
 <div class="box tile"><b class="t">Далі</b>Напишіть Claude <b>«TestFlight перевірено»</b> або скріншот того, що не так.</div>
 
 <h2>D. Подання</h2>
+<div class="box red"><b class="t">Без цього Apple відхилить</b><ul>
+<li><b>Paid Apps Agreement — статус Active</b> (розробник: договір, W-8BEN, банк). Інакше App Store не віддає ціни — рецензент бачить порожній екран покупки (відмова 2.1).</li>
+<li>Усі 5 підписок і «+30 хв» — у статусі <b>Ready to Submit</b>, кожна з Review Screenshot, і <b>додані до версії 1.0</b> (розділ «In-App Purchases and Subscriptions» на сторінці версії).</li>
+<li>Пароль демо-акаунта перевірено входом того ж дня.</li>
+<li>Рекомендовано: платний Gemini й відкрита реєстрація до подання — інакше рецензент, що спробує зареєструватися, побачить «реєстрацію тимчасово закрито», а голос на безкоштовному ключі може впертися в ліміт Google.</li></ul></div>
 <div class="step"><div class="n">15</div><div>Версія 1.0 → вибрати збірку з TestFlight. <b>Export Compliance</b> не спитає (у збірці вже «лише звичайне шифрування»); якщо спитає — «exempt / No».</div></div>
 <div class="step"><div class="n">16</div><div><b>App Review Information</b>: Sign-in required — Yes; логін <span class="copy">appreview.demo@myenglish.app</span>; пароль — <b>вписати самостійно</b>; Notes — англійський блок з <code>review-notes.md</code> дослівно; контакт — ваш (бачить лише Apple).</div></div>
-<div class="step"><div class="n">17</div><div>Для кожної підписки й «+30 хв» — Review Screenshot: <code>screens/en-premium.jpg</code> (оновлено 09.12), рядок Review Notes — <code>listing.md</code>, кінець файлу; додати їх до цієї версії («In-App Purchases and Subscriptions» на сторінці версії) — інакше Apple не перевірить їх разом із застосунком.</div></div>
+<div class="step"><div class="n">17</div><div>Для кожної підписки й «+30 хв» — Review Screenshot: <code>screens/en-iap-review.png</code> (оновлено 11.12), рядок Review Notes — <code>listing.md</code>, кінець файлу; додати їх до цієї версії («In-App Purchases and Subscriptions» на сторінці версії) — інакше Apple не перевірить їх разом із застосунком.</div></div>
 <div class="step"><div class="n">18</div><div>Version Release: <b>Manually release</b> (ви вирішуєте день запуску). <b>Submit for Review</b>.</div></div>
 <div class="box red"><b class="t">Якщо відмовлять</b>Перешліть Claude текст з Resolution Center — відповіді на типові пункти (2.1, 3.1.2, 4.2, 5.1.1, 5.1.2, 1.2) уже в <code>review-notes.md</code>.</div>
 <div class="box tile"><b class="t">У день запуску (Claude)</b>Push і дзвіночок першим учням про пожиттєвий Premium (<code>docs/legal/subscription-launch-draft.md</code>, розділ 3), реєстр обробки (Apple — продавець). Після платного Gemini — <code>LAUNCH.geminiPaid</code> і відкрити реєстрацію.</div>
