@@ -4345,5 +4345,9 @@
  "Без мережі чи коли Gemini недоступний — голос пристрою": "Bez sieci lub gdy Gemini jest niedostępny — głos urządzenia",
  "Пристрій · офлайн": "Urządzenie · offline",
  "Тема оформлення": "Motyw",
- "Увійти або створити акаунт": "Zaloguj się lub załóż konto"
+ "Увійти або створити акаунт": "Zaloguj się lub załóż konto",
+ "Нові акаунти — поки за запрошенням": "Nowe konta — na razie tylko z zaproszeniem",
+ "Зараз нові акаунти — лише за запрошенням. Запросити: support@speakavo.com": "Nowe konta są teraz tylko z zaproszeniem. Prośba o zaproszenie: support@speakavo.com",
+ "Без акаунта — лише перегляд": "Bez konta — tylko przeglądanie",
+ "Розділи й приклад учня; заняття й прогрес — після входу": "Sekcje i przykładowy uczeń; zajęcia i postępy — po zalogowaniu"
 }

@@ -67,6 +67,11 @@ jobs:
       - if: steps.keys.outputs.ok == '1'
         uses: actions/checkout@v4
       - if: steps.keys.outputs.ok == '1'
+        name: Збірка для App Review — з підписками
+        # без LAUNCH.subscriptions екран Premium показує «Premium скоро» — для Apple це заглушка (2.1); TestFlight-збірку не блокуємо, лише попереджаємо
+        run: |
+          grep -q "subscriptions: true" js/config.js || echo "::warning title=Підписки вимкнені::LAUNCH.subscriptions = false — цю збірку НЕ подавати на App Review (docs/owner/appstore-submit.pdf)"
+      - if: steps.keys.outputs.ok == '1'
         uses: actions/setup-node@v4
         with:
           node-version: 22

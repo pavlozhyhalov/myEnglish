@@ -71,7 +71,7 @@ export function signupOpen() {
 function inviteCard([icon, title, pitch], { compact = false } = {}) {
   const primary = h('a.btn.gg-cta', { href: '#/auth?tab=up' }, ic('user-plus', { size: 18 }), h('span', 'Створити акаунт'));
   const second = h('a.gg-link', { href: '#/auth' }, h('span', 'У мене вже є акаунт'), ' · ', h('b', 'Увійти'));
-  const note = h('p.gg-note', { hidden: true }, 'Реєстрацію нових учнів скоро відкриємо');
+  const note = h('p.gg-note', { hidden: true }, 'Нові акаунти — поки за запрошенням');
   signupOpen().then(open => {
     if (open) return;
     // реєстрація закрита — головна дія «Увійти», чесна примітка замість «Створити акаунт»

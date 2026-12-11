@@ -57,7 +57,7 @@ function errText(err) {
   const m = String(err?.message || err || '');
   if (/invalid login/i.test(m)) return 'Неправильний email або пароль.';
   if (/not confirmed/i.test(m)) return 'Email ще не підтверджено — перевірте пошту.';
-  if (/signups are closed/i.test(m)) return 'Реєстрацію нових людей тимчасово закрито. Спробуйте пізніше.';
+  if (/signups are closed/i.test(m)) return 'Зараз нові акаунти — лише за запрошенням. Запросити: support@speakavo.com';
   if (/too many signups|database error saving new user/i.test(m)) return 'Сьогодні вже зареєструвалось забагато людей — спробуйте завтра.';
   if (/already registered|already been registered|user already exists/i.test(m)) return 'Такий email уже зареєстровано — увійдіть або відновіть пароль.';
   if (/should be different|same.*password/i.test(m)) return 'Новий пароль має відрізнятися від старого.';
@@ -370,7 +370,7 @@ function loginView(view, initial) {
   view.replaceChildren(h('div.stack-lg.auth',
     headTile('key', 'Speakavo', heading, lead),
     h('section.card.stack.auth-card', tabs, form),
-    txRows([txRow({ icon: 'cards', cls: 'auth-note', label: 'Можна й без акаунта', sub: 'Картки, уроки й ігри — на цьому пристрої' }),
+    txRows([txRow({ icon: 'eye', cls: 'auth-note', label: 'Без акаунта — лише перегляд', sub: 'Розділи й приклад учня; заняття й прогрес — після входу', href: '#/home' }),
       txRow({ icon: 'question', label: 'Не вдається увійти? Підтримка', href: '#/support' })])));
   setTab(tab);
   (em.input.value ? pass.input : em.input).focus({ preventScroll: true });

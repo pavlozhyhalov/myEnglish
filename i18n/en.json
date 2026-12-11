@@ -4343,5 +4343,9 @@
  "Без мережі чи коли Gemini недоступний — голос пристрою": "Offline or when Gemini is unavailable — the device voice",
  "Пристрій · офлайн": "Device · offline",
  "Тема оформлення": "Theme",
- "Увійти або створити акаунт": "Sign in or create an account"
+ "Увійти або створити акаунт": "Sign in or create an account",
+ "Нові акаунти — поки за запрошенням": "New accounts are invite-only for now",
+ "Зараз нові акаунти — лише за запрошенням. Запросити: support@speakavo.com": "New accounts are invite-only right now. To request an invite: support@speakavo.com",
+ "Без акаунта — лише перегляд": "Without an account — browse only",
+ "Розділи й приклад учня; заняття й прогрес — після входу": "Sections and a sample learner; lessons and progress after you sign in"
 }

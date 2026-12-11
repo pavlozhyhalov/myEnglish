@@ -1,7 +1,7 @@
 // Згенеровано scripts/bump.sh — не редагувати вручну
 // шлях → хеш вмісту (sha256, 12 символів)
 self.PRECACHE = {
-  './': '12c82a7c325a', './index.html': '12c82a7c325a', './manifest.webmanifest': '0082024b6745',
+  './': 'c9b6685cebcd', './index.html': 'c9b6685cebcd', './manifest.webmanifest': '0082024b6745',
   './assets/icons/apple-touch-icon.png': '3c589cf0dd42',
   './assets/icons/badge-96.png': '01c5d0ea20fa',
   './assets/icons/icon-192.png': 'e978f40a2815',
@@ -312,7 +312,7 @@ self.PRECACHE = {
   './js/app.js': '75baceeccc3f',
   './js/audiosession.js': '559af3ef813b',
   './js/chat.js': 'cee62245f3b9',
-  './js/config.js': '73f767dad4fd',
+  './js/config.js': '7efde98df7dc',
   './js/consent.js': 'c4b3f24bb231',
   './js/course.js': '5926fcc9bb52',
   './js/daily.js': '72958da960d9',
@@ -334,7 +334,7 @@ self.PRECACHE = {
   './js/games/rush.js': 'c9ae3a6fe4dd',
   './js/games/samewords.js': '44a85eb3f961',
   './js/games/wordle.js': '29d3aa4511fd',
-  './js/guest.js': '5a2ddea09a9a',
+  './js/guest.js': 'f9e43343cfa1',
   './js/i18n.js': 'f687a3000dd8',
   './js/invite.js': 'd1529ce05a71',
   './js/legal.js': 'facfdbdbf45e',
@@ -352,7 +352,7 @@ self.PRECACHE = {
   './js/pages/admin.js': 'a6079d6226ea',
   './js/pages/adminmail.js': '7dcfe77ae343',
   './js/pages/analysis.js': '72bf2f96db1f',
-  './js/pages/auth.js': '65058d291a0d',
+  './js/pages/auth.js': '74ac784596d2',
   './js/pages/cards.js': '3896b9342bf6',
   './js/pages/chats.js': '12782e63f53a',
   './js/pages/course.js': 'd565017f470c',

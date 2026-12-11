@@ -4344,5 +4344,9 @@
  "Без мережі чи коли Gemini недоступний — голос пристрою": "Çevrimdışıyken veya Gemini kullanılamadığında — cihaz sesi",
  "Пристрій · офлайн": "Cihaz · çevrimdışı",
  "Тема оформлення": "Tema",
- "Увійти або створити акаунт": "Giriş yapın veya hesap oluşturun"
+ "Увійти або створити акаунт": "Giriş yapın veya hesap oluşturun",
+ "Нові акаунти — поки за запрошенням": "Yeni hesaplar şimdilik yalnızca davetle",
+ "Зараз нові акаунти — лише за запрошенням. Запросити: support@speakavo.com": "Yeni hesaplar şu anda yalnızca davetle. Davet istemek için: support@speakavo.com",
+ "Без акаунта — лише перегляд": "Hesapsız — yalnızca göz atma",
+ "Розділи й приклад учня; заняття й прогрес — після входу": "Bölümler ve örnek öğrenci; dersler ve ilerleme giriş yaptıktan sonra"
 }
