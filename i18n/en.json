@@ -4337,5 +4337,7 @@
  "Підписка оформлюється через App Store": "Subscriptions are purchased through the App Store",
  "Увійдіть на іншому пристрої — продовжите з того ж місця": "Sign in on another device and pick up where you left off",
  "Перевірка вимови — після входу в акаунт": "Pronunciation check is available after you sign in",
- "Параметри iPhone → Speakavo → Мікрофон → увімкнути, потім перезапустіть Speakavo.": "iPhone Settings → Speakavo → Microphone → turn on, then restart Speakavo."
+ "Параметри iPhone → Speakavo → Мікрофон → увімкнути, потім перезапустіть Speakavo.": "iPhone Settings → Speakavo → Microphone → turn on, then restart Speakavo.",
+ "Пропустити аудіювання?": "Skip listening?",
+ "Ця частина не врахується в рівні.": "This part won’t count towards your level."
 }

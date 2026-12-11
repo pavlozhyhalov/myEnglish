@@ -1,7 +1,7 @@
 // Старт застосунку: тема, авторизація, шапка, маршрути, синхронізація, service worker
 import { BUILD } from './config.js';
 import { initI18n, lang, setLang } from './i18n.js';
-import { S, plural } from './strings.js';
+import { S, plural, nativeApp } from './strings.js';
 import * as store from './store.js';
 import { h, ic, emo } from './ui/dom.js';
 import { initDrawer, toggle as toggleDrawer, setActive as drawerActive, renderProfile } from './ui/drawer.js';
@@ -252,7 +252,10 @@ async function boot() {
   } catch { /* приватний режим */ }
   applyTheme();
 
-  for (const [name, loader] of Object.entries(pages)) route(name, loader);
+  for (const [name, loader] of Object.entries(pages)) {
+    if (name === 'lab' && nativeApp()) continue;   // службова діагностика — лише на сайті; у застосунку iOS її немає (App Review 2.1)
+    route(name, loader);
+  }
   // гість лише переглядає (2026-11-29): заняття — екран «Зареєструйтеся» (js/guest.js)
   setGuard(guestBlocked, guestGate);
   initGuestReader(onRoute, onAuth);

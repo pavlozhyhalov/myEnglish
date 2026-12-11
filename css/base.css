@@ -89,4 +89,5 @@ body.focus-mode .quickbar{transform:translateY(120%);visibility:hidden;transitio
    без виділення підписів і меню довгого натискання, без «гумової» прокрутки всієї сторінки й сірого підсвічування дотику; поля вводу — як завжди */
 html.native{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
 html.native body{overscroll-behavior:none}
+html.native,html.native button,html.native a{touch-action:manipulation}
 html.native input,html.native textarea,html.native [contenteditable="true"]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}

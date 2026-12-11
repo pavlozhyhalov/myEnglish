@@ -4338,5 +4338,7 @@
  "Підписка оформлюється через App Store": "Abonelik App Store üzerinden alınır",
  "Увійдіть на іншому пристрої — продовжите з того ж місця": "Başka bir cihazda giriş yapın, kaldığınız yerden devam edin",
  "Перевірка вимови — після входу в акаунт": "Telaffuz kontrolü giriş yaptıktan sonra kullanılabilir",
- "Параметри iPhone → Speakavo → Мікрофон → увімкнути, потім перезапустіть Speakavo.": "iPhone Ayarlar → Speakavo → Mikrofon → açın, ardından Speakavo’yu yeniden başlatın."
+ "Параметри iPhone → Speakavo → Мікрофон → увімкнути, потім перезапустіть Speakavo.": "iPhone Ayarlar → Speakavo → Mikrofon → açın, ardından Speakavo’yu yeniden başlatın.",
+ "Пропустити аудіювання?": "Dinleme bölümü atlansın mı?",
+ "Ця частина не врахується в рівні.": "Bu bölüm seviyenize sayılmaz."
 }

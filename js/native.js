@@ -25,6 +25,8 @@ export function haptic(kind = 'ok') {
 export function initNative() {
   if (!isNative()) return;
   document.documentElement.classList.add('native');
+  // як нативний: без масштабування сторінки щипком і подвійним дотиком (App Review 4.2)
+  document.querySelector('meta[name="viewport"]')?.setAttribute('content', 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover');
   try {
     plugin('LocalNotifications')?.addListener('localNotificationActionPerformed', (e) => {
       const url = e?.notification?.extra?.url;

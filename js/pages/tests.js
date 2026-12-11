@@ -16,6 +16,7 @@ import { setTitle, setFocus } from '../ui/shell.js';
 import { tx, txPrimary, txGrid, txGroup, txKpis, txRow, txRows, txPill } from '../ui/tiles.js';
 import { levelSection, moreRows, nearRows } from './grammar.js';
 import { loc, t as tt } from '../i18n.js';
+import { confirmSheet } from '../ui/sheet.js';
 
 // Щоб тести не повторювались: що бачили в останніх спробах (зберігається в історії тестів і синхронізується)
 const exKey = (ex) => String(ex.id || ex.prompt || ex.sentence || ex.uk || ex.answer || '').toLowerCase().replace(/\s+/g, ' ').slice(0, 120);
@@ -343,8 +344,9 @@ async function placementTest(view, { quick = false, from = '' } = {}) {
       else listen.lastChild.textContent = `Ще раз (${3 - plays})`;
     } }, ic('speaker-high', { size: 18 }), h('span', 'Прослухати')) : null;
     const instr = s === 'listening' ? 'Прослухайте і оберіть відповідь (не більше трьох разів)' : s === 'reading' ? 'Прочитайте текст і оберіть відповідь' : s === 'vocabulary' ? 'Оберіть слово, що підходить' : 'Оберіть правильний варіант';
-    const noSound = s === 'listening' ? h('button.btn.ghost.sm', { type: 'button', onclick: () => {
-      if (!confirm(tt('Пропустити аудіювання? Ця частина не врахується в рівні.'))) return;
+    const noSound = s === 'listening' ? h('button.btn.ghost.sm', { type: 'button', onclick: async () => {
+      // власна шторка, не системний confirm() (у застосунку iOS системне вікно виглядає як сайт)
+      if (!await confirmSheet('Пропустити аудіювання?', 'Ця частина не врахується в рівні.', 'Пропустити')) return;
       stopSpeech(); run.resp[s] = []; run.noSound = true; run.skill++; run.cur = null; saveRun(run); ask();
     } }, 'Немає звуку — пропустити частину') : null;
     const pairNote = q.group != null && resp.length && resp[resp.length - 1].group === q.group ? txPill('Той самий текст, друге питання') : null;
