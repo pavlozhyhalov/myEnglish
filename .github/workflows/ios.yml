@@ -109,6 +109,11 @@ jobs:
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO archive | tail -30
           # Архів без підпису: підпис для розробки вимагає зареєстрований iPhone у команді (12.12: «Your team has no devices»).
           # Підпис розповсюдження (сертифікат і профіль App Store) робить експорт — хмарний підпис за ключем API, пристрої не потрібні.
+          # Експорт бере права (entitlements) з підпису в архіві: без підпису губиться aps-environment (сповіщення) —
+          # тому застосунок в архіві підписується ad hoc з App.entitlements; експорт замінює підпис і ставить production.
+          codesign --force --sign - --entitlements App/App.entitlements --timestamp=none \
+            $RUNNER_TEMP/App.xcarchive/Products/Applications/App.app
+          codesign -d --entitlements :- $RUNNER_TEMP/App.xcarchive/Products/Applications/App.app
           cat > $RUNNER_TEMP/export.plist <<PLIST
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
