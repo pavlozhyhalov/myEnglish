@@ -27,7 +27,7 @@ import { markUsedWords, MIN_CHATS } from '../usage.js';
 import { redoItems, redoSub, redoPage } from '../redo.js';
 import { loadTopics, topicChips, defaultPick, logTopic, parsePickParam, pickById } from '../topics.js';
 import { lvLabel } from '../level.js';
-import { loc } from '../i18n.js';
+import { loc, t } from '../i18n.js';
 
 export const MODES = [
   { id: 'chat', emoji: 'speech', icon: 'chat-circle-dots', title: 'Вільна розмова', desc: 'Текстом, на будь-яку тему' },
@@ -948,7 +948,7 @@ function chatUI(view, row, { scenario, ask, topic, resumed } = {}) {
     if (user()) setSuggestions(COACH_STARTERS[section]);
   } else if (!resumed && user()) {
     if (ask) send(`Please explain the word or phrase "${ask}": meaning, how and when to use it in everyday situations, 3 natural examples, common collocations and mistakes Ukrainian speakers make with it.`);
-    else if (row.mode === 'explain') list.append(...renderModel({ role: 'model', text: 'Що пояснити? Наприклад: **Чим Present Perfect відрізняється від Past Simple?** Напишіть питання українською або англійською.' }, { actions: false }));
+    else if (row.mode === 'explain') list.append(...renderModel({ role: 'model', text: t('Що пояснити? Наприклад: **Чим Present Perfect відрізняється від Past Simple?** Напишіть питання українською або англійською.') }, { actions: false }));
     else if (row.mode === 'chat' && !topic) { startPanel = buildStart(); list.before(startPanel); }
     else send('', { hidden: true });
   }

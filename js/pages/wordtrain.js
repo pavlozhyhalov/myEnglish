@@ -4,6 +4,7 @@
 // Далі в сесії слово повторюється лише як практика — доки не буде правильної відповіді.
 import { h, ic, emo } from '../ui/dom.js';
 import { plural } from '../strings.js';
+import { t } from '../i18n.js';
 import * as store from '../store.js';
 import * as srs from '../srs.js';
 import { withCards, deckIndex } from '../data.js';
@@ -380,7 +381,7 @@ export async function runTrain(view, { limit = Infinity, onExit, onDone, practic
     const expected = cl ? cl.answer : display(it.card.en).replace(/^to\s+/i, '');
     let hints = 0;
     const letters = L.letterCount(expected);
-    const mask = h('div.wt-mask', { lang: 'en', 'aria-label': `Літер: ${letters}` }, L.maskOf(expected, 0));
+    const mask = h('div.wt-mask', { lang: 'en', 'aria-label': `${t('Літер:')} ${letters}` }, L.maskOf(expected, 0));
     const inp = h('input.input.wt-input', {
       type: 'text', lang: 'en', inputmode: 'text', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', enterkeyhint: 'done',
       'aria-label': 'Ваша відповідь англійською', placeholder: 'Напишіть англійською',

@@ -4075,11 +4075,6 @@
   "file": "js/pages/wordtrain.js"
  },
  {
-  "re": "^Літер: (.+?)$",
-  "src": "Літер: ${letters}",
-  "file": "js/pages/wordtrain.js"
- },
- {
   "re": "^(.+?) (?:пара|пари|пар) за (.+?) с$",
   "src": "${pairs.length} ${plural(pairs.length, 'пара', 'пари', 'пар')} за ${sec.toFixed(1).replace('.', ',')} с",
   "file": "js/pages/wordtrain.js"

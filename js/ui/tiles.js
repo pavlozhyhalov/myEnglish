@@ -2,6 +2,7 @@
 // Правила: дія чи розділ — плитка з іконкою в квадратику; групи — txGroup з підписом великими літерами;
 // одна головна синя дія на екран (txPrimary); цифри — txKpis (по 3 в ряд); списки — txRows з txRow.
 import { h, ic } from './dom.js';
+import { t } from '../i18n.js';
 
 const clsOf = (o) => [o.on && 'on', o.wide && 'wide', o.primary && 'primary', o.tone, o.full && 'full', o.cls].filter(Boolean).map(c => '.' + c).join('');
 
@@ -37,7 +38,7 @@ export function txKpi(o) {
   // довге значення («1004 хв», «12 345») — дрібніший шрифт, щоб не вилазило з плитки на вузькому екрані
   const len = String(o.value).length + (o.unit ? Math.ceil(String(o.unit).length / 2) : 0);
   const n = h('span.tx-n' + (o.tone ? '.' + o.tone : '') + (len > 8 ? '.xlong' : len > 5 ? '.long' : ''), String(o.value), o.unit ? h('small', o.unit) : null);
-  const attrs = { ...(o.attrs || {}), 'aria-label': o.ariaLabel || `${o.label}: ${o.value}${o.unit ? ' ' + o.unit : ''}` };
+  const attrs = { ...(o.attrs || {}), 'aria-label': o.ariaLabel || `${t(o.label)}: ${o.value}${o.unit ? ' ' + o.unit : ''}` };
   return actionEl('.tx.tx-kpi' + (o.cls ? '.' + o.cls : ''), { ...o, attrs }, [n, h('span.tx-s', o.label)]);
 }
 /** Ряд показників (3, або 2/4 — cols) */

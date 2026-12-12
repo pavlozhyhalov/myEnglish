@@ -570,12 +570,13 @@ export async function voiceSession(view, opts = {}) {
     try { warmClient?.close(); } catch { /* */ }
     warmClient = null;
     if (ended) return cleanup;
-    if (['mic', 'mic_missing', 'need_login', 'not_allowed', 'offline'].includes(e.code)) { fail(e); return cleanup; }
+    if (['mic', 'mic_missing', 'need_login', 'not_allowed', 'offline', 'premium', 'premium_feature'].includes(e.code)) { fail(e); return cleanup; }
     switchToFallback(e);
   }
 
   function fail(e) {
     setState('');
+    pttBtn.hidden = true;
     // у тесті рівня — повертаємось у тест (він зарахує «розмову не вдалося оцінити»), інакше — до вчителя
     const back = () => { if (opts.onFinish) { ended = true; cleanup(); opts.onFinish(row); } else go('/tutor', { replace: true }); };
     // «Спробувати ще раз» — нове вікно з тими самими налаштуваннями (знову старт по тапу — вимога iOS)
@@ -585,6 +586,12 @@ export async function voiceSession(view, opts = {}) {
     if (e.code === 'need_login') {
       notice.replaceChildren(h('div.vc-fail', txLogin('Голосова розмова — після входу', 'AI-вчитель працює через захищений сервер, тому потрібен акаунт.')));
       controls.replaceChildren(backRow);
+      return;
+    }
+    // без підписки AI немає (2026-12-08): не «спробувати ще раз», а шлях до тарифів
+    if (e.code === 'premium' || e.code === 'premium_feature') {
+      notice.replaceChildren(h('div.vc-fail', txResult({ icon: 'star', tone: 'accent', label: 'Голосова розмова', title: 'Потрібна підписка', sub: aiErrorText(e) })));
+      controls.replaceChildren(txPrimary({ icon: 'star', label: 'Усі плани', href: '#/premium' }), backRow);
       return;
     }
     const micErr = e.code === 'mic' || e.code === 'mic_missing';
@@ -605,7 +612,7 @@ export async function voiceSession(view, opts = {}) {
     const why = err?.code === 'quota' ? (err.message || S.err.quota) : err?.code === 'no_key' ? S.err.noKey : `Live недоступний${err?.message ? ` (${String(err.message).slice(0, 80)})` : ''} — перемкнулись на режим «рація».`;
     // перехід на «рацію» — інформація, а не помилка (помилки квоти/ключа нижче йдуть у fail)
     notice.replaceChildren(h('div.notice', why), h('div.xs.dim', { style: { marginTop: '6px' } }, 'Утримуйте кнопку, говоріть, відпустіть — вчитель відповість голосом.'));
-    if (err?.code === 'quota' || err?.code === 'no_key' || err?.code === 'not_allowed') { fail(err); return; }
+    if (['quota', 'no_key', 'not_allowed', 'premium', 'premium_feature'].includes(err?.code)) { fail(err); return; }
     setState('Режим «рація»');
     pttBtn.hidden = false;
     controls.replaceChildren(ctrl('lightbulb', 'Підказка', hint), ctrl('clock', 'Повільніше', slower), ctrl('stop', 'Завершити', () => finish(), '.stop'));
