@@ -1,6 +1,6 @@
 # App Review Information — нотатки для перевірки Apple
 
-Редакція 2026-12-11 (тарифи: без підписки — без AI і без збереження; Plus — без звіту, аналізу й іспиту). Куди: App Store Connect → застосунок → версія → **App Review Information**.
+Редакція 2026-12-12 (аудит готовності: шляхи звірено з кодом; Notes — 3909 символів, з варіантом «за запрошенням» — 3930, ліміт 4000). Куди: App Store Connect → застосунок → версія → **App Review Information**.
 
 | Поле | Що вписати |
 |---|---|
@@ -46,7 +46,7 @@ AGE 18+
 The app is for adults only (Google Gemini API terms). Sign-up asks for the date of birth and separate consents (Terms, Privacy Policy, 18+); under-18s cannot register.
 
 SUBSCRIPTIONS (In-App Purchase)
-- Without a subscription the course can be browsed and tried, but progress is not saved and the AI tutor is off; a new account gets a short trial with a small AI allowance (what is saved in the trial stays). Plus (monthly), Premium and Max (monthly or yearly; 1-week free trial) are auto-renewable subscriptions in one group. Plus: AI conversations, chat and checking. Premium and Max: also the monthly progress report (with PDF), AI analysis with a 14-day plan and the level exam; tiers also differ in monthly tutor time (a "Teacher's energy" bar, no numbers). The current tier is shown in the side menu and in Settings. "+30 min" is a consumable: extra voice time this month.
+- Without a subscription the course can be browsed and tried, but progress is not saved and the AI tutor is off; a new account gets a short trial with a small AI allowance (what is saved in the trial stays). Plus (monthly), Premium and Max (monthly or yearly; 1-week free trial) are auto-renewable subscriptions in one group. Plus: AI conversations, chat and checking. Premium and Max: also the monthly progress report (with PDF), AI analysis with a 14-day plan and the level exam; tiers also differ in monthly tutor time (a "Teacher's energy" bar, no numbers). "+30 min" is a consumable: extra voice time this month.
 - Where: side menu → plan badge under your name (e.g. "Premium ›"), Settings → Plan, or Tutor → under "Teacher's energy".
 - The subscription screen shows App Store prices and periods, auto-renewal terms, Terms and Privacy links, and "Restore purchases".
 - Purchases are verified on our server (StoreKit 2 signed transactions, Server Notifications V2).
@@ -91,4 +91,5 @@ Without signing in, all sections can be browsed with a sample learner ("Preview 
 | 1.2 AI-контент | «Поскаржитися» на відповідь вчителя (є з 07.12), фільтр `SAFETY` і тем (`scope.ts`), позначка «AI» |
 | 2.5.14 запис голосу | мікрофон лише після «Почати розмову», видимий індикатор розмови, кнопка завершення |
 | 4.2 «лише веб-обгортка» | нативне: StoreKit 2, APNs, локальні нагадування, фонове аудіо («Слухати в дорозі»), мікрофон з Live-голосом, тактильний відгук; картки й уроки працюють без мережі |
+| 2.1 збій на iPad | застосунок лише для iPhone (`TARGETED_DEVICE_FAMILY = 1`), але Apple може перевіряти на iPad у режимі сумісності — у TestFlight відкрити й на iPad: вхід, голос, Premium |
 | 2.3.8 / 4.0 скріншоти | скріншоти — справжні екрани застосунку (`scripts/appstore-screens.mjs`) |

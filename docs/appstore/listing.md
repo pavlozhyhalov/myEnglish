@@ -56,7 +56,7 @@ STEP BY STEP, A1 TO C1
 READ, LISTEN AND PLAY
 • Graded texts, classic short stories and full books with tap-to-translate
 • Listening dialogues, dictation and pronunciation practice with natural voices
-• Word games: Word of the day, Error detective, Quick translate and more
+• Word games: Word of the day, Mistake detective, Quick translation and more
 
 LEARN TOGETHER
 • Chat with friends in English — the tutor quietly suggests better phrasing
@@ -420,4 +420,4 @@ Speakavo — полный курс английского, построенны�
 
 Назви рівнів і короткі описи 7 мовами — `docs/owner/appstore-subscriptions.html` (крок 12). Назва групи підписок — «Speakavo».
 Для кожного продукту в **Review Information** — скріншот екрана покупки без підпису — `docs/appstore/screens/en-iap-review.png` (1320×2868, однаковий для всіх продуктів; перезняти: `node scripts/appstore-screens.mjs en premium`) і рядок:
-«Plus: AI tutor conversations, chat and checking. Premium and Max: also the monthly progress report, AI analysis and the level exam; tiers also differ in monthly tutor time. Without a subscription progress is not saved and the AI tutor is off. Restore Purchases: Settings → Premium → Restore Purchases.»
+«Plus: AI tutor conversations, chat and checking. Premium and Max: also the monthly progress report, AI analysis and the level exam; tiers also differ in monthly tutor time. Without a subscription progress is not saved and the AI tutor is off. Restore purchases: Settings → Plan → Restore purchases.»

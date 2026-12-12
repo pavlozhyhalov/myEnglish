@@ -42,7 +42,7 @@ Location (Precise/Coarse) — ні (місто, якщо учень сам вп�
 Browsing History; Search History — ні (пошук людей за іменем не зберігається); Phone Number; Physical Address; Gameplay Content; Emails or Text Messages
 (у сенсі пошти/SMS пристрою) — ні; Advertising Data — ні. Дата народження під час реєстрації **не зберігається** — лише позначка «перевірено» (`terms.ageCheck`).
 
-## Маніфест `PrivacyInfo.xcprivacy` (перевірено 2026-12-05)
+## Маніфест `PrivacyInfo.xcprivacy` (перевірено 2026-12-05, звірено з кодом 2026-12-12)
 
 - `NSPrivacyTracking` — false, `NSPrivacyTrackingDomains` — порожньо.
 - `NSPrivacyCollectedDataTypes` — 13 типів з таблиці вище (2026-12-05 додано Purchase History, Device ID, Other Usage Data, Other Diagnostic Data).
