@@ -618,7 +618,7 @@ body.has-subnav main#view{padding-top:calc(var(--header-h) + var(--safe-t) + 60p
 }
 /* Позначка «AI» біля згенерованого (AI Act ст. 50) */
 .ai-badge{display:inline-block;font:600 .62rem/1.5 var(--font-body,Onest),sans-serif;letter-spacing:.04em;color:var(--ink-dim);border:1px solid var(--line-strong);border-radius:5px;padding:0 4px;margin:0 6px 0 0;vertical-align:1px}
-.msg.ai > .ai-badge{float:right;margin:0 0 2px 8px}
+.msg.ai > .ai-badge,.dy-fb > .ai-badge{float:right;margin:0 0 2px 8px}
 .ch-tutor-name .ai-badge{margin-left:6px}
 
 

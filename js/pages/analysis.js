@@ -1,6 +1,6 @@
 // Аналіз: чесна картина навчання з локальних даних (без AI) + глибокий аналіз від вчителя (дія tutor 'analysis')
 // і вхід у «Консультацію» (режим вчителя 'coach') з кожного розділу.
-import { h, ic } from '../ui/dom.js';
+import { h, ic, aiBadge } from '../ui/dom.js';
 import { tx, txPrimary, txKpis, txRow, txRows, txLogin } from '../ui/tiles.js';
 import { premiumRow } from '../ui/premiumlock.js';
 import { hasPremiumFeature } from '../freeze.js';
@@ -112,7 +112,7 @@ function deepCard(A) {
       bits.push(...result(c.data));
       const d = ageDays(c);
       const changed = c.digestHash && c.digestHash !== digestHash(digest(A));
-      bits.push(h('div.row.wrap.an-meta',
+      bits.push(h('div.row.wrap.an-meta', { 'data-ai': 'generated' }, aiBadge(),
         h('span.xs.dim.grow', `${d === 0 ? 'Оновлено сьогодні' : `Оновлено ${d} ${plural(d, 'день', 'дні', 'днів')} тому`}${changed && d > 0 ? ' · відтоді дані змінилися' : ''}`),
         user() ? (sameDay(c)
           ? h('span.xs.dim', 'Оновити можна завтра')

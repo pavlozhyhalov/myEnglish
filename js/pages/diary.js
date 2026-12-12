@@ -1,7 +1,7 @@
 // Щоденник: щоденний запис про свій день (голосом або текстом) → виправлення, природніша версія, помилки, корисні слова.
 // Записи зберігаються в tutor_chats (mode 'diary'): синхронізація, історія і deleteChat (час і помилки) — як у розмов.
 // Текст запису й результат лежать у summary (messages сервер чистить через 30 днів, summary — ні).
-import { h, ic, emo, fmtMin } from '../ui/dom.js';
+import { h, ic, emo, fmtMin, aiBadge } from '../ui/dom.js';
 import { S, plural } from '../strings.js';
 import * as store from '../store.js';
 import * as srs from '../srs.js';
@@ -309,7 +309,7 @@ function entryView(view, id) {
         { value: nMis, label: plural(nMis, 'помилка', 'помилки', 'помилок'), tone: nMis ? 'warn' : 'good' },
         { value: fmtMin(row.seconds || 0), label: 'на запис' },
       ])));
-    if (s.feedback_uk) blocks.push(txGroup('Відгук вчителя', h('section.gx-card.dy-fb', md(s.feedback_uk))));
+    if (s.feedback_uk) blocks.push(txGroup('Відгук вчителя', h('section.gx-card.dy-fb', { 'data-ai': 'generated' }, aiBadge(), md(s.feedback_uk))));
     blocks.push(correctionCard(text, s.corrected || text, nMis));
     if (s.natural) blocks.push(txGroup('Як написав би носій мови', h('section.gx-card.dy-nat',
       h('div.grow.dy-pre', { lang: 'en' }, s.natural),

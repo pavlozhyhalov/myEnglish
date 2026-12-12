@@ -121,7 +121,7 @@ export default function settings(view) {
     txRows([
       txRow({ icon: 'user', label: 'Акаунт', sub: user() ? user().email : 'Увійти або створити акаунт', href: '#/auth' }),
       txRow({ icon: 'star', label: 'Тариф', sub: tierNow() ? TIER_NAME[tierNow()] : 'Plus, Premium і Max', href: '#/premium' }),
-      txRow({ icon: 'question', label: 'Підтримка', sub: 'Пошта, телефон, написати в застосунку', href: '#/support' })]),
+      txRow({ icon: 'question', label: 'Підтримка', sub: 'Пошта або повідомлення в застосунку', href: '#/support' })]),
     h('div.stack', moreRow, more)));
 }
 

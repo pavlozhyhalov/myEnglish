@@ -509,7 +509,7 @@ function accountView(view, u) {
         loginView(view, 'in');
       } })]), changeBox]),
     txGroup('Інше', txRows([
-      txRow({ icon: 'question', label: 'Підтримка', sub: 'Пошта, телефон, написати в застосунку', href: '#/support' }),
+      txRow({ icon: 'question', label: 'Підтримка', sub: 'Пошта або повідомлення в застосунку', href: '#/support' }),
       txRow({ icon: 'info', label: 'Про застосунок', sub: 'Документи, ліцензії, AI', href: '#/about' }),
       txRow({ icon: 'trash', cls: 'ch-danger', label: 'Видалити акаунт', sub: 'Назавжди — усі дані й файли', onclick: () => deleteSheet(view, u) })]))));
 }

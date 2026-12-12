@@ -1,6 +1,6 @@
 // Тренажер плавності (#/fluency): головна тренажера, «4-3-2» (#/fluency/432), фрази «замість uh» (#/fluency/gambits),
 // тренування «почни з фрази» (#/fluency/drill). Метрики й запис — js/fluency.js; AI — лише транскрипція й один відгук.
-import { h, ic } from '../ui/dom.js';
+import { h, ic, aiBadge } from '../ui/dom.js';
 import { plural, nativeApp, NATIVE_MIC } from '../strings.js';
 import { tutor, aiErrorText } from '../ai.js';
 import { speak, stop as stopSpeech, blobToBase64 } from '../speech.js';
@@ -506,7 +506,7 @@ function renderFeedback(fb, res) {
   const better = Array.isArray(res.better) ? res.better.filter(b => b?.from && b?.to) : [];
   const gambits = Array.isArray(res.gambits) ? res.gambits.filter(g => typeof g === 'string' && g.trim()) : [];
   fill(fb,
-    res.summary_uk ? h('p.fl-sumtext', String(res.summary_uk)) : h('p.small.dim', 'Вчитель не дав коментаря — подивіться на цифри вище.'),
+    res.summary_uk ? h('p.fl-sumtext', { 'data-ai': 'generated' }, aiBadge(), String(res.summary_uk)) : h('p.small.dim', 'Вчитель не дав коментаря — подивіться на цифри вище.'),
     better.length ? h('div.stack', { style: { gap: '8px' } },
       h('h3.tx-label.fl-sublbl', 'Як сказати плавніше'),
       better.map(b => h('div.fl-better',

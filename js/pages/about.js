@@ -182,5 +182,5 @@ export default function about(view, r) {
       txRow({ icon: 'sparkle', label: 'Як працює AI-вчитель', href: '#/about/ai' }),
       txRow({ icon: 'book-open', label: 'Ліцензії', href: '#/about/licenses' })])),
     txGroup('Зв\'язок', txRows([
-      txRow({ icon: 'question', label: 'Підтримка', sub: 'Пошта, телефон, написати в застосунку', href: '#/support' })]))));
+      txRow({ icon: 'question', label: 'Підтримка', sub: 'Пошта або повідомлення в застосунку', href: '#/support' })]))));
 }
