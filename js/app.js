@@ -266,7 +266,7 @@ async function boot() {
     const sec = sectionFor(r.path);
     // розділ із вкладками (Картки · Словник…) — у шапці назва пункту меню («Слова»), вкладки під нею
     const grouped = sec && tabsetOf(sec.id) && r.path === (sec.href.replace(/^#/, '').split('?')[0] || '/') ? menuItemOf(sec.id) : null;
-    setTitle(r.name === 'home' ? S.app : grouped ? grouped.label : sec ? sec.long : (S.nav[r.name] || S.app));
+    setTitle(r.name === 'home' || (r.name === 'lab' && nativeApp()) ? S.app : grouped ? grouped.label : sec ? sec.long : (S.nav[r.name] || S.app));
     drawerActive(sec ? sec.id : '');
     qbActive(sec ? sec.id : r.name);
     document.body.classList.remove('focus-mode');
