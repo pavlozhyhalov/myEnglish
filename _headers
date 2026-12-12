@@ -1,14 +1,4 @@
 # Cloudflare Pages: без no-transform Cloudflare сам вставляє в сторінки скрипт веб-аналітики (static.cloudflareinsights.com),
 # якого немає в Політиці приватності й який блокує CSP (помилка в консолі). no-transform забороняє будь-які зміни сторінок на краю.
-/
-  Cache-Control: public, max-age=0, must-revalidate, no-transform
-/index.html
-  Cache-Control: public, max-age=0, must-revalidate, no-transform
-/support
-  Cache-Control: public, max-age=0, must-revalidate, no-transform
-/support.html
-  Cache-Control: public, max-age=0, must-revalidate, no-transform
-/unsubscribe
-  Cache-Control: public, max-age=0, must-revalidate, no-transform
-/unsubscribe.html
+/*
   Cache-Control: public, max-age=0, must-revalidate, no-transform
