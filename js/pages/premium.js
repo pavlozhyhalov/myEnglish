@@ -7,7 +7,7 @@ import { txGroup, txRow, txRows, txPrimary, txResult, txLogin, tx, txPill } from
 import { toast } from '../ui/toast.js';
 import { user } from '../supa.js';
 import { loc, t } from '../i18n.js';
-import { PREMIUM, canBuy, isNative, storePrices, buy, restore, myPlan, mySubscription, tierOf } from '../premium.js';
+import { PREMIUM, canBuy, isNative, storePrices, buy, restore, myPlan, mySubscription, tierOf, manageSubscriptions } from '../premium.js';
 import { checkAdmin } from './admin.js';
 
 // усе, що вміє AI-вчитель; 4-й елемент true — лише Premium і Max (власник 2026-12-09), решта — в усіх платних рівнях
@@ -87,7 +87,7 @@ export default function premium(view) {
           end: h('span.small', prices[PREMIUM.voice30].price), onclick: async () => {
             try { await buy(PREMIUM.voice30); toast('Додано 30 хвилин розмови'); } catch { toast('Покупку не завершено'); }
           } }) : null,
-        founder ? null : txRow({ icon: 'gear-six', label: 'Керувати підпискою', sub: 'Змінити план або скасувати — в App Store', href: PREMIUM.manageUrl, attrs: { target: '_blank', rel: 'noopener' } }),
+        founder ? null : txRow({ icon: 'gear-six', label: 'Керувати підпискою', sub: 'Змінити план або скасувати — в App Store', onclick: () => manageSubscriptions() }),
         restoreRow(prices)].filter(Boolean))),
       txGroup('Що входить', featureList())));
   }

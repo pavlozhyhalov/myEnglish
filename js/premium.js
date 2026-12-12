@@ -27,7 +27,7 @@ export const PREMIUM = {
 };
 
 export const isNative = () => !!window.Capacitor?.isNativePlatform?.();
-/** Нативний модуль покупок (StoreKit). Ще не підключено — до того покупка недоступна, сторінка показує «Скоро». */
+/** Нативний модуль покупок (StoreKit); без нього (сайт) покупка недоступна */
 const iap = () => window.Capacitor?.Plugins?.SpeakavoPurchases || null;
 export const canBuy = () => PREMIUM.enabled && isNative() && !!iap();
 
@@ -79,6 +79,13 @@ export function initPurchases() {
 
 /** Купити: StoreKit → підписана транзакція → сервер перевіряє й записує subscriptions. Повертає true, якщо рівень активний.
  *  Скасування й «Запитати дозвіл» (Ask to Buy) — false без помилки; покупка після дозволу прийде подією transaction */
+/** «Керувати підпискою»: системне вікно iOS поверх застосунку (StoreKit); без нього (старіша збірка, сайт) — сторінка підписок App Store */
+export async function manageSubscriptions() {
+  const p = iap();
+  if (p) { try { await p.manage(); return; } catch { /* метод відсутній у збірці — посилання нижче */ } }
+  window.open(PREMIUM.manageUrl, '_blank', 'noopener');
+}
+
 export async function buy(productId) {
   const p = iap();
   if (!p) throw new Error('unavailable');

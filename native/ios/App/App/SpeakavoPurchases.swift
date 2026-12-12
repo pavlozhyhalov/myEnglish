@@ -13,6 +13,7 @@ import Capacitor
 //  restore()                       → {transactions:[{jws, transactionId, productId}]} (AppStore.sync + чинні підписки)
 //  pending()                       → {transactions:[…]} незавершені транзакції
 //  finish({transactionId})         → {finished}
+//  manage()                        → {shown} — системне вікно «Керувати підписками» поверх застосунку (StoreKit, iOS 15+)
 //  подія "transaction"             → {jws, transactionId, productId} (продовження, покупка на іншому пристрої, повернення…)
 @objc(SpeakavoPurchasesPlugin)
 public class SpeakavoPurchasesPlugin: CAPPlugin, CAPBridgedPlugin {
@@ -23,7 +24,8 @@ public class SpeakavoPurchasesPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "purchase", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "restore", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "pending", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "finish", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "finish", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "manage", returnType: CAPPluginReturnPromise)
     ]
 
     private var updatesTask: Task<Void, Never>?
@@ -197,6 +199,21 @@ public class SpeakavoPurchasesPlugin: CAPPlugin, CAPBridgedPlugin {
                 }
             }
             call.resolve(["finished": false])
+        }
+    }
+
+    @objc func manage(_ call: CAPPluginCall) {
+        Task { @MainActor in
+            guard let scene = self.bridge?.viewController?.view.window?.windowScene else {
+                call.reject("No window", "manage")
+                return
+            }
+            do {
+                try await AppStore.showManageSubscriptions(in: scene)
+                call.resolve(["shown": true])
+            } catch {
+                call.reject("Manage unavailable", "manage", error)
+            }
         }
     }
 }
