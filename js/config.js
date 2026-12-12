@@ -3,12 +3,12 @@
 // Перемикачі дня запуску (2026-12-09; порядок — docs/owner/appstore-submit.pdf, docs/legal/subscription-launch-draft.md). subscriptions — покупки App Store і розділ «Підписка й ціна» в Умовах і Політиці;
 // geminiPaid — платний ключ Gemini (Політика без застереження про безкоштовний тариф). Будь-який перемикач → docsVersion = дата ввімкнення
 // (нова редакція документів, усі учні один раз підтверджують її); увімкнули другий пізніше — дату docsVersion знову підняти.
-export const LAUNCH = { subscriptions: false, geminiPaid: false, docsVersion: '2026-12-15' };
+export const LAUNCH = { subscriptions: false, geminiPaid: true, docsVersion: '2026-12-12' };
 
 // Версія застосунку для людей — та сама, що MARKETING_VERSION у native/ios (перевіряє .github/workflows/checks.yml)
 export const APP_VERSION = '1.0';
 
-export const BUILD = '20261212023048';
+export const BUILD = '20261212153251';
 
 // Supabase (окремий проєкт myEnglish — внутрішня назва). Publishable-ключ публічний за задумом:
 // доступ до даних обмежує RLS (кожен бачить лише свої рядки); AI — будь-якому користувачу, що увійшов, з денними лімітами на кожного.

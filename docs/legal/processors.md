@@ -5,7 +5,7 @@
 | Процесор | Що обробляє | Де | DPA | Передача за межі ЄС | Дія |
 |---|---|---|---|---|---|
 | **Supabase Inc.** | база, файли, функції | AWS eu-central-1 (Франкфурт) | supabase.com/legal/dpa (версія 2 від 2026-12-01) — входить в умови автоматично, окремий підпис не потрібен; TIA — Trust Center | субпроцесори в США (DPF/SCC) | ✅ 06.12 |
-| **Google LLC** (Gemini API) | тексти, мовлення, озвучення | глобально | «Gemini API Additional Terms» + Google Cloud Data Processing Addendum (діє для платного тарифу) | так (DPF, SCC) | ⏳ **увімкнути оплату** (на безкоштовному тарифі Google — не процесор, а сам використовує дані; для ЄС дозволено лише платне) — DPA діє з платним тарифом автоматично |
+| **Google LLC** (Gemini API) | тексти, мовлення, озвучення | глобально | «Gemini API Additional Terms» + Google Cloud Data Processing Addendum (діє для платного тарифу) | так (DPF, SCC) | ✅ платний тариф з 12.12.2026 (Paid Tier, передоплата) — DPA діє автоматично; Google — процесор, дані не використовує для навчання моделей |
 | **Cloudflare Inc.** (R2) | зашифровані резервні копії, файли | R2 з юрисдикцією ЄС | cloudflare.com/cloudflare-customer-dpa — входить в умови самообслуговування автоматично | DPF, SCC | ✅ (бакет `speakavo-backups`, юрисдикція ЄС, 29.11) |
 | **GitHub Inc.** (Microsoft) | Pages — стара адреса на час переїзду (IP у журналах), Actions (транзит зашифрованих копій) | США | GitHub Data Protection Agreement — входить у умови для організацій / Customer Terms | DPF, SCC | ✅ (після домену — переглянути хостинг) |
 | **Apple Inc.** | APNs (адреса пристрою), App Store | США/ЄС | Apple Developer Program License Agreement (Schedule 2/3, Apple як агент продажу) | DPF | ⏳ при реєстрації Apple Developer |
