@@ -105,15 +105,16 @@ jobs:
           BUILD_NO=$(date -u +%Y%m%d%H%M)
           xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphoneos \
             -destination 'generic/platform=iOS' -archivePath $RUNNER_TEMP/App.xcarchive \
-            DEVELOPMENT_TEAM=$APPLE_TEAM_ID CODE_SIGN_STYLE=Automatic CURRENT_PROJECT_VERSION=$BUILD_NO \
-            -allowProvisioningUpdates -authenticationKeyPath ~/.appstoreconnect/private_keys/AuthKey_$ASC_KEY_ID.p8 \
-            -authenticationKeyID $ASC_KEY_ID -authenticationKeyIssuerID $ASC_ISSUER_ID archive | tail -30
+            DEVELOPMENT_TEAM=$APPLE_TEAM_ID CURRENT_PROJECT_VERSION=$BUILD_NO \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO archive | tail -30
+          # Архів без підпису: підпис для розробки вимагає зареєстрований iPhone у команді (12.12: «Your team has no devices»).
+          # Підпис розповсюдження (сертифікат і профіль App Store) робить експорт — хмарний підпис за ключем API, пристрої не потрібні.
           cat > $RUNNER_TEMP/export.plist <<PLIST
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
           <plist version="1.0"><dict>
             <key>method</key><string>app-store-connect</string>
-            <key>destination</key><string>upload</string>
+            <key>destination</key><string>export</string>
             <key>teamID</key><string>$APPLE_TEAM_ID</string>
             <key>signingStyle</key><string>automatic</string>
           </dict></plist>
@@ -122,3 +123,8 @@ jobs:
             -exportPath $RUNNER_TEMP/export -allowProvisioningUpdates \
             -authenticationKeyPath ~/.appstoreconnect/private_keys/AuthKey_$ASC_KEY_ID.p8 \
             -authenticationKeyID $ASC_KEY_ID -authenticationKeyIssuerID $ASC_ISSUER_ID | tail -30
+          IPA=$(ls $RUNNER_TEMP/export/*.ipa); echo "IPA: $IPA"
+          rm -rf $RUNNER_TEMP/ipa && mkdir $RUNNER_TEMP/ipa && unzip -q "$IPA" -d $RUNNER_TEMP/ipa
+          ENT=$(codesign -d --entitlements :- $RUNNER_TEMP/ipa/Payload/App.app 2>/dev/null); echo "$ENT"
+          echo "$ENT" | grep -q 'aps-environment' || { echo "::error::У підписаному застосунку немає aps-environment — сповіщення не працюватимуть"; exit 1; }
+          xcrun altool --upload-app -f "$IPA" -t ios --apiKey $ASC_KEY_ID --apiIssuer $ASC_ISSUER_ID
