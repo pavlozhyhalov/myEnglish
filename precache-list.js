@@ -1,7 +1,7 @@
 // Згенеровано scripts/bump.sh — не редагувати вручну
 // шлях → хеш вмісту (sha256, 12 символів)
 self.PRECACHE = {
-  './': 'd19fa005b79b', './index.html': 'd19fa005b79b', './manifest.webmanifest': '0082024b6745',
+  './': '98643c04a4e8', './index.html': '98643c04a4e8', './manifest.webmanifest': '0082024b6745',
   './assets/icons/apple-touch-icon.png': '3c589cf0dd42',
   './assets/icons/badge-96.png': '01c5d0ea20fa',
   './assets/icons/icon-192.png': 'e978f40a2815',
@@ -312,7 +312,7 @@ self.PRECACHE = {
   './js/app.js': '75baceeccc3f',
   './js/audiosession.js': '559af3ef813b',
   './js/chat.js': 'cee62245f3b9',
-  './js/config.js': 'e2a3e3caab30',
+  './js/config.js': 'c1d9ac54a692',
   './js/consent.js': 'c4b3f24bb231',
   './js/course.js': '5926fcc9bb52',
   './js/daily.js': '72958da960d9',
@@ -371,7 +371,7 @@ self.PRECACHE = {
   './js/pages/listening.js': '205e76564e76',
   './js/pages/mistakes.js': '294013ea1f7e',
   './js/pages/phrases.js': '4baeb92bd16c',
-  './js/pages/premium.js': '04ab7cd8ea18',
+  './js/pages/premium.js': '5cbfc842f128',
   './js/pages/profile.js': '687b69d11a6e',
   './js/pages/progress.js': 'e81588610001',
   './js/pages/pronunciation.js': '50d7700ad613',
@@ -390,7 +390,7 @@ self.PRECACHE = {
   './js/pdfreport.js': '31cce17f8c67',
   './js/phrases.js': '4350ec633fed',
   './js/placement.js': '38b20c0a1013',
-  './js/premium.js': '6b1b40cb22c4',
+  './js/premium.js': '1416b0300915',
   './js/push.js': 'b7e8c75d6c7d',
   './js/redo.js': '69a76aae6f4e',
   './js/review.js': '01f50eb56c6c',

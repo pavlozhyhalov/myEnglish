@@ -70,6 +70,7 @@ export default function premium(view) {
     const until = sub?.expires_at ? new Date(sub.expires_at).toLocaleDateString(loc(), { day: 'numeric', month: 'long', year: 'numeric' }) : null;
     // перші учні (до запуску платних планів) — пожиттєвий Premium (власник 2026-11-30, міграція 0058)
     const founder = sub?.product_id === 'founder_lifetime';
+    const appStoreSub = /^com\.speakavo\.app\./.test(sub?.product_id || '');
     const tier = PREMIUM.tiers.find(x => x.id === tierOf(sub?.product_id)) || PREMIUM.tiers[1];
     const higher = PREMIUM.tiers.filter(x => x.power > tier.power);
     view.replaceChildren(h('div.stack-lg.pm',
@@ -85,9 +86,11 @@ export default function premium(view) {
         // «+30 хв» (разова покупка, власник 2026-11-30: «як хотітимуть збільшити — доплатять»); App Review 2.1 — покупку видно в застосунку
         PREMIUM.enabled && canBuy() && prices?.[PREMIUM.voice30]?.price ? txRow({ icon: 'microphone', label: 'Ще 30 хвилин розмови', sub: 'Жива розмова — до кінця цього місяця',
           end: h('span.small', prices[PREMIUM.voice30].price), onclick: async () => {
-            try { await buy(PREMIUM.voice30); toast('Додано 30 хвилин розмови'); } catch { toast('Покупку не завершено'); }
+            try { const r = await buy(PREMIUM.voice30); if (r === 'done') toast('Додано 30 хвилин розмови'); else if (r === 'pending') toast('Покупка чекає підтвердження'); }
+            catch { toast('Покупку не завершено'); }
           } }) : null,
-        founder ? null : txRow({ icon: 'gear-six', label: 'Керувати підпискою', sub: 'Змінити план або скасувати — в App Store', onclick: () => manageSubscriptions() }),
+        // лише справжня підписка App Store: у службового (демо для Apple) і пожиттєвого доступу вікно Apple порожнє
+        appStoreSub ? txRow({ icon: 'gear-six', label: 'Керувати підпискою', sub: 'Змінити план або скасувати — в App Store', onclick: () => manageSubscriptions() }) : null,
         restoreRow(prices)].filter(Boolean))),
       txGroup('Що входить', featureList())));
   }
@@ -95,7 +98,12 @@ export default function premium(view) {
   // Apple 3.1.1 — «Відновити покупки» на екрані покупки і з активним рівнем
   function restoreRow(prices) {
     return isNative() ? txRow({ icon: 'arrow-clockwise', label: 'Відновити покупки', sub: 'Якщо підписку вже оплачено з цього Apple ID', onclick: async () => {
-      try { toast(await restore() ? 'Підписку відновлено' : 'Активних покупок не знайдено'); if (await myPlan() === 'premium') paintActive(await mySubscription(), prices); }
+      try {
+        const n = await restore();
+        if (n === null) return;   // закрили вікно Apple ID — без повідомлення
+        toast(n > 0 ? 'Підписку відновлено' : 'Активних покупок не знайдено');
+        if (n > 0 && await myPlan({ force: true }) === 'premium') paintActive(await mySubscription(), prices);
+      }
       catch { toast('Не вдалося відновити — спробуйте пізніше'); }
     } }) : null;
   }
@@ -141,7 +149,11 @@ export default function premium(view) {
       : ready
       ? txPrimary({ icon: 'star', label: 'Оформити підписку', sub: priceLine(), onclick: async () => {
           if (busy) return; busy = true;
-          try { if (await buy(pid())) { toast('Підписку оформлено'); paintActive(await mySubscription(), prices); } }
+          try {
+            const r = await buy(pid());
+            if (r === 'pending') toast('Покупка чекає підтвердження');
+            else if (r === 'done') { toast('Підписку оформлено'); if (await myPlan({ force: true }) === 'premium') paintActive(await mySubscription(), prices); }
+          }
           catch { toast('Покупку не завершено'); }
           finally { busy = false; }
         } })

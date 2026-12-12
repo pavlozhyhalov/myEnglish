@@ -62,8 +62,10 @@ async function deliver(t) {
 /** Незавершені транзакції (покупка без мережі, «Запитати дозвіл», продовження) — на сервер */
 async function flushPending() {
   const p = iap();
-  if (!p || !user()) return;
-  try { for (const t of (await p.pending())?.transactions || []) await deliver(t); } catch { /* наступного разу */ }
+  if (!p || !user()) return 0;
+  let n = 0;
+  try { for (const t of (await p.pending())?.transactions || []) if (await deliver(t)) n++; } catch { /* наступного разу */ }
+  return n;
 }
 let listening = false;
 /** Слухач StoreKit (продовження, покупка на іншому пристрої, повернення) і доставка незавершених; викликається при завантаженні модуля й після входу */
@@ -77,8 +79,6 @@ export function initPurchases() {
   flushPending();
 }
 
-/** Купити: StoreKit → підписана транзакція → сервер перевіряє й записує subscriptions. Повертає true, якщо рівень активний.
- *  Скасування й «Запитати дозвіл» (Ask to Buy) — false без помилки; покупка після дозволу прийде подією transaction */
 /** «Керувати підпискою»: системне вікно iOS поверх застосунку (StoreKit); без нього (старіша збірка, сайт) — сторінка підписок App Store */
 export async function manageSubscriptions() {
   const p = iap();
@@ -86,26 +86,35 @@ export async function manageSubscriptions() {
   window.open(PREMIUM.manageUrl, '_blank', 'noopener');
 }
 
+/** Купити: StoreKit → підписана транзакція → сервер перевіряє й записує subscriptions.
+ *  Повертає 'done' (сервер прийняв), 'cancelled' (учень закрив вікно Apple — без повідомлення) або 'pending'
+ *  («Запитати дозвіл» / підтвердження банку — покупка прийде подією transaction після дозволу). Збій — виняток */
 export async function buy(productId) {
   const p = iap();
   if (!p) throw new Error('unavailable');
   if (!user()) throw new Error('need_login');
   let r;
   try { r = await p.purchase({ id: productId, appAccountToken: user().id }); }
-  catch (e) { if (e?.code === 'cancelled') return false; throw e; }
-  if (!r?.jws) return false;
-  await deliver(r);
-  return (await myPlan({ force: true })) === 'premium';
+  catch (e) { if (e?.code === 'cancelled') return 'cancelled'; throw e; }
+  if (r?.pending) return 'pending';
+  if (!r?.jws) throw new Error('no_transaction');
+  if (!(await deliver(r))) throw new Error('not_verified');
+  return 'done';
 }
 
-/** Відновити покупки (Apple 3.1.1 — обов'язкова кнопка): AppStore.sync → чинні підписки → сервер */
+/** Відновити покупки (Apple 3.1.1 — обов'язкова кнопка): AppStore.sync → чинні підписки → сервер.
+ *  Повертає кількість покупок, які сервер прийняв (0 — відновлювати нічого; службовий чи пробний доступ не рахується);
+ *  null — учень закрив вікно Apple ID (без повідомлення) */
 export async function restore() {
   const p = iap();
   if (!p) throw new Error('unavailable');
-  const r = await p.restore();
-  for (const t of r?.transactions || []) await deliver(t);
-  await flushPending();
-  return (await myPlan({ force: true })) === 'premium';
+  let r;
+  try { r = await p.restore(); }
+  catch (e) { if (e?.code === 'cancelled') return null; throw e; }
+  let n = 0;
+  for (const t of r?.transactions || []) if (await deliver(t)) n++;
+  n += await flushPending();
+  return n;
 }
 
 let planCache = null;
