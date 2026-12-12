@@ -4356,5 +4356,6 @@
  "На цьому пристрої немає доступу до мікрофона. Говоріння можна буде оцінити пізніше в розмові з вчителем.": "There's no microphone access on this device. Your speaking can be rated later in a chat with the tutor.",
  "аудіювання — немає озвучення на цьому пристрої": "listening — no voice on this device",
  "Пошта або повідомлення в застосунку": "Email or a message in the app",
- "Потрібна підписка": "Subscription required"
+ "Потрібна підписка": "Subscription required",
+ "AI-вчитель — з підпискою. Картки, уроки й ігри працюють і без неї.": "The AI tutor comes with a subscription. Cards, lessons and games work without it."
 }
