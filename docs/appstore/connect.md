@@ -1,6 +1,6 @@
 # App Store Connect — що й куди вписати (Speakavo)
 
-Редакція 2026-12-05. Покроково для власника; зведений чекліст подання — `docs/owner/appstore-submit.pdf`, підписки — `docs/owner/appstore-subscriptions.pdf`.
+Редакція 2026-12-12 (акаунт Apple Developer активний; ключ API — роль Admin). Покроково для власника; зведений чекліст подання — `docs/owner/appstore-submit.pdf`, підписки — `docs/owner/appstore-subscriptions.pdf`.
 Тексти сторінки — `listing.md`, нотатки для перевірки — `review-notes.md`, анкета приватності — `privacy-answers.md`, скріншоти — `screens/`.
 
 ## 1. Створити застосунок (Apps → «+» → New App)
@@ -73,7 +73,7 @@
   перевірка підпису Apple на сервері — не в застосунку). У `Info.plist` уже `ITSAppUsesNonExemptEncryption = NO` — питання для збірок не з'являтиметься,
   документів для США (CCATS) і Франції не потрібно.
 - Збірку робить GitHub Actions (`.github/workflows/ios.yml`) після секретів `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8`, `APPLE_TEAM_ID`
-  (Settings → Secrets and variables → Actions). Ключ: App Store Connect → Users and Access → Integrations → App Store Connect API → «+» → роль **App Manager** → завантажити `.p8` (один раз).
+  (Settings → Secrets and variables → Actions). Ключ: App Store Connect → Users and Access → Integrations → App Store Connect API → Team Keys (спершу Account Holder натискає «Request Access») → «+» → роль **Admin** (з App Manager `xcodebuild -allowProvisioningUpdates` не може створити сертифікат розповсюдження — збірка в CI впаде) → завантажити `.p8` (один раз).
 - `APPLE_TEAM_ID` — developer.apple.com → Account → Membership details → Team ID.
 - `App.entitlements` має `aps-environment = development`; підпис для App Store сам ставить `production` з профілю розповсюдження — нічого міняти не треба.
 
