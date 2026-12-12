@@ -10,6 +10,10 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+# bash -eo pipefail: збій xcodebuild не ховається за «| tail» (архів і вивантаження в TestFlight)
+defaults:
+  run:
+    shell: bash
 concurrency:
   group: ios-${{ github.ref }}
   cancel-in-progress: true
@@ -19,6 +23,20 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+      - name: Версія застосунку = APP_VERSION (js/config.js)
+        run: |
+          WANT=$(sed -nE "s/^export const APP_VERSION = '([^']+)'.*/\1/p" js/config.js)
+          BAD=$(grep -oE 'MARKETING_VERSION = [^;]+' native/ios/App/App.xcodeproj/project.pbxproj | grep -v "= $WANT\$" || true)
+          if [ -z "$WANT" ] || [ -n "$BAD" ]; then echo "::error::MARKETING_VERSION не дорівнює APP_VERSION ($WANT): $BAD"; exit 1; fi
+          echo "MARKETING_VERSION = $WANT"
+      - name: Дозволи iPhone — опис 7 мовами
+        run: |
+          KEYS=$(grep -oE '<key>NS[A-Za-z]+UsageDescription</key>' native/ios/App/App/Info.plist | sed -E 's/<\/?key>//g')
+          for L in uk en es pt-BR tr pl ru; do
+            F=native/ios/App/App/$L.lproj/InfoPlist.strings
+            for K in $KEYS; do grep -q "^\"$K\" = " "$F" || { echo "::error::$F: немає $K"; exit 1; }; done
+          done
+          echo "OK: $KEYS"
       - uses: actions/setup-node@v4
         with:
           node-version: 22

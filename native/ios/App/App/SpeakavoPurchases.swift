@@ -10,7 +10,7 @@ import Capacitor
 //
 //  getProducts({ids})              → {products:[{id, displayPrice, title, period?, trial?, trialDays?}]}  (trial — текст пробного періоду, якщо учень має на нього право)
 //  purchase({id, appAccountToken}) → {jws, transactionId, productId} | {pending:true}; скасування — reject з кодом "cancelled"
-//  restore()                       → {transactions:[{jws, transactionId, productId}]} (AppStore.sync + чинні підписки)
+//  restore()                       → {transactions:[{jws, transactionId, productId}]} (AppStore.sync + чинні підписки); закрите вікно Apple ID — reject "cancelled"
 //  pending()                       → {transactions:[…]} незавершені транзакції
 //  finish({transactionId})         → {finished}
 //  manage()                        → {shown} — системне вікно «Керувати підписками» поверх застосунку (StoreKit, iOS 15+)
@@ -55,6 +55,11 @@ public class SpeakavoPurchasesPlugin: CAPPlugin, CAPBridgedPlugin {
             data["productId"] = transaction.productID
         }
         return data
+    }
+
+    private static func isCancel(_ error: Error) -> Bool {
+        if case StoreKitError.userCancelled = error { return true }
+        return false
     }
 
     private static func periodText(_ period: Product.SubscriptionPeriod) -> String {
@@ -151,7 +156,12 @@ public class SpeakavoPurchasesPlugin: CAPPlugin, CAPBridgedPlugin {
                     call.reject("Unknown purchase result", "unknown")
                 }
             } catch {
-                call.reject(error.localizedDescription, "purchase_failed", error)
+                // скасування може прийти й помилкою (StoreKitError.userCancelled) — для JS це те саме «cancelled», без повідомлення про збій
+                if SpeakavoPurchasesPlugin.isCancel(error) {
+                    call.reject("Cancelled", "cancelled")
+                } else {
+                    call.reject(error.localizedDescription, "purchase_failed", error)
+                }
             }
         }
     }
@@ -161,7 +171,12 @@ public class SpeakavoPurchasesPlugin: CAPPlugin, CAPBridgedPlugin {
             do {
                 try await AppStore.sync()
             } catch {
-                call.reject(error.localizedDescription, "restore_failed", error)
+                // учень закрив вікно входу Apple ID — не збій
+                if SpeakavoPurchasesPlugin.isCancel(error) {
+                    call.reject("Cancelled", "cancelled")
+                } else {
+                    call.reject(error.localizedDescription, "restore_failed", error)
+                }
                 return
             }
             var list: [[String: Any]] = []
