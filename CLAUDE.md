@@ -64,7 +64,7 @@
 
 ### Пастки інструментів
 - Supabase MCP вимагає ручного підтвердження для `drop`/`revoke`/`delete`/`update` без `where` — у міграціях: `create or replace`, `if not exists`, м'яке видалення, явний `where`, перейменування замість `drop`.
-- Видалення гілок GitHub і функцій Supabase недоступне — `wip/*` і `ai-probe` (заглушка 410) лишаються.
+- Видалення гілок GitHub і функцій Supabase недоступне — `wip/*`, `ai-probe` і `tutor-dev` (заглушки 410) лишаються.
 - Gemini Live: маска токена — лише snake_case (`fieldMask`); `thinkingConfig` для live-моделі не додавати (1007).
 - Шрифти: у Days One немає ʼ → і розширеної латиниці (малює Onest); у PDF-шрифтах немає ≈ ≥ ● ✗.
 - Зміна `en` картки змінює її id і губить прогрес — не міняти.
