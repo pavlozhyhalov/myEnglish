@@ -61,11 +61,13 @@
 | Dating and Relationships (з 16.11.2026) | **No** — друзі й групи лише для практики англійської; вчитель відмовляє в романтичних і сексуальних рольових іграх (`SAFETY`) |
 | Calculated rating → **Override / Higher age rating** | **18+** |
 
+**Фактично подано 12.12.2026** (Apple не прийняла «Social Media: Yes» без «disabled under 13» — у нас соцмережі **No**, лише Messaging): Parental No · Age Assurance **Yes** · Web No · UGC **Yes** · Social Media No · Messaging **Yes** · Shared Location No · Advertising No · Profanity / Horror / Alcohol — **Infrequent** · Dating No · Medical — None · Sexual/Nudity — None · Cartoon violence None, Realistic violence **Infrequent**, Prolonged None, Guns **Infrequent** · Simulated gambling None, Contests **Infrequent**, Gambling No, Loot boxes No · Override → **18+** (Бразилія A18, Корея 19+). Infrequent для насильства, зброї, жахів, алкоголю й конкурсів — читання класики, книги й дуелі.
+
 Чому 18+: умови Gemini API (Age Requirements) і Vertex AI забороняють сервіси, «спрямовані на або ймовірно доступні» людям до 18 (рішення власника 2026-11-28).
 Не обирати категорію «Kids»; тексти й скріншоти — без дітей і дитячих тем. «Made for Kids» — No.
 
 ## 6. App Review Information
-Демо-акаунт, нотатки (англійською, дослівно) і типові відповіді на відмови — `review-notes.md`. Пароль демо-акаунта — лише в полі Password, не в репозиторії.
+Демо-акаунт, нотатки (англійською, дослівно) і типові відповіді на відмови — `review-notes.md`. Пароль демо-акаунта — лише в полі Password і в приватній таблиці Supabase `ops_notes` (key `appreview.demo.password`, RLS без політик), не в репозиторії.
 Для кожної підписки й «+30 хв» у Review Information — скріншот екрана Premium (`screens/en-premium.jpg`).
 
 ## 7. Build і Export Compliance

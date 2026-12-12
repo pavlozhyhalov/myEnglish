@@ -73,7 +73,7 @@ code{font-family:Onest;background:var(--tile);padding:0 1mm;border-radius:1mm;fo
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
 </style>
 <h1>План запуску</h1>
-<div class="sub">Від особистого застосунку до App Store · стан на 12.12.2026. Етапи 0–5 закрито, етап 6 — лишився підпис; Gemini оплачено 12.12; Apple Developer активовано 12.12 — далі App Store Connect. <span class="pill p-you">ви</span> — дія ваша, <span class="pill p-me">Claude</span> — зробить Claude; ☑ — зроблено. Деталі — <code>SPEC.md</code> (розділ 10) і <code>docs/legal/plan.md</code>.</div>
+<div class="sub">Від особистого застосунку до App Store · стан на 12.12.2026. Етапи 0–5 закрито, етап 6 — лишився підпис; Gemini оплачено 12.12; Apple Developer активовано 12.12; App Store Connect заповнено (крім підписок і DSA), перша збірка в TestFlight — далі підписки. <span class="pill p-you">ви</span> — дія ваша, <span class="pill p-me">Claude</span> — зробить Claude; ☑ — зроблено. Деталі — <code>SPEC.md</code> (розділ 10) і <code>docs/legal/plan.md</code>.</div>
 
 <div class="flow"><b>0 Зараз</b><i>✓</i><b>1 Розробник</b><i>✓</i><b>2 Назва</b><i>✓</i><b>3 Домен</b><i>✓</i><b>4 Переїзд</b><i>✓</i><b>5 Пошта</b><i>✓</i><b>6 Юридичне</b><i>→</i><b>7 Гроші</b><i>→</i><b>8 App Store</b><i>→</i><b>9 Після</b></div>
 
@@ -146,7 +146,8 @@ code{font-family:Onest;background:var(--tile);padding:0 1mm;border-radius:1mm;fo
 <div class="cb ok"><span>☑</span><span><b>Claude:</b> збірка iPhone, файл приватності, тексти й скріншоти 7 мовами, демо-акаунт (<code>docs/appstore/</code>).</span></div>
 <div class="cb ok"><span>☑</span><span><b>12.12:</b> заявку Apple Developer (Individual) подано й оплачено з Apple ID розробника; акаунт активовано того ж дня (доступ до App Store Connect).</span></div>
 <div class="cb"><span>☐</span><span><b>Розробник (після «Welcome»):</b> Apple Developer Program ($99/рік) — індивідуальний акаунт, заявка через сайт (застосунок вимагає iOS 26), оплата — лише з його телефона; угода Paid Apps, банк, податкова форма — сам (ви лише підказуєте; усе — з акаунта розробника на пошті проєкту, вас у команду не додаємо — рішення 12.12); дані трейдера (адреса, службовий номер, support@speakavo.com) — з платними функціями.</span></div>
-<div class="cb"><span>☐</span><span><b>Ви:</b> ключ API (роль Admin) → секрети в GitHub; застосунок в App Store Connect. <b>Розробник:</b> Request Access до API, ключ APNs. <b>Claude:</b> підключає й заповнює.</span></div>
+<div class="cb ok"><span>☑</span><span><b>12.12:</b> ключ API (Admin) і APNs, секрети GitHub і Supabase; застосунок в App Store Connect — інформація, вік 18+, 65 країн, App Privacy, сторінка англійською (тексти + 7 скріншотів), дані для перевірки, адреса сповіщень покупок.</span></div>
+<div class="cb"><span>☐</span><span><b>Відкрито:</b> DSA (трейдер ЄС) — Apple не надсилає код на службовий номер, повторити; Paid Apps — банк і W-8BEN (розробник); тексти сторінки ще 6 мовами.</span></div>
 <div class="cb ok"><span>☑</span><span><b>Claude:</b> Pre-A1 як повний курс з нуля до A1 — 8–10 розділів, ≈ 700–800 слів, ≈ 35–40 мікроуроків граматики, тексти, діалоги, сценарії, письмо, вимова, тести розділів і «Готові до A1?» (зроблено 05.12, <code>#/course</code>).</span></div>
 <div class="cb"><span>☐</span><span>TestFlight: перевірка на своєму iPhone і в знайомих. Потім «Submit for Review».</span></div>
 </div>
@@ -158,7 +159,7 @@ code{font-family:Onest;background:var(--tile);padding:0 1mm;border-radius:1mm;fo
 <div class="cb ok"><span>☑</span><span>Політика 7 мовами без застереження про безкоштовний ключ — увімкнено 12.12 (<code>LAUNCH.geminiPaid</code>, редакція від 12.12); учні приймають нову редакцію при вході.</span></div>
 <div class="cb"><span>☐</span><span><b>Ви:</b> слово «відкрити реєстрацію» → Claude відкриває (R4, до 10 нових на добу) і стежить за першими днями.</span></div>
 <p><b>Б. Після Apple Developer</b></p>
-<div class="cb"><span>☐</span><span>Ключ API → секрети GitHub → перша збірка в TestFlight; ключ APNs → сповіщення чатів.</span></div>
+<div class="cb ok"><span>☑</span><span>Ключ API → секрети GitHub → перша збірка в TestFlight (12.12; CI на Xcode 26); ключ APNs → секрети Supabase; зовнішня група TestFlight «Public» з публічним посиланням — чекає бета-перевірки Apple.</span></div>
 <div class="cb"><span>☐</span><span>Продукти в App Store Connect: 6 підписок (Plus / Premium / Max, місяць і рік) + «+30 хв», ціни ред. 3.2 за країнами, пробний тиждень; адреса сповіщень Apple → функція <code>iap</code>; покупка, відновлення й скасування в Sandbox.</span></div>
 <div class="cb"><span>☐</span><span>Premium увімкнено вже в збірці для рецензії (правило Apple 2.5.19 — без функцій, що вмикаються після схвалення); підписки подаються разом з першою версією.</span></div>
 <div class="cb ok"><span>☑</span><span><b>Claude (09.12):</b> тексти підписки в Умовах і Політиці 7 мовами, повторна згода, тексти реєстрації — готові за перемикачем <code>LAUNCH.subscriptions</code>; нотатки для Apple, опис підписок і скріншот Premium — під нові тарифи.</span></div>
@@ -167,7 +168,7 @@ code{font-family:Onest;background:var(--tile);padding:0 1mm;border-radius:1mm;fo
 <div class="cb ok"><span>☑</span><span>«Поскаржитися» на відповідь AI-вчителя (правило 1.2 тепер охоплює AI-контент) — скарга йде в модерацію, як у чатах. <i>Зроблено 07.12.</i></span></div>
 <div class="cb ok"><span>☑</span><span>Вчитель відмовляє в романтичних і сексуальних рольових іграх (нова позначка віку «Dating and Relationships» — у нас «Ні»; правило в <code>SAFETY</code>). <i>Зроблено 07.12.</i></span></div>
 <div class="cb ok"><span>☑</span><span>Тексти дозволів iPhone (мікрофон, розпізнавання мови, камера, фото) — 7 мовами. <i>Вже були (перевірено 07.12).</i></span></div>
-<div class="cb"><span>☐</span><span>Анкета віку: нові пункти Shared Location і Dating and Relationships — «Ні» (обов'язкові до 12.01.2027); нотатки для рецензента — адмін-екрани лише в акаунта розробника; демо-акаунти перевірити перед поданням.</span></div>
+<div class="cb ok"><span>☑</span><span>Анкета віку заповнена 12.12 (18+): нові пункти Shared Location і Dating and Relationships — «Ні» (обов'язкові до 12.01.2027); нотатки для рецензента — адмін-екрани лише в акаунта розробника; демо-акаунти перевірити перед поданням.</span></div>
 <p><b>Г. Перевірка наживо в TestFlight (ви + знайомі)</b></p>
 <div class="cb"><span>☐</span><span>Голос з вчителем, «Слухати в дорозі» з заблокованим екраном, сповіщення, покупка й відновлення, видалення акаунта, екскурсія гостя; переклади — по одному носію на мову. Claude виправляє → «Submit for Review».</span></div>
 <p><b>Ґ. Після схвалення</b></p>
