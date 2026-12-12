@@ -1,6 +1,7 @@
 // «Друзі» → «Чати»: список чатів (#/friends/chats) і чат (#/friends/chat/<id>). Дані й логіка — js/chat.js; стилі — css/chats.css.
 // Переписка вчить англійської: вчитель тихо підкреслює помилки в моїх повідомленнях (бачу лише я) і кладе їх у «Мої помилки».
 import { h, ic, aiBadge } from '../ui/dom.js';
+import { nativeApp, NATIVE_MIC } from '../strings.js';
 import { user } from '../supa.js';
 import { go, onLeave } from '../router.js';
 import { setFocus } from '../ui/shell.js';
@@ -705,7 +706,7 @@ export function chatRoom(view, roomId) {
           if (!r?.ids.length) return;
           try { const n = await chat.invite(roomId, r.ids); toast(n ? 'Запрошено' : 'Нікого не додано'); await loadMembers(); } catch (e) { toast(chat.chatErrText(e), { kind: 'bad' }); }
         } }),
-        txRow({ icon: 'magnifying-glass', label: 'Запросити людей із сайту', sub: 'Людина отримає запрошення й приєднається одним дотиком', onclick: () => { close(); invitePeopleSheet(); } }),
+        txRow({ icon: 'magnifying-glass', label: 'Знайти людей у Speakavo', sub: 'Людина отримає запрошення й приєднається одним дотиком', onclick: () => { close(); invitePeopleSheet(); } }),
         txRow({ icon: 'pencil-simple', label: 'Перейменувати', onclick: () => { close(); renameSheet(); } }),
       ]));
     }
@@ -1117,7 +1118,7 @@ export function chatRoom(view, roomId) {
       rec = await chat.startRecording({ onTick: (s) => { time.textContent = fmtDur(s); } });
     } catch (e) {
       rec = null;
-      toast(e?.name === 'NotAllowedError' ? 'Дозвольте мікрофон у налаштуваннях браузера' : 'Мікрофон недоступний', { kind: 'bad' });
+      toast(e?.name === 'NotAllowedError' ? (nativeApp() ? NATIVE_MIC : 'Дозвольте мікрофон у налаштуваннях браузера') : 'Мікрофон недоступний', { kind: 'bad' });
       return;
     }
     composer.replaceWith(bar);

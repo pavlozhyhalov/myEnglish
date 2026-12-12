@@ -4350,5 +4350,10 @@
  "Без акаунта — лише перегляд": "Hesapsız — yalnızca göz atma",
  "Розділи й приклад учня; заняття й прогрес — після входу": "Bölümler ve örnek öğrenci; dersler ve ilerleme giriş yaptıktan sonra",
  "Підписку App Store видалення акаунта не скасовує: Параметри iPhone → ваше ім'я → Підписки → Speakavo.": "Hesabı silmek App Store aboneliğini iptal etmez: iPhone Ayarlar → adınız → Abonelikler → Speakavo.",
- "Покупка чекає підтвердження": "Satın alma onay bekliyor"
+ "Покупка чекає підтвердження": "Satın alma onay bekliyor",
+ "Знайти людей у Speakavo": "Speakavo'da kişi bul",
+ "Перевірити без AI": "Yapay zekâ olmadan kontrol et",
+ "Його використовує інша програма — дзвінок чи диктофон. Закрийте її і спробуйте ще раз.": "Başka bir uygulama kullanıyor — arama veya ses kaydedici. Kapatıp tekrar deneyin.",
+ "На цьому пристрої немає доступу до мікрофона. Говоріння можна буде оцінити пізніше в розмові з вчителем.": "Bu cihazda mikrofona erişim yok. Konuşmanız daha sonra öğretmenle bir sohbette değerlendirilebilir.",
+ "аудіювання — немає озвучення на цьому пристрої": "dinleme — bu cihazda seslendirme yok"
 }

@@ -1,6 +1,6 @@
 // Тести: визначення рівня (адаптивний), за уроком, тижневий
 import { h, ic, emo, progress } from '../ui/dom.js';
-import { S, plural } from '../strings.js';
+import { S, plural, nativeApp } from '../strings.js';
 import * as store from '../store.js';
 import { placement as loadPlacement, grammarIndex, lesson as loadLesson, allDecks } from '../data.js';
 import { render as renderExercise, answerText, mistakeCard, cappedRows } from '../ui/exercises.js';
@@ -479,7 +479,7 @@ async function placementTest(view, { quick = false, from = '' } = {}) {
     if (!canVoice()) {
       view.replaceChildren(h('div.stack-lg.gx',
         introHead({ icon: 'microphone-slash', eyebrow: 'Частина · розмова', title: 'Розмова недоступна',
-          text: 'На цьому пристрої чи в браузері немає доступу до мікрофона. Говоріння можна буде оцінити пізніше в розмові з вчителем.' }),
+          text: nativeApp() ? 'На цьому пристрої немає доступу до мікрофона. Говоріння можна буде оцінити пізніше в розмові з вчителем.' : 'На цьому пристрої чи в браузері немає доступу до мікрофона. Говоріння можна буде оцінити пізніше в розмові з вчителем.' }),
         txPrimary({ icon: 'flag', label: 'Завершити тест', sub: 'Показати рівень', onclick: () => skip('no_mic') })));
       return;
     }
@@ -560,7 +560,7 @@ async function placementTest(view, { quick = false, from = '' } = {}) {
     ];
     const skipped = [
       run.noSound ? 'аудіювання пропущено (немає звуку)' : null,
-      !quick && bankSkills.includes('listening') && !run.skills.includes('listening') ? 'аудіювання — немає озвучення в цьому браузері' : null,
+      !quick && bankSkills.includes('listening') && !run.skills.includes('listening') ? (nativeApp() ? 'аудіювання — немає озвучення на цьому пристрої' : 'аудіювання — немає озвучення в цьому браузері') : null,
       quick ? null : !wr?.level ? (run.writing?.skipped === 'offline' ? 'письмо — немає з\'єднання' : run.writing?.skipped ? 'письмо пропущено' : wr ? 'письмо не оцінено' : user() ? null : 'письмо й розмова — після входу') : null,
       run.speaking?.skipped ? (run.speaking.skipped === 'offline' ? 'розмова — немає з\'єднання' : run.speaking.skipped === 'no_mic' ? 'розмова недоступна' : run.speaking.skipped === 'failed' ? 'розмову не вдалося оцінити' : 'розмову пропущено') : null,
     ].filter(Boolean);

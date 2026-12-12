@@ -160,7 +160,7 @@ function practiceBlock(text, timer, { uk, onResult } = {}) {
       if (e.code === 'mic' || e.name === 'NotAllowedError') { out.textContent = 'Немає доступу до мікрофона'; return; }
       const msg = e.code === 'short' ? 'Запис надто короткий. Натисніть і прочитайте фразу.' : (aiErrorText(e) || 'Не вдалося оцінити вимову.');
       out.replaceChildren(h('div', msg), canRecognize()
-        ? h('button.btn.ghost.sm', { type: 'button', onclick: () => free() }, 'Перевірити без AI (розпізнавання браузера)') : null);
+        ? h('button.btn.ghost.sm', { type: 'button', onclick: () => free() }, nativeApp() ? 'Перевірити без AI' : 'Перевірити без AI (розпізнавання браузера)') : null);
     }
   };
   const start = () => { stopSpeech(); return aiReady() ? ai() : free(); };

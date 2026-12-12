@@ -4351,5 +4351,10 @@
  "Без акаунта — лише перегляд": "Sem conta — apenas navegar",
  "Розділи й приклад учня; заняття й прогрес — після входу": "Seções e um aluno de exemplo; aulas e progresso depois de entrar",
  "Підписку App Store видалення акаунта не скасовує: Параметри iPhone → ваше ім'я → Підписки → Speakavo.": "Excluir a conta não cancela a assinatura da App Store: Ajustes do iPhone → seu nome → Assinaturas → Speakavo.",
- "Покупка чекає підтвердження": "A compra aguarda aprovação"
+ "Покупка чекає підтвердження": "A compra aguarda aprovação",
+ "Знайти людей у Speakavo": "Encontrar pessoas no Speakavo",
+ "Перевірити без AI": "Verificar sem IA",
+ "Його використовує інша програма — дзвінок чи диктофон. Закрийте її і спробуйте ще раз.": "Outro app está usando — uma chamada ou o gravador. Feche-o e tente de novo.",
+ "На цьому пристрої немає доступу до мікрофона. Говоріння можна буде оцінити пізніше в розмові з вчителем.": "Não há acesso ao microfone neste dispositivo. Sua fala poderá ser avaliada depois, numa conversa com o tutor.",
+ "аудіювання — немає озвучення на цьому пристрої": "compreensão oral — sem voz neste dispositivo"
 }
