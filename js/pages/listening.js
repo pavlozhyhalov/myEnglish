@@ -358,7 +358,7 @@ function playDialogue(box, d, timer, onBack, next) {
         total.replaceChildren(tx({ wide: true, tone: good ? 'good' : 'warn', icon: good ? 'check-circle' : 'lightbulb',
           label: `Розуміння: ${right} з ${d.questions.length}`, sub: good ? 'Діалог зрозуміло добре' : 'Прослухайте ще раз — з текстом або без' }),
           // 2026-11-19 (власник: «як закінчити аудіювання?»): після останнього питання — що далі, а не глухий кут
-          next ? txPrimary({ icon: 'arrow-right', label: 'Наступний діалог', sub: next.title, onclick: () => { stopFlag = true; stopSpeech(); go(next.href, { replace: true }); } }) : null,
+          next ? txPrimary({ icon: 'arrow-right', label: 'Наступний діалог', sub: next.title, onclick: () => { stopFlag = true; stopSpeech(); go(next.href, { replace: true }); } }) : '',
           txRows([txRow({ icon: 'headphones', label: 'До всіх діалогів', onclick: () => { stopFlag = true; stopSpeech(); onBack(); } })]));
         total.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }

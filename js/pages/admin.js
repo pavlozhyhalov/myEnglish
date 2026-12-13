@@ -610,7 +610,8 @@ export default async function adminPage(view, r = {}) {
     const no2fa = mfa && !mfa.verified.length;
     body.replaceChildren(
       // поки адміністратор без 2FA — нагадування першим рядком (сервер без фактора пускає й без коду)
-      no2fa ? txRows([txRow({ icon: 'warning', cls: 'adm-alert', label: 'Увімкніть двофакторний вхід', sub: 'Захистить адміністрування, якщо пароль стане відомий іншим', href: '#/admin/security' })]) : null,
+      // replaceChildren(null) малює текст «null» (13.12, після ввімкнення 2FA) — тому розгортаємо масив
+      ...(no2fa ? [txRows([txRow({ icon: 'warning', cls: 'adm-alert', label: 'Увімкніть двофакторний вхід', sub: 'Захистить адміністрування, якщо пароль стане відомий іншим', href: '#/admin/security' })])] : []),
       txKpis([stat(u.active_today, 'активні сьогодні'), stat(u.active7, 'за 7 днів'), stat(u.signups7, 'нових за тиждень')]),
       txGrid([
         tile('feedback', 'envelope-simple', fbNew || reports ? [fbNew ? `${fbNew} нових` : '', reports ? `скарг ${reports}` : ''].filter(Boolean).join(' · ') : 'нових немає', fbNew || reports ? 'alert' : ''),

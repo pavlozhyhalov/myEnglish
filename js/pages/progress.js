@@ -221,7 +221,7 @@ function weeklyCard() {
     if (busy) { advice.replaceChildren(tx({ wide: true, icon: 'hourglass', label: 'Вчитель дивиться на ваш тиждень…', attrs: { role: 'status' } })); return; }
     if (!c) {
       advice.replaceChildren(tx({ icon: 'sparkle', label: 'Отримати пораду', sub: 'Що вийшло за 7 днів і на чому зосередитися', onclick: () => generate(), wide: true }),
-        state ? txRow({ icon: 'warning-circle', label: 'Не вдалося отримати пораду', sub: state, pill: { text: 'Помилка', tone: 'warn' } }) : null);
+        state ? txRow({ icon: 'warning-circle', label: 'Не вдалося отримати пораду', sub: state, pill: { text: 'Помилка', tone: 'warn' } }) : '');
       return;
     }
     const d = c.data;

@@ -44,7 +44,7 @@ async function grammarPractice(view, unitSlug, lv) {
           // кількість уроків — на початку підпису, а не пігулкою: на 320 px назва теми не ламається на два рядки
           no: k + 1, label: u.name, sub: `${items.length} ${plural(items.length, 'урок', 'уроки', 'уроків')} · ${items.map(l => l.title).join(', ')}`, cls: 'gx-clamp',
           href: `#/exercises/grammar/${u.slug}${sel === 'all' ? '' : `?lv=${lvSel}`}`,
-        })))) : null);
+        })))) : '');
     };
     view.replaceChildren(h('div.stack-lg.gx', primBox, levelChips('exgrammar', levelCounts(idx), draw), listBox));
     draw();

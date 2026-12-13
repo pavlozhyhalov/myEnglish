@@ -1119,7 +1119,7 @@ function usedKnownCard(s) {
       const on = !!c && srs.isLearned(c);
       b.setAttribute('aria-pressed', String(on));
       b.setAttribute('aria-label', on ? `${u.en} — вивчено. Повернути до вивчення` : `${u.en} — повернуто до вивчення`);
-      b.replaceChildren(ic(on ? 'check-circle' : 'arrow-clockwise', { size: 14, fill: on }), h('b', u.en), u.uk ? h('span.dim', ` · ${u.uk}`) : null);
+      b.replaceChildren(ic(on ? 'check-circle' : 'arrow-clockwise', { size: 14, fill: on }), h('b', u.en), u.uk ? h('span.dim', ` · ${u.uk}`) : '');
     };
     b.addEventListener('click', () => {
       const c = store.get('cards', u.id);
