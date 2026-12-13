@@ -44,7 +44,7 @@
 - Фронтенд: push у `main` → Cloudflare Pages (speakavo.com, `.github/workflows/cloudflare.yml`) + стара GitHub Pages. Cloudflare (DNS, Pages, пересилання пошти) — через API-токен «Claude speakavo», що підставляється в запити до api.cloudflare.com автоматично; `wrangler pages deploy` звідси НЕ працює (проксі перезаписує тимчасовий ключ завантаження) — лише через GitHub Actions.
 - Edge-функції: деплой через Supabase MCP (`deploy_edge_function`, `verify_jwt: false` — функції самі перевіряють JWT і allowlist).
   Точка входу — однорядковий `index.ts`, що імпортує `https://raw.githubusercontent.com/pavlozhyhalov/myEnglish/<commit-sha>/supabase/functions/<fn>/index.ts`.
-  Порядок: зміни → commit → push → передеплой з новим SHA (закріплення на коміті, не на `main`). Репозиторій має бути публічним; якщо стане приватним — деплоїти файли напряму.
+  Порядок: зміни → commit → push → передеплой з новим SHA (закріплення на коміті, не на `main`). Репозиторій публічний до 30.12 (потім — приватний, рішення власника 2026-12-13, план — CONTEXT розділ 6 п. 1а крок 7); після закриття — деплоїти файли напряму (index.ts + `../_shared/*.ts`). Дані функції беруть з `https://speakavo.com/data/…`, не з GitHub. Код — `LICENSE` «All rights reserved».
 - Міграції: `apply_migration`, файли зберігати в `supabase/migrations`.
 - Секрети функцій: `GEMINI_API_KEY` (обов'язково), `ALLOWED_USERS` (адміністратори: uuid або email через кому), опційно `ACCESS_MODE=allowlist`, опційно `GEMINI_TEXT_MODEL`, `GEMINI_TTS_MODEL`, `GEMINI_LIVE_MODEL`, `LIMIT_*`.
 
