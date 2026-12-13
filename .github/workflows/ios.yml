@@ -79,6 +79,8 @@ jobs:
     if: github.ref == 'refs/heads/main' && needs.keys.outputs.ok == '1'
     runs-on: macos-26
     timeout-minutes: 60
+    outputs:
+      build: ${{ steps.up.outputs.build }}
     env:
       ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
       ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
@@ -110,12 +112,14 @@ jobs:
         name: Залежності й копія сайту
         run: cd native && npm ci --no-audit --no-fund && cd .. && bash scripts/native-sync.sh
       - if: steps.keys.outputs.ok == '1'
+        id: up
         name: Архів і завантаження в TestFlight
         working-directory: native/ios/App
         run: |
           mkdir -p ~/.appstoreconnect/private_keys
           echo "$ASC_KEY_P8" > ~/.appstoreconnect/private_keys/AuthKey_$ASC_KEY_ID.p8
           BUILD_NO=$(date -u +%Y%m%d%H%M)
+          echo "build=$BUILD_NO" >> "$GITHUB_OUTPUT"
           xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphoneos \
             -destination 'generic/platform=iOS' -archivePath $RUNNER_TEMP/App.xcarchive \
             DEVELOPMENT_TEAM=$APPLE_TEAM_ID CURRENT_PROJECT_VERSION=$BUILD_NO \
@@ -146,3 +150,24 @@ jobs:
           ENT=$(codesign -d --entitlements :- $RUNNER_TEMP/ipa/Payload/App.app 2>/dev/null); echo "$ENT"
           echo "$ENT" | grep -q 'aps-environment' || { echo "::error::У підписаному застосунку немає aps-environment — сповіщення не працюватимуть"; exit 1; }
           xcrun altool --upload-app -f "$IPA" -t ios --apiKey $ASC_KEY_ID --apiIssuer $ASC_ISSUER_ID
+
+  # Нова збірка → група «Public» сама (власник 2026-12-13: «Нову збірку вибирати кожного разу?») — на ubuntu, бо чекання обробки
+  # Apple (до ~30 хв) на Mac коштувало б ×10 хвилин. Збій — лише попередження: збірку можна додати вручну (TestFlight → збірка → Groups).
+  public-group:
+    needs: testflight
+    if: needs.testflight.outputs.build != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/asc-public-group.py
+          sparse-checkout-cone-mode: false
+      - run: pip install -q 'pyjwt[crypto]'
+      - name: Додати збірку в групу Public
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          BUILD_NO: ${{ needs.testflight.outputs.build }}
+        run: python3 scripts/asc-public-group.py
