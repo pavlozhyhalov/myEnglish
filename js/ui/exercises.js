@@ -1,5 +1,5 @@
 // Движок вправ: choice | input | order | error | transform | translate
-import { h, ic, progress } from './dom.js';
+import { h, ic, progress, aiBadge } from './dom.js';
 import { speak } from '../speech.js';
 import { plural } from '../strings.js';
 import { haptic } from '../native.js';
@@ -476,7 +476,8 @@ export function render(ex, report, next) {
       checkBtn.disabled = true; checkBtn.textContent = 'Перевіряє вчитель…';
       try {
         const r = await tutor('check_translation', { uk: ex.uk, reference: ex.answer, answer: given });
-        done(!!r.correct, given, [r.better && !r.correct ? `Краще: ${r.better}` : '', r.explanation_uk || ''].filter(Boolean).join(' · '));
+        const aiText = [r.better && !r.correct ? `Краще: ${r.better}` : '', r.explanation_uk || ''].filter(Boolean).join(' · ');
+        done(!!r.correct, given, aiText ? h('div', { 'data-ai': 'generated' }, aiBadge(), ' ', aiText) : '');   // AI Act ст. 50
       } catch (e) { done(false, given, aiErrorText(e)); }
       checkBtn.hidden = true;
     } }, 'Перевірити');

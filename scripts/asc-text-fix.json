@@ -1,0 +1,13 @@
+{
+ "_comment": "Заміни тексту в App Store Connect (опис версії всіма мовами й нотатки для рецензента): .github/workflows/asc-text.yml → scripts/asc-text-fix.py. Аудит 13.12: прибрано хибне «новий акаунт отримує пробний період».",
+ "replace": {
+  "; a new account starts with a short free trial.": "; the free trial week of Premium and Max comes with a smaller AI allowance.",
+  "; новий акаунт починає з короткого безкоштовного пробного періоду.": "; у пробний тиждень Premium і Max сили вчителя менші.",
+  "; una cuenta nueva empieza con una breve prueba gratuita.": "; durante la semana de prueba gratuita de Premium y Max, el profesor con IA tiene menos tiempo disponible.",
+  "; uma conta nova começa com um breve teste grátis.": "; na semana de teste grátis do Premium e do Max, o professor IA tem menos tempo disponível.",
+  "; yeni hesap kısa bir ücretsiz deneme ile başlar.": "; Premium ve Max'in ücretsiz deneme haftasında AI öğretmenin süresi daha sınırlıdır.",
+  "; nowe konto zaczyna od krótkiego bezpłatnego okresu próbnego.": "; w bezpłatnym tygodniu próbnym Premium i Max nauczyciel AI ma mniej czasu.",
+  "; новый аккаунт начинает с короткого бесплатного пробного периода.": "; в пробную неделю Premium и Max у AI-учителя меньше времени.",
+  "; a new account gets a short trial with a small AI allowance (what is saved in the trial stays). Plus (monthly), Premium and Max (monthly or yearly; 1-week free trial)": ". Plus (monthly), Premium and Max (monthly or yearly; 1-week free trial for new subscribers with a smaller AI allowance; what is saved in the trial stays)"
+ }
+}

@@ -1,5 +1,5 @@
 // Прогрес: стрік, час, графіки, слова, уроки, рівні, помилки
-import { h, ic, fmtMin, progress as bar } from '../ui/dom.js';
+import { h, ic, fmtMin, progress as bar, aiBadge } from '../ui/dom.js';
 import { tx, txPrimary, txKpis, txGroup, txRow, txRows, txLogin, txBar, txResult } from '../ui/tiles.js';
 import { S, plural } from '../strings.js';
 import * as store from '../store.js';
@@ -225,7 +225,7 @@ function weeklyCard() {
       return;
     }
     const d = c.data;
-    advice.replaceChildren(h('div.gx-card.stack.pg-adv-c',
+    advice.replaceChildren(h('div.gx-card.stack.pg-adv-c', { 'data-ai': 'generated' }, aiBadge(),
       d.summary_uk ? md(d.summary_uk) : null,
       d.tips?.length ? h('ol.small', { style: { margin: 0, paddingLeft: '20px' } }, d.tips.map(t => h('li', { style: { marginBottom: '4px' } }, t))) : null,
       d.goal_uk ? h('div.feedback.ok', h('b', 'Мета: '), d.goal_uk) : null,

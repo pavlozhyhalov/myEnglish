@@ -73,10 +73,15 @@ export default function premium(view) {
     const appStoreSub = /^com\.speakavo\.app\./.test(sub?.product_id || '');
     const tier = PREMIUM.tiers.find(x => x.id === tierOf(sub?.product_id)) || PREMIUM.tiers[1];
     const higher = PREMIUM.tiers.filter(x => x.power > tier.power);
+    // пробний тиждень (вступна пропозиція App Store) — сервер дає рівень trial з малими силами (_shared/config.ts):
+    // не показувати «Premium активний» і шкалу Premium (аудит 13.12, App Review 3.1.2 — чесно, що людина отримує)
+    const trial = !!sub?.trial;
     view.replaceChildren(h('div.stack-lg.pm',
-      txResult({ icon: 'star', tone: 'good', label: tier.name, title: `${tier.name} ${t('активний')}`,
-        sub: founder ? 'Назавжди — дякуємо, що ви з нами від самого початку' : until ? `${t('Наступне поновлення')}: ${until}` : null }),
-      txGroup('Сили вчителя', txRows([txRow({ icon: 'lightning', label: tier.tag, chevron: false, end: powerBar(tier.power, tier.tag) })])),
+      txResult({ icon: 'star', tone: 'good', label: tier.name, title: trial ? 'Пробний тиждень' : `${tier.name} ${t('активний')}`,
+        sub: founder ? 'Назавжди — дякуємо, що ви з нами від самого початку' : until ? `${t(trial ? 'Перша оплата' : 'Наступне поновлення')}: ${until}` : null }),
+      txGroup('Сили вчителя', txRows([trial
+        ? txRow({ icon: 'lightning', label: 'Пробний тиждень — сили обмежені', sub: 'Повні — з першої оплати', chevron: false, end: powerBar(1, 'Пробний тиждень — сили обмежені') })
+        : txRow({ icon: 'lightning', label: tier.tag, chevron: false, end: powerBar(tier.power, tier.tag) })])),
       // хочеться більше — доплатити (власник 2026-11-30: «як хотітимуть збільшити — доплатять»)
       higher.length && PREMIUM.enabled ? txGroup('Більше сил', txRows(higher.map(x => txRow({ icon: 'rocket-launch', label: x.name, sub: x.tag,
         end: powerBar(x.power, x.tag), onclick: () => paintOffer(prices || {}, x.id) })))) : null,
@@ -163,7 +168,9 @@ export default function premium(view) {
           if (Object.keys(again).length) paintOffer(again, tier); else toast('App Store не відповідає — спробуйте за хвилину');
         } })
       : tx({ wide: true, icon: 'phone', label: 'Оформлення — у застосунку для iPhone', sub: 'Підписка оформлюється через App Store' }));
-    const repaint = () => { paintTiers(); paintGo(); };
+    // пробний тиждень дає менше сил, ніж повний рівень — сказати під кнопкою (аудит 13.12, App Review 3.1.2)
+    const trialNote = () => { const p = prod(tier, period) || prod(tier, 'month'); return prices[p.id]?.trial ? h('p.xs.dim', 'У пробний тиждень сили вчителя обмежені — повні з першої оплати') : null; };
+    const repaint = () => { paintTiers(); paintGo(); const n = trialNote(); if (n) goBox.append(n); };
     repaint();
 
     const restore1 = user() ? restoreRow(prices) : null;   // відновлення прив'язує покупку до акаунта — після входу

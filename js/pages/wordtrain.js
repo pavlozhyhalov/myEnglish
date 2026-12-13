@@ -2,7 +2,7 @@
 // Розклад — той самий FSRS (js/srs.js): одна оцінка на слово за сесію, виводиться з першої відповіді
 // (правильно й швидко → Добре/Легко, з підказкою/опискою/повільно → Важко, помилка → Знову).
 // Далі в сесії слово повторюється лише як практика — доки не буде правильної відповіді.
-import { h, ic, emo } from '../ui/dom.js';
+import { h, ic, emo, aiBadge } from '../ui/dom.js';
 import { plural } from '../strings.js';
 import { t } from '../i18n.js';
 import * as store from '../store.js';
@@ -642,7 +642,7 @@ export async function storyView(box, words) {
     if (hit) forms.add(hit.text);
     for (const f of forms) if (f) glossary.push({ w: f, en: w.en, uk: w.uk });
   }
-  const textBox = h('div.wt-story-text', { lang: 'en' }, String(res.text || '').split(/\n+/).filter(Boolean).map(p => h('p', p)));
+  const textBox = h('div.wt-story-text', { lang: 'en', 'data-ai': 'generated' }, String(res.text || '').split(/\n+/).filter(Boolean).map(p => h('p', p)));
   const { tappable } = await import('../ui/wordtap.js');
   tappable(textBox, { glossary, mark: true });
   // варіанти перемішуються: модель часто ставить правильну відповідь першою
@@ -663,7 +663,7 @@ export async function storyView(box, words) {
     return h('div.stack', { style: { gap: '8px' } }, h('div', { lang: 'en', style: { fontWeight: 600 } }, `${qi + 1}. ${q.q}`), btns);
   });
   box.replaceChildren(h('section.card.stack.wt-story',
-    h('span.eyebrow', 'Історія з моїх слів'),
+    h('span.eyebrow', 'Історія з моїх слів', ' ', aiBadge()),
     h('h2', { lang: 'en' }, res.title || 'A short story'),
     textBox,
     h('div.xs.dim', 'Підкреслені — сьогоднішні слова. Торкніться будь-якого слова, щоб побачити переклад.'),

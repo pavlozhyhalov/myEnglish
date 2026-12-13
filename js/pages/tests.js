@@ -1,5 +1,5 @@
 // Тести: визначення рівня (адаптивний), за уроком, тижневий
-import { h, ic, emo, progress } from '../ui/dom.js';
+import { h, ic, emo, progress, aiBadge } from '../ui/dom.js';
 import { S, plural, nativeApp } from '../strings.js';
 import * as store from '../store.js';
 import { placement as loadPlacement, grammarIndex, lesson as loadLesson, allDecks } from '../data.js';
@@ -579,7 +579,7 @@ async function placementTest(view, { quick = false, from = '' } = {}) {
           : txPrimary({ icon: 'house', label: 'На головну', sub: `План дня вже під рівень ${lvLabel(o.level)}`, href: '#/' })]),
       txGroup('За навичками', [txRows(skillRows),
         skipped.length ? h('p.xs.dim', { style: { margin: '0 4px' } }, `Не враховано: ${skipped.join(', ')}.`) : null]),
-      wr?.level || wr?.comment_uk ? txGroup('Письмо: відгук', h('div.gx-card.stack', { style: { gap: '8px' } },
+      wr?.level || wr?.comment_uk ? txGroup('Письмо: відгук', h('div.gx-card.stack', { style: { gap: '8px' }, 'data-ai': 'generated' }, aiBadge(),
         wr.comment_uk ? h('p.small', { style: { margin: 0 } }, wr.comment_uk) : null,
         wr.strengths_uk?.length ? h('div.stack', { style: { gap: '4px' } }, h('div.xs.dim', 'Що вдалося'), h('ul.small.pl-list', wr.strengths_uk.map(t => h('li', t)))) : null,
         wr.improve_uk?.length ? h('div.stack', { style: { gap: '4px' } }, h('div.xs.dim', 'Що покращити'), h('ul.small.pl-list', wr.improve_uk.map(t => h('li', t)))) : null)) : null,

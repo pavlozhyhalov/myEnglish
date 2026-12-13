@@ -1241,10 +1241,10 @@ export function summaryView(view, row, { pronTurns = null, back = null } = {}) {
   const redoTile = redo.length && row.id ? tx({ icon: 'microphone', label: 'Скажи ще раз', sub: redoSub(redo.length), wide: true, cls: 'tu-redo', href: `#/tutor/redo?chat=${encodeURIComponent(row.id)}` }) : null;
   const more = [assessmentCard(s), practisedCard(s), masteredCard(s), usedKnownCard(s), row.mode === 'voice' ? speechCard(s) : null, pronTurns?.length ? pronCard(pronTurns) : null, phrasesCard(row, s)].filter(Boolean);
 
-  view.replaceChildren(h('div.stack-lg.tutor-summary',
+  view.replaceChildren(h('div.stack-lg.tutor-summary', { 'data-ai': 'generated' },
     back ? txRow({ icon: 'arrow-left', label: back.startsWith('#/session') ? 'До результату заняття' : back.startsWith('#/today') ? 'До плану дня' : 'Назад', href: back, chevron: false, cls: 'sum-back' }) : null,
     h('div.tu-sumhead', h('span.tx-sq', ic('sparkle', { size: 26, fill: true })),
-      h('div.tx-body', h('h1.tu-sumh1', 'Підсумок розмови'),
+      h('div.tx-body', h('h1.tu-sumh1', 'Підсумок розмови', ' ', aiBadge()),
         h('span.tx-s', [row.title || '', lvl && turns ? `${turns} ${plural(turns, 'репліка', 'репліки', 'реплік')}` : ''].filter(Boolean).join(' · ')))),
     kpis,
     redoTile,
@@ -1523,12 +1523,12 @@ function checkResultView(view, row) {
       const v = Number(sc[k]), ok = sc[k] != null && Number.isFinite(v);
       return { value: ok ? v : '—', unit: '/10', label: label[k], tone: ok && v >= 8 ? 'good' : ok && v < 5 ? 'warn' : '' };
     }), 2),
-    r.comment_uk ? txGroup('Коментар вчителя', h('div.tu-panel.tu-md', md(r.comment_uk))) : null,
+    r.comment_uk ? txGroup('Коментар вчителя', h('div.tu-panel.tu-md', { 'data-ai': 'generated' }, aiBadge(), md(r.comment_uk))) : null,
     fixes.length ? txGroup(`Виправлення · ${fixes.length}`, txRows(fixes.map((c, i) => h('div.tx-row.sum-mistake',
       h('span.tx-no', String(i + 1)),
       h('div.tx-body', fixLine(c), c.explanation_uk ? h('span.tx-s', mdInline(c.explanation_uk)) : null))))) : null,
     r.improved ? txGroup('Покращена версія', [
-      h('div.tu-panel.tu-improved', { lang: 'en' }, r.improved),
+      h('div.tu-panel.tu-improved', { lang: 'en', 'data-ai': 'generated' }, aiBadge(), ' ', r.improved),
       txRows([txRow({ icon: 'copy', label: 'Копіювати', sub: 'покращений текст — у буфер обміну', chevron: false, onclick: () => { navigator.clipboard?.writeText(r.improved); toast('Скопійовано'); } })])]) : null,
     row.messages?.[0] ? h('details.card.tu-orig', h('summary.small.dim', 'Оригінал'), h('div.small', { style: { whiteSpace: 'pre-wrap', marginTop: '8px' } }, row.messages[0].text)) : null,
     txPrimary({ icon: 'pencil-line', label: 'Перевірити інший текст', href: '#/tutor?mode=check', onclick: (e) => { e.preventDefault(); go('/tutor?mode=check'); } }),

@@ -1,0 +1,26 @@
+# Точкові заміни тексту в App Store Connect (опис 8 мовами й нотатки для рецензента) — scripts/asc-text-fix.py.
+# Лише вручну: Actions → ASC text → Run workflow (dry_run — лише показати, що зміниться). Ubuntu, без Mac-хвилин.
+name: ASC text
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Лише показати (1) чи змінити (0)'
+        default: '0'
+permissions:
+  contents: read
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+      - run: pip install -q 'pyjwt[crypto]'
+      - env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: python3 scripts/asc-text-fix.py
