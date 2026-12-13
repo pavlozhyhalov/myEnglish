@@ -121,7 +121,7 @@
    - **ПРОДОВЖИТИ ТУТ (стан 13.12, 19:40):** усе, що можна без SMS, зроблено. Чекаємо відповіді Apple у справі **103042118923** (прийде на пошту Apple-акаунта розробника — власник перешле). Після розблокування кодів, по черзі:
      1. Business → **Edit Legal Entity**: поле City задовге — розбити на Address 2 / City / State (значення — `ops_notes`, ключ `asc.legal_entity.todo`) → Save (SMS-код).
      2. **Paid Apps Agreement** → банк і W-8BEN вносить **сам розробник** (рішення 06.12) → статус Active (перевірка Apple до кількох днів).
-     3. **DSA** (Business → Digital Services Act): форма вже заповнена (`ops_notes` `asc.dsa.form`) → Verify Phone (SMS).
+     3. **DSA** (Business → Digital Services Act): форма вже заповнена (`ops_notes` `asc.dsa.form`) → Verify Phone (SMS). 13.12 19:58 — ще «Verification codes cannot be sent to this phone number at this time»: далі не пробувати, чекати відповіді Apple (кейс 103042118923).
      4. Перед поданням: TestFlight-збірка 202612131550 на iPhone власника — екран Premium показує ціни (лише після Paid Apps Active), купівля Sandbox-акаунтом (`asc.sandbox.tester`), «Відновити покупки».
      5. Версія 1.0 → **Add for Review** → **Draft Submissions → Submit for Review** (група, 5 підписок і voice30 уже в чернетці — 7 елементів; бракує лише самої версії).
      6. Одразу після подання — нагадати власнику: бюджет-сповіщення Gemini $40.
