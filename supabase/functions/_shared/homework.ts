@@ -129,7 +129,7 @@ export function fallbackNote(m: Pick<MemberIn, 'lang'>, rule: string | null) {
 let lessonsCache: { at: number; list: Lesson[] } | null = null;
 async function grammarIndex(): Promise<Lesson[]> {
   if (lessonsCache && Date.now() - lessonsCache.at < 3600e3) return lessonsCache.list;
-  const r = await fetch('https://raw.githubusercontent.com/pavlozhyhalov/myEnglish/main/data/grammar/index.json');
+  const r = await fetch('https://speakavo.com/data/grammar/index.json');
   const list = ((await r.json()) as Array<Record<string, unknown>>).map(l => ({ id: String(l.id), title: String(l.title || l.id), level: String(l.level || 'B1'), n: Number(l.n) || 0 }));
   lessonsCache = { at: Date.now(), list };
   return list;

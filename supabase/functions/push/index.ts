@@ -194,7 +194,7 @@ async function chatPush(db: SupabaseClient, id: string, vapid: Vapid) {
 /** «Тема дня» від вчителя: у кожній живій групі (≥ 2 учасники, повідомлення за 14 днів) — питання англійською за рівнем групи */
 // Діалоги аудіювання — озвучуються наперед у кеш `tts` (2026-11-19, власник: «ніхуя не говорить» — безкоштовний денний ліміт TTS вичерпувався
 // саме на першому прослуховуванні). Щогодини 08–22 UTC до 2 ще не озвучених діалогів; ліміт вичерпано — до наступної години.
-const LISTENING_URL = 'https://raw.githubusercontent.com/pavlozhyhalov/myEnglish/main/data/listening.json';
+const LISTENING_URL = 'https://speakavo.com/data/listening.json';
 async function warmDialogues(db: SupabaseClient) {
   const r = await fetch(LISTENING_URL);
   if (!r.ok) return;
@@ -215,7 +215,7 @@ async function warmDialogues(db: SupabaseClient) {
   console.info('warm dialogues', { made, have });
 }
 
-const TOPICS_URL = 'https://raw.githubusercontent.com/pavlozhyhalov/myEnglish/main/data/topics.json';
+const TOPICS_URL = 'https://speakavo.com/data/topics.json';
 async function topicOfDay(db: SupabaseClient, vapid: Vapid) {
   const since14 = new Date(Date.now() - 14 * 864e5).toISOString();
   const { data: rooms } = await db.from('chat_rooms').select('id, title').eq('kind', 'group').gte('last_msg_at', since14).limit(200);

@@ -4,9 +4,11 @@
 #    і команда Apple (APPLE_TEAM_ID) — архів з автоматичним підписом і завантаження в TestFlight.
 name: iOS
 on:
+  # Mac-хвилини GitHub дорогі (×10), а в приватному репо безкоштовно лише 2000/міс (власник 2026-12-13: «захищайся по максимуму,
+  # але без фінансових втрат») — збірка лише вручну (Actions → iOS → Run workflow, або gh api …/dispatches) і при зміні native/ в main.
   push:
-    branches: [main, 'claude/**']
-    paths: ['native/**', 'js/**', 'css/**', 'index.html', 'data/**', 'i18n/**', '.github/workflows/ios.yml', 'scripts/native-sync.sh']
+    branches: [main]
+    paths: ['native/**', '.github/workflows/ios.yml']
   workflow_dispatch:
 permissions:
   contents: read

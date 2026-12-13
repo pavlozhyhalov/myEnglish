@@ -1,0 +1,18 @@
+Copyright (c) 2025-2026 Speakavo. All rights reserved.
+
+This repository and everything in it — source code, learning content
+(word decks, grammar lessons, scenarios, reading and listening texts,
+exercises), audio recordings, images, design and documentation — are
+proprietary.
+
+No license is granted. You may not copy, modify, distribute, publish,
+sublicense, sell, use in another product or service, or use to train or
+evaluate machine-learning models any part of this repository, in whole or
+in part, without prior written permission of the developer of Speakavo.
+
+Public visibility of this repository does not grant any rights to its
+contents. Contact: support@speakavo.com
+
+Third-party components keep their own licenses: libraries in /vendor (see
+their headers) and public-domain books (see README, "Ліцензії сторонніх
+ресурсів", and the in-app "About → Licenses" screen).

@@ -21,7 +21,7 @@ import { sendBrevo } from './brevo.ts';
 
 const FN_URL = `${Deno.env.get('SUPABASE_URL')}/functions/v1/mail`;
 const PAGE_URL = 'https://speakavo.com/unsubscribe.html';
-const TOPICS_URL = 'https://raw.githubusercontent.com/pavlozhyhalov/myEnglish/main/data/topics.json';
+const TOPICS_URL = 'https://speakavo.com/data/topics.json';
 const MAX_PER_RUN = 200;
 const DEFAULT_KINDS = Object.fromEntries(KINDS.map(k => [k, k !== 'news'])) as Record<Kind, boolean>;
 const json = (b: unknown, s = 200) => jsonRes(b, s, { 'Cache-Control': 'no-store' });
