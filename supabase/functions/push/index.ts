@@ -150,9 +150,16 @@ async function sendToUser(db: SupabaseClient, userId: string, msg0: Message | ((
   for (const s of subs || []) {
     if ((s.kinds as Record<string, unknown>)?.chat === false) continue;
     // повідомлення друзів і запити — високий пріоритет (Android у режимі економії інакше відкладає), живуть добу
-    const r = await sendPush({ endpoint: s.endpoint, keys: s.keys }, msg, vapid, { ttl: opts.ttl ?? 24 * 3600, urgency: opts.urgency ?? 'normal' }).catch(() => ({ status: 0, text: '' }));
+    // застосунок iOS: цифра на іконці = цифра дзвіночка з останнього відкриття (keys.badge, js/push.js nativeBadge) + 1 на кожне нове сповіщення
+    const k = (s.keys || {}) as { type?: string; badge?: number };
+    const apns = k.type === 'apns';
+    const badge = apns ? Math.min(999, (Number(k.badge) || 0) + 1) : undefined;
+    const r = await sendPush({ endpoint: s.endpoint, keys: s.keys }, apns ? { ...msg, badge } : msg, vapid, { ttl: opts.ttl ?? 24 * 3600, urgency: opts.urgency ?? 'normal' }).catch(() => ({ status: 0, text: '' }));
     if (r.status === 404 || r.status === 410) await db.from('push_subscriptions').delete().eq('id', s.id);
-    else if (r.status >= 200 && r.status < 300) sent++;
+    else if (r.status >= 200 && r.status < 300) {
+      sent++;
+      if (apns) await db.from('push_subscriptions').update({ keys: { ...k, badge } }).eq('id', s.id);
+    }
   }
   return sent;
 }

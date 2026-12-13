@@ -28,6 +28,7 @@ function paint() {
   btn.setAttribute('aria-label', n ? `Сповіщення: ${n} ${plural(n, 'нове', 'нові', 'нових')}` : 'Сповіщення');
   // та сама цифра — на іконці застосунку (PWA на екрані «Додому»)
   if (data && navigator.setAppBadge) (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()).catch(() => {});
+  if (data && globalThis.Capacitor?.isNativePlatform?.()) import('../push.js').then(m => m.nativeBadge(n)).catch(() => {});   // застосунок iOS
   if (data && !document.hidden) syncSw(n);
 }
 

@@ -67,6 +67,7 @@ export async function apnsRegister({ ask = false } = {}) {
         if (!/^[0-9a-f]{32,200}$/i.test(token) || !user()) return;
         let tz = 'Europe/Kyiv'; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || tz; } catch { /* */ }
         const c = await getSupa();
+        try { localStorage.setItem(APNS_EP, `https://api.push.apple.com/3/device/${token}`); localStorage.removeItem(APNS_N); } catch { /* */ }
         const { error } = await c.from('push_subscriptions').upsert({ user_id: user().id, endpoint: `https://api.push.apple.com/3/device/${token}`, keys: { type: 'apns' },
           tz, remind_at: reminderPrefs().time, kinds: { cards: false, streak: false, chat: reminderPrefs().chat }, enabled: true }, { onConflict: 'endpoint', defaultToNull: false });
         if (error) console.warn('apns save', error.message);
@@ -76,6 +77,23 @@ export async function apnsRegister({ ask = false } = {}) {
     await P.register();
     return true;
   } catch (e) { console.warn('apns', e?.message || e); return false; }
+}
+
+// Цифра на іконці застосунку iOS (2026-12-13): у WKWebView немає navigator.setAppBadge — ставить модуль SpeakavoBadge
+// (native/ios/App/App/SpeakavoPurchases.swift). Ту саму цифру пишемо в keys.badge своєї APNs-підписки: сервер (push/index.ts)
+// додає до неї по 1 на кожне сповіщення, поки застосунок закритий, — як sw.js syncBadge у PWA.
+const APNS_EP = 'me:apns-ep', APNS_N = 'me:apns-badge';
+export async function nativeBadge(n) {
+  if (!nativeApp()) return;
+  n = Math.max(0, Math.min(999, Number(n) || 0));
+  try { await globalThis.Capacitor?.Plugins?.SpeakavoBadge?.set({ n }); } catch { /* стара збірка без модуля */ }
+  let ep = null, last = null;
+  try { ep = localStorage.getItem(APNS_EP); last = localStorage.getItem(APNS_N); } catch { /* */ }
+  if (!ep || !user() || last === String(n)) return;
+  try {
+    const { error } = await (await getSupa()).from('push_subscriptions').update({ keys: { type: 'apns', badge: n } }).eq('endpoint', ep).eq('user_id', user().id);
+    if (!error) localStorage.setItem(APNS_N, String(n));
+  } catch { /* офлайн — наступного разу */ }
 }
 
 async function localCancel() { try { await LN()?.cancel({ notifications: [{ id: LOCAL_ID }] }); } catch { /* */ } }

@@ -1,5 +1,7 @@
 import Foundation
 import StoreKit
+import UIKit
+import UserNotifications
 import Capacitor
 
 // Покупки App Store (StoreKit 2), 2026-11-30. JS: window.Capacitor.Plugins.SpeakavoPurchases (js/premium.js).
@@ -233,9 +235,36 @@ public class SpeakavoPurchasesPlugin: CAPPlugin, CAPBridgedPlugin {
     }
 }
 
+/// Цифра на іконці застосунку (власник 2026-12-13: «в додатку є 1 біля дзвіночка, а на ярлику немає»).
+/// У WKWebView немає navigator.setAppBadge — JS (js/ui/inbox.js) ставить цифру дзвіночка сюди.
+///  set({n}) → {n}; без дозволу сповіщень iOS цифру не показує (дозвіл просить PushNotifications)
+@objc(SpeakavoBadgePlugin)
+public class SpeakavoBadgePlugin: CAPPlugin, CAPBridgedPlugin {
+    public let identifier = "SpeakavoBadgePlugin"
+    public let jsName = "SpeakavoBadge"
+    public let pluginMethods: [CAPPluginMethod] = [
+        CAPPluginMethod(name: "set", returnType: CAPPluginReturnPromise)
+    ]
+
+    @objc func set(_ call: CAPPluginCall) {
+        let n = max(0, min(999, call.getInt("n") ?? 0))
+        if #available(iOS 16.0, *) {
+            UNUserNotificationCenter.current().setBadgeCount(n) { error in
+                if let error = error { call.reject("Badge failed", "badge", error) } else { call.resolve(["n": n]) }
+            }
+        } else {
+            DispatchQueue.main.async {
+                UIApplication.shared.applicationIconBadgeNumber = n
+                call.resolve(["n": n])
+            }
+        }
+    }
+}
+
 /// Корінь застосунку: Capacitor + власні модулі (локальні плагіни в Capacitor 8 реєструються екземпляром)
 class AppViewController: CAPBridgeViewController {
     override func capacitorDidLoad() {
         bridge?.registerPluginInstance(SpeakavoPurchasesPlugin())
+        bridge?.registerPluginInstance(SpeakavoBadgePlugin())
     }
 }
