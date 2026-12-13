@@ -21,7 +21,7 @@ const STEPS = [
     text: 'Інтервальне повторення: слово повертається саме тоді, коли починає забуватися.' },
   { sel: ['[data-tour="qb-progress"]', '.app-header .streak-chip'], icon: 'chart-line-up', title: 'Прогрес', pad: 2, radius: 20,
     text: 'Хвилини, серія днів, рівень і помилки. Зараз тут приклад учня — після входу буде ваш.' },
-  { sel: ['.app-header .btn-menu', '[data-tour="drawer"]'], icon: 'list', title: 'Меню', pad: 2, radius: 16,
+  { sel: ['.app-header .btn-menu', '[data-tour="drawer"]'], icon: 'list', title: 'Меню', pad: -6, radius: 14,   // -6: кнопка 44 px впритул до «UA» — рамка не наїжджає (13.12)
     text: 'Граматика, читання, аудіювання, ігри й тести — усі розділи тут.' },
   { sel: ['.gg-bar-cta', '.gg-bar'], icon: 'key', title: 'Готові почати?', pad: 4, radius: 999, final: true,
     text: 'Увійдіть, щоб займатися, говорити з вчителем і зберігати прогрес.' },
@@ -216,8 +216,9 @@ function open() {
     const v = viewport(), s = insets();
     const r = target.getBoundingClientRect();
     const pad = step.pad ?? 6;
-    const left = Math.max(v.x + 4, r.left - pad), top = Math.max(v.y + 4, r.top - pad);
-    const right = Math.min(v.x + v.w - 4, r.right + pad), bottom = Math.min(v.y + v.h - 4, r.bottom + pad);
+    // рамка (2 px) і сяйво (ще 4 px) малюються ЗОВНІ отвору — 8 px від краю екрана, щоб не обрізались (13.12, крок «Прогрес»)
+    const left = Math.max(v.x + 8, r.left - pad), top = Math.max(v.y + 8, r.top - pad);
+    const right = Math.min(v.x + v.w - 8, r.right + pad), bottom = Math.min(v.y + v.h - 8, r.bottom + pad);
     const hw = Math.max(0, right - left), hh = Math.max(0, bottom - top);
     hole.style.width = `${hw}px`;
     hole.style.height = `${hh}px`;
