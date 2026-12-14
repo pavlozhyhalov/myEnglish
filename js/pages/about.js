@@ -112,7 +112,7 @@ function contactsView() {
     txGroup('Зв\'язатися з нами', txRows(reach)),
     h('p.xs.dim', 'Підтримка відповідає письмово, зазвичай протягом доби.'),
     txGroup('Розробник', txRows([
-      txRow({ icon: 'buildings', label: hasDeveloper() ? D.name : 'Розробник застосунку Speakavo', sub: 'Мови: українська, англійська', chevron: false }),
+      txRow({ icon: 'buildings', label: hasDeveloper() ? D.name : 'Розробник застосунку Speakavo', sub: D.address || 'Мови: українська, англійська', extra: D.address ? h('span.tx-s', 'Мови: українська, англійська') : null, chevron: false }),
       hasEuRep() ? txRow({ icon: 'seal-check', label: EU_REP.name, sub: 'Представник у ЄС з питань персональних даних', href: `mailto:${EU_REP.email}` }) : null])),
     txGroup('Скарга на вміст', txRows([
       txRow({ icon: 'warning-circle', label: 'Поскаржитися', sub: 'У чаті швидше: дотик по повідомленню чи людині → «Поскаржитися»', href: logged ? '#/feedback?kind=other' : '#/auth' })])));

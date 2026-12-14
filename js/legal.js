@@ -3,7 +3,7 @@
 // «Контакти» (#/about/contacts), Політика й Умови показують ці дані самі. Особисті дані власника сюди НЕ вписувати без його рішення.
 export const DEVELOPER = {
   name: 'Anatolii Zhyhalov',   // розробник — фізична особа в Україні (R1, рішення власника 2026-11-29)
-  address: '',     // не публікується, доки застосунок безкоштовний (статус «не трейдер»)
+  address: 'vul. Zhovtneva 15A, Korobivka, Zolotoniskyi raion, Cherkaska oblast, 19772, Ukraine',   // власник 2026-12-14: «Публікуй» — трейдер (DSA), як у App Store Connect
   reg: '',         // для фізичної особи — порожньо (РНОКПП не публікувати)
   email: 'support@speakavo.com',      // пересилання — Cloudflare Email Routing (адреса призначення не публікується)
   privacyEmail: 'privacy@speakavo.com',
