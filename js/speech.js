@@ -209,11 +209,11 @@ function playSrc(url, rate, my) {
   });
 }
 
-/** Зразок голосу вчителя (налаштування → «Голос вчителя»): запис Gemini TTS у audio/voices/<Voice>.m4a, без витрати лімітів */
-export function playVoiceSample(voice) {
+/** Зразок голосу чи тону вчителя (налаштування → «Вчитель»): запис Gemini TTS з audio/voices, audio/tones (path — відносно audio/), без витрати лімітів */
+export function playSample(path) {
   const my = ++seq;
   halt();
-  return playSrc(remote(`audio/voices/${voice}.m4a`), 1, my);
+  return playSrc(remote(`audio/${path}`), 1, my);
 }
 
 // ---------- Діалоги аудіювання: один запис Gemini двома голосами (2026-11-19, власник: «паршивий голос, нічого не зрозуміло») ----------

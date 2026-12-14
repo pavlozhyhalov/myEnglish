@@ -10,7 +10,7 @@ import { toast } from '../ui/toast.js';
 import { confirmSheet, sheet } from '../ui/sheet.js';
 import { user } from '../supa.js';
 import { tierNow, TIER_NAME } from '../freeze.js';
-import { speak, englishVoices, playVoiceSample, stop as stopSpeech } from '../speech.js';
+import { speak, englishVoices, playSample, stop as stopSpeech } from '../speech.js';
 import { arrange } from '../ui/quickbar.js';
 import { LEVELS, LEVEL_NAME, LEVEL_DESC, myLevel, setLevel, lvLabel } from '../level.js';
 import { txGroup, txRow, txRows } from '../ui/tiles.js';
@@ -96,10 +96,7 @@ export default function settings(view) {
       range('newPerDay', 0, 50, 1, v => `${v} ${plural(v, 'картка', 'картки', 'карток')}`, 'cards', 'Нових карток на день'),
     ]),
     group('Вчитель', [
-      row('chat-circle-dots', 'Тон', pick('tutorTone', [
-        ['friendly but demanding', 'Доброзичливий, вимогливий', 'Вимогливий'], ['warm and patient', 'Теплий, терплячий', 'Терплячий'],
-        ['strict and concise', 'Строгий, лаконічний', 'Строгий'], ['humorous and relaxed', 'З гумором', 'З гумором'],
-      ], 'Тон вчителя')),
+      row('chat-circle-dots', 'Тон', tonePicker(String(st.tutorTone || DEFAULTS.tutorTone)), 'Послухайте й оберіть'),
       // інтерфейс англійською — пояснення й так англійською: вибір з двох однакових «English» не показуємо
       lang() === 'en' ? null : block('translate', 'Мова пояснень', segOf('explainLang', [['uk', isBase() ? 'Українська' : langName()], ['en', 'English'], ['mix', 'Змішано']])),
       block('check-circle', 'Виправлення', segOf('strictness', [['important', 'Лише важливе'], ['all', 'Усе']])),
@@ -357,38 +354,55 @@ async function wipe() {
 
 
 /** Кнопка-вибір: поточне значення таблеткою зі стрілкою → шторка зі списком варіантів (замість системного select) */
-// Голос вчителя (власник 2026-12-14: «жіночий вибрав, послухав, підтвердив»): стать і характер по-людськи + зразок ▶ (audio/voices, Gemini TTS)
+// Голос і тон вчителя (власник 2026-12-14: «жіночий вибрав, послухав, підтвердив»; «як думаєш буде краще»):
+// у шторці біля кожного варіанта — ▶ зразок (audio/voices, audio/tones — Gemini TTS, scripts/voice-samples.py) і підпис
 const VOICE_INFO = {
   Kore: ['Жіночий', 'впевнений'], Aoede: ['Жіночий', 'легкий'], Leda: ['Жіночий', 'молодий'], Zephyr: ['Жіночий', 'яскравий'],
   Puck: ['Чоловічий', 'бадьорий'], Charon: ['Чоловічий', 'спокійний'], Orus: ['Чоловічий', 'твердий'], Fenrir: ['Чоловічий', 'емоційний'],
 };
 const VOICE_ORDER = ['Kore', 'Aoede', 'Leda', 'Zephyr', 'Puck', 'Charon', 'Orus', 'Fenrir'].filter(v => LIVE_VOICES.includes(v));
 const voiceShort = (v) => VOICE_INFO[v] ? `${v} · ${t(VOICE_INFO[v][0]).toLocaleLowerCase(lang())}` : v;
+// тон — манера: та сама помилка учня («I goed to the shop yesterday»), відповідь вчителя в кожному тоні (тексти — як у scripts/voice-samples.py)
+const TONES = [
+  ['friendly but demanding', 'Доброзичливий, вимогливий', 'Вимогливий', 'demanding', 'Almost! It\'s "went", not "goed". Say the whole sentence again.'],
+  ['warm and patient', 'Теплий, терплячий', 'Терплячий', 'patient', 'Nice try! The past of "go" is "went": I went to the shop. You\'re doing great.'],
+  ['strict and concise', 'Строгий, лаконічний', 'Строгий', 'strict', '"Went". Again.'],
+  ['humorous and relaxed', 'З гумором', 'З гумором', 'humor', '"Goed"? Your shop trip sounds creative! It\'s "went". Try again!'],
+];
 function voicePicker(value) {
+  return listenPicker('Голос вчителя', 'Послухайте зразок ▶ і торкніться голосу, щоб обрати', value, voiceShort,
+    VOICE_ORDER.map(v => ({ v, label: v, sub: VOICE_INFO[v] ? `${t(VOICE_INFO[v][0])}, ${t(VOICE_INFO[v][1])}` : '', src: () => `voices/${v}.m4a` })),
+    (v) => store.setSetting('voice', v));
+}
+function tonePicker(value) {
+  const short = (v) => t((TONES.find(x => x[0] === v) || TONES[0])[2]);
+  return listenPicker('Тон вчителя', 'Учень сказав «I goed to the shop». Послухайте відповідь ▶ і оберіть тон', value, short,
+    TONES.map(([v, label, , slug, line]) => ({ v, label, sub: line, subLang: 'en', src: () => `tones/${slug}-${store.settings().voice || DEFAULTS.voice}.m4a`, alt: `tones/${slug}-Kore.m4a` })),
+    (v) => store.setSetting('tutorTone', v));
+}
+function listenPicker(title, hint, value, short, items, onPick) {
   let cur = value;
-  const title = 'Голос вчителя';
-  const txt = h('span.set-pick-v', voiceShort(cur));
-  const btn = h('button.set-pick', { type: 'button', 'aria-haspopup': 'dialog', 'aria-label': `${title}: ${voiceShort(cur)}` }, txt, ic('caret-down', { size: 14 }));
+  const txt = h('span.set-pick-v', short(cur));
+  const btn = h('button.set-pick', { type: 'button', 'aria-haspopup': 'dialog', 'aria-label': `${title}: ${short(cur)}` }, txt, ic('caret-down', { size: 14 }));
   btn.onclick = () => {
     let playing = null;
     const playBtns = [];
     const setPlaying = (v) => { playing = v; for (const [pv, b] of playBtns) { const on = pv === v; b.classList.toggle('on', on); b.replaceChildren(ic(on ? 'stop' : 'play', { size: 16, fill: true })); b.setAttribute('aria-pressed', String(on)); } };
-    const play = (v) => {
-      if (playing === v) { stopSpeech(); setPlaying(null); return; }
-      setPlaying(v);
-      playVoiceSample(v).catch(() => toast('Не вдалося відтворити', { kind: 'bad' })).finally(() => { if (playing === v) setPlaying(null); });
+    const play = (it) => {
+      if (playing === it.v) { stopSpeech(); setPlaying(null); return; }
+      setPlaying(it.v);
+      playSample(it.src()).catch(() => it.alt && playing === it.v ? playSample(it.alt) : Promise.reject()).catch(() => toast('Не вдалося відтворити', { kind: 'bad' })).finally(() => { if (playing === it.v) setPlaying(null); });
     };
-    const list = h('div.tx-rows.set-pick-list', { role: 'radiogroup', 'aria-label': title }, VOICE_ORDER.map((v) => {
-      const on = v === cur;
-      const [g, c] = VOICE_INFO[v] || ['', ''];
-      const pb = h('button.btn.sm.soft.set-voice-play', { type: 'button', 'aria-label': `Послухати: ${v}`, 'aria-pressed': 'false', onclick: () => play(v) }, ic('play', { size: 16, fill: true }));
-      playBtns.push([v, pb]);
+    const list = h('div.tx-rows.set-pick-list', { role: 'radiogroup', 'aria-label': title }, items.map((it) => {
+      const on = it.v === cur;
+      const pb = h('button.btn.sm.soft.set-voice-play', { type: 'button', 'aria-label': `Послухати: ${it.label}`, 'aria-pressed': 'false', onclick: () => play(it) }, ic('play', { size: 16, fill: true }));
+      playBtns.push([it.v, pb]);
       const sel = h('button.set-voice-sel', { type: 'button', role: 'radio', 'aria-checked': String(on),
-        onclick: () => { cur = v; txt.textContent = voiceShort(v); btn.setAttribute('aria-label', `${title}: ${voiceShort(v)}`); store.setSetting('voice', v); stopSpeech(); s.close(); } },
-        h('span.tx-body', h('span.tx-l', v), h('span.tx-s', `${t(g)}, ${t(c)}`)), on ? ic('check', { size: 18 }) : null);
+        onclick: () => { cur = it.v; txt.textContent = short(it.v); btn.setAttribute('aria-label', `${title}: ${short(it.v)}`); onPick(it.v); stopSpeech(); s.close(); } },
+        h('span.tx-body', h('span.tx-l', it.label), it.sub ? h('span.tx-s', it.subLang ? { lang: it.subLang } : {}, it.sub) : null), on ? ic('check', { size: 18 }) : null);
       return h('div.tx-row.set-pick-opt.set-voice-opt' + (on ? '.on' : ''), pb, sel);
     }));
-    const s = sheet(title, h('div', h('p.xs.dim', 'Послухайте зразок ▶ і торкніться голосу, щоб обрати'), list), { onClose: () => { if (playing) stopSpeech(); } });
+    const s = sheet(title, h('div', h('p.xs.dim', hint), list), { onClose: () => { if (playing) stopSpeech(); } });
   };
   return btn;
 }
