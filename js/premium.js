@@ -4,6 +4,7 @@
 // й сповіщення App Store → subscriptions / ai_extra (міграція 0060), ліміти за рівнем (_shared/config.ts). Опис — docs/ops/iap.md.
 // Лишилось: власник — продукти в App Store Connect з цими id, URL сповіщень; потім LAUNCH.subscriptions = true (js/config.js) — Умови з підпискою вже готові.
 import { getSupa, user, onAuth } from './supa.js';
+import { loc } from './i18n.js';
 import { ai } from './ai.js';
 import { LAUNCH } from './config.js';
 
@@ -142,6 +143,23 @@ export async function myPlan({ force = false } = {}) {
   } catch { planCache = planCache || 'free'; }
   return planCache;
 }
+
+/** Пробний тиждень закінчується (≤ 2 доби до expires_at, власник 2026-12-14): дата кінця або null. Кеш 10 хв — дзвіночок питає щохвилини */
+let trialCache = null;
+export async function trialEnding() {
+  if (!user()) return null;
+  if (!trialCache || Date.now() - trialCache.at > 600e3) {
+    const sub = await mySubscription().catch(() => null);
+    trialCache = { at: Date.now(), sub };
+  }
+  const s = trialCache.sub;
+  if (!s?.trial || !['active', 'grace'].includes(s.status) || !s.expires_at) return null;
+  const end = new Date(s.expires_at), left = end - Date.now();
+  return left > 0 && left <= 48 * 3600e3 ? end : null;
+}
+/** Рядок для дзвіночка й головної: «Пробний тиждень закінчується 16 грудня» */
+export const trialEndLabel = (end) => `Пробний тиждень закінчується ${end.toLocaleDateString(loc(), { day: 'numeric', month: 'long' })}`;
+export const TRIAL_END_SUB = 'Далі підписка продовжиться автоматично. Змінити тариф чи скасувати — тут';
 
 /** Дата закінчення поточного періоду (для «Premium активний до …»); lifetime — пожиттєвий Premium перших учнів, trial — пробний період */
 export async function mySubscription() {

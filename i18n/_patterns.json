@@ -4440,6 +4440,11 @@
   "file": "js/placement.js"
  },
  {
+  "re": "^Пробний тиждень закінчується (.+?)$",
+  "src": "Пробний тиждень закінчується ${end.toLocaleDateString(loc(), { day: 'numeric', month: 'long' })}",
+  "file": "js/premium.js"
+ },
+ {
   "re": "^(.+?) (?:речення|речення|речень) · ~(.+?) хв$",
   "src": "${n} ${plural(n, 'речення', 'речення', 'речень')} · ~${n <= 2 ? 1 : 2} хв",
   "file": "js/redo.js"

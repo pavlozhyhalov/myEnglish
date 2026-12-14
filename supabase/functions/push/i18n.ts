@@ -35,7 +35,7 @@ export type PushText = {
   weeklyTitle: (room: string) => string; tutorTitle: (room: string) => string;
   hwDoTitle: (room: string | null) => string; hwDoBody: (left: number) => string;
   friendReqTitle: string; friendReqBody: (name: string) => string; friendOkTitle: string; friendOkBody: (name: string) => string;
-  devReplyTitle: string; groupInviteTitle: string; groupInviteBody: (name: string, room: string) => string;
+  devReplyTitle: string; trialTitle: string; trialBody: string; groupInviteTitle: string; groupInviteBody: (name: string, room: string) => string;
   moveTitle: string; moveBody: string;
 };
 
@@ -60,7 +60,7 @@ const uk: PushText = {
   hwDoTitle: r => `Виконайте домашнє завдання${r ? ` · «${r}»` : ''}`, hwDoBody: n => `Лишилось ${n} з 3 — термін завтра. Встигнете!`,
   friendReqTitle: 'Запит у друзі', friendReqBody: n => `${n} хоче додати вас у друзі`,
   friendOkTitle: 'Запит прийнято', friendOkBody: n => `${n} тепер у ваших друзях — напишіть англійською!`,
-  devReplyTitle: 'Відповідь розробника', groupInviteTitle: 'Запрошення в групу', groupInviteBody: (n, r) => `${n} запрошує вас у групу «${r}»`,
+  devReplyTitle: 'Відповідь розробника', trialTitle: 'Пробний тиждень закінчується', trialBody: 'Залишилось 2 дні. Далі підписка продовжиться автоматично — змінити тариф чи скасувати можна в «Тариф».', groupInviteTitle: 'Запрошення в групу', groupInviteBody: (n, r) => `${n} запрошує вас у групу «${r}»`,
   moveTitle: 'Speakavo переїхав на speakavo.com', moveBody: 'Відкрийте, додайте speakavo.com на екран «Додому» і знову ввімкніть нагадування. Стару іконку можна видалити.',
 };
 
@@ -85,7 +85,7 @@ const ru: PushText = {
   hwDoTitle: r => `Выполните домашнее задание${r ? ` · «${r}»` : ''}`, hwDoBody: n => `Осталось ${n} из 3 — срок завтра. Успеете!`,
   friendReqTitle: 'Запрос в друзья', friendReqBody: n => `${n} хочет добавить вас в друзья`,
   friendOkTitle: 'Запрос принят', friendOkBody: n => `${n} теперь у вас в друзьях — напишите по-английски!`,
-  devReplyTitle: 'Ответ разработчика', groupInviteTitle: 'Приглашение в группу', groupInviteBody: (n, r) => `${n} приглашает вас в группу «${r}»`,
+  devReplyTitle: 'Ответ разработчика', trialTitle: 'Пробная неделя заканчивается', trialBody: 'Осталось 2 дня. Дальше подписка продлится автоматически — сменить тариф или отменить можно в «Тариф».', groupInviteTitle: 'Приглашение в группу', groupInviteBody: (n, r) => `${n} приглашает вас в группу «${r}»`,
   moveTitle: 'Speakavo переехал на speakavo.com', moveBody: 'Откройте, добавьте speakavo.com на экран «Домой» и снова включите напоминания. Старую иконку можно удалить.',
 };
 
@@ -110,7 +110,7 @@ const es: PushText = {
   hwDoTitle: r => `Haz tu tarea${r ? ` · «${r}»` : ''}`, hwDoBody: n => `Te quedan ${n} de 3 y el plazo termina mañana. ¡Tú puedes!`,
   friendReqTitle: 'Solicitud de amistad', friendReqBody: n => `${n} te ha enviado una solicitud de amistad`,
   friendOkTitle: 'Solicitud aceptada', friendOkBody: n => `${n} y tú ya son amigos: ¡escríbele en inglés!`,
-  devReplyTitle: 'Respuesta del desarrollador', groupInviteTitle: 'Invitación a un grupo', groupInviteBody: (n, r) => `${n} te invita al grupo «${r}»`,
+  devReplyTitle: 'Respuesta del desarrollador', trialTitle: 'Tu semana de prueba termina pronto', trialBody: 'Quedan 2 días. Después, la suscripción se renovará automáticamente; puedes cambiar de plan o cancelarla en «Plan».', groupInviteTitle: 'Invitación a un grupo', groupInviteBody: (n, r) => `${n} te invita al grupo «${r}»`,
   moveTitle: 'Speakavo se ha mudado a speakavo.com', moveBody: 'Ábrelo, añade speakavo.com a la pantalla de inicio y vuelve a activar los recordatorios. Puedes borrar el icono antiguo.',
 };
 
@@ -135,7 +135,7 @@ const pt: PushText = {
   hwDoTitle: r => `Faça a lição de casa${r ? ` · «${r}»` : ''}`, hwDoBody: n => `Faltam ${n} de 3 — o prazo termina amanhã. Dá tempo!`,
   friendReqTitle: 'Pedido de amizade', friendReqBody: n => `${n} enviou um pedido de amizade para você`,
   friendOkTitle: 'Pedido aceito', friendOkBody: n => `Agora você e ${n} são amigos — escreva em inglês!`,
-  devReplyTitle: 'Resposta do desenvolvedor', groupInviteTitle: 'Convite para grupo', groupInviteBody: (n, r) => `${n} convidou você para o grupo «${r}»`,
+  devReplyTitle: 'Resposta do desenvolvedor', trialTitle: 'A sua semana de teste está a terminar', trialBody: 'Faltam 2 dias. Depois, a assinatura renova automaticamente; pode mudar de plano ou cancelar em «Plano».', groupInviteTitle: 'Convite para grupo', groupInviteBody: (n, r) => `${n} convidou você para o grupo «${r}»`,
   moveTitle: 'O Speakavo mudou para speakavo.com', moveBody: 'Abra, adicione speakavo.com à tela inicial e ative os lembretes de novo. Você pode apagar o ícone antigo.',
 };
 
@@ -160,7 +160,7 @@ const tr: PushText = {
   hwDoTitle: r => `Ödevinizi tamamlayın${r ? ` · «${r}»` : ''}`, hwDoBody: n => `3 görevden ${n} tanesi kaldı — süre yarın doluyor. Yetişirsiniz!`,
   friendReqTitle: 'Arkadaşlık isteği', friendReqBody: n => `${n} sizi arkadaş olarak eklemek istiyor`,
   friendOkTitle: 'İstek kabul edildi', friendOkBody: n => `${n} artık arkadaşınız — ona İngilizce yazın!`,
-  devReplyTitle: 'Geliştiriciden yanıt', groupInviteTitle: 'Grup daveti', groupInviteBody: (n, r) => `${n} sizi «${r}» grubuna davet ediyor`,
+  devReplyTitle: 'Geliştiriciden yanıt', trialTitle: 'Deneme haftanız bitiyor', trialBody: '2 gün kaldı. Ardından abonelik otomatik olarak yenilenir; planı değiştirmek veya iptal etmek için «Plan» bölümüne gidin.', groupInviteTitle: 'Grup daveti', groupInviteBody: (n, r) => `${n} sizi «${r}» grubuna davet ediyor`,
   moveTitle: 'Speakavo, speakavo.com adresine taşındı', moveBody: "Açın, speakavo.com'u ana ekrana ekleyin ve hatırlatıcıları yeniden açın. Eski simgeyi silebilirsiniz.",
 };
 
@@ -185,7 +185,7 @@ const pl: PushText = {
   hwDoTitle: r => `Zrób pracę domową${r ? ` · «${r}»` : ''}`, hwDoBody: n => `Do zrobienia: ${n} z 3 — termin mija jutro. Dasz radę!`,
   friendReqTitle: 'Zaproszenie do znajomych', friendReqBody: n => `${n} chce dodać cię do znajomych`,
   friendOkTitle: 'Zaproszenie przyjęte', friendOkBody: n => `${n} jest teraz w twoich znajomych — napisz po angielsku!`,
-  devReplyTitle: 'Odpowiedź dewelopera', groupInviteTitle: 'Zaproszenie do grupy', groupInviteBody: (n, r) => `${n} zaprasza cię do grupy «${r}»`,
+  devReplyTitle: 'Odpowiedź dewelopera', trialTitle: 'Tydzień próbny się kończy', trialBody: 'Zostały 2 dni. Potem subskrypcja odnowi się automatycznie — plan zmienisz lub anulujesz w sekcji „Plan”.', groupInviteTitle: 'Zaproszenie do grupy', groupInviteBody: (n, r) => `${n} zaprasza cię do grupy «${r}»`,
   moveTitle: 'Speakavo przeniósł się na speakavo.com', moveBody: 'Otwórz, dodaj speakavo.com do ekranu początkowego i ponownie włącz przypomnienia. Starą ikonę możesz usunąć.',
 };
 
@@ -210,7 +210,7 @@ const en: PushText = {
   hwDoTitle: r => `Do your homework${r ? ` · “${r}”` : ''}`, hwDoBody: n => `${n} of 3 tasks left — the deadline is tomorrow. You can do it!`,
   friendReqTitle: 'Friend request', friendReqBody: n => `${n} wants to add you as a friend`,
   friendOkTitle: 'Request accepted', friendOkBody: n => `${n} is now your friend — write to them in English!`,
-  devReplyTitle: 'Reply from the developer', groupInviteTitle: 'Group invitation', groupInviteBody: (n, r) => `${n} invites you to the group “${r}”`,
+  devReplyTitle: 'Reply from the developer', trialTitle: 'Your trial week ends soon', trialBody: '2 days left. After that your subscription renews automatically — change your plan or cancel in “Plan”.', groupInviteTitle: 'Group invitation', groupInviteBody: (n, r) => `${n} invites you to the group “${r}”`,
   moveTitle: 'Speakavo has moved to speakavo.com', moveBody: 'Open it, add speakavo.com to your Home Screen and turn reminders back on. You can delete the old icon.',
 };
 

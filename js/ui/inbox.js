@@ -11,13 +11,13 @@ import { plural } from '../strings.js';
 import { notifyPrompt } from './notifyprompt.js';
 import { loc } from '../i18n.js';
 
-let btn = null, data = null, timer = 0, busy = false;
+let btn = null, data = null, timer = 0, busy = false, trialEnd = null;   // trialEnd — кінець пробного тижня (≤ 2 доби), js/premium.js
 const GAMES = { detective: 'Детектив помилок', rush: 'Швидкий переклад' };
 const due = (iso) => new Date(iso).toLocaleDateString(loc(), { weekday: 'short', day: 'numeric', month: 'numeric' });
 
 function count(d) {
   if (!d) return 0;
-  return (d.chats || []).reduce((a, c) => a + (c.muted ? 0 : c.unread || 0), 0) + (d.homework || []).length + (d.duels || []).length + (d.requests || []).length + (d.invites || []).length + (d.replies || []).length + (d.feedback_new || 0);
+  return (d.chats || []).reduce((a, c) => a + (c.muted ? 0 : c.unread || 0), 0) + (d.homework || []).length + (d.duels || []).length + (d.requests || []).length + (d.invites || []).length + (d.replies || []).length + (d.feedback_new || 0) + (trialEnd ? 1 : 0);
 }
 function paint() {
   if (!btn) return;
@@ -51,6 +51,7 @@ export async function refreshInbox() {
     const c = await getSupa();
     const { data: d, error } = await c.rpc('my_inbox');
     if (!error) data = d;
+    trialEnd = await import('../premium.js').then(m => m.trialEnding()).catch(() => null);
   } catch { /* офлайн — лишаємо попереднє */ }
   busy = false;
   paint();
@@ -73,6 +74,11 @@ function cardsDue() {
   return store.all('cards').filter(c => !c.deleted && c.reps > 0 && c.due && Date.parse(c.due) <= now).length;
 }
 
+// кінець пробного тижня — та сама плитка, що на головній (js/pages/home.js)
+let trialMod = null;
+import('../premium.js').then(m => { trialMod = m; }).catch(() => {});
+const trialRow = (close) => trialMod ? txRow({ icon: 'hourglass', label: trialMod.trialEndLabel(trialEnd), sub: trialMod.TRIAL_END_SUB, pill: { text: 'Тариф', tone: 'accent' }, href: '#/premium', onclick: close }) : null;
+
 export async function openInbox() {
   let s = null;
   const body = h('div.stack.ib-sheet');
@@ -83,6 +89,7 @@ export async function openInbox() {
     const chats = d.chats || [];
     const unread = chats.filter(c => c.unread > 0 && !c.muted);
     const fresh = [
+      trialEnd ? trialRow(close) : null,
       d.feedback_new ? txRow({ icon: 'envelope-simple', label: `Нові звернення користувачів · ${d.feedback_new}`, sub: 'Помилки й ідеї — на сторінці адміністратора', pill: { text: 'Прочитати', tone: 'accent' }, href: '#/admin', onclick: close }) : null,
       ...(d.replies || []).map(x => txRow({ icon: 'envelope-simple', label: 'Відповідь розробника', sub: x.reply, pill: { text: 'Нове', tone: 'accent' }, href: '#/feedback', onclick: close })),
       ...(d.invites || []).map(x => txRow({ icon: 'users-three', label: `${x.from} запрошує вас у групу «${x.title || 'Група'}»`, sub: 'Приєднатися чи відхилити — на сторінці «Друзі»', pill: { text: 'Запрошення', tone: 'accent' }, href: '#/friends', onclick: close })),

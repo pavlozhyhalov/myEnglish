@@ -62,6 +62,18 @@ export default async function home(view) {
     buildPlan().then(fillHero).catch(e => { console.warn('plan', e); hero.replaceChildren(...heroFallback(sec, st)); });
   }
 
+  // ---- кінець пробного тижня (власник 2026-12-14: «в сповіщення чи банер на головному екрані») — за ≤ 2 доби, до вибору тарифу ----
+  if (user()) {
+    const slot = document.createComment('trial-end');
+    blocks.push(slot);
+    import('../premium.js').then(async (m) => {
+      const end = await m.trialEnding();
+      if (!slot.parentNode) return;
+      if (!end) { slot.remove(); return; }
+      slot.replaceWith(tx({ wide: true, icon: 'hourglass', href: '#/premium', cls: 'hm-trial', label: m.trialEndLabel(end), sub: m.TRIAL_END_SUB }));
+    }).catch(() => slot.remove?.());
+  }
+
   // ---- нагадування (2026-11-09, власник: «щоб PWA робило сповіщення»): картка, доки на цьому пристрої їх не ввімкнено ----
   // у перший тиждень — лише після першої завершеної розмови голосом (тоді «вчитель нагадає продовжити»), і не в день «Старту» з тим самим кроком
   const talked = store.all('tutor_chats').some(c => c.mode === 'voice' && c.summary);

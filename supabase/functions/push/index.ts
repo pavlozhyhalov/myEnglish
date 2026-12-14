@@ -284,6 +284,20 @@ async function weeklyPush(db: SupabaseClient, vapid: Vapid) {
 }
 
 /** Раз на добу: тим, хто відстає у спільному виклику, — нагадування (одне на людину, найвідсталіший виклик) */
+/** Кінець пробного тижня (власник 2026-12-14): за ≤ 2 доби до expires_at — один push (дзвіночок і банер на головній показує застосунок);
+ *  лише вдень за UTC 07–18, позначка subscriptions.trial_notice_at (міграція 0067) — без повторів */
+async function trialPush(db: SupabaseClient, vapid: Vapid) {
+  const now = Date.now();
+  const { data, error } = await db.from('subscriptions').select('user_id').eq('trial', true).in('status', ['active', 'grace'])
+    .is('trial_notice_at', null).gt('expires_at', new Date(now + 6 * 3600e3).toISOString()).lt('expires_at', new Date(now + 48 * 3600e3).toISOString()).limit(200);
+  if (error) { console.error('trial', error.message); return; }
+  for (const r of data || []) {
+    const { data: claimed } = await db.from('subscriptions').update({ trial_notice_at: new Date().toISOString() }).eq('user_id', r.user_id).is('trial_notice_at', null).select('user_id');
+    if (!claimed?.length) continue;
+    await sendToUser(db, r.user_id, T => ({ title: T.trialTitle, body: T.trialBody, url: '#/premium', tag: 'myenglish-trial' }), vapid, { ttl: 86400 });
+  }
+}
+
 async function challengePush(db: SupabaseClient, vapid: Vapid) {
   const { data, error } = await db.rpc('chat_challenge_laggards');
   if (error) { console.error('laggards', error.message); return; }
@@ -457,6 +471,11 @@ Deno.serve(async (req) => {
   }
   if (weeklyDue(now)) {
     const job = weeklyPush(db, vapid).catch(e => console.error('weekly', (e as Error).message));
+    // deno-lint-ignore no-explicit-any
+    const rt = (globalThis as any).EdgeRuntime; if (rt?.waitUntil) rt.waitUntil(job);
+  }
+  if (now.getUTCHours() >= 7 && now.getUTCHours() < 18) {
+    const job = trialPush(db, vapid).catch(e => console.error('trial push', (e as Error).message));
     // deno-lint-ignore no-explicit-any
     const rt = (globalThis as any).EdgeRuntime; if (rt?.waitUntil) rt.waitUntil(job);
   }
