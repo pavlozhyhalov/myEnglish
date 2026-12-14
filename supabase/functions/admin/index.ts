@@ -30,12 +30,15 @@ Deno.serve(handler(async (req) => {
     return json({ ok: true });
   }
   if (p.action === 'signup') {
+    // два перемикачі (міграція 0068): 'signup' — сайт (немає запису → відкрито), 'signup_app' — застосунок iOS (немає → закрито)
+    const app = p.target === 'app';
     if (typeof p.open === 'boolean') {
-      await ctx.admin.from('app_keys').upsert({ id: 'signup', value: { open: p.open, at: new Date().toISOString() } });
-      await modlog(p.open ? 'signup_open' : 'signup_closed', null, p.reason || null);
+      await ctx.admin.from('app_keys').upsert({ id: app ? 'signup_app' : 'signup', value: { open: p.open, at: new Date().toISOString() } });
+      await modlog(p.open ? 'signup_open' : 'signup_closed', app ? 'app' : 'web', p.reason || null);
     }
-    const { data } = await ctx.admin.from('app_keys').select('value').eq('id', 'signup').maybeSingle();
-    return json({ open: (data?.value as { open?: boolean })?.open !== false }, 200, { 'Cache-Control': 'no-store' });
+    const { data } = await ctx.admin.from('app_keys').select('id, value').in('id', ['signup', 'signup_app']);
+    const val = (id: string) => (data || []).find((r: { id: string }) => r.id === id)?.value as { open?: boolean } | undefined;
+    return json({ open: val('signup')?.open !== false, appOpen: val('signup_app')?.open === true }, 200, { 'Cache-Control': 'no-store' });
   }
   if (p.action === 'modlog') {
     if (p.reason && p.id) await modlog(String(p.id).slice(0, 40) === 'police' ? 'report_police' : 'note', null, p.reason);

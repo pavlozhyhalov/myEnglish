@@ -120,7 +120,7 @@ export async function signIn(email, password) {
 export async function signUp(email, password) {
   const c = await getSupa();
   const { data, error } = await c.auth.signUp({
-    email, password, options: { emailRedirectTo: siteBase(), data: { lang: lang() } },
+    email, password, options: { emailRedirectTo: siteBase(), data: { lang: lang(), platform: globalThis.Capacitor?.isNativePlatform?.() ? 'ios' : 'web' } },   // окремі перемикачі реєстрації (міграція 0068)
   });
   if (error) throw error;
   return data;

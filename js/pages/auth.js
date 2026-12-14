@@ -337,7 +337,7 @@ function loginView(view, initial) {
           await afterLogin('Вітаю! Синхронізую дані…');
         } else {
           // реєстрацію могли тимчасово закрити (#/admin → «Модерація», R4) — питаємо до спроби; запрошені адреси (signup_invites, міграція 0064) проходять
-          try { const { getSupa } = await import('../supa.js'); const c = await getSupa(); const { data: open } = await c.rpc('signup_allowed', { p_email: email }); if (open === false) throw new Error('Signups are closed'); }
+          try { const { getSupa } = await import('../supa.js'); const c = await getSupa(); const { data: open } = await c.rpc(globalThis.Capacitor?.isNativePlatform?.() ? 'signup_allowed_app' : 'signup_allowed', { p_email: email }); if (open === false) throw new Error('Signups are closed'); }
           catch (e2) { if (/closed/.test(String(e2?.message))) throw e2; }
           if ((await pwnedCount(p1)) > 0) throw new Error('leaked password');
           const res = await signUp(email, p1);

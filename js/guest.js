@@ -59,10 +59,10 @@ const PERKS = [
 ];
 
 let openP = null;
-/** Чи відкрита реєстрація (R4: до платного Gemini закрита) — один запит на сесію */
+/** Чи відкрита реєстрація — один запит на сесію; у застосунку й на сайті — окремі перемикачі (міграція 0068) */
 export function signupOpen() {
   // прямий запит до REST (без клієнта Supabase ~220 КБ — гостю він не потрібен)
-  openP ||= fetch(`${SUPABASE_URL}/rest/v1/rpc/signup_open`, { method: 'POST', headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' }, body: '{}' })
+  openP ||= fetch(`${SUPABASE_URL}/rest/v1/rpc/${nativeApp() ? 'signup_open_app' : 'signup_open'}`, { method: 'POST', headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' }, body: '{}' })
     .then(r => (r.ok ? r.json() : true)).then(v => v !== false).catch(() => true);
   return openP;
 }

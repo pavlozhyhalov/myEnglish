@@ -8,7 +8,7 @@ import { S } from '../strings.js';
 import { go } from '../router.js';
 import { setTitle } from '../ui/shell.js';
 import { lvLabel } from '../level.js';
-import { loc } from '../i18n.js';
+import { loc, t } from '../i18n.js';
 import { mailAdmin } from './adminmail.js';
 
 const CACHE = 'me:admin';
@@ -384,19 +384,22 @@ export default async function adminPage(view, r = {}) {
   async function loadMod(change) {
     modErr = '';
     try {
-      const [sg, lg] = await Promise.all([call('signup', typeof change === 'boolean' ? { open: change } : {}), call('modlog', change?.note ? { id: change.police ? 'police' : 'note', reason: change.note } : {})]);
-      mod = { open: sg.open, log: lg.log || [] };
+      const [sg, lg] = await Promise.all([call('signup', typeof change?.open === 'boolean' ? change : {}), call('modlog', change?.note ? { id: change.police ? 'police' : 'note', reason: change.note } : {})]);
+      mod = { open: sg.open, appOpen: sg.appOpen === true, log: lg.log || [] };
     } catch (e) { modErr = aiErrorText(e); }
     render();
   }
   const MOD_ACT = { hide_message: 'Сховано повідомлення', delete_account: 'Видалено акаунт', block: 'Заблоковано', report_reviewed: 'Скаргу розглянуто', report_police: 'Повідомлено поліцію', signup_open: 'Реєстрацію відкрито', signup_closed: 'Реєстрацію закрито', note: 'Нотатка' };
   function modSection() {
     if (!mod) return txGroup('Модерація', [modErr ? h('div.xs.adm-note', modErr) : null, txGrid([tx({ icon: 'warning-circle', label: 'Показати', onclick: () => loadMod() })], 1)]);
-    const rows = mod.log.slice(0, 12).map(r => txRow({ icon: 'warning-circle', label: MOD_ACT[r.action] || r.action, sub: [dtShort(r.created_at), r.reason].filter(Boolean).join(' · '), chevron: false }));
+    const rows = mod.log.slice(0, 12).map(r => txRow({ icon: 'warning-circle', label: t(MOD_ACT[r.action] || r.action) + (r.target === 'app' ? ` · ${t('застосунок')}` : r.target === 'web' ? ` · ${t('сайт')}` : ''), sub: [dtShort(r.created_at), r.reason].filter(Boolean).join(' · '), chevron: false }));
     return txGroup('Модерація', [
       txGrid([
-        tx({ icon: mod.open ? 'user-plus' : 'x-circle', label: mod.open ? 'Реєстрація відкрита' : 'Реєстрацію закрито', sub: mod.open ? 'Дотик — закрити' : 'Дотик — відкрити',
-          onclick: () => { if (confirm(mod.open ? 'Закрити реєстрацію нових людей?' : 'Відкрити реєстрацію?')) loadMod(!mod.open); } }),
+        // окремо застосунок і сайт (власник 13.12: реєстрація — лише там, де працює оплата; міграція 0068)
+        tx({ icon: mod.appOpen ? 'user-plus' : 'x-circle', label: mod.appOpen ? 'Застосунок: реєстрація відкрита' : 'Застосунок: реєстрацію закрито', sub: mod.appOpen ? 'Дотик — закрити' : 'Дотик — відкрити',
+          onclick: () => { if (confirm(mod.appOpen ? 'Закрити реєстрацію в застосунку?' : 'Відкрити реєстрацію в застосунку?')) loadMod({ target: 'app', open: !mod.appOpen }); } }),
+        tx({ icon: mod.open ? 'user-plus' : 'x-circle', label: mod.open ? 'Сайт: реєстрація відкрита' : 'Сайт: реєстрацію закрито', sub: mod.open ? 'Дотик — закрити' : 'Дотик — відкрити',
+          onclick: () => { if (confirm(mod.open ? 'Закрити реєстрацію на сайті?' : 'Відкрити реєстрацію на сайті?')) loadMod({ target: 'web', open: !mod.open }); } }),
         tx({ icon: 'pencil-line', label: 'Записати в журнал', sub: 'напр. звернення до поліції', onclick: () => {
           const note = prompt('Що сталося й що зроблено (для журналу модерації)?'); if (!note || note.trim().length < 3) return;
           loadMod({ note: note.trim(), police: confirm('Це звернення до поліції (Кіберполіція / INHOPE)?') });
