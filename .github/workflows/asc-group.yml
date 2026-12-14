@@ -1,0 +1,25 @@
+# Додати збірку в групу TestFlight «Public» вручну (коли Apple обробляла збірку довше, ніж чекає ios.yml) — scripts/asc-public-group.py.
+name: ASC TestFlight group
+on:
+  workflow_dispatch:
+    inputs:
+      build:
+        description: 'Номер збірки (напр. 202612142220)'
+        required: true
+permissions:
+  contents: read
+jobs:
+  group:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+      - run: pip install -q 'pyjwt[crypto]'
+      - env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          BUILD_NO: ${{ inputs.build }}
+        run: python3 scripts/asc-public-group.py
