@@ -1,5 +1,5 @@
 // Налаштування
-import { readyLangs, lang, setLang, isBase, langName } from '../i18n.js';
+import { readyLangs, lang, setLang, isBase, langName, t } from '../i18n.js';
 import { plural, nativeApp } from '../strings.js';
 import { h, ic, seg, toggle, clear } from '../ui/dom.js';
 import * as store from '../store.js';
@@ -10,7 +10,7 @@ import { toast } from '../ui/toast.js';
 import { confirmSheet, sheet } from '../ui/sheet.js';
 import { user } from '../supa.js';
 import { tierNow, TIER_NAME } from '../freeze.js';
-import { speak, englishVoices } from '../speech.js';
+import { speak, englishVoices, playVoiceSample, stop as stopSpeech } from '../speech.js';
 import { arrange } from '../ui/quickbar.js';
 import { LEVELS, LEVEL_NAME, LEVEL_DESC, myLevel, setLevel, lvLabel } from '../level.js';
 import { txGroup, txRow, txRows } from '../ui/tiles.js';
@@ -103,7 +103,7 @@ export default function settings(view) {
       // інтерфейс англійською — пояснення й так англійською: вибір з двох однакових «English» не показуємо
       lang() === 'en' ? null : block('translate', 'Мова пояснень', segOf('explainLang', [['uk', isBase() ? 'Українська' : langName()], ['en', 'English'], ['mix', 'Змішано']])),
       block('check-circle', 'Виправлення', segOf('strictness', [['important', 'Лише важливе'], ['all', 'Усе']])),
-      row('microphone', 'Голос вчителя', pick('voice', LIVE_VOICES.map(v => [v, v]), 'Голос вчителя'), 'Gemini Live'),
+      row('microphone', 'Голос вчителя', voicePicker(String(st.voice || DEFAULTS.voice)), 'Послухайте й оберіть'),
       block('hourglass', 'Пауза в голосі', segOf('voicePause', [['auto', 'Авто'], ['normal', 'Звичайна'], ['long', 'Довга']]), 'Перебиває — оберіть «Довга»'),
       row('briefcase', 'Професійний контекст', toggle(!!st.workFocus, set('workFocus'), 'Професійний контекст'), 'Розмови про вашу роботу'),
     ]),
@@ -357,6 +357,42 @@ async function wipe() {
 
 
 /** Кнопка-вибір: поточне значення таблеткою зі стрілкою → шторка зі списком варіантів (замість системного select) */
+// Голос вчителя (власник 2026-12-14: «жіночий вибрав, послухав, підтвердив»): стать і характер по-людськи + зразок ▶ (audio/voices, Gemini TTS)
+const VOICE_INFO = {
+  Kore: ['Жіночий', 'впевнений'], Aoede: ['Жіночий', 'легкий'], Leda: ['Жіночий', 'молодий'], Zephyr: ['Жіночий', 'яскравий'],
+  Puck: ['Чоловічий', 'бадьорий'], Charon: ['Чоловічий', 'спокійний'], Orus: ['Чоловічий', 'твердий'], Fenrir: ['Чоловічий', 'емоційний'],
+};
+const VOICE_ORDER = ['Kore', 'Aoede', 'Leda', 'Zephyr', 'Puck', 'Charon', 'Orus', 'Fenrir'].filter(v => LIVE_VOICES.includes(v));
+const voiceShort = (v) => VOICE_INFO[v] ? `${v} · ${t(VOICE_INFO[v][0]).toLocaleLowerCase(lang())}` : v;
+function voicePicker(value) {
+  let cur = value;
+  const title = 'Голос вчителя';
+  const txt = h('span.set-pick-v', voiceShort(cur));
+  const btn = h('button.set-pick', { type: 'button', 'aria-haspopup': 'dialog', 'aria-label': `${title}: ${voiceShort(cur)}` }, txt, ic('caret-down', { size: 14 }));
+  btn.onclick = () => {
+    let playing = null;
+    const playBtns = [];
+    const setPlaying = (v) => { playing = v; for (const [pv, b] of playBtns) { const on = pv === v; b.classList.toggle('on', on); b.replaceChildren(ic(on ? 'stop' : 'play', { size: 16, fill: true })); b.setAttribute('aria-pressed', String(on)); } };
+    const play = (v) => {
+      if (playing === v) { stopSpeech(); setPlaying(null); return; }
+      setPlaying(v);
+      playVoiceSample(v).catch(() => toast('Не вдалося відтворити', { kind: 'bad' })).finally(() => { if (playing === v) setPlaying(null); });
+    };
+    const list = h('div.tx-rows.set-pick-list', { role: 'radiogroup', 'aria-label': title }, VOICE_ORDER.map((v) => {
+      const on = v === cur;
+      const [g, c] = VOICE_INFO[v] || ['', ''];
+      const pb = h('button.btn.sm.soft.set-voice-play', { type: 'button', 'aria-label': `Послухати: ${v}`, 'aria-pressed': 'false', onclick: () => play(v) }, ic('play', { size: 16, fill: true }));
+      playBtns.push([v, pb]);
+      const sel = h('button.set-voice-sel', { type: 'button', role: 'radio', 'aria-checked': String(on),
+        onclick: () => { cur = v; txt.textContent = voiceShort(v); btn.setAttribute('aria-label', `${title}: ${voiceShort(v)}`); store.setSetting('voice', v); stopSpeech(); s.close(); } },
+        h('span.tx-body', h('span.tx-l', v), h('span.tx-s', `${t(g)}, ${t(c)}`)), on ? ic('check', { size: 18 }) : null);
+      return h('div.tx-row.set-pick-opt.set-voice-opt' + (on ? '.on' : ''), pb, sel);
+    }));
+    const s = sheet(title, h('div', h('p.xs.dim', 'Послухайте зразок ▶ і торкніться голосу, щоб обрати'), list), { onClose: () => { if (playing) stopSpeech(); } });
+  };
+  return btn;
+}
+
 function pickerBtn(title, options, value, onChange) {
   let cur = value;
   // третій елемент варіанта — коротка назва для кнопки (повна — у шторці)

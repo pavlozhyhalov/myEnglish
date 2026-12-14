@@ -136,6 +136,11 @@ body .sel-pop-more::after{inset:-2px}
 .set-pick-list{margin-top:4px}
 .set-pick-opt{min-height:52px}
 .set-pick-opt > .ico{color:var(--accent-ink);flex:none}
+.set-voice-opt{gap:10px;padding-top:6px;padding-bottom:6px}
+.set-voice-play{flex:none;width:40px;height:40px;min-height:40px;padding:0;border-radius:12px;justify-content:center}
+.set-voice-play.on{background:var(--accent);color:#fff}
+.set-voice-sel{flex:1;min-width:0;display:flex;align-items:center;gap:10px;min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.set-voice-sel > .ico{color:var(--accent-ink);flex:none;margin-left:auto}
 .set-row .set-body .sub{margin-top:1px}
 
 /* ---------- Преміальний вигляд 2026-11-08: профіль, друзі, вхід, адмін ---------- */

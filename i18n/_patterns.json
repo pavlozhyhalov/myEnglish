@@ -3525,6 +3525,11 @@
   "file": "js/pages/settings.js"
  },
  {
+  "re": "^Послухати: (.+?)$",
+  "src": "Послухати: ${v}",
+  "file": "js/pages/settings.js"
+ },
+ {
   "re": "^швидкий · (.+?)$",
   "src": "швидкий · ${lastQuick.scores.overall}",
   "file": "js/pages/tests.js"

@@ -209,6 +209,13 @@ function playSrc(url, rate, my) {
   });
 }
 
+/** Зразок голосу вчителя (налаштування → «Голос вчителя»): запис Gemini TTS у audio/voices/<Voice>.m4a, без витрати лімітів */
+export function playVoiceSample(voice) {
+  const my = ++seq;
+  halt();
+  return playSrc(remote(`audio/voices/${voice}.m4a`), 1, my);
+}
+
 // ---------- Діалоги аудіювання: один запис Gemini двома голосами (2026-11-19, власник: «паршивий голос, нічого не зрозуміло») ----------
 const FEMALE = /^(mrs|ms|miss|woman|girl|anna|emma|ewa|kasia|kate|sophie|olga|maria|marta|julia|lucy|sarah|alice|tetiana|natalia|ola|zosia|oksana|olena|iryna|halyna|nataliia|sofiia)\b/i;
 const MALE = /^(mr|man|boy|oliver|tom|marek|john|james|jack|david|peter|piotr|adam|max|sam|paul|mark|taras|ivan|andrii|mykola|dmytro|oleh|bohdan)\b/i;
