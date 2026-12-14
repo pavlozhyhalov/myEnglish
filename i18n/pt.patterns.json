@@ -3749,6 +3749,6 @@
  ],
  [
   "^Пробний тиждень закінчується (.+?)$",
-  "A semana de teste termina a $1"
+  "A semana de teste termina em $1"
  ]
 ]
