@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Додає версію застосунку в чернетку подачі (reviewSubmission) і друкує точну відповідь Apple.
 На перевірку НЕ подає (Submit for Review — власник у панелі). Запуск — .github/workflows/asc-submit.yml.
-Привід (2026-12-15): у панелі «Add for Review → Draft Submission» мовчки не додає версію 1.0."""
+Привід (2026-12-15): у панелі «Add for Review → Draft Submission» мовчки не додає версію 1.0 —
+Apple: у 6 мовах опису бракує privacyPolicyUrl; скрипт вписує його, де порожньо."""
 import json, os, time, urllib.error, urllib.request
 import jwt  # pyjwt[crypto]
 
@@ -46,6 +47,14 @@ for s in d.get('data') or []:
 for it in d.get('included') or []:
     rel = {k: (v.get('data') or {}).get('type') for k, v in (it.get('relationships') or {}).items() if isinstance(v.get('data'), dict)}
     print('ITEM', it['id'], it['attributes'].get('state'), rel)
+
+PRIVACY = 'https://speakavo.com/#/about/privacy'  # docs/appstore/connect.md
+st, d = call('GET', f'/v1/apps/{APP_ID}/appInfos?include=appInfoLocalizations&limit=5')
+for loc in d.get('included') or []:
+    if loc['type'] == 'appInfoLocalizations' and not loc['attributes'].get('privacyPolicyUrl'):
+        st2, _ = call('PATCH', f"/v1/appInfoLocalizations/{loc['id']}", {'data': {'type': 'appInfoLocalizations', 'id': loc['id'],
+                                                                                 'attributes': {'privacyPolicyUrl': PRIVACY}}})
+        print('PRIVACY URL', loc['attributes'].get('locale'), st2)
 
 if ver and sub:
     st, d = call('POST', '/v1/reviewSubmissionItems', {'data': {'type': 'reviewSubmissionItems', 'relationships': {
