@@ -1,0 +1,19 @@
+# Версія в чернетку подачі у App Store Connect (додає версію в чернетку, не подає) — scripts/asc-submit-check.py. Вручну, ubuntu.
+name: ASC submit check
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+      - run: pip install -q 'pyjwt[crypto]'
+      - env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: python3 scripts/asc-submit-check.py
