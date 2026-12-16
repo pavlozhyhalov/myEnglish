@@ -5,7 +5,7 @@
 // Без входу сторінки показують приклад учня (js/demo.js, лише в пам'яті) з позначкою «Приклад»; новому гостю — екскурсія (js/tour.js).
 import { h, ic } from './ui/dom.js';
 import { user } from './supa.js';
-import { SUPABASE_URL, SUPABASE_KEY } from './config.js';
+import { SUPABASE_URL, SUPABASE_KEY, APP_STORE_URL } from './config.js';
 import { demoActive } from './store.js';
 import { nativeApp } from './strings.js';
 
@@ -71,7 +71,9 @@ export function signupOpen() {
 function inviteCard([icon, title, pitch], { compact = false } = {}) {
   const primary = h('a.btn.gg-cta', { href: '#/auth?tab=up' }, ic('user-plus', { size: 18 }), h('span', 'Створити акаунт'));
   const second = h('a.gg-link', { href: '#/auth' }, h('span', 'У мене вже є акаунт'), ' · ', h('b', 'Увійти'));
-  const note = h('p.gg-note', { hidden: true }, 'Нові акаунти — поки за запрошенням');
+  // сайт: реєстрація відкриється з оплатою на сайті (рішення 2026-12-13); зараз акаунт створюють у застосунку iPhone
+  const note = nativeApp() ? h('p.gg-note', { hidden: true }, 'Нові акаунти — поки за запрошенням')
+    : h('a.gg-note', { hidden: true, href: APP_STORE_URL, target: '_blank', rel: 'noopener' }, 'Новий акаунт — у застосунку Speakavo для iPhone (App Store)');
   signupOpen().then(open => {
     if (open) return;
     // реєстрація закрита — головна дія «Увійти», чесна примітка замість «Створити акаунт»

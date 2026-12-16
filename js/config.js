@@ -8,7 +8,10 @@ export const LAUNCH = { subscriptions: true, geminiPaid: true, docsVersion: '202
 // Версія застосунку для людей — та сама, що MARKETING_VERSION у native/ios (перевіряє .github/workflows/checks.yml)
 export const APP_VERSION = '1.0';
 
-export const BUILD = '20261216232802';
+// Сторінка застосунку в App Store (випущено 2026-12-17): сайт веде туди, доки реєстрація на сайті закрита
+export const APP_STORE_URL = 'https://apps.apple.com/app/id6846474987';
+
+export const BUILD = '20261216233943';
 
 // Supabase (окремий проєкт myEnglish — внутрішня назва). Publishable-ключ публічний за задумом:
 // доступ до даних обмежує RLS (кожен бачить лише свої рядки); AI — будь-якому користувачу, що увійшов, з денними лімітами на кожного.
