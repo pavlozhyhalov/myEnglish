@@ -9,6 +9,9 @@
 - [x] 2. Продажі: застосунок в App Store (lookup), IAP-функція (верифікація, App Store Server Notifications), `subscriptions`, логи помилок
 - [x] 3. Логи Supabase (функції, auth, postgres) за добу — помилки
 - [x] 4. Advisors security/performance
-- [ ] 5. Сайт speakavo.com: Playwright-обхід ключових сторінок 390×844, консоль без помилок, `#/premium`, вхід
+- [x] 5. Сайт speakavo.com: Playwright-обхід ключових сторінок 390×844, консоль без помилок, `#/premium`, вхід
 - [x] 6. i18n + check-done + інші скрипти перевірок (CI «Checks» зелений)
 - [ ] 7. Звіт у CONTEXT.md
+- [ ] 8. Друге коло: l10n-сторінки (es, pl), ui-audit, офлайн/SW, сторінки підтримки й політики (дати, контакти)
+Знайдено й виправлено: сайт казав «лише за запрошенням» → тепер «акаунт — у застосунку для iPhone» (7 мов).
+Перевірено ОК: signup_app open / web closed (тест у транзакції + живий тест реєстрації й видалення акаунта), згоди в consent_log, IAP-тести 29/29, ASC: 5 підписок + voice30 APPROVED, 1.0 READY_FOR_SALE, пробний тиждень Premium/Max; логи 24 год без помилок; cron, бекапи, health_checks; advisors — без нових дір.
