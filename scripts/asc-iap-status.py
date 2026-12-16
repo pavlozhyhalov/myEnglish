@@ -52,3 +52,33 @@ for p in d.get('data') or []:
 st, d = get(f'/v1/apps/{APP_ID}/subscriptionGroups?include=subscriptionGroupLocalizations')
 for x in d.get('included') or []:
     print('GROUP LOC', x['attributes'].get('locale'), x['attributes'].get('state'))
+
+# після випуску (2026-12-17): стан версій, країни застосунку й підписок, вступні пропозиції
+st, d = get(f'/v1/apps/{APP_ID}/appStoreVersions?limit=5')
+for v in d.get('data') or []:
+    a = v['attributes']
+    print('VERSION', a.get('versionString'), '|', a.get('appStoreState'), '|', a.get('appVersionState'), '|', a.get('releaseType'), '| created', a.get('createdDate'))
+st, d = get(f'/v2/appAvailabilities/{APP_ID}?include=territoryAvailabilities&limit[territoryAvailabilities]=200')
+if st != 200:
+    st, d = get(f'/v1/apps/{APP_ID}/appAvailabilityV2?include=territoryAvailabilities&limit[territoryAvailabilities]=200')
+terr = d.get('included') or []
+by = {}
+for t in terr:
+    a = t['attributes']; k = (a.get('available'), a.get('contentStatuses') and ','.join(a['contentStatuses']))
+    by.setdefault(k, []).append((t.get('relationships', {}).get('territory', {}).get('data') or {}).get('id') or t['id'][-8:])
+print('APP AVAILABILITY HTTP', st)
+for k, v in by.items():
+    print('  ', k, len(v), ' '.join(sorted(map(str, v)))[:900])
+st, d = get(f'/v1/apps/{APP_ID}/subscriptionGroups?include=subscriptions&limit=50')
+for s in d.get('included') or []:
+    if s['type'] != 'subscriptions':
+        continue
+    pid = s['attributes'].get('productId')
+    st2, av = get(f"/v1/subscriptions/{s['id']}/subscriptionAvailability?include=availableTerritories&limit[availableTerritories]=200")
+    n = len([x for x in (av.get('included') or []) if x['type'] == 'territories'])
+    st3, io = get(f"/v1/subscriptions/{s['id']}/introductoryOffers?limit=200")
+    modes = {}
+    for o in io.get('data') or []:
+        k = (o['attributes'].get('offerMode'), o['attributes'].get('duration'))
+        modes[k] = modes.get(k, 0) + 1
+    print('SUB AVAIL', pid, '| territories', n if st2 == 200 else f'HTTP {st2}', '| newTerritories', (av.get('data') or {}).get('attributes', {}).get('availableInNewTerritories'), '| intro', modes if st3 == 200 else f'HTTP {st3}')
