@@ -74,7 +74,7 @@ OTHER
 **Якщо подаємо із закритою реєстрацією** (R4: Gemini ще безкоштовний) — у Notes замінити рядок під «PREVIEW MODE (NO ACCOUNT)» на цей (довжина майже та сама, ліміт 4000 тримається):
 
 ```
-Without signing in, all sections can be browsed with a sample learner ("Preview mode"). New accounts are invite-only for now, so please use the demo account.
+Without signing in, all sections can be browsed with a sample learner ("Preview mode"). New accounts can be created in the app with any email (no email confirmation needed); a new account starts on the free tier, so please use the demo account to see the subscription features.
 ```
 Застосунок у цьому стані пише «Нові акаунти — поки за запрошенням» (не «скоро»), а спроба реєстрації — «лише за запрошенням, support@speakavo.com».
 
