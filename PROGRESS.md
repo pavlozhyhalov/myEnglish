@@ -5,10 +5,10 @@
 
 ## Нічна перевірка після випуску 1.0 (17.12, власник: «перевіряй все і виправляй по колу»)
 Критерій: кожен пункт перевірено; знайдене виправлено (коміт+push) або записано в звіт.
-- [ ] 1. Реєстрація: `signup_open_app`, тригер, ліміт, вхід/реєстрація з застосунку (симуляція RPC), сайт — закрито за рішенням
-- [ ] 2. Продажі: застосунок в App Store (lookup), IAP-функція (верифікація, App Store Server Notifications), `subscriptions`, логи помилок
-- [ ] 3. Логи Supabase (функції, auth, postgres) за добу — помилки
-- [ ] 4. Advisors security/performance
+- [x] 1. Реєстрація: `signup_open_app`, тригер, ліміт, вхід/реєстрація з застосунку (симуляція RPC), сайт — закрито за рішенням
+- [x] 2. Продажі: застосунок в App Store (lookup), IAP-функція (верифікація, App Store Server Notifications), `subscriptions`, логи помилок
+- [x] 3. Логи Supabase (функції, auth, postgres) за добу — помилки
+- [x] 4. Advisors security/performance
 - [ ] 5. Сайт speakavo.com: Playwright-обхід ключових сторінок 390×844, консоль без помилок, `#/premium`, вхід
-- [ ] 6. i18n + check-done + інші скрипти перевірок (CI «Checks» зелений)
+- [x] 6. i18n + check-done + інші скрипти перевірок (CI «Checks» зелений)
 - [ ] 7. Звіт у CONTEXT.md

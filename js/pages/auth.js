@@ -57,7 +57,9 @@ function errText(err) {
   const m = String(err?.message || err || '');
   if (/invalid login/i.test(m)) return 'Неправильний email або пароль.';
   if (/not confirmed/i.test(m)) return 'Email ще не підтверджено — перевірте пошту.';
-  if (/signups are closed/i.test(m)) return 'Зараз нові акаунти — лише за запрошенням. Запросити: support@speakavo.com';
+  // сайт: реєстрація відкриється з оплатою на сайті (рішення 2026-12-13); зараз акаунт створюють у застосунку iPhone — і входять тут тим самим email
+  if (/signups are closed/i.test(m)) return globalThis.Capacitor?.isNativePlatform?.() ? 'Зараз нові акаунти — лише за запрошенням. Запросити: support@speakavo.com'
+    : 'На сайті реєстрація відкриється згодом. Створіть акаунт у застосунку Speakavo для iPhone (App Store) — і входьте тут тим самим email.';
   if (/too many signups|database error saving new user/i.test(m)) return 'Сьогодні вже зареєструвалось забагато людей — спробуйте завтра.';
   if (/already registered|already been registered|user already exists/i.test(m)) return 'Такий email уже зареєстровано — увійдіть або відновіть пароль.';
   if (/should be different|same.*password/i.test(m)) return 'Новий пароль має відрізнятися від старого.';
