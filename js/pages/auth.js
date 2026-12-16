@@ -12,6 +12,7 @@ import { setTitle } from '../ui/shell.js';
 import { txGroup, txRow, txRows, txPrimary, txResult } from '../ui/tiles.js';
 import { DOCS_VERSION } from './about.js';
 import { PREMIUM } from '../premium.js';
+import { signupOpen } from '../guest.js';
 import { exportMyData, deleteAccount } from '../account.js';
 import { setAiConsent, AI_CONSENT_V } from '../aiconsent.js';
 import { logConsent, needsTransferConsent, XFER_V } from '../consent.js';
@@ -52,14 +53,14 @@ export function emailSuggest(email) {
   return best && bd <= 2 ? `${m[1]}@${best}` : '';
 }
 
+const WEB_CLOSED = 'На сайті реєстрація відкриється згодом. Створіть акаунт у застосунку Speakavo для iPhone (App Store) — і входьте тут тим самим email.';
 /** Зрозумілий текст помилки Supabase Auth */
 function errText(err) {
   const m = String(err?.message || err || '');
   if (/invalid login/i.test(m)) return 'Неправильний email або пароль.';
   if (/not confirmed/i.test(m)) return 'Email ще не підтверджено — перевірте пошту.';
   // сайт: реєстрація відкриється з оплатою на сайті (рішення 2026-12-13); зараз акаунт створюють у застосунку iPhone — і входять тут тим самим email
-  if (/signups are closed/i.test(m)) return globalThis.Capacitor?.isNativePlatform?.() ? 'Зараз нові акаунти — лише за запрошенням. Запросити: support@speakavo.com'
-    : 'На сайті реєстрація відкриється згодом. Створіть акаунт у застосунку Speakavo для iPhone (App Store) — і входьте тут тим самим email.';
+  if (/signups are closed/i.test(m)) return globalThis.Capacitor?.isNativePlatform?.() ? 'Зараз нові акаунти — лише за запрошенням. Запросити: support@speakavo.com' : WEB_CLOSED;
   if (/too many signups|database error saving new user/i.test(m)) return 'Сьогодні вже зареєструвалось забагато людей — спробуйте завтра.';
   if (/already registered|already been registered|user already exists/i.test(m)) return 'Такий email уже зареєстровано — увійдіть або відновіть пароль.';
   if (/should be different|same.*password/i.test(m)) return 'Новий пароль має відрізнятися від старого.';
@@ -296,6 +297,8 @@ function loginView(view, initial) {
     feedback(msg, '', '');
     pass2.input.value = ''; checkMatch(); paintRules();
     history.replaceState(null, '', `${location.pathname}${location.search}#/auth${up ? '?tab=up' : ''}`);
+    // сайт із закритою реєстрацією — сказати одразу, а не після заповнення форми (запрошені адреси все одно пройдуть)
+    if (up && !globalThis.Capacitor?.isNativePlatform?.()) signupOpen().then(open => { if (!open && tab === 'up') lead.textContent = WEB_CLOSED; });
   }
   // стрілки вліво/вправо між вкладками (як у ARIA tabs)
   tabs.addEventListener('keydown', (e) => {
