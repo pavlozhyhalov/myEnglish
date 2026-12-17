@@ -62,7 +62,7 @@ LEARN TOGETHER
 • Chat with friends in English — the tutor quietly suggests better phrasing
 • Groups with personal homework for each member, challenges and duels
 
-Interface in English, Ukrainian, Spanish, Portuguese, Turkish, Polish and Russian.
+Interface in English, Ukrainian, Spanish, Portuguese, Turkish, Polish, Russian and German.
 
 SUBSCRIPTIONS
 Without a subscription you can browse and try the course, but progress is not saved and the AI tutor is off; the free trial week of Premium and Max comes with a smaller AI allowance. Speakavo Plus, Premium and Max are optional auto-renewable subscriptions: Plus includes AI conversations, chat and checking; Premium and Max add the monthly progress report, AI analysis with a study plan and the level exam, and give the tutor more time each month. Plus is monthly; Premium and Max are monthly or yearly, and may include a free trial for new subscribers. Payment is charged to your Apple ID when you confirm the purchase. The subscription renews automatically at the same price unless you cancel at least 24 hours before the end of the current period; your account is charged for renewal within 24 hours before the period ends. Manage or cancel any time in your Apple ID settings → Subscriptions. Any unused part of a free trial ends when you buy a subscription.
@@ -119,7 +119,7 @@ Speakavo — повний курс англійської, побудовани�
 • Переписка з друзями англійською — вчитель тихо підказує, як сказати краще
 • Групи з особистим домашнім завданням для кожного, виклики й дуелі
 
-Мови інтерфейсу: англійська, українська, іспанська, португальська, турецька, польська, російська.
+Мови інтерфейсу: англійська, українська, іспанська, португальська, турецька, польська, російська, німецька.
 
 ПІДПИСКА
 Без підписки курс можна переглядати й пробувати, але прогрес не зберігається, а AI-вчитель вимкнений; у пробний тиждень Premium і Max сили вчителя менші. Speakavo Plus, Premium і Max — необов'язкові підписки з автоматичним поновленням: у Plus — розмови з AI-вчителем, чат і перевірка; у Premium і Max — ще місячний звіт про прогрес, AI-аналіз з планом занять та іспит рівня, і вчитель має більше часу щомісяця. Plus — щомісяця; Premium і Max — щомісяця або щороку, для нових підписників може бути безкоштовний пробний період. Оплата списується з вашого Apple ID після підтвердження покупки. Підписка поновлюється автоматично за ту саму ціну, якщо не скасувати її щонайменше за 24 години до кінця поточного періоду; плата за поновлення списується протягом 24 годин до його кінця. Керувати й скасувати можна будь-коли: налаштування Apple ID → «Підписки». Невикористана частина пробного періоду припиняється з купівлею підписки.
@@ -176,7 +176,7 @@ APRENDE EN COMPAÑÍA
 • Chatea en inglés con tus amigos: el profesor te sugiere en privado cómo decirlo mejor
 • Grupos con tareas personalizadas para cada miembro, retos y duelos
 
-Interfaz en inglés, ucraniano, español, portugués, turco, polaco y ruso.
+Interfaz en inglés, ucraniano, español, portugués, turco, polaco, ruso y alemán.
 
 SUSCRIPCIONES
 Sin suscripción puedes explorar y probar el curso, pero el progreso no se guarda y el profesor con IA está desactivado; durante la semana de prueba gratuita de Premium y Max, el profesor con IA tiene menos tiempo disponible. Speakavo Plus, Premium y Max son suscripciones opcionales de renovación automática: Plus incluye conversaciones con el profesor con IA, chat y corrección; Premium y Max añaden el informe mensual de progreso, el análisis con IA con plan de estudio y el examen de nivel, y el profesor tiene más tiempo cada mes. Plus es mensual; Premium y Max, mensuales o anuales, y pueden incluir una prueba gratuita para nuevos suscriptores. El pago se carga a tu Apple ID al confirmar la compra. La suscripción se renueva automáticamente al mismo precio, salvo que la canceles al menos 24 horas antes del final del periodo actual; la renovación se cobra dentro de las 24 horas previas al final del periodo. Gestiona o cancela cuando quieras en los ajustes de tu Apple ID → Suscripciones. La parte no usada de una prueba gratuita se pierde al comprar una suscripción.
@@ -233,7 +233,7 @@ APRENDA JUNTO
 • Converse com amigos em inglês — o professor sugere discretamente como dizer melhor
 • Grupos com tarefa de casa personalizada para cada membro, desafios e duelos
 
-Interface em inglês, ucraniano, espanhol, português, turco, polonês e russo.
+Interface em inglês, ucraniano, espanhol, português, turco, polonês, russo e alemão.
 
 ASSINATURAS
 Sem assinatura, você pode explorar e experimentar o curso, mas o progresso não é salvo e o professor IA fica desativado; na semana de teste grátis do Premium e do Max, o professor IA tem menos tempo disponível. Speakavo Plus, Premium e Max são assinaturas opcionais com renovação automática: o Plus inclui conversas com o professor IA, chat e correção; o Premium e o Max acrescentam o relatório mensal de progresso, a análise com IA com plano de estudo e o exame de nível, e o professor tem mais tempo a cada mês. O Plus é mensal; o Premium e o Max, mensais ou anuais, e podem incluir um teste grátis para novos assinantes. O pagamento é cobrado no seu ID Apple ao confirmar a compra. A assinatura é renovada automaticamente pelo mesmo preço, a menos que seja cancelada pelo menos 24 horas antes do fim do período atual; a renovação é cobrada nas 24 horas anteriores ao fim do período. Gerencie ou cancele quando quiser nos ajustes do seu ID Apple → Assinaturas. A parte não usada de um teste grátis é perdida ao comprar uma assinatura.
@@ -290,7 +290,7 @@ BİRLİKTE ÖĞRENİN
 • Arkadaşlarınızla İngilizce yazışın — öğretmen daha iyi nasıl söyleneceğini sessizce önerir
 • Her üyeye kişisel ödevli gruplar, meydan okumalar ve düellolar
 
-Arayüz dilleri: İngilizce, Ukraynaca, İspanyolca, Portekizce, Türkçe, Lehçe ve Rusça.
+Arayüz dilleri: İngilizce, Ukraynaca, İspanyolca, Portekizce, Türkçe, Lehçe, Rusça ve Almanca.
 
 ABONELİKLER
 Abonelik olmadan kursa göz atabilir ve deneyebilirsiniz, ancak ilerleme kaydedilmez ve AI öğretmen kapalıdır; Premium ve Max'in ücretsiz deneme haftasında AI öğretmenin süresi daha sınırlıdır. Speakavo Plus, Premium ve Max isteğe bağlı, otomatik yenilenen aboneliklerdir: Plus'ta AI öğretmenle sohbetler, yazışma ve kontrol vardır; Premium ve Max'te ayrıca aylık ilerleme raporu, çalışma planlı AI analizi ve seviye sınavı bulunur ve öğretmenin her ay daha fazla zamanı olur. Plus aylıktır; Premium ve Max aylık ya da yıllıktır ve yeni aboneler için ücretsiz deneme içerebilir. Ödeme, satın alma onaylandığında Apple Kimliğinizden alınır. Mevcut dönemin bitiminden en az 24 saat önce iptal edilmezse abonelik aynı fiyatla otomatik olarak yenilenir; yenileme ücreti dönemin bitiminden önceki 24 saat içinde alınır. Aboneliği istediğiniz zaman Apple Kimliği ayarları → Abonelikler bölümünden yönetebilir veya iptal edebilirsiniz. Ücretsiz denemenin kullanılmayan kısmı, abonelik satın alındığında sona erer.
@@ -347,7 +347,7 @@ UCZ SIĘ Z INNYMI
 • Pisz ze znajomymi po angielsku — nauczyciel dyskretnie podpowiada, jak powiedzieć to lepiej
 • Grupy z osobną pracą domową dla każdego, wyzwania i pojedynki
 
-Języki interfejsu: angielski, ukraiński, hiszpański, portugalski, turecki, polski i rosyjski.
+Języki interfejsu: angielski, ukraiński, hiszpański, portugalski, turecki, polski, rosyjski i niemiecki.
 
 SUBSKRYPCJE
 Bez subskrypcji możesz przeglądać i wypróbować kurs, ale postęp nie jest zapisywany, a nauczyciel AI jest wyłączony; w bezpłatnym tygodniu próbnym Premium i Max nauczyciel AI ma mniej czasu. Speakavo Plus, Premium i Max to opcjonalne, automatycznie odnawiane subskrypcje: w Plus — rozmowy z nauczycielem AI, czat i sprawdzanie; w Premium i Max — dodatkowo miesięczny raport postępów, analiza AI z planem nauki i egzamin z poziomu, a nauczyciel ma więcej czasu każdego miesiąca. Plus jest miesięczny; Premium i Max — miesięczne lub roczne i mogą obejmować bezpłatny okres próbny dla nowych subskrybentów. Płatność zostaje pobrana z Twojego Apple ID po potwierdzeniu zakupu. Subskrypcja odnawia się automatycznie w tej samej cenie, jeśli nie anulujesz jej co najmniej 24 godziny przed końcem bieżącego okresu; opłata za odnowienie jest pobierana w ciągu 24 godzin przed końcem okresu. Zarządzaj subskrypcją lub anuluj ją w dowolnym momencie w ustawieniach Apple ID → Subskrypcje. Niewykorzystana część okresu próbnego przepada z chwilą zakupu subskrypcji.
@@ -404,7 +404,7 @@ Speakavo — полный курс английского, построенны�
 • Переписка с друзьями на английском — учитель тихо подсказывает, как сказать лучше
 • Группы с личным домашним заданием для каждого, вызовы и дуэли
 
-Языки интерфейса: английский, украинский, испанский, португальский, турецкий, польский, русский.
+Языки интерфейса: английский, украинский, испанский, португальский, турецкий, польский, русский, немецкий.
 
 ПОДПИСКА
 Без подписки курс можно просматривать и пробовать, но прогресс не сохраняется, а AI-учитель выключен; в пробную неделю Premium и Max у AI-учителя меньше времени. Speakavo Plus, Premium и Max — необязательные подписки с автоматическим продлением: в Plus — разговоры с AI-учителем, чат и проверка; в Premium и Max — ещё месячный отчёт о прогрессе, AI-анализ с планом занятий и экзамен уровня, и у учителя больше времени каждый месяц. Plus — ежемесячно; Premium и Max — ежемесячно или ежегодно, для новых подписчиков может быть бесплатный пробный период. Оплата списывается с вашего Apple ID после подтверждения покупки. Подписка продлевается автоматически по той же цене, если не отменить её не позднее чем за 24 часа до конца текущего периода; плата за продление списывается в течение 24 часов до его окончания. Управлять подпиской и отменить её можно в любой момент: настройки Apple ID → «Подписки». Неиспользованная часть пробного периода прекращается при покупке подписки.
