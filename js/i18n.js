@@ -20,7 +20,7 @@ export const LANGS = [
   { id: 'de', name: 'Deutsch', en: 'German', region: 'Germany, Austria and Switzerland' },
 ];
 // мова з'являється у виборі, коли її переклад готовий (scripts/check-i18n.js без прогалин) — до того її не видно нікому
-const READY = new Set(['uk', 'es', 'pt', 'tr', 'pl', 'ru', 'en']);
+const READY = new Set(['uk', 'es', 'pt', 'tr', 'pl', 'ru', 'en', 'de']);
 // перегляд неготових мов (перевірка перекладу до запуску): localStorage['me:lang-preview'] = '1' або адреса з ?langpreview=1
 try {
   if (typeof location !== 'undefined' && /[?&]langpreview=1/.test(location.search)) localStorage.setItem('me:lang-preview', '1');

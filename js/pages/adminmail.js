@@ -97,7 +97,7 @@ export function mailAdmin(call, rerender) {
       txGroup('За 30 днів', [...nums, tot.consent ? h('p.xs.dim.adm-note', `Дозволили листи: ${tot.consent}`) : null]),
       txGroup('Сценарії', [txRows([...kinds.map(kindRow),
         !allKinds ? txRow({ icon: 'caret-down', label: `Показати всі · ${KINDS.length}`, chevron: false, cls: 'tx-showall', onclick: () => { allKinds = true; rerender(); } }) : null])]),
-      txGroup('Перегляд листа', tx({ icon: 'eye', wide: true, label: 'Переглянути листи', sub: '10 листів · 7 мов', onclick: () => pick() })),
+      txGroup('Перегляд листа', tx({ icon: 'eye', wide: true, label: 'Переглянути листи', sub: '10 листів · 8 мов', onclick: () => pick() })),
       rec.length ? txGroup('Журнал', txRows([...logRows,
         !allLog && rec.length > 6 ? txRow({ icon: 'caret-down', label: `Показати всі · ${rec.length}`, chevron: false, cls: 'tx-showall', onclick: () => { allLog = true; rerender(); } }) : null])) : null,
       err ? h('div.xs.adm-note', { role: 'alert' }, err) : null,
