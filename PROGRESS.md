@@ -10,7 +10,7 @@
 Агенти — по 2 одночасно, скрипти в scratchpad `de-<частина>`, файли пишуть самі, коміт робить супервайзер після кожної частини.
 - [x] 0. Каркас: LANGS/коди/адмін-пошта, check-i18n (de — «в роботі», CI не червоніє), рішення в docs/decisions/content.md
 - [ ] 1. Глосарій `i18n/de.glossary.md` + інтерфейс `i18n/de.json` (4302)
-- [ ] 2. Шаблони `i18n/de.patterns.json` (921) + дрібні файли змісту (writing, placement, pronunciation, articles, detective, samewords, topics, abc, words5, course)
+- [x] 2. Шаблони `i18n/de.patterns.json` (921) + дрібні файли змісту (writing, placement, pronunciation, articles, detective, samewords, topics, abc, words5, course)
 - [ ] 3. reading, scenarios, listening
 - [ ] 4. Бібліотека: books (index + 15 словничків) + stories (31)
 - [ ] 5. Колоди a0–a2 · [ ] 6. Колоди b1–c1 + робота

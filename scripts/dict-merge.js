@@ -3,7 +3,7 @@
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), D = path.join(ROOT, 'data/dict'), SRC = path.join(__dirname, 'dict-src');
 const words = fs.readFileSync(path.join(ROOT, 'scripts/dict-words.txt'), 'utf8').split('\n').filter(Boolean);
-for (const lang of ['uk', 'es', 'pt', 'tr', 'pl', 'ru']) {
+for (const lang of ['uk', 'es', 'pt', 'tr', 'pl', 'ru', 'de']) {
   const parts = fs.readdirSync(SRC).filter(f => f.startsWith(`${lang}.part`) && f.endsWith('.json'));
   if (!parts.length) continue;
   const all = {};
