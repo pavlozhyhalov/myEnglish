@@ -13,7 +13,7 @@
 - Усі рядки інтерфейсу — українською; спільні — у `js/strings.js`.
 - AI-відповіді в DOM — лише через `textContent` або `js/ui/md.js` (без innerHTML сирого тексту). md.js: вкладені `*курсив **жирний***`, `~~закреслене~~`; формули — `mdInline()`.
 - **«Готово» на плитках-завданнях — лише з `js/done.js`** (`scenarioDoneToday`, `talkDoneToday`, `writingDoneToday`, `taskOfDay`…): нова плитка, що веде на завдання, отримує зелене «готово» звідти, а не власною перевіркою; нового типу завдання немає в `done.js` — спершу додати туди. Перевірка — `scripts/check-done.js`.
-- **Усі мови — завжди** (власник 2026-11-24: «надалі зміни — на всіх мовах»): новий чи змінений текст інтерфейсу або змісту → `node scripts/i18n-extract.js && node scripts/check-i18n.js` і переклад прогалин для es, pt, tr, pl, ru, en (брифи `scripts/i18n-ui-brief.txt`, `i18n-content-brief.txt`, `i18n-grammar-brief.txt`, `i18n-books-brief.txt`; правила — `scripts/i18n-guide.md`), перевірка сторінок — `scripts/l10n-pages-check.js <lang>`. Дати — `loc()` з `js/i18n.js`, не `'uk-UA'`. GitHub Actions «Checks» (`.github/workflows/checks.yml`) на кожен push червоніє, якщо якась мова має прогалини; правило продубльовано в `README.md`.
+- **Усі мови — завжди** (власник 2026-11-24: «надалі зміни — на всіх мовах»): новий чи змінений текст інтерфейсу або змісту → `node scripts/i18n-extract.js && node scripts/check-i18n.js` і переклад прогалин для es, pt, tr, pl, ru, en, de (брифи `scripts/i18n-ui-brief.txt`, `i18n-content-brief.txt`, `i18n-grammar-brief.txt`, `i18n-books-brief.txt`; правила — `scripts/i18n-guide.md`), перевірка сторінок — `scripts/l10n-pages-check.js <lang>`. Дати — `loc()` з `js/i18n.js`, не `'uk-UA'`. GitHub Actions «Checks» (`.github/workflows/checks.yml`) на кожен push червоніє, якщо якась мова має прогалини; правило продубльовано в `README.md`.
 - **Будь-яка зміна фронтенду → `scripts/bump.sh`** (піднімає BUILD у `js/config.js`, `sw.js`, `?v=` в `index.html`, пише `precache-list.js` з хешами вмісту — SW копіює незмінені файли зі старого кешу; перераховує `count`/`withEx` у `data/decks/index.json`).
 
 ## Як працювати
@@ -152,6 +152,7 @@
 - 2026-11-19 · Постійний зміст озвучено наперед голосом Kokoro
 - 2026-11-25 · Мови інтерфейсу й змісту
 - 2026-11-28 · Англійська — сьома мова інтерфейсу й змісту
+- 2026-12-17 · Німецька — восьма мова (DACH, «du»; прихована, доки переклад не повний — `PENDING` у check-i18n)
 
 **Друзі, чати, групи** — `docs/decisions/social.md`
 - 2026-11-16 · «Друзі»: переписка, групи, спільні виклики — етап 1
