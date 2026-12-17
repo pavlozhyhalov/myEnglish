@@ -12,7 +12,7 @@
 - [x] 1. Глосарій `i18n/de.glossary.md` + інтерфейс `i18n/de.json` (4302)
 - [x] 2. Шаблони `i18n/de.patterns.json` (921) + дрібні файли змісту (writing, placement, pronunciation, articles, detective, samewords, topics, abc, words5, course)
 - [x] 3. reading, scenarios, listening
-- [ ] 4. Бібліотека: books (index + 15 словничків) + stories (31)
+- [x] 4. Бібліотека: books (index + 15 словничків) + stories (31)
 - [ ] 5. Колоди a0–a2 · [ ] 6. Колоди b1–c1 + робота
 - [ ] 7. Граматика A0+A1 · [ ] 8. A2+B2 · [ ] 9. B1 · [ ] 10. C1
 - [ ] 11. Офлайн-словник `data/dict/de.json`
