@@ -13,7 +13,7 @@
 - [x] 2. Шаблони `i18n/de.patterns.json` (921) + дрібні файли змісту (writing, placement, pronunciation, articles, detective, samewords, topics, abc, words5, course)
 - [x] 3. reading, scenarios, listening
 - [x] 4. Бібліотека: books (index + 15 словничків) + stories (31)
-- [x] 5. Колоди a0–a2 · [ ] 6. Колоди b1–c1 + робота
+- [x] 5. Колоди a0–a2 · [x] 6. Колоди b1–c1 + робота
 - [x] 7. Граматика A0+A1 · [ ] 8. A2+B2 · [ ] 9. B1 · [ ] 10. C1
 - [ ] 11. Офлайн-словник `data/dict/de.json`
 - [x] 12. Сервер: prompts/push/листи/вимова/домашнє/групи + тести + деплой функцій
