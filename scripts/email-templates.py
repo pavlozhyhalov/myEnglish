@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Шаблони листів Supabase Auth 7 мовами (2026-11-29). Мова — user_metadata.lang (js/supa.js syncUserLang).
+"""Шаблони листів Supabase Auth 8 мовами (2026-11-29). Мова — user_metadata.lang (js/supa.js syncUserLang).
 Запуск: python3 scripts/email-templates.py → docs/owner/email-templates/*.html і subjects.txt.
 Вставляє власник: Supabase → Authentication → Emails → Templates (тема — subjects.txt, тіло — файл .html)."""
 import os, html
 OUT = os.path.join(os.path.dirname(__file__), '..', 'docs', 'owner', 'email-templates')
-LANGS = ['uk', 'ru', 'pl', 'es', 'pt', 'tr', 'en']   # en — запасна (немає мови)
-Q = {'uk': 'Питання? Напишіть', 'ru': 'Вопросы? Напишите', 'pl': 'Pytania? Napisz', 'es': '¿Preguntas? Escribe a', 'pt': 'Dúvidas? Escreva para', 'tr': 'Sorunuz mu var? Yazın:', 'en': 'Questions? Write to'}
+LANGS = ['uk', 'ru', 'pl', 'es', 'pt', 'tr', 'de', 'en']   # en — запасна (немає мови)
+Q = {'uk': 'Питання? Напишіть', 'ru': 'Вопросы? Напишите', 'pl': 'Pytania? Napisz', 'es': '¿Preguntas? Escribe a', 'pt': 'Dúvidas? Escreva para', 'tr': 'Sorunuz mu var? Yazın:', 'en': 'Questions? Write to', 'de': 'Fragen? Schreib an'}
 T = {
  'recovery': {
   'uk': ('Speakavo: новий пароль', 'Новий пароль', 'Ми отримали запит на зміну пароля. Натисніть кнопку й задайте новий пароль. Посилання діє 1 годину.', 'Задати новий пароль', 'Якщо ви цього не просили, просто проігноруйте лист — пароль не зміниться.'),
@@ -14,6 +14,7 @@ T = {
   'es': ('Speakavo: nueva contraseña', 'Nueva contraseña', 'Recibimos una solicitud para cambiar tu contraseña. Pulsa el botón y elige una nueva. El enlace es válido 1 hora.', 'Crear nueva contraseña', 'Si no lo has pedido tú, ignora este correo: tu contraseña no cambiará.'),
   'pt': ('Speakavo: nova senha', 'Nova senha', 'Recebemos um pedido para trocar sua senha. Toque no botão e crie uma nova. O link vale por 1 hora.', 'Criar nova senha', 'Se não foi você, ignore este e-mail — sua senha não vai mudar.'),
   'tr': ('Speakavo: yeni şifre', 'Yeni şifre', 'Şifrenizi değiştirme isteği aldık. Düğmeye basın ve yeni bir şifre belirleyin. Bağlantı 1 saat geçerlidir.', 'Yeni şifre belirle', 'Bu isteği siz yapmadıysanız bu e-postayı yok sayın — şifreniz değişmez.'),
+  'de': ('Speakavo: neues Passwort', 'Neues Passwort', 'Wir haben eine Anfrage zum Ändern deines Passworts erhalten. Tippe auf die Schaltfläche und wähle ein neues. Der Link ist 1 Stunde gültig.', 'Neues Passwort festlegen', 'Wenn du das nicht angefordert hast, ignoriere diese E-Mail einfach — dein Passwort bleibt unverändert.'),
   'en': ('Speakavo: new password', 'New password', 'We received a request to change your password. Tap the button and choose a new one. The link is valid for 1 hour.', 'Set a new password', 'If you didn’t ask for this, just ignore this email — your password won’t change.'),
  },
  'confirmation': {
@@ -23,6 +24,7 @@ T = {
   'es': ('Speakavo: confirma tu correo', 'Confirma tu correo', 'Para terminar el registro en Speakavo, confirma que esta dirección es tuya.', 'Confirmar correo', 'Si no te has registrado en Speakavo, ignora este correo.'),
   'pt': ('Speakavo: confirme seu e-mail', 'Confirme seu e-mail', 'Para concluir o cadastro no Speakavo, confirme que este endereço é seu.', 'Confirmar e-mail', 'Se você não se cadastrou no Speakavo, ignore este e-mail.'),
   'tr': ('Speakavo: e-postanızı onaylayın', 'E-postanızı onaylayın', 'Speakavo kaydını tamamlamak için bu adresin size ait olduğunu onaylayın.', 'E-postayı onayla', 'Speakavo’ya kaydolmadıysanız bu e-postayı yok sayın.'),
+  'de': ('Speakavo: bestätige deine E-Mail', 'Bestätige deine E-Mail', 'Um die Registrierung bei Speakavo abzuschließen, bestätige, dass diese Adresse dir gehört.', 'E-Mail bestätigen', 'Wenn du dich nicht bei Speakavo registriert hast, ignoriere diese E-Mail einfach.'),
   'en': ('Speakavo: confirm your email', 'Confirm your email', 'To finish signing up for Speakavo, confirm that this address is yours.', 'Confirm email', 'If you didn’t sign up for Speakavo, just ignore this email.'),
  },
  'email_change': {
@@ -32,6 +34,7 @@ T = {
   'es': ('Speakavo: confirma la nueva dirección', 'Nueva dirección de correo', 'Estás cambiando el correo de tu cuenta de Speakavo a {{ .NewEmail }}. Confirma que esta dirección es tuya.', 'Confirmar dirección', 'Si no fuiste tú, ignora este correo y escríbenos.'),
   'pt': ('Speakavo: confirme o novo endereço', 'Novo endereço de e-mail', 'Você está trocando o e-mail da sua conta Speakavo para {{ .NewEmail }}. Confirme que este endereço é seu.', 'Confirmar endereço', 'Se não foi você, ignore este e-mail e fale com a gente.'),
   'tr': ('Speakavo: yeni adresi onaylayın', 'Yeni e-posta adresi', 'Speakavo hesabınızın e-postasını {{ .NewEmail }} olarak değiştiriyorsunuz. Bu adresin size ait olduğunu onaylayın.', 'Adresi onayla', 'Bunu siz yapmadıysanız bu e-postayı yok sayın ve bize yazın.'),
+  'de': ('Speakavo: bestätige die neue Adresse', 'Neue E-Mail-Adresse', 'Du änderst die E-Mail deines Speakavo-Kontos zu {{ .NewEmail }}. Bestätige, dass diese Adresse dir gehört.', 'Adresse bestätigen', 'Wenn du das nicht warst, ignoriere diese E-Mail und schreib uns.'),
   'en': ('Speakavo: confirm your new email', 'New email address', 'You are changing your Speakavo account email to {{ .NewEmail }}. Confirm that this address is yours.', 'Confirm address', 'If this wasn’t you, ignore this email and write to us.'),
  },
 }
@@ -67,7 +70,7 @@ def subject(kind):
             out += ('{{if' if i == 0 else '{{else if') + f' eq $l "{L}"}}}}' + t(L)
         return out + '{{else}}' + t('en') + '{{end}}'
     ls = []
-    for L in ['uk', 'ru', 'pl', 'es', 'pt', 'tr']:
+    for L in ['uk', 'ru', 'pl', 'es', 'pt', 'tr', 'de']:
         if len(build(ls + [L])) <= 255: ls.append(L)
     SUBJ_LANGS[kind] = ls
     return build(ls)
