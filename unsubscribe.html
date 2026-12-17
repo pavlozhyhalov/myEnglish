@@ -8,7 +8,7 @@
 <title>Speakavo</title>
 <link rel="icon" href="assets/icons/icon-192.png">
 <!-- Відписка від навчальних листів (функція mail, docs/launch/email-plan.md): посилання з листа → підтвердження → POST /mail/unsubscribe.
-     Окрема сторінка без застосунку: Supabase не віддає HTML з функцій. 7 мов (?l=), тексти — тут, не в i18n. -->
+     Окрема сторінка без застосунку: Supabase не віддає HTML з функцій. 8 мов (?l=), тексти — тут, не в i18n. -->
 <style>
 @font-face{font-family:Onest;font-weight:400;src:url(fonts/onest-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:Onest;font-weight:400;src:url(fonts/onest-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-04FF}
@@ -67,6 +67,9 @@ a{color:var(--acc)}
     ru: { h: 'Отписаться от писем об обучении?', p: 'Мы перестанем присылать напоминания, отчёты и новости. Служебные письма об аккаунте (пароль, безопасность) будут приходить и дальше.', b: 'Отписаться', wait: 'Подождите…',
       okH: 'Готово, вы отписались', okP: 'Писем об обучении больше не будет. Вернуть их можно в любой момент в приложении: «Настройки» → «Письма на почту».',
       badH: 'Ссылка недействительна', badP: 'Возможно, её скопировали не полностью. Отписаться можно в приложении: «Настройки» → «Письма на почту».', errP: 'Не удалось связаться с сервером. Попробуйте ещё раз через минуту.', open: 'Открыть Speakavo' },
+    de: { h: 'Lern-E-Mails abbestellen?', p: 'Wir schicken dir dann keine Erinnerungen, Berichte und Neuigkeiten mehr. Service-E-Mails zu deinem Konto (Passwort, Sicherheit) bekommst du weiterhin.', b: 'Abbestellen', wait: 'Einen Moment…',
+      okH: 'Erledigt, du hast abbestellt', okP: 'Du bekommst keine Lern-E-Mails mehr. Du kannst sie jederzeit in der App wieder einschalten: Einstellungen → E-Mails.',
+      badH: 'Der Link ist ungültig', badP: 'Vielleicht wurde er nicht vollständig kopiert. Abbestellen kannst du in der App: Einstellungen → E-Mails.', errP: 'Keine Verbindung zum Server. Bitte versuch es in einer Minute noch einmal.', open: 'Speakavo öffnen' },
   };
   const q = new URLSearchParams(location.search);
   const nav = (navigator.language || 'uk').slice(0, 2);
