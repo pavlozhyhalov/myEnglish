@@ -5,7 +5,7 @@ import { h, ic } from './dom.js';
 import * as store from '../store.js';
 import { readyLangs, lang, setLang, t } from '../i18n.js';
 
-const CODE = { uk: 'UA', es: 'ES', pt: 'PT', tr: 'TR', pl: 'PL', ru: 'RU' };
+const CODE = { uk: 'UA', es: 'ES', pt: 'PT', tr: 'TR', pl: 'PL', ru: 'RU', en: 'EN', de: 'DE' };
 
 export function langMenu() {
   if (readyLangs().length < 2) return null;

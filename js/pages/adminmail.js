@@ -25,7 +25,7 @@ const STATUS = {
   dry_run: ['пробний', ''], sent: ['надіслано', 'accent'], delivered: ['доставлено', 'good'], opened: ['відкрито', 'good'], clicked: ['перехід', 'good'],
   soft_bounce: ['тимчасова відмова', 'warn'], bounced: ['відмова', 'bad'], complained: ['скарга', 'bad'], unsubscribed: ['відписка', 'warn'], failed: ['збій', 'bad'],
 };
-const LANGS = [['uk', 'UK'], ['en', 'EN'], ['es', 'ES'], ['pt', 'PT'], ['tr', 'TR'], ['pl', 'PL'], ['ru', 'RU']];
+const LANGS = [['uk', 'UK'], ['en', 'EN'], ['es', 'ES'], ['pt', 'PT'], ['tr', 'TR'], ['pl', 'PL'], ['ru', 'RU'], ['de', 'DE']];
 const dt = (d) => d ? new Date(d).toLocaleString(loc(), { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '—';
 
 /** Стан розділу між перемальовуваннями сторінки адмінки. call(action, payload) — запит до функції mail з 2FA */

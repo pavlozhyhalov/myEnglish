@@ -16,6 +16,8 @@ export const LANGS = [
   { id: 'ru', name: 'Русский', en: 'Russian', region: 'Ukraine' },
   // англійська (2026-11-26): для учнів, чиєї мови немає, і перевірки App Store — пояснення простою англійською, реалії не адаптуються
   { id: 'en', name: 'English', en: 'English', region: 'international' },
+  // німецька (2026-12-17, власник: «Додавай мабуть і німецьку мову»): Німеччина, Австрія, Швейцарія; звертання du
+  { id: 'de', name: 'Deutsch', en: 'German', region: 'Germany, Austria and Switzerland' },
 ];
 // мова з'являється у виборі, коли її переклад готовий (scripts/check-i18n.js без прогалин) — до того її не видно нікому
 const READY = new Set(['uk', 'es', 'pt', 'tr', 'pl', 'ru', 'en']);
@@ -56,7 +58,7 @@ export const langName = (id = current) => LANGS.find(l => l.id === id)?.name || 
 export const langEn = (id = current) => LANGS.find(l => l.id === id)?.en || 'Ukrainian';
 export const isBase = () => current === 'uk';
 /** Локаль дат і чисел мови інтерфейсу (ru — Україна) */
-const LOCALES = { uk: 'uk-UA', es: 'es', pt: 'pt-BR', tr: 'tr-TR', pl: 'pl-PL', ru: 'ru-UA', en: 'en-GB' };
+const LOCALES = { uk: 'uk-UA', es: 'es', pt: 'pt-BR', tr: 'tr-TR', pl: 'pl-PL', ru: 'ru-UA', en: 'en-GB', de: 'de-DE' };
 export const loc = () => LOCALES[current] || 'uk-UA';
 export const regionOf = (id = current) => LANGS.find(l => l.id === id)?.region || 'Ukraine';
 

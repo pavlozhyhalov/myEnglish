@@ -6,10 +6,12 @@ const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const LANGS = ['es', 'pt', 'tr', 'pl', 'ru', 'en'];
+// мови в роботі: показуються в підсумку й приймаються як аргумент, але CI через них не червоніє (до ввімкнення в READY, js/i18n.js)
+const PENDING = ['de'];
 const read = (p, d) => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8')); } catch { return d; } };
 const UKR_ONLY = /[ІіЇїЄєҐґ]/;   // українські літери, яких немає в російській
 const args = process.argv.slice(2);
-const only = args.find(a => LANGS.includes(a));
+const only = args.find(a => LANGS.includes(a) || PENDING.includes(a));
 const list = args.includes('--list');
 
 const keys = read('i18n/_keys.json', []);
@@ -25,7 +27,7 @@ const contentFiles = [];
 })('data/l10n/_keys');
 
 let bad = 0;
-for (const lang of only ? [only] : LANGS) {
+for (const lang of only ? [only] : [...LANGS, ...PENDING]) {
   const ui = read(`i18n/${lang}.json`, {});
   const up = new Set(read(`i18n/${lang}.patterns.json`, []).map(p => p[0]));
   // en: кирилиця дозволена в лапках (цитоване українське слово: «How do you say 'ложка'…») і в назві мови «Русский»
@@ -45,7 +47,7 @@ for (const lang of only ? [only] : LANGS) {
     }
   }
   const ok = !missUi.length && !missPat.length && !missC && !badUi.length && !badC.length;
-  if (!ok) bad++;
+  if (!ok && !PENDING.includes(lang)) bad++;
   console.log(`${ok ? '✓' : '✗'} ${lang}: інтерфейс ${keys.length - missUi.length}/${keys.length} · шаблони ${pats.length - missPat.length}/${pats.length} · зміст ${totalC - missC}/${totalC}${badUi.length + badC.length ? ` · сумнівних ${badUi.length + badC.length}` : ''}`);
   if (list) {
     for (const k of missUi.slice(0, 200)) console.log('  UI  ', k);
