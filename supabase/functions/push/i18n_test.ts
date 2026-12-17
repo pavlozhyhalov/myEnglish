@@ -17,6 +17,8 @@ Deno.test('push: plural forms', () => {
   assertEquals(PUSH_TEXT.pt.minutes(2), '2 minutos');
   assertEquals([1, 2, 5, 12, 22, 25].map(n => pluralPl(n, 'a', 'b', 'c')).join(''), 'abccbc');
   assertEquals(PUSH_TEXT.pl.cards(22), '22 fiszki czekają na powtórkę.');
+  assertEquals(PUSH_TEXT.de.cards(1), '1 Karte wartet auf die Wiederholung.');
+  assertEquals(PUSH_TEXT.de.cards(4), '4 Karten warten auf die Wiederholung.');
 });
 
 Deno.test('push: reminder in the recipient language, Ukrainian unchanged', () => {

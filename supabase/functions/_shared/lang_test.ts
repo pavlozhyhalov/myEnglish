@@ -90,3 +90,11 @@ Deno.test('homework: prompt and check in the student language', () => {
   assert(fallbackNote({ lang: 'pl' }, null).startsWith('W tym tygodniu'));
   assert(fallbackNote({}, null).startsWith('Цього тижня'));
 });
+
+Deno.test('de: German, du, region DACH', () => {
+  assertEquals(explainIn(st({ level: 'A0', uiLang: 'de' })), 'simple German');
+  assert(langStyle('de').includes('«du»'));
+  assert(inUiLang('Address the learner formally («ви»).', 'de').startsWith('Address the learner with «du».'));
+  assert(regionRule({ uiLang: 'de' }).includes('Germany, Austria and Switzerland'));
+  assert(fallbackNote({ lang: 'de' }, null).startsWith('Diese Woche'));
+});

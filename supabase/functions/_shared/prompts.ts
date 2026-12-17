@@ -36,16 +36,16 @@ export type Student = {
 };
 
 // ---------- Мова й регіон учня (2026-11-24: застосунок багатомовний — uk, es, pt, tr, pl, ru) ----------
-export type UiLang = 'uk' | 'es' | 'pt' | 'tr' | 'pl' | 'ru' | 'en';
+export type UiLang = 'uk' | 'es' | 'pt' | 'tr' | 'pl' | 'ru' | 'en' | 'de';
 /** Англійські назви мов інтерфейсу (дзеркало LANGS у js/i18n.js) */
-export const UI_LANGS: Record<UiLang, string> = { uk: 'Ukrainian', es: 'Spanish', pt: 'Portuguese (Brazil)', tr: 'Turkish', pl: 'Polish', ru: 'Russian', en: 'English' };
+export const UI_LANGS: Record<UiLang, string> = { uk: 'Ukrainian', es: 'Spanish', pt: 'Portuguese (Brazil)', tr: 'Turkish', pl: 'Polish', ru: 'Russian', en: 'English', de: 'German' };
 /** Регіон мови: реалії для прикладів і тем. ru — російськомовні українці й усі, крім Росії (правило власника) */
 export const UI_REGION: Record<UiLang, string> = {
   uk: 'Ukraine', ru: 'Ukraine (Russian-speaking Ukrainians)', es: 'Spain and Latin America', pt: 'Brazil', tr: 'Turkey', pl: 'Poland',
-  en: 'an international setting (neutral British realia)',
+  en: 'an international setting (neutral British realia)', de: 'Germany, Austria and Switzerland',
 };
 /** Як назвати учня за мовою: «a Ukrainian learner», «a Spanish-speaking learner» */
-const LEARNER: Record<UiLang, string> = { uk: 'Ukrainian', es: 'Spanish-speaking', pt: 'Brazilian', tr: 'Turkish', pl: 'Polish', ru: 'Russian-speaking', en: 'international' };
+const LEARNER: Record<UiLang, string> = { uk: 'Ukrainian', es: 'Spanish-speaking', pt: 'Brazilian', tr: 'Turkish', pl: 'Polish', ru: 'Russian-speaking', en: 'international', de: 'German-speaking' };
 export const readUiLang = (v: unknown): UiLang => (typeof v === 'string' && v in UI_LANGS ? v as UiLang : 'uk');
 type LangCtx = { uiLang?: unknown; explainLang?: unknown; level?: string; region?: string; about?: { location?: string; nativeLang?: string } };
 /** Мова інтерфейсу (англійська назва) — мова всіх текстів застосунку від AI: підсумки, назви, поради, пояснення у вправах */
@@ -59,7 +59,7 @@ export function langOf(st: LangCtx) {
   return st.explainLang === 'en' ? 'simple English' : st.explainLang === 'mix' ? `${L} with key terms in English` : L;
 }
 /** Звертання до учня в кожній мові (рішення власника: «ви» — uk, «вы» — ru, tú, você, siz, ty) */
-export const ADDRESS: Record<UiLang, string> = { uk: 'ви', ru: 'вы', es: 'tú', pt: 'você', tr: 'siz', pl: 'ty', en: 'you' };
+export const ADDRESS: Record<UiLang, string> = { uk: 'ви', ru: 'вы', es: 'tú', pt: 'você', tr: 'siz', pl: 'ty', en: 'you', de: 'du' };
 /** «Ukrainian learner», «Spanish-speaking learner»… */
 export const learnerOf = (lang: unknown) => `${LEARNER[readUiLang(lang)]} learner`;
 /** Розпізнавання: як записати слово рідною мовою учня. it — «it»/«that word» (дослівно як було в промптах) */
@@ -111,7 +111,7 @@ const GOALS_EN: Record<string, string> = {
 const LANG_EN: Record<string, string> = { 'українська': 'Ukrainian', 'російська': 'Russian', 'польська': 'Polish', 'англійська': 'English', 'німецька': 'German', 'білоруська': 'Belarusian', 'іспанська': 'Spanish', 'французька': 'French', 'італійська': 'Italian', 'чеська': 'Czech',
   // назви мов, як їх пишуть учні з інших мов інтерфейсу
   'русский': 'Russian', 'украинский': 'Ukrainian', 'español': 'Spanish', 'espanol': 'Spanish', 'castellano': 'Spanish', 'português': 'Portuguese', 'portugues': 'Portuguese',
-  'türkçe': 'Turkish', 'turkce': 'Turkish', 'polski': 'Polish', 'język polski': 'Polish', 'українська мова': 'Ukrainian' };
+  'türkçe': 'Turkish', 'turkce': 'Turkish', 'polski': 'Polish', 'język polski': 'Polish', 'deutsch': 'German', 'german': 'German', 'українська мова': 'Ukrainian' };
 const langEn = (s: string) => LANG_EN[s.toLowerCase()] || s;
 const cut = (v: unknown, n: number) => (typeof v === 'string' ? v : '').replace(/\s+/g, ' ').trim().slice(0, n);
 /** nativeLang не вказано — мова інтерфейсу (раніше завжди Ukrainian) */
@@ -415,6 +415,7 @@ const STYLE_BY: Record<Exclude<UiLang, 'uk'>, string> = {
   pt: 'natural, modern Brazilian Portuguese; address the student with «você»; concise; name grammar the way Brazilian textbooks do, with the English term in brackets once, e.g. «presente perfeito (Present Perfect)».',
   tr: 'natural, modern Turkish; address the student politely with «siz»; concise; name grammar the way Turkish textbooks do, with the English term in brackets once, e.g. «geniş zaman (Present Simple)».',
   pl: 'natural, modern Polish; address the student informally with «ty»; concise; name grammar the way Polish textbooks do, with the English term in brackets once, e.g. «czas teraźniejszy prosty (Present Simple)».',
+  de: 'natural, modern Standard German (Germany, Austria, Switzerland); address the student informally with «du»; concise; name grammar the way German textbooks of English do, with the English term in brackets once, e.g. «einfache Gegenwart (Present Simple)»; AI is «KI».',
   en: 'simple, clear English at the student\'s level (B1 words for explanations even for higher levels); friendly, concise; use the English grammar names (Present Perfect).',
   ru: 'natural, modern Russian; address the student formally with «вы»; concise; name grammar the way textbooks do, with the English term in brackets once, e.g. «настоящее совершенное время (Present Perfect)». The reader is a Russian-speaking person from Ukraine or from any country except Russia: write «в Украине» / «из Украины» (never «на Украине»), Ukrainian place names the way Ukrainian Russian-language media write them (Киев, Харьков, Днепр, Николаев, Кропивницкий), and never refer to Russia — no Russian cities, roubles, holidays or other Russian realities in examples or advice, and never treat Russia as "our country".',
 };

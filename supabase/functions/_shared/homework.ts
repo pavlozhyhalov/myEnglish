@@ -118,6 +118,7 @@ const FALLBACK_NOTE: Record<Exclude<UiLang, 'uk'>, string> = {
   tr: 'Bu hafta: biraz yazma veya konuşma, seviyenize uygun bir ders ve kelime tekrarı.',
   pl: 'W tym tygodniu: trochę pisania lub mówienia, lekcja na twoim poziomie i powtórka słówek.',
   en: 'This week: a little writing or speaking, a lesson at your level and some word review.',
+  de: 'Diese Woche: ein bisschen Schreiben oder Sprechen, eine Lektion auf deinem Niveau und Wortwiederholung.',
 };
 export function fallbackNote(m: Pick<MemberIn, 'lang'>, rule: string | null) {
   const l = readUiLang(m.lang);

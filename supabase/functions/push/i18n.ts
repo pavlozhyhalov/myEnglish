@@ -214,6 +214,31 @@ const en: PushText = {
   moveTitle: 'Speakavo has moved to speakavo.com', moveBody: 'Open it, add speakavo.com to your Home Screen and turn reminders back on. You can delete the old icon.',
 };
 
-export const PUSH_TEXT: Record<UiLang, PushText> = { uk, ru, es, pt, tr, pl, en };
+const de: PushText = {
+  group: 'Gruppe', student: 'Lernende(r)',
+  cards: n => `${n} ${pl2(n, 'Karte wartet', 'Karten warten')} auf die Wiederholung.`,
+  minutes: n => `${n} ${pl2(n, 'Minute', 'Minuten')}`,
+  streakTitle: 'Deine Serie ist in Gefahr',
+  streakBody: (s, left) => `Deine Serie: ${s} ${pl2(s, 'Tag', 'Tage')}. Übe noch ${left}, um sie zu halten.`,
+  cardsTitle: 'Zeit für deine Karten', cardsExtra: left => ` Noch ${left}, und der Tag zählt für deine Serie.`,
+  anyTitle: 'Zeit für Englisch', anyBody: left => `Noch ${left}, und der heutige Tag zählt für deine Serie.`,
+  duelTitle: 'Du wurdest zum Duell herausgefordert', duelBody: (s, g, gr) => `${s} · ${g}${gr ? ` · Gruppe ${gr}` : ''}: Wer schafft mehr?`, game: 'Spiel',
+  games: { detective: 'Fehlerdetektiv', rush: 'Schnellübersetzung' },
+  challengeDm: s => `${s} schlägt eine Challenge vor`, challengeGroup: g => `Neue Challenge in der Gruppe ${g}`, sevenDays: '7 Tage',
+  voice: b => (b ? `Sprachnachricht: ${b}` : 'Sprachnachricht'), dmTitle: s => `${s} hat dir geschrieben`, groupTitle: g => `Neue Nachrichten in der Gruppe ${g}`,
+  challengeLabel: (kind, t) => kind === 'daily15' ? (t >= 7 ? '15 Min. täglich' : `15 Min. · ${t} ${pl2(t, 'Tag', 'Tage')}`)
+    : kind === 'words' ? `${t} ${pl2(t, 'Wort', 'Wörter')} in einer Woche` : kind === 'talks' ? `${t} ${pl2(t, 'Gespräch', 'Gespräche')} mit dem KI-Lehrer` : 'Challenge',
+  nudgeTitle: l => `Hol auf in der Challenge „${l}“`,
+  nudgeBody: (room, v, t, kind, left) => `${room ? `${room}: ` : ''}${v} von ${t} ${kind === 'daily15' ? 'Tagen' : kind === 'words' ? 'Wörtern' : 'Gesprächen'} geschafft. ${left > 0 ? `Noch ${left} ${pl2(left, 'Tag', 'Tage')}.` : 'Heute ist der letzte Tag!'}`,
+  hwNewTitle: r => `Neue Hausaufgabe · „${r}“`, topicTitle: r => `Thema des Tages in „${r}“`, hwNewBody: q => `Jede(r) hat eigene Aufgaben — öffne und schau. Thema des Tages: ${q}`,
+  weeklyTitle: r => `Wochenrückblick in „${r}“`, tutorTitle: r => `Der KI-Lehrer in „${r}“`,
+  hwDoTitle: r => `Mach deine Hausaufgabe${r ? ` · „${r}“` : ''}`, hwDoBody: n => `Noch ${n} von 3 Aufgaben — morgen ist Abgabe. Du schaffst das!`,
+  friendReqTitle: 'Freundschaftsanfrage', friendReqBody: n => `${n} möchte dich als Freund(in) hinzufügen`,
+  friendOkTitle: 'Anfrage angenommen', friendOkBody: n => `${n} ist jetzt in deiner Freundesliste — schreib auf Englisch!`,
+  devReplyTitle: 'Antwort vom Entwickler', trialTitle: 'Deine Testwoche endet bald', trialBody: 'Danach verlängert sich das Abo automatisch. Tarif ändern oder kündigen kannst du unter „Tarif“.', groupInviteTitle: 'Einladung in eine Gruppe', groupInviteBody: (n, r) => `${n} lädt dich in die Gruppe „${r}“ ein`,
+  moveTitle: 'Speakavo ist auf speakavo.com umgezogen', moveBody: 'Öffne die Seite, füge speakavo.com zum Home-Bildschirm hinzu und schalte die Erinnerungen wieder ein. Das alte Symbol kannst du löschen.',
+};
+
+export const PUSH_TEXT: Record<UiLang, PushText> = { uk, ru, es, pt, tr, pl, en, de };
 /** Тексти мовою одержувача: будь-яке невідоме значення — українська */
 export const pushText = (lang: unknown): PushText => PUSH_TEXT[readUiLang(lang)];

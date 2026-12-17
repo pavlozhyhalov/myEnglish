@@ -12,7 +12,7 @@ import { deleteAccountCompletely } from '../_shared/accountdelete.ts';
 Deno.serve(handler(async (req) => {
   const ctx = await authenticate(req);
   if (!isAdmin(ctx.user)) throw new HttpError(403, 'not_admin');
-  const p = await req.json().catch(() => ({})) as { action?: string; days?: number; id?: string; reason?: string; open?: boolean };
+  const p = await req.json().catch(() => ({})) as { action?: string; days?: number; id?: string; reason?: string; open?: boolean; target?: string };
   // ping — лише «чи адміністратор» і стан 2FA (без даних), тож працює й без коду: клієнт за ним показує посилання й питає код
   if (p.action === 'ping') return json({ admin: true, mfa: { enrolled: await hasVerifiedFactor(ctx).catch(() => null), aal: tokenAal(req) } }, 200, { 'Cache-Control': 'no-store' });
   // Двофакторний вхід (2026-11-29, docs/ops/admin-2fa.md): адміністратор з підтвердженим TOTP — усі інші дії лише з сесією aal2

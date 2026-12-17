@@ -47,7 +47,7 @@ export function groupLang(langs: unknown[]): UiLang | 'en' {
 }
 const LEARNERS: Record<UiLang | 'en', string> = {
   uk: 'Ukrainian adults learning English', ru: 'Russian-speaking adults learning English', es: 'Spanish-speaking adults learning English',
-  pt: 'Brazilian adults learning English', tr: 'Turkish adults learning English', pl: 'Polish adults learning English', en: 'adults from different countries learning English',
+  pt: 'Brazilian adults learning English', tr: 'Turkish adults learning English', pl: 'Polish adults learning English', de: 'German-speaking adults learning English', en: 'adults from different countries learning English',
 };
 const STYLE = (level: string, dm = false, lang: UiLang | 'en' = 'uk') => `You are the English teacher ${dm ? 'invited into a private chat between two friends' : 'of a small, friendly study group'} in a language-learning chat app (${LEARNERS[lang]}). You write as "Teacher".
 Write in English that the weakest member understands: level ${level}${level === 'A0' || level === 'A1' ? (lang === 'en' ? ' — very short simple sentences, the most common words; English only (the group speaks different languages, so no translation)' : ` — very short simple sentences, the most common words, and after your message add a short ${UI_LANGS[lang]} translation in brackets`) : ''}. Address people by first name. Warm, witty, a little theatrical like a favourite school teacher. 1–3 short sentences (max 260 characters before any translation). No emoji, no hashtags, no Markdown.

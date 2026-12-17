@@ -140,8 +140,8 @@ Deno.test('live лише разом: база + MAIL_MODE + ключ', () => {
   eq(liveReady({ mode: 'live' }, { MAIL_MODE: '', BREVO_API_KEY: 'k' }), false);
 });
 
-Deno.test('шаблони: усі види × 7 мов, без порожніх і незаповнених змінних', () => {
-  const langs = ['uk', 'en', 'es', 'pt', 'tr', 'pl', 'ru'] as const;
+Deno.test('шаблони: усі види × 8 мов, без порожніх і незаповнених змінних', () => {
+  const langs = ['uk', 'en', 'es', 'pt', 'tr', 'pl', 'ru', 'de'] as const;
   for (const k of KINDS) for (const l of langs) {
     const t = (_TX as any)[k][l];
     if (!t?.s || !t.h || !t.c || !t.b?.length) throw new Error(`missing ${k}/${l}`);
@@ -186,7 +186,7 @@ Deno.test('службові листи: відповідь розробника 
   eq(replyDue({ replied_at: at(45), reply_seen_at: at(40) }, NOW), false, 'побачено');
   eq(replyDue({ replied_at: at(45), reply_seen_at: at(600) }, NOW), true, 'побачено попередню відповідь');
   eq(replyDue({ replied_at: at(5 * 1440), reply_seen_at: null }, NOW), false, 'старша за 3 дні');
-  for (const k of SERVICE_EXTRA) for (const l of ['uk', 'en', 'es', 'pt', 'tr', 'pl', 'ru'] as const) {
+  for (const k of SERVICE_EXTRA) for (const l of ['uk', 'en', 'es', 'pt', 'tr', 'pl', 'ru', 'de'] as const) {
     const m = render(k, l, { name: null }, { service: true });
     eq(m.subject.length > 5 && !/\{\w+\}/.test(m.html + m.text), true, `${k}/${l}`);
     eq(m.text.includes('Unsubscribe') || m.html.includes('unsubscribe.html'), false, `${k}/${l} без відписки`);

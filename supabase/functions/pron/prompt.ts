@@ -32,6 +32,7 @@ const ISSUES: Record<string, string> = {
   pt: 'th /θ ð/ → f, t, d; final -s / -ed endings; vowel length (ship/sheep, full/fool) and schwa; an extra /i/ after final consonants (big → bigi, Facebook → Facebooki); initial r as /h/; t/d before /i/ as /tʃ dʒ/ (party → parchy); nasalised vowels; word stress and rhythm',
   tr: 'th /θ ð/ → t, d, s; w vs v; short vs long vowels (ship/sheep) and schwa; an extra vowel in consonant clusters (sipor for sport); /æ/ vs /e/ (bad/bed); dark l; word stress and sentence rhythm (weak forms)',
   en: 'whatever you actually hear: th /θ ð/, vowel length (ship/sheep) and schwa, final consonants and endings (-s, -ed), w/v, h, the "ng" /ŋ/, consonant clusters, word stress and sentence rhythm (weak forms)',
+  de: 'th /θ ð/ → s, z, f, d; w → /v/ (wine → vine) and v/w confusion; final devoicing (bed → bet, dog → dok, has → hass); /æ/ vs /e/ (bad/bed); schwa and weak forms in unstressed syllables; the "ng" /ŋ/ with an added /g/ or /k/; dark l; r too uvular; strong word-final consonants and too even sentence rhythm.',
   pl: 'th /θ ð/ → f, t, d, s; w vs v; devoicing of final voiced consonants (bed → bet, dog → dok); vowel length and quality (ship/sheep, bad/bed, schwa in unstressed syllables); the "ng" /ŋ/ without a /g/; aspiration of p/t/k; word stress and sentence rhythm (weak forms)',
 };
 export function pronPrompt(target: string, accent: 'UK' | 'US', lang: unknown = 'uk'): string {
