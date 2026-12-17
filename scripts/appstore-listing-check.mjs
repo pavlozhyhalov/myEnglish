@@ -22,5 +22,5 @@ for (const p of parts) {
   console.log(`${lang.padEnd(40)} ${rows.map(([k, n, max]) => `${k} ${n}/${max}`).join(' · ')}${errs.length ? '  ✗ ' + errs.join('; ') : '  ok'}`);
   bad += errs.length;
 }
-if (parts.length !== 7) { console.log(`мов: ${parts.length}, очікується 7`); bad++; }
+if (parts.length !== 8) { console.log(`мов: ${parts.length}, очікується 8`); bad++; }
 process.exit(bad ? 1 : 0);

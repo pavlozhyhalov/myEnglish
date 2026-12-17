@@ -416,6 +416,63 @@ Speakavo — полный курс английского, построенны�
 
 ---
 
+## de-DE (Deutschland, Österreich; додати з наступною версією — опис живої 1.0 не змінюється)
+
+**Name:** Speakavo: AI English Tutor
+**Subtitle:** Englisch sprechen mit KI
+**Keywords:** lernen,konversation,grammatik,vokabeln,karteikarten,aussprache,anfänger,hören,sprachkurs,ielts
+**Promotional text:** Fang bei null an oder mach dort weiter, wo du stehst: Sprich mit einem KI-Lehrer, erhalte sanfte Korrekturen und mach aus jedem Fehler eine Übung. Ein Plan für jeden Tag.
+
+**Description:**
+Speakavo ist ein kompletter Englischkurs rund um echte Gespräche. Sprich mit einem KI-Lehrer per Stimme oder im Chat — er passt sich deinem Niveau, deinen Zielen und Interessen an.
+
+ERST UMSCHAUEN
+• Lektionen, Texte, Lernkarten und den KI-Lehrer ansehen, bevor du dich registrierst — der Vorschaumodus zeigt ein Beispielprofil
+• Konto anlegen, sobald du üben willst: Dein Fortschritt wird zwischen Geräten synchronisiert
+
+BEI NULL ANFANGEN
+• Ein Kurs von null bis A1 für absolute Anfänger: Laute und Alphabet, Begrüßungen, Zahlen, Alltagssätze
+• Kurze Erklärungen in deiner Sprache, langsame natürliche Stimmen und „Sprich mir nach“
+• Ein Test nach jeder Einheit und ein Abschlusscheck „Bereit für A1?“
+
+MIT DEM KI-LEHRER SPRECHEN
+• Sprachgespräche in Echtzeit mit sofortigen, sanften Korrekturen
+• Nach jedem Gespräch eine Zusammenfassung: deine Fehler, neue Wörter und eine ehrliche Einschätzung nach GER
+• Rollenspiele für den Alltag: Reisen, Einkaufen, Arztbesuch, Smalltalk, Beruf
+• Flüssigkeitstrainer: länger sprechen, weniger Pausen
+
+AUS FEHLERN WERDEN LEKTIONEN
+• Jede Korrektur landet in „Meine Fehler“ und kommt als kurze Übung zurück
+• Drei „Regeln der Woche“, ausgewählt aus deinen eigenen Fehlern
+• Ein Fehler gilt als erledigt, sobald du die Form richtig verwendest — auch im Gespräch
+
+SCHRITT FÜR SCHRITT, A1 BIS C1
+• Ein Plan für jeden Tag: Wörter, Regeln und ein kurzes Gespräch
+• Über 100 Grammatiklektionen mit klaren Erklärungen „wann und warum“ und Übungen
+• Lernkarten mit verteilter Wiederholung (FSRS) — über 2.500 Wörter von Anfänger bis C1
+• Einstufungstest, Lektionstests und Niveauprüfung
+
+LESEN, HÖREN UND SPIELEN
+• Texte nach Niveau, klassische Kurzgeschichten und ganze Bücher mit Übersetzung per Tippen
+• Hördialoge, Diktate und Aussprachetraining mit natürlichen Stimmen
+• Wortspiele: Wort des Tages, Fehlerdetektiv, Schnellübersetzung und mehr
+
+GEMEINSAM LERNEN
+• Mit Freunden auf Englisch chatten — der KI-Lehrer schlägt dezent bessere Formulierungen vor
+• Gruppen mit persönlichen Hausaufgaben, Challenges und Duellen
+
+Oberfläche auf Deutsch, Englisch, Ukrainisch, Spanisch, Portugiesisch, Türkisch, Polnisch und Russisch.
+
+ABOS
+Ohne Abo kannst du den Kurs ansehen und ausprobieren, aber der Fortschritt wird nicht gespeichert und der KI-Lehrer ist aus; in der kostenlosen Testwoche von Premium und Max hat der KI-Lehrer ein kleineres Kontingent. Speakavo Plus, Premium und Max sind optionale, automatisch verlängerte Abos: Plus umfasst KI-Gespräche, Chat und Textprüfung; Premium und Max bieten zusätzlich den monatlichen Fortschrittsbericht, eine KI-Analyse mit Lernplan und die Niveauprüfung, und der KI-Lehrer hat mehr Zeit pro Monat. Plus gibt es monatlich, Premium und Max monatlich oder jährlich, für Neukunden ggf. mit kostenloser Testphase. Die Zahlung wird bei Kaufbestätigung über deine Apple-ID abgerechnet. Das Abo verlängert sich automatisch zum selben Preis, wenn du es nicht mindestens 24 Stunden vor Ende des aktuellen Zeitraums kündigst; die Verlängerung wird innerhalb von 24 Stunden vor Ende des Zeitraums berechnet. Verwalten oder kündigen kannst du jederzeit in den Einstellungen deiner Apple-ID → Abonnements. Ein ungenutzter Teil der Testphase verfällt mit dem Kauf eines Abos.
+
+Der KI-Lehrer, die Korrekturen und die Stimmen des KI-Lehrers werden von KI (Google Gemini) erzeugt, sind in der App als KI gekennzeichnet und können Fehler enthalten. Du entscheidest, ob du Daten mit der KI teilst. Ab 18 Jahren.
+
+Nutzungsbedingungen (EULA): https://speakavo.com/#/about/terms
+Datenschutzerklärung: https://speakavo.com/#/about/privacy
+
+---
+
 ## Підписки в App Store Connect (назви й описи продуктів)
 
 Назви рівнів і короткі описи 7 мовами — `docs/owner/appstore-subscriptions.html` (крок 12). Назва групи підписок — «Speakavo».
