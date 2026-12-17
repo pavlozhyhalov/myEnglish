@@ -375,7 +375,7 @@ export async function report({ target, id, text = '', name = '', reason = 'other
   if (error) throw error;
 }
 
-// ---------- Фільтр образливого (App Store 1.2): грубі лайки й образи 7 мовами — надіслати не можна ----------
+// ---------- Фільтр образливого (App Store 1.2): грубі лайки й образи 8 мовами — надіслати не можна ----------
 // Основи слів (корені), межа — початок слова; навмисно короткий список найгрубішого, щоб не чіпати звичайних слів
-const BAD = /(?:^|[^\p{L}])(fuck|motherf|cunt|nigg|fagg?ot|retard|whore|slut|bitch|dickhead|asshole|хуй|хуя|хує|хуї|пизд|єба|еба|ёба|їба|блядь|бляд|сука|сучк|підор|пидор|педик(?!ю)|мудак|залуп|kurw|chuj|huj|pierdol|jeban|pizd|skurwy|cipa(?!b)|puta(?!ti)|puto|coño|gilipoll|maricón|caralh|porra|buceta|viado|filho da puta|orospu|siktir|amına|amina koy|yarrak|piç)/iu;
+const BAD = /(?:^|[^\p{L}])(fuck|motherf|cunt|nigg|fagg?ot|retard|whore|slut|bitch|dickhead|asshole|хуй|хуя|хує|хуї|пизд|єба|еба|ёба|їба|блядь|бляд|сука|сучк|підор|пидор|педик(?!ю)|мудак|залуп|kurw|chuj|huj|pierdol|jeban|pizd|skurwy|cipa(?!b)|puta(?!ti)|puto|coño|gilipoll|maricón|caralh|porra|buceta|viado|filho da puta|orospu|siktir|amına|amina koy|yarrak|piç|fotze|wichser|hurensohn|arschloch|schlampe|missgeburt|ficken|ficker|fick dich|gefickt)/iu;
 export function offensive(text) { return BAD.test(String(text || '')); }
