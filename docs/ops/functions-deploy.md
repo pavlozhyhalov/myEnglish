@@ -21,7 +21,7 @@ raw.githubusercontent приватного репозиторію недосту
 
 Без секрету workflow лише пише попередження й нічого не деплоїть.
 
-**Запасний шлях — Supabase MCP файлами:** `node scripts/fn-files.js <fn> --json` дає `[{name, content}]` (index.ts + `../_shared/*.ts`) для `deploy_edge_function`. Підходить для малих функцій (tts-ingest, backup, admin); tutor/push/mail — 230–360 КБ, краще через Actions.
+**Запасний шлях — Supabase MCP файлами (ще не перевірено наживо):** `node scripts/fn-files.js <fn> --json` дає `[{name, content}]` (index.ts + `../_shared/*.ts`) для `deploy_edge_function`. Підходить для малих функцій (tts-ingest, backup, admin); tutor/push/mail — 230–360 КБ, краще через Actions.
 
 ## Хвилини Actions
 Деплой — ubuntu (×1), ~1–2 хв. Ліміт приватного репо — 2000 хв/міс безкоштовно, ліміт витрат GitHub $0 (понад ліміт — зупинка, без оплати).
