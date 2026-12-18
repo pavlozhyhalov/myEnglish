@@ -16,7 +16,7 @@ import { signupOpen } from '../guest.js';
 import { exportMyData, deleteAccount } from '../account.js';
 import { setAiConsent, AI_CONSENT_V } from '../aiconsent.js';
 import { logConsent, needsTransferConsent, XFER_V } from '../consent.js';
-import { appleAvailable, appleSignIn, appleCredential, appleName, appleOnly, usesApple, lastAppleCode } from '../appleauth.js';
+import { appleAvailable, appleEnabled, appleSignIn, appleCredential, appleName, appleOnly, usesApple, lastAppleCode } from '../appleauth.js';
 
 const MIN_LEN = 8;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -422,7 +422,9 @@ function appleBlock(view) {
       if (String(err?.message) !== 'cancelled') feedback(msg, 'no', errText(err));
     } finally { if (b.isConnected) { b.disabled = false; b.removeAttribute('aria-busy'); } }
   };
-  return h('div.stack.auth-apple-box', b, msg, h('div.auth-or.xs.dim', h('span', 'або через email')));
+  const box = h('div.stack.auth-apple-box', { hidden: true }, b, msg, h('div.auth-or.xs.dim', h('span', 'або через email')));
+  appleEnabled().then(on => { if (on) box.hidden = false; });
+  return box;
 }
 
 // Новий акаунт через Apple: дата народження й ті самі згоди, що й у звичайній реєстрації; без них акаунт не лишається

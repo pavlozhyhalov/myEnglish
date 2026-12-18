@@ -4,11 +4,25 @@
 // до цього навчання не починається (js/terms.js веде туди ж). Реєстрацію через Apple сервер рахує реєстрацією в застосунку
 // (перемикач signup_app, міграція 0071). authorizationCode — лише для відкликання токена Apple при видаленні акаунта (5.1.1(v)).
 import { getSupa, user } from './supa.js';
+import { SUPABASE_URL, SUPABASE_KEY } from './config.js';
 import * as store from './store.js';
 
 const plugin = () => globalThis.Capacitor?.isNativePlatform?.() ? globalThis.Capacitor?.Plugins?.SpeakavoAppleSignIn : null;
 /** Кнопка «Продовжити з Apple» — лише в застосунку зі збіркою, що має модуль (старі збірки — без кнопки) */
 export const appleAvailable = () => !!plugin();
+
+// Чи ввімкнено Apple у Supabase (Authentication → Providers): поки ні — кнопку не показуємо, щоб учень не бачив помилки
+let enabledCache = null;
+export async function appleEnabled() {
+  if (!plugin()) return false;
+  if (enabledCache && Date.now() - enabledCache.at < 600e3) return enabledCache.on;
+  try {
+    const r = await fetch(`${SUPABASE_URL}/auth/v1/settings`, { headers: { apikey: SUPABASE_KEY } });
+    const on = r.ok ? (await r.json())?.external?.apple === true : (enabledCache?.on ?? false);
+    enabledCache = { at: Date.now(), on };
+    return on;
+  } catch { return enabledCache?.on ?? false; }
+}
 
 const NAME = 'me:apple-name';   // ім'я з Apple приходить лише вперше — до форми «Ще один крок»
 export const appleName = () => { try { return sessionStorage.getItem(NAME) || ''; } catch { return ''; } };
