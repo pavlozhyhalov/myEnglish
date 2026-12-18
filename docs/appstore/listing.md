@@ -21,7 +21,7 @@
 
 **Name:** Speakavo: AI English Tutor
 **Subtitle:** Speak English from zero
-**Keywords:** speaking,conversation,grammar,vocabulary,flashcards,pronunciation,beginner,listening,cefr,ielts
+**Keywords:** speaking,conversation,grammar,vocabulary,flashcards,pronunciation,beginner,listening,learn,ielts
 **Promotional text:** Start from zero or pick up where you are: talk to an AI tutor by voice, get gentle corrections and turn every mistake into practice. A plan for every day, A1 to C1.
 
 **Description:**
@@ -78,7 +78,7 @@ Privacy Policy: https://speakavo.com/#/about/privacy
 
 **Назва:** Speakavo: AI-вчитель
 **Підзаголовок:** Англійська з нуля й розмова
-**Ключові слова:** граматика,слова,вимова,курс,тест,аудіювання,cefr,ielts
+**Ключові слова:** граматика,слова,вимова,курс,тест,аудіювання,вчити,ielts
 **Рекламний текст:** Почніть з нуля або зі свого рівня: говоріть з AI-вчителем голосом, отримуйте м'які виправлення й перетворюйте помилки на вправи. План на кожен день, від A1 до C1.
 
 **Опис:**
@@ -135,7 +135,7 @@ Speakavo — повний курс англійської, побудовани�
 
 **Name:** Speakavo: Profesor con IA
 **Subtitle:** Inglés desde cero, hablando
-**Keywords:** hablar,conversación,gramática,vocabulario,pronunciación,principiante,escuchar,cefr,ielts
+**Keywords:** hablar,conversación,gramática,vocabulario,pronunciación,principiante,escuchar,aprender,ielts
 **Promotional text:** Empieza desde cero o desde tu nivel: habla por voz con un profesor con IA, recibe correcciones amables y convierte cada error en práctica. Un plan diario, de A1 a C1.
 
 **Description:**
@@ -192,7 +192,7 @@ Política de privacidad: https://speakavo.com/#/about/privacy
 
 **Name:** Speakavo: Professor IA
 **Subtitle:** Inglês do zero, conversando
-**Keywords:** falar,conversação,gramática,vocabulário,pronúncia,iniciante,ouvir,flashcards,cefr,ielts
+**Keywords:** falar,conversação,gramática,vocabulário,pronúncia,iniciante,ouvir,flashcards,aprender,ielts
 **Promotional text:** Comece do zero ou do seu nível: converse por voz com um professor IA, receba correções gentis e transforme cada erro em prática. Um plano para cada dia, do A1 ao C1.
 
 **Description:**
@@ -249,7 +249,7 @@ Política de Privacidade: https://speakavo.com/#/about/privacy
 
 **Name:** Speakavo: AI Öğretmen
 **Subtitle:** Sıfırdan İngilizce konuşun
-**Keywords:** konuşma,sohbet,dilbilgisi,gramer,kelime,kartlar,telaffuz,başlangıç,dinleme,cefr,ielts
+**Keywords:** konuşma,sohbet,dilbilgisi,gramer,kelime,kartlar,telaffuz,başlangıç,dinleme,öğren,ielts
 **Promotional text:** Sıfırdan ya da kendi seviyenizden başlayın: AI öğretmenle sesli konuşun, nazik düzeltmeler alın, her hatayı alıştırmaya dönüştürün. Her gün için plan, A1'den C1'e.
 
 **Description:**
@@ -306,7 +306,7 @@ Gizlilik Politikası: https://speakavo.com/#/about/privacy
 
 **Name:** Speakavo: Nauczyciel AI
 **Subtitle:** Angielski od zera, w rozmowie
-**Keywords:** mówienie,gramatyka,słówka,fiszki,wymowa,słuchanie,nauka,kurs,cefr,ielts
+**Keywords:** mówienie,gramatyka,słówka,fiszki,wymowa,słuchanie,nauka,kurs,lektor,konwersacje,ielts
 **Promotional text:** Zacznij od zera albo od swojego poziomu: rozmawiaj głosowo z nauczycielem AI, otrzymuj życzliwe poprawki i zamieniaj błędy w ćwiczenia. Plan na każdy dzień, od A1 do C1.
 
 **Description:**
@@ -363,7 +363,7 @@ Polityka prywatności: https://speakavo.com/#/about/privacy
 
 **Name:** Speakavo: AI-учитель
 **Subtitle:** Английский с нуля и разговор
-**Keywords:** грамматика,слова,карточки,произношение,курс,cefr,ielts
+**Keywords:** грамматика,слова,карточки,произношение,курс,учить,ielts
 **Promotional text:** Начните с нуля или со своего уровня: говорите с AI-учителем голосом, получайте мягкие исправления и превращайте ошибки в упражнения. План на каждый день, от A1 до C1.
 
 **Description:**

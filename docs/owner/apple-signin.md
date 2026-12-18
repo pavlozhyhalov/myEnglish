@@ -46,3 +46,7 @@ developer.apple.com → Certificates, IDs & Profiles → **Services** → Sign i
 | German (нова сторінка) | Mit Apple anmelden – mit einem Tippen, ohne Passwort. Speakavo jetzt auf Deutsch. Kleine Verbesserungen. |
 
 Німецька сторінка: тексти — `docs/appstore/listing.md` (de-DE), скріншоти — `docs/appstore/screens/de-*.jpg` (8 шт., 1320×2868), підписки — `docs/owner/appstore-subscriptions.html` (рядок de).
+
+### Ключові слова (Keywords) — оновити разом з 1.0.1 (19.12)
+У кожній мові «cefr» (майже не шукають) замінено на «вчити / learn / aprender / öğren / учить»; у польській додано «lektor,konwersacje».
+Скопіювати поле **Keywords** кожної мови з `docs/appstore/listing.md` (перевірка лімітів — `node scripts/appstore-listing-check.mjs`, усі ok).
