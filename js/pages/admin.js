@@ -377,6 +377,35 @@ export default async function adminPage(view, r = {}) {
     ]);
   }
 
+  // «Підписки» (18.12): учні за рівнями, продажі App Store, останні зміни — без імен (дія admin `subs`)
+  let subs = null, subsErr = '';
+  async function loadSubs() {
+    subsErr = '';
+    try { subs = await call('subs'); } catch (e) { subsErr = aiErrorText(e); }
+    render();
+  }
+  const TIER_LABEL = { trial: 'Пробний тиждень', plus: 'Plus', premium: 'Premium', max: 'Max', lifetime: 'Пожиттєвий Premium', ended: 'Завершені' };
+  const SUB_STATUS = { active: 'активна', grace: 'пільговий період', expired: 'завершилась', revoked: 'відкликана', refunded: 'повернення' };
+  function subsSection(total) {
+    if (!subs) return txGroup('Підписки', [subsErr ? h('div.xs.adm-note', subsErr) : txRows([txRow({ icon: 'hourglass', label: 'Завантаження…', chevron: false })])]);
+    const tr = subs.tiers || {};
+    const free = total != null ? Math.max(0, total - (subs.withSub || 0)) : null;
+    const plan = (id) => String(id).replace('com.speakavo.app.', '').replace('.', ' · ');
+    const prods = Object.entries(subs.products || {}).sort((a, b) => b[1] - a[1]);
+    const sb = Object.entries(subs.sandbox || {});
+    return [
+      txGroup('Зараз', txKpis([stat(subs.paying, 'платять'), stat(tr.trial, 'пробний тиждень'), stat(tr.lifetime, 'пожиттєвий'), stat(free, 'безкоштовно')])),
+      txGroup('Платні за тарифами', txKpis([stat(tr.plus, 'Plus'), stat(tr.premium, 'Premium'), stat(tr.max, 'Max')], 3)),
+      prods.length ? txGroup('Продукти App Store', txRows(prods.map(([k, v]) => txRow({ icon: 'shopping-cart', label: plan(k), chevron: false, end: h('b.small', String(v)) })))) : null,
+      txGroup('Останні зміни', (subs.recent || []).length ? txRows(subs.recent.slice(0, 8).map(r => txRow({ icon: r.trial ? 'hourglass' : 'shopping-cart',
+        label: `${plan(r.product)} · ${t(TIER_LABEL[r.tier] || r.tier)}`,
+        sub: [dtShort(r.at), t(SUB_STATUS[r.status] || r.status), r.expires_at ? `до ${dShort(r.expires_at)}` : '', r.env === 'Sandbox' ? 'тест' : ''].filter(Boolean).join(' · '),
+        chevron: false }))) : h('p.xs.dim.adm-note', 'Покупок у App Store ще не було.')),
+      sb.length ? h('p.xs.dim.adm-note', `Тестові покупки (Sandbox) не враховано: ${sb.map(([k, v]) => `${t(TIER_LABEL[k] || k)} ${v}`).join(', ')}.`) : null,
+      txGrid([tx({ icon: 'arrow-clockwise', label: 'Оновити', onclick: loadSubs })], 1),
+    ];
+  }
+
   // резервні копії (міграція 0040): щоденні зашифровані знімки бази в приватному бакеті; завантажити файл — копія поза Supabase
   let bk = null, bkBusy = false, bkErr = '';
   // Модерація (план юридичного захисту T15, R4): реєстрація нових людей, журнал дій адміністратора, запис звернення до поліції
@@ -447,7 +476,7 @@ export default async function adminPage(view, r = {}) {
   // Адмінка — огляд із плитками, кожен розділ — окрема сторінка #/admin/<розділ> (власник 2026-11-29: «журнали окремими сторінками… компактно»)
   const PAGES = {
     feedback: 'Звернення', users: 'Користувачі', moderation: 'Модерація', errors: 'Помилки', ai: 'AI й собівартість', backups: 'Резервні копії', activity: 'Активність',
-    mail: 'Розсилки', security: 'Безпека',
+    mail: 'Розсилки', security: 'Безпека', subs: 'Підписки',
   };
   // Розсилки (функція mail, міграція 0062): той самий 2FA-повтор, що й для admin
   const callMail = async (action, payload) => {
@@ -524,6 +553,7 @@ export default async function adminPage(view, r = {}) {
     if (sub === 'feedback') return page(fdata?.feedback ? feedbackSection(fdata.feedback) : h('p.xs.dim.adm-note', 'Звернень немає.'));
     if (sub === 'moderation') { if (!mod && !modErr) loadMod(); return page(modSection()); }
     if (sub === 'mail') return page(...mailUi.render());
+    if (sub === 'subs') { if (!subs && !subsErr) loadSubs(); return page(...subsSection(u.total)); }
     if (sub === 'backups') { if (!bk && !bkBusy && !bkErr) loadBackups(); return page(backupSection()); }
     if (sub === 'users') {
       const people = udata?.users ? usersSection(udata.users, udata.limits || lim, udata.budget) : [];
@@ -618,6 +648,7 @@ export default async function adminPage(view, r = {}) {
       txKpis([stat(u.active_today, 'активні сьогодні'), stat(u.active7, 'за 7 днів'), stat(u.signups7, 'нових за тиждень')]),
       txGrid([
         tile('feedback', 'envelope-simple', fbNew || reports ? [fbNew ? `${fbNew} нових` : '', reports ? `скарг ${reports}` : ''].filter(Boolean).join(' · ') : 'нових немає', fbNew || reports ? 'alert' : ''),
+        tile('subs', 'star', 'тарифи й покупки'),
         tile('users', 'users-three', `акаунтів: ${(udata?.users?.users || []).filter(x => !isDemo(x)).length || u.total || 0}`),
         tile('moderation', 'warning-circle', 'реєстрація, журнал'),
         tile('errors', 'warning', err7 ? `${err7} за 7 днів` : 'немає', err7 ? 'alert' : ''),

@@ -100,6 +100,34 @@ Deno.serve(handler(async (req) => {
     const [{ data: key }, { data: osec }, offsite] = await Promise.all([ctx.admin.rpc('backup_key'), ctx.admin.rpc('offsite_secret'), readOffsite(ctx.admin)]);
     return json({ admin: true, files: list, key: typeof key === 'string' ? key : null, offsiteSecret: typeof osec === 'string' ? osec : null, offsite, made: made && { paths: made.paths, bytes: made.bytes, tables: made.tables } }, 200, { 'Cache-Control': 'no-store' });
   }
+  if (p.action === 'subs') {
+    // «Підписки» (18.12): рівні учнів за тією ж логікою, що my_tier (міграція 0060), продажі App Store і останні зміни — без імен і email
+    // кількість безкоштовних рахує клієнт: усього акаунтів (admin_stats) − withSub
+    const { data: rows, error } = await ctx.admin.from('subscriptions').select('product_id, status, environment, lifetime, trial, expires_at, updated_at')
+      .order('updated_at', { ascending: false }).limit(500);
+    if (error) throw new HttpError(503, 'server', 'Subscriptions unavailable');
+    const now = Date.now();
+    const live = (r: any) => ['active', 'grace'].includes(r.status) && (!r.expires_at || Date.parse(r.expires_at) > now);
+    const tierOf = (r: any) => {
+      const store = String(r.product_id || '').startsWith('com.speakavo.app.');
+      if (live(r) && store) return /\.max(\.|$)/.test(r.product_id) && !r.trial ? 'max' : r.lifetime ? 'lifetime' : r.trial ? 'trial' : /\.plus(\.|$)/.test(r.product_id) ? 'plus' : 'premium';
+      if (live(r) || r.lifetime) return 'lifetime';
+      return 'ended';
+    };
+    const tiers: Record<string, number> = { trial: 0, plus: 0, premium: 0, max: 0, lifetime: 0, ended: 0 };
+    const sandbox: Record<string, number> = {};
+    const products: Record<string, number> = {};
+    for (const r of rows || []) {
+      const t = tierOf(r);
+      if (r.environment === 'Sandbox') { sandbox[t] = (sandbox[t] || 0) + 1; continue; }
+      tiers[t]++;
+      if (live(r) && String(r.product_id).startsWith('com.speakavo.app.')) products[r.product_id] = (products[r.product_id] || 0) + 1;
+    }
+    const paying = tiers.plus + tiers.premium + tiers.max;
+    const recent = (rows || []).filter(r => String(r.product_id).startsWith('com.speakavo.app.')).slice(0, 15)
+      .map(r => ({ product: r.product_id, status: r.status, env: r.environment, trial: r.trial, tier: tierOf(r), expires_at: r.expires_at, at: r.updated_at }));
+    return json({ admin: true, withSub: paying + tiers.trial + tiers.lifetime, tiers, paying, sandbox, products, recent }, 200, { 'Cache-Control': 'no-store' });
+  }
   if (p.action && p.action !== 'stats') throw new HttpError(400, 'bad_action');
   const days = Math.max(1, Math.min(60, Number(p.days) || 14));
   const { data, error } = await ctx.admin.rpc('admin_stats', { p_days: days });
