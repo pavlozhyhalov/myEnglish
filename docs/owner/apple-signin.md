@@ -30,3 +30,19 @@ developer.apple.com → Certificates, IDs & Profiles → **Services** → Sign i
 Збірка з модулем Apple іде в TestFlight автоматично (GitHub Actions «iOS»). Перевірити в TestFlight: «Продовжити з Apple» →
 вікно Apple → «Ще один крок» → акаунт; «Видалити акаунт» → підтвердження Apple. Потім — подати 1.0.1 (як 1.0: `docs/owner/appstore-submit.pdf`),
 у «What's New»: «Вхід через Apple». Заодно — німецька сторінка магазину (`docs/appstore/listing.md`, розділ de-DE).
+
+### «What's New in This Version» для 1.0.1 (вставити в кожну мову сторінки)
+Порядок: спершу кроки 1–3 (без них кнопки Apple не буде — застосунок сам її ховає, поки Apple не ввімкнено в Supabase).
+
+| Мова в App Store Connect | Текст |
+|---|---|
+| Ukrainian | Вхід через Apple — в один дотик, без пароля. Німецька мова інтерфейсу. Дрібні покращення. |
+| English (U.S.) | Sign in with Apple — one tap, no password. German interface language. Minor improvements. |
+| Spanish (Mexico) | Inicia sesión con Apple: un toque, sin contraseña. Interfaz en alemán. Pequeñas mejoras. |
+| Portuguese (Brazil) | Entre com a Apple: um toque, sem senha. Interface em alemão. Pequenas melhorias. |
+| Turkish | Apple ile Giriş Yap: tek dokunuş, şifre yok. Almanca arayüz. Küçük iyileştirmeler. |
+| Polish | Logowanie przez Apple — jednym dotknięciem, bez hasła. Interfejs po niemiecku. Drobne ulepszenia. |
+| Russian | Вход через Apple — одним касанием, без пароля. Немецкий язык интерфейса. Небольшие улучшения. |
+| German (нова сторінка) | Mit Apple anmelden – mit einem Tippen, ohne Passwort. Speakavo jetzt auf Deutsch. Kleine Verbesserungen. |
+
+Німецька сторінка: тексти — `docs/appstore/listing.md` (de-DE), скріншоти — `docs/appstore/screens/de-*.jpg` (8 шт., 1320×2868), підписки — `docs/owner/appstore-subscriptions.html` (рядок de).
