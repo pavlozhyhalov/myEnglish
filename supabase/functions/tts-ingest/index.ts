@@ -1,5 +1,6 @@
 // Edge Function `tts-ingest` (2026-11-19, власник: «Так, роби»): приймає записи Kokoro для власних слів учнів від нічного завдання.
 // Секрет — заголовок x-ingest-secret, значення у Vault (`tts_ingest_secret`, міграція 0037), читається через service role.
+// Деплой після 30.12 — GitHub Actions `Functions` (docs/ops/functions-deploy.md).
 //   GET  → { words: [текст…] } — власні слова (колода «my») без запису в кеші `tts`
 //   POST { items: [{ text, wav: base64 }] } → { ok, skipped } — кладе WAV під ключем Gemini: sha256('Kore|' + text) + '.wav'
 // Ключ рахує сервер із тексту: довільну назву файлу записати не можна. Лише WAV (RIFF/WAVE), ≤ 800 КБ, ≤ 40 записів за раз.
