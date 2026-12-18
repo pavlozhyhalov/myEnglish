@@ -1,5 +1,5 @@
 # Reset password
-{{$l:=.Data.lang}}{{if eq $l "uk"}}Новий пароль{{else if eq $l "ru"}}Новый пароль{{else if eq $l "pl"}}Nowe hasło{{else if eq $l "es"}}Nueva contraseña{{else if eq $l "pt"}}Nova senha{{else if eq $l "tr"}}Yeni şifre{{else}}New password{{end}}
+{{$l:=.Data.lang}}{{if eq $l "uk"}}Новий пароль{{else if eq $l "ru"}}Новый пароль{{else if eq $l "pl"}}Nowe hasło{{else if eq $l "es"}}Nueva contraseña{{else if eq $l "pt"}}Nova senha{{else if eq $l "de"}}Neues Passwort{{else}}New password{{end}}
 
 # Confirm signup
 {{$l:=.Data.lang}}{{if eq $l "uk"}}Підтвердьте email{{else if eq $l "ru"}}Подтвердите email{{else if eq $l "pl"}}Potwierdź e-mail{{else if eq $l "es"}}Confirma tu correo{{else if eq $l "pt"}}Confirme seu e-mail{{else}}Confirm your email{{end}}

@@ -63,14 +63,15 @@ def body(kind):
 def subject(kind):
     # Supabase: тема ≤ 255 символів. Відправник і так «Speakavo», тож у темі — лише суть; мови за пріоритетом,
     # скільки влізе (решта — англійською; тіло листа однаково мовою учня).
-    t = lambda L: T[kind][L][0].split(': ', 1)[1].capitalize() if L != 'tr' else T[kind][L][0].split(': ', 1)[1][:1].upper() + T[kind][L][0].split(': ', 1)[1][1:]
+    # capitalize() зменшує решту літер — для tr (İ) і de (іменники з великої) лише перша літера
+    t = lambda L: T[kind][L][0].split(': ', 1)[1].capitalize() if L not in ('tr', 'de') else T[kind][L][0].split(': ', 1)[1][:1].upper() + T[kind][L][0].split(': ', 1)[1][1:]
     def build(ls):
         out = '{{$l:=.Data.lang}}'
         for i, L in enumerate(ls):
             out += ('{{if' if i == 0 else '{{else if') + f' eq $l "{L}"}}}}' + t(L)
         return out + '{{else}}' + t('en') + '{{end}}'
     ls = []
-    for L in ['uk', 'ru', 'pl', 'es', 'pt', 'tr', 'de']:
+    for L in ['uk', 'ru', 'pl', 'es', 'pt', 'de', 'tr']:   # de раніше tr: Туреччина — після KVKK (18.12)
         if len(build(ls + [L])) <= 255: ls.append(L)
     SUBJ_LANGS[kind] = ls
     return build(ls)
