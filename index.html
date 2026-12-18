@@ -6,7 +6,18 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data: https://speakavo.com; font-src 'self'; connect-src 'self' https://speakavo.com https://uxqdklwnxdtyifksphoz.supabase.co wss://uxqdklwnxdtyifksphoz.supabase.co wss://generativelanguage.googleapis.com https://api.pwnedpasswords.com; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="no-referrer">
 <title>Speakavo</title>
-<meta name="description" content="Персональний застосунок для вивчення англійської: AI-вчитель, картки FSRS, граматика A1–C1.">
+<meta name="description" content="Speakavo — AI-вчитель англійської: розмова голосом з м'якими виправленнями, курс з нуля до C1, слова й граматика на кожен день.">
+<meta name="apple-itunes-app" content="app-id=6846474987">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Speakavo">
+<meta property="og:url" content="https://speakavo.com/">
+<meta property="og:title" content="Speakavo — speak English with an AI tutor">
+<meta property="og:description" content="Voice talks with gentle corrections, a daily plan and a course from zero to C1. Interface in 8 languages.">
+<meta property="og:image" content="https://speakavo.com/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Speakavo: a chat with the AI tutor with corrections">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#E1E6EF">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -19,34 +30,34 @@
 <link rel="preload" href="fonts/days-one-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/days-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <!-- каталоги колод і уроків: потрібні плану дня на будь-якій сторінці (js/data.js качає з тим самим ?v=) -->
-<link rel="preload" href="data/decks/index.json?v=20261218233820" as="fetch" crossorigin>
-<link rel="preload" href="data/grammar/index.json?v=20261218233820" as="fetch" crossorigin>
-<link rel="stylesheet" href="css/tokens.css?v=20261218233820">
-<link rel="stylesheet" href="css/base.css?v=20261218233820">
-<link rel="stylesheet" href="css/components.css?v=20261218233820">
-<link rel="stylesheet" href="css/guest.css?v=20261218233820">
-<link rel="stylesheet" href="css/tiles.css?v=20261218233820">
-<link rel="stylesheet" href="css/p-learn.css?v=20261218233820">
-<link rel="stylesheet" href="css/p-grammar.css?v=20261218233820">
-<link rel="stylesheet" href="css/p-progress.css?v=20261218233820">
-<link rel="stylesheet" href="css/p-practice.css?v=20261218233820">
-<link rel="stylesheet" href="css/p-misc.css?v=20261218233820">
-<link rel="stylesheet" href="css/home.css?v=20261218233820">
-<link rel="stylesheet" href="css/phrases.css?v=20261218233820">
-<link rel="stylesheet" href="css/fluency.css?v=20261218233820">
-<link rel="stylesheet" href="css/detective.css?v=20261218233820">
-<link rel="stylesheet" href="css/reading.css?v=20261218233820">
-<link rel="stylesheet" href="css/tutor.css?v=20261218233820">
-<link rel="stylesheet" href="css/tests.css?v=20261218233820">
-<link rel="stylesheet" href="css/analysis.css?v=20261218233820">
-<link rel="stylesheet" href="css/wordtrain.css?v=20261218233820">
-<link rel="stylesheet" href="css/games.css?v=20261218233820">
-<link rel="stylesheet" href="css/listengo.css?v=20261218233820">
-<link rel="stylesheet" href="css/welcome.css?v=20261218233820">
-<link rel="stylesheet" href="css/abc.css?v=20261218233820">
-<link rel="stylesheet" href="css/chats.css?v=20261218233820">
-<link rel="stylesheet" href="css/course.css?v=20261218233820">
-<link rel="modulepreload" href="js/app.js?v=20261218233820">
+<link rel="preload" href="data/decks/index.json?v=20261218234004" as="fetch" crossorigin>
+<link rel="preload" href="data/grammar/index.json?v=20261218234004" as="fetch" crossorigin>
+<link rel="stylesheet" href="css/tokens.css?v=20261218234004">
+<link rel="stylesheet" href="css/base.css?v=20261218234004">
+<link rel="stylesheet" href="css/components.css?v=20261218234004">
+<link rel="stylesheet" href="css/guest.css?v=20261218234004">
+<link rel="stylesheet" href="css/tiles.css?v=20261218234004">
+<link rel="stylesheet" href="css/p-learn.css?v=20261218234004">
+<link rel="stylesheet" href="css/p-grammar.css?v=20261218234004">
+<link rel="stylesheet" href="css/p-progress.css?v=20261218234004">
+<link rel="stylesheet" href="css/p-practice.css?v=20261218234004">
+<link rel="stylesheet" href="css/p-misc.css?v=20261218234004">
+<link rel="stylesheet" href="css/home.css?v=20261218234004">
+<link rel="stylesheet" href="css/phrases.css?v=20261218234004">
+<link rel="stylesheet" href="css/fluency.css?v=20261218234004">
+<link rel="stylesheet" href="css/detective.css?v=20261218234004">
+<link rel="stylesheet" href="css/reading.css?v=20261218234004">
+<link rel="stylesheet" href="css/tutor.css?v=20261218234004">
+<link rel="stylesheet" href="css/tests.css?v=20261218234004">
+<link rel="stylesheet" href="css/analysis.css?v=20261218234004">
+<link rel="stylesheet" href="css/wordtrain.css?v=20261218234004">
+<link rel="stylesheet" href="css/games.css?v=20261218234004">
+<link rel="stylesheet" href="css/listengo.css?v=20261218234004">
+<link rel="stylesheet" href="css/welcome.css?v=20261218234004">
+<link rel="stylesheet" href="css/abc.css?v=20261218234004">
+<link rel="stylesheet" href="css/chats.css?v=20261218234004">
+<link rel="stylesheet" href="css/course.css?v=20261218234004">
+<link rel="modulepreload" href="js/app.js?v=20261218234004">
 <!-- modulepreload:start -->
 <link rel="modulepreload" href="js/config.js">
 <link rel="modulepreload" href="js/i18n.js">
@@ -93,7 +104,7 @@
 <link rel="modulepreload" href="js/pages/profile.js">
 <link rel="modulepreload" href="js/review.js">
 <!-- modulepreload:end -->
-<script type="module" src="js/app.js?v=20261218233820"></script>
+<script type="module" src="js/app.js?v=20261218234004"></script>
 </head>
 <body>
 <a class="sr-only" href="#view">Перейти до змісту</a>

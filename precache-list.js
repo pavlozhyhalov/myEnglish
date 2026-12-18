@@ -1,7 +1,7 @@
 // Згенеровано scripts/bump.sh — не редагувати вручну
 // шлях → хеш вмісту (sha256, 12 символів)
 self.PRECACHE = {
-  './': '67c67127aa5c', './index.html': '67c67127aa5c', './manifest.webmanifest': '0082024b6745',
+  './': '8368dd8ba2f5', './index.html': '8368dd8ba2f5', './manifest.webmanifest': '0082024b6745',
   './assets/icons/apple-touch-icon.png': '3c589cf0dd42',
   './assets/icons/badge-96.png': '01c5d0ea20fa',
   './assets/icons/icon-192.png': 'e978f40a2815',
@@ -313,7 +313,7 @@ self.PRECACHE = {
   './js/appleauth.js': 'd539dec74a04',
   './js/audiosession.js': '559af3ef813b',
   './js/chat.js': '3694624bb8fd',
-  './js/config.js': '3a626b689f36',
+  './js/config.js': '189d440155c0',
   './js/consent.js': 'c4b3f24bb231',
   './js/course.js': '5926fcc9bb52',
   './js/daily.js': '72958da960d9',
