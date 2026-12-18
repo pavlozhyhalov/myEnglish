@@ -261,11 +261,35 @@ public class SpeakavoBadgePlugin: CAPPlugin, CAPBridgedPlugin {
     }
 }
 
+/// Запит оцінки в App Store (2026-12-19). JS: window.Capacitor.Plugins.SpeakavoReview (js/review.js).
+/// Лише системне вікно Apple (правило 5.6.1): Apple сама вирішує, чи показати його (не частіше 3 разів на рік), результату не повертає.
+@objc(SpeakavoReviewPlugin)
+public class SpeakavoReviewPlugin: CAPPlugin, CAPBridgedPlugin {
+    public let identifier = "SpeakavoReviewPlugin"
+    public let jsName = "SpeakavoReview"
+    public let pluginMethods: [CAPPluginMethod] = [
+        CAPPluginMethod(name: "request", returnType: CAPPluginReturnPromise)
+    ]
+
+    @objc func request(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            guard let scene = self.bridge?.viewController?.view.window?.windowScene else { call.reject("no_scene", "no_scene"); return }
+            if #available(iOS 16.0, *) {
+                AppStore.requestReview(in: scene)
+            } else {
+                SKStoreReviewController.requestReview(in: scene)
+            }
+            call.resolve(["requested": true])
+        }
+    }
+}
+
 /// Корінь застосунку: Capacitor + власні модулі (локальні плагіни в Capacitor 8 реєструються екземпляром)
 class AppViewController: CAPBridgeViewController {
     override func capacitorDidLoad() {
         bridge?.registerPluginInstance(SpeakavoPurchasesPlugin())
         bridge?.registerPluginInstance(SpeakavoBadgePlugin())
         bridge?.registerPluginInstance(SpeakavoAppleSignInPlugin())   // вхід через Apple (SpeakavoAppleSignIn.swift)
+        bridge?.registerPluginInstance(SpeakavoReviewPlugin())        // запит оцінки в App Store
     }
 }

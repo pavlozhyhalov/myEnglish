@@ -4,7 +4,7 @@ import { RULES } from './rules.js';
 import { focusRules } from './focus.js';
 import { user } from './supa.js';
 
-const ACTIVE_DAY_SEC = 5 * 60;   // день зараховується в стрік від 5 хв практики
+export const ACTIVE_DAY_SEC = 5 * 60;   // день зараховується в стрік від 5 хв практики
 
 export function dayKey(d = new Date()) {
   const t = new Date(d);
