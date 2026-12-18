@@ -149,7 +149,7 @@ body .sel-pop-more::after{inset:-2px}
 .friend-ava{width:36px;height:36px;flex:0 0 36px;border-radius:11px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-ink);font-family:var(--font-head);font-weight:600}
 .friend-streak{display:inline-flex;align-items:center;gap:4px;font-weight:600;font-variant-numeric:tabular-nums}
 .pf-seg{width:100%}
-.pf-seg button{flex:1 1 auto;min-width:0;padding-inline:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf-seg button{flex:1 1 auto;min-width:0;padding-inline:6px;white-space:nowrap;overflow:hidden;overflow:clip visible;text-overflow:ellipsis}
 .auth-card{border-radius:var(--r-tile)}
 .auth-card .input,.adm-card .input{border-radius:var(--r-row)}
 .adm-card{border-radius:var(--r-tile)}

@@ -455,7 +455,7 @@ html.kbd .tu-wrow:focus-visible{outline:2px solid var(--accent-ink);outline-offs
 .tu-check .tu-orig{border:0}
 
 /* перевірка тексту: вид тексту — сегменти */
-.seg.tu-kind button{padding-inline:6px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg.tu-kind button{padding-inline:6px;min-width:0;white-space:nowrap;overflow:hidden;overflow:clip visible;text-overflow:ellipsis}
 
 /* сценарії: іконки-емодзі в квадратиках успадковують колір (на синій плитці — білі) */
 .tx-sq .emo{color:inherit}
