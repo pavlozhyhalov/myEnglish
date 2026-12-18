@@ -19,6 +19,8 @@ jobs:
         run: node scripts/i18n-extract.js && node scripts/check-i18n.js
       - name: Уроки граматики
         run: node scripts/check-guide.js
+      - name: Імпорти модулів знаходять експорти
+        run: node scripts/check-imports.js
       - name: Синтаксис JS
         run: for f in $(git ls-files 'js/*.js' 'js/**/*.js'); do node --input-type=module --check < "$f" || { echo "::error file=$f::syntax"; exit 1; }; done
       - name: Версія застосунку збігається з iOS
