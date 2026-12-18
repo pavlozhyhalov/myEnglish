@@ -73,7 +73,7 @@ code{font-family:Onest;background:var(--tile);padding:0 1mm;border-radius:1mm;fo
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
 </style>
 <h1>План запуску</h1>
-<div class="sub">Від особистого застосунку до App Store · стан на 12.12.2026. Етапи 0–5 закрито, етап 6 — лишився підпис; Gemini оплачено 12.12; Apple Developer активовано 12.12; App Store Connect заповнено (крім підписок і DSA), перша збірка в TestFlight — далі підписки. <span class="pill p-you">ви</span> — дія ваша, <span class="pill p-me">Claude</span> — зробить Claude; ☑ — зроблено. Деталі — <code>SPEC.md</code> (розділ 10) і <code>docs/legal/plan.md</code>.</div>
+<div class="sub">Від особистого застосунку до App Store · стан на 18.12.2026. <b>Застосунок 1.0 у продажу з 17.12</b> (65 країн, без ЄС — чекає DSA); реєстрація в застосунку відкрита, на сайті — після оплати на сайті; 8 мов (німецька з 17.12); збірка 1.0.1 (вхід через Apple) — у TestFlight. Що далі — розділ 9. <span class="pill p-you">ви</span> — дія ваша, <span class="pill p-me">Claude</span> — зробить Claude; ☑ — зроблено. Деталі — <code>SPEC.md</code> (розділ 10) і <code>docs/legal/plan.md</code>.</div>
 
 <div class="flow"><b>0 Зараз</b><i>✓</i><b>1 Розробник</b><i>✓</i><b>2 Назва</b><i>✓</i><b>3 Домен</b><i>✓</i><b>4 Переїзд</b><i>✓</i><b>5 Пошта</b><i>✓</i><b>6 Юридичне</b><i>→</i><b>7 Гроші</b><i>→</i><b>8 App Store</b><i>→</i><b>9 Після</b></div>
 
@@ -139,17 +139,18 @@ code{font-family:Onest;background:var(--tile);padding:0 1mm;border-radius:1mm;fo
 <div class="cb"><span>☐</span><span><b>Розробник:</b> Apple Small Business Program (комісія 15%) — заявка після Apple Developer. </span></div>
 <div class="cb ok"><span>☑</span><span>Ціни ред. 3.2 (податок фізособи 23%, маржа ≥ 20%) — погоджено 06.12 (<code>pricing-policy.pdf</code>).</span></div>
 <div class="cb"><span>☑</span><span><b>Claude:</b> екран Premium з трьома рівнями й шкалою сил (<code>#/premium</code>, поки бачите лише ви), таблиця підписок.</span></div>
-<div class="cb"><span>☐</span><span><b>Claude:</b> покупка через App Store (5 підписок + «+30 хв»), перевірка на сервері, інструкція для App Store Connect — після Apple Developer.</span></div>
+<div class="cb ok"><span>☑</span><span><b>Claude:</b> покупка через App Store (6 підписок + «+30 хв»), перевірка на сервері, інструкція для App Store Connect — працює з випуску 17.12; у адмінці — розділ «Підписки» (18.12).</span></div>
 </div>
 
 <div class="stage"><span class="who"><span class="pill p-me">Claude</span> <span class="pill p-you">ви</span></span><h3>8. App Store</h3>
 <div class="cb ok"><span>☑</span><span><b>Claude:</b> збірка iPhone, файл приватності, тексти й скріншоти 7 мовами, демо-акаунт (<code>docs/appstore/</code>).</span></div>
 <div class="cb ok"><span>☑</span><span><b>12.12:</b> заявку Apple Developer (Individual) подано й оплачено з Apple ID розробника; акаунт активовано того ж дня (доступ до App Store Connect).</span></div>
-<div class="cb"><span>☐</span><span><b>Розробник (після «Welcome»):</b> Apple Developer Program ($99/рік) — індивідуальний акаунт, заявка через сайт (застосунок вимагає iOS 26), оплата — лише з його телефона; угода Paid Apps, банк, податкова форма — сам (ви лише підказуєте; усе — з акаунта розробника на пошті проєкту, вас у команду не додаємо — рішення 12.12); дані трейдера (адреса, службовий номер, support@speakavo.com) — з платними функціями.</span></div>
+<div class="cb ok"><span>☑</span><span><b>Розробник (після «Welcome»):</b> Apple Developer Program ($99/рік) — індивідуальний акаунт, заявка через сайт (застосунок вимагає iOS 26), оплата — лише з його телефона; угода Paid Apps, банк, податкова форма — сам (ви лише підказуєте; усе — з акаунта розробника на пошті проєкту, вас у команду не додаємо — рішення 12.12); дані трейдера (адреса, службовий номер, support@speakavo.com) — з платними функціями.</span></div>
 <div class="cb ok"><span>☑</span><span><b>12.12:</b> ключ API (Admin) і APNs, секрети GitHub і Supabase; застосунок в App Store Connect — інформація, вік 18+, 65 країн, App Privacy, сторінка англійською (тексти + 7 скріншотів), дані для перевірки, адреса сповіщень покупок.</span></div>
-<div class="cb"><span>☐</span><span><b>Відкрито:</b> DSA (трейдер ЄС) — Apple не надсилає код на службовий номер, повторити; Paid Apps — банк і W-8BEN (розробник); тексти сторінки ще 6 мовами.</span></div>
+<div class="cb ok"><span>☑</span><span>Paid Apps — Active, W-8BEN (14.12); тексти сторінки 7 мовами (+ німецька — з 1.0.1).</span></div>
+<div class="cb"><span>☐</span><span><b>Чекаємо Apple:</b> DSA (трейдер ЄС) подано 15.12 → після схвалення — ЄС (Польща, Німеччина…); Claude перевіряє 28.12.</span></div>
 <div class="cb ok"><span>☑</span><span><b>Claude:</b> Pre-A1 як повний курс з нуля до A1 — 8–10 розділів, ≈ 700–800 слів, ≈ 35–40 мікроуроків граматики, тексти, діалоги, сценарії, письмо, вимова, тести розділів і «Готові до A1?» (зроблено 05.12, <code>#/course</code>).</span></div>
-<div class="cb"><span>☐</span><span>TestFlight: перевірка на своєму iPhone і в знайомих. Потім «Submit for Review».</span></div>
+<div class="cb ok"><span>☑</span><span>TestFlight → «Submit for Review» → схвалено; <b>випуск 1.0 — 17.12</b>.</span></div>
 </div>
 
 <div class="stage"><span class="who"><span class="pill p-me">Claude</span> <span class="pill p-you">ви</span></span><h3>8а. Розробка застосунку після оплат</h3>
@@ -157,13 +158,13 @@ code{font-family:Onest;background:var(--tile);padding:0 1mm;border-radius:1mm;fo
 <p><b>А. Після оплати Gemini</b></p>
 <div class="cb ok"><span>☑</span><span>Платний рівень Gemini працює (12.12): вчитель і голос — 200, облік собівартості пише реальні виклики.</span></div>
 <div class="cb ok"><span>☑</span><span>Політика 7 мовами без застереження про безкоштовний ключ — увімкнено 12.12 (<code>LAUNCH.geminiPaid</code>, редакція від 12.12); учні приймають нову редакцію при вході.</span></div>
-<div class="cb"><span>☐</span><span><b>Ви:</b> слово «відкрити реєстрацію» → Claude відкриває (R4, до 10 нових на добу) і стежить за першими днями.</span></div>
+<div class="cb ok"><span>☑</span><span>Реєстрацію в застосунку відкрито 16.12 (до 100 нових на добу); на сайті — закрито до оплати на сайті.</span></div>
 <p><b>Б. Після Apple Developer</b></p>
 <div class="cb ok"><span>☑</span><span>Ключ API → секрети GitHub → перша збірка в TestFlight (12.12; CI на Xcode 26); ключ APNs → секрети Supabase; зовнішня група TestFlight «Public» з публічним посиланням — чекає бета-перевірки Apple.</span></div>
-<div class="cb"><span>☐</span><span>Продукти в App Store Connect: 6 підписок (Plus / Premium / Max, місяць і рік) + «+30 хв», ціни ред. 3.2 за країнами, пробний тиждень; адреса сповіщень Apple → функція <code>iap</code>; покупка, відновлення й скасування в Sandbox.</span></div>
-<div class="cb"><span>☐</span><span>Premium увімкнено вже в збірці для рецензії (правило Apple 2.5.19 — без функцій, що вмикаються після схвалення); підписки подаються разом з першою версією.</span></div>
+<div class="cb ok"><span>☑</span><span>Продукти в App Store Connect: 6 підписок (Plus / Premium / Max, місяць і рік) + «+30 хв», ціни ред. 3.2 за країнами, пробний тиждень; адреса сповіщень Apple → функція <code>iap</code>; покупка, відновлення й скасування в Sandbox.</span></div>
+<div class="cb ok"><span>☑</span><span>Premium увімкнено вже в збірці для рецензії (правило Apple 2.5.19 — без функцій, що вмикаються після схвалення); підписки подаються разом з першою версією.</span></div>
 <div class="cb ok"><span>☑</span><span><b>Claude (09.12):</b> тексти підписки в Умовах і Політиці 7 мовами, повторна згода, тексти реєстрації — готові за перемикачем <code>LAUNCH.subscriptions</code>; нотатки для Apple, опис підписок і скріншот Premium — під нові тарифи.</span></div>
-<div class="cb"><span>☐</span><span>У день подання: увімкнути перемикач; Premium назавжди першим 6 учням і повідомлення їм.</span></div>
+<div class="cb ok"><span>☑</span><span>Перемикач увімкнено; пожиттєвий Premium — наявним 9 акаунтам, новим — ні (16.12).</span></div>
 <p><b>В. Доробки за правилами Apple (знайдено при перевірці 07.12)</b></p>
 <div class="cb ok"><span>☑</span><span>«Поскаржитися» на відповідь AI-вчителя (правило 1.2 тепер охоплює AI-контент) — скарга йде в модерацію, як у чатах. <i>Зроблено 07.12.</i></span></div>
 <div class="cb ok"><span>☑</span><span>Вчитель відмовляє в романтичних і сексуальних рольових іграх (нова позначка віку «Dating and Relationships» — у нас «Ні»; правило в <code>SAFETY</code>). <i>Зроблено 07.12.</i></span></div>
@@ -173,10 +174,19 @@ code{font-family:Onest;background:var(--tile);padding:0 1mm;border-radius:1mm;fo
 <div class="cb"><span>☐</span><span>Голос з вчителем, «Слухати в дорозі» з заблокованим екраном, сповіщення, покупка й відновлення, видалення акаунта, екскурсія гостя; переклади — по одному носію на мову. Claude виправляє → «Submit for Review».</span></div>
 <p><b>Ґ. Після схвалення</b></p>
 <div class="cb ok"><span>☑</span><span>Щомісячний тестовий лист Brevo (ключі не вимкнуться); службові листи «Розробник відповів» і «Акаунт видалено» 7 мовами — 07.12.</span></div>
-<div class="cb"><span>☐</span><span>Розсилки — режим «Справжні» (≈13.12); більше C1 (книги, фразник); Android — за потреби.</span></div>
+<div class="cb"><span>☐</span><span><b>Ви:</b> розсилки — режим «Справжні» (досі пробний; <code>#/admin/mail</code>). Claude: більше C1 (книги, фразник); Android — за потреби.</span></div>
 </div>
 
-<div class="stage"><span class="who pill p-me">Claude</span><h3>9. Після запуску</h3>
+<div class="stage"><span class="who"><span class="pill p-me">Claude</span> <span class="pill p-you">ви</span></span><h3>9. Після випуску — по черзі (18.12)</h3>
+<div class="cb"><span>☐</span><span><b>Ви:</b> вхід через Apple — Supabase Providers → Apple, ключ Sign in with Apple у секрети, Email Communication (<code>docs/owner/apple-signin.md</code>).</span></div>
+<div class="cb"><span>☐</span><span><b>Ви:</b> TestFlight 1.0.1 → подати 1.0.1 з німецькою сторінкою (тексти «What's New» 8 мовами, скріншоти de — готові).</span></div>
+<div class="cb"><span>☐</span><span><b>Ви:</b> розсилки «Справжні»; шаблони листів Supabase з німецькою; скрін Google Billing → Credits ($300).</span></div>
+<div class="cb"><span>☐</span><span><b>Ви:</b> погодити план маркетингу (<code>docs/plans/marketing.md</code>), рішення про Apple Search Ads; оплата на сайті (<code>docs/plans/web-payments.md</code>).</span></div>
+<div class="cb"><span>☐</span><span><b>Ви (≈3 хв):</b> секрет <code>SUPABASE_ACCESS_TOKEN</code> у GitHub — деплой функцій після закриття репозиторію (<code>docs/ops/functions-deploy.md</code>).</span></div>
+<div class="cb"><span>☐</span><span><b>Claude:</b> 28.12 — DSA; 30.12 — репозиторій приватний; журнали першого входу через Apple; «Запроси друга» — після погодження; Google-вхід — разом з оплатою на сайті.</span></div>
+</div>
+
+<div class="stage"><span class="who pill p-me">Claude</span><h3>10. Постійно</h3>
 <div class="cb"><span>☐</span><span>Розсилки, моніторинг витрат і відгуків, щотижневий огляд; раз на квартал — перегляд юридичного плану; Android — за потреби.</span></div>
 </div>
 
