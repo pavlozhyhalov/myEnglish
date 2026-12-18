@@ -1,4 +1,4 @@
-// Скріншоти для App Store (iPhone 6.9": 1320×2868) — справжні екрани застосунку з підписом угорі, 7 мовами.
+// Скріншоти для App Store (iPhone 6.9": 1320×2868) — справжні екрани застосунку з підписом угорі, 8 мовами.
 // Запуск: node scripts/appstore-screens.mjs [мови через кому] [екрани через кому]   (за замовчуванням — усі)
 // Результат: docs/appstore/screens/<мова>-<екран>.jpg. Сервер — у цьому ж процесі (порт 8796 або PORT), Service Worker заблоковано,
 // запити до Supabase обірвано. Учень «увійшов» (фальшива сесія me-auth) і має дані прикладу з js/demo.js (підмінено лише в браузері,
@@ -17,7 +17,7 @@ const OUT = join(ROOT, 'docs/appstore/screens');
 const PORT = +(process.env.PORT || 8796);    // 8786 часто зайнятий іншими перевірками
 const W = 440, H = 956, DPR = 3;          // iPhone 16/17 Pro Max: 440×956 pt → 1320×2868 px
 
-const LANGS = (process.argv[2] || 'uk,en,es,pt,tr,pl,ru').split(',');
+const LANGS = (process.argv[2] || 'uk,en,es,pt,tr,pl,ru,de').split(',');
 // мова застосунку → суфікс файлу (як було: pt, а в App Store Connect — Portuguese (Brazil))
 const SHOTS = [
   { id: 'home', hash: '#/' },
@@ -37,42 +37,50 @@ const CAP = {
     uk: ['Англійська щодня', 'План на день за вашим рівнем'], en: ['English every day', 'A daily plan for your level'],
     es: ['Inglés cada día', 'Un plan diario para tu nivel'], pt: ['Inglês todo dia', 'Um plano diário para o seu nível'],
     tr: ['Her gün İngilizce', 'Seviyenize göre günlük plan'], pl: ['Angielski codziennie', 'Plan dnia na Twoim poziomie'],
-    ru: ['Английский каждый день', 'План на день под ваш уровень'] },
+    ru: ['Английский каждый день', 'План на день под ваш уровень'],
+    de: ['Englisch jeden Tag', 'Ein Tagesplan für dein Niveau'] },
   tutor: {
     uk: ['Говоріть з AI-вчителем', 'Голосом і в чаті, з виправленнями'], en: ['Talk to an AI tutor', 'By voice or chat, with corrections'],
     es: ['Habla con un profesor IA', 'Por voz o chat, con correcciones'], pt: ['Fale com um professor IA', 'Por voz ou chat, com correções'],
     tr: ['AI öğretmenle konuşun', 'Sesli ya da yazılı, düzeltmelerle'], pl: ['Rozmawiaj z nauczycielem AI', 'Głosem lub na czacie, z poprawkami'],
-    ru: ['Говорите с AI-учителем', 'Голосом и в чате, с исправлениями'] },
+    ru: ['Говорите с AI-учителем', 'Голосом и в чате, с исправлениями'],
+    de: ['Sprich mit dem KI-Lehrer', 'Per Stimme oder Chat, mit Korrekturen'] },
   course: {
     uk: ['Англійська з нуля', 'Курс від перших звуків до A1'], en: ['English from zero', 'A course from first sounds to A1'],
     es: ['Inglés desde cero', 'Un curso de los primeros sonidos a A1'], pt: ['Inglês do zero', 'Um curso dos primeiros sons ao A1'],
     tr: ['Sıfırdan İngilizce', 'İlk seslerden A1’e bir kurs'], pl: ['Angielski od zera', 'Kurs od pierwszych dźwięków do A1'],
-    ru: ['Английский с нуля', 'Курс от первых звуков до A1'] },
+    ru: ['Английский с нуля', 'Курс от первых звуков до A1'],
+    de: ['Englisch von null', 'Ein Kurs von den ersten Lauten bis A1'] },
   today: {
     uk: ['Короткі заняття', 'Слова, правило й розмова — за 15 хв'], en: ['Short daily sessions', 'Words, a rule and a talk in 15 min'],
     es: ['Sesiones cortas', 'Palabras, una regla y una charla en 15 min'], pt: ['Sessões curtas', 'Palavras, uma regra e uma conversa em 15 min'],
     tr: ['Kısa günlük dersler', '15 dakikada kelime, kural ve sohbet'], pl: ['Krótkie lekcje', 'Słowa, reguła i rozmowa w 15 min'],
-    ru: ['Короткие занятия', 'Слова, правило и разговор — за 15 мин'] },
+    ru: ['Короткие занятия', 'Слова, правило и разговор — за 15 мин'],
+    de: ['Kurze Lerneinheiten', 'Wörter, Regel und Gespräch in 15 Min.'] },
   cards: {
     uk: ['Слова надовго', 'Картки з інтервальним повторенням'], en: ['Words that stick', 'Spaced-repetition flashcards'],
     es: ['Palabras que se quedan', 'Tarjetas con repetición espaciada'], pt: ['Palavras que ficam', 'Cartões com repetição espaçada'],
     tr: ['Kalıcı kelimeler', 'Aralıklı tekrar kartları'], pl: ['Słowa na dłużej', 'Fiszki z powtórkami w odstępach'],
-    ru: ['Слова надолго', 'Карточки с интервальным повторением'] },
+    ru: ['Слова надолго', 'Карточки с интервальным повторением'],
+    de: ['Wörter, die bleiben', 'Karten mit verteilter Wiederholung'] },
   grammar: {
     uk: ['Граматика з нуля до C1', 'Коротко: коли й навіщо'], en: ['Grammar from zero to C1', 'Short: when and why'],
     es: ['Gramática de cero a C1', 'Breve: cuándo y para qué'], pt: ['Gramática do zero ao C1', 'Curto: quando e por quê'],
     tr: ['Sıfırdan C1’e dilbilgisi', 'Kısa: ne zaman ve neden'], pl: ['Gramatyka od zera do C1', 'Krótko: kiedy i po co'],
-    ru: ['Грамматика с нуля до C1', 'Коротко: когда и зачем'] },
+    ru: ['Грамматика с нуля до C1', 'Коротко: когда и зачем'],
+    de: ['Grammatik von null bis C1', 'Kurz: wann und wozu'] },
   reading: {
     uk: ['Читайте й слухайте', 'Тексти за рівнями й живі голоси'], en: ['Read and listen', 'Graded texts and natural voices'],
     es: ['Lee y escucha', 'Textos por niveles y voces naturales'], pt: ['Leia e ouça', 'Textos por nível e vozes naturais'],
     tr: ['Okuyun ve dinleyin', 'Seviyeli metinler ve doğal sesler'], pl: ['Czytaj i słuchaj', 'Teksty według poziomów i naturalne głosy'],
-    ru: ['Читайте и слушайте', 'Тексты по уровням и живые голоса'] },
+    ru: ['Читайте и слушайте', 'Тексты по уровням и живые голоса'],
+    de: ['Lesen und hören', 'Texte nach Niveau und echte Stimmen'] },
   premium: {
     uk: ['Більше розмов з вчителем', 'Plus, Premium або Max'], en: ['More time with your tutor', 'Plus, Premium or Max'],
     es: ['Más tiempo con tu profesor', 'Plus, Premium o Max'], pt: ['Mais tempo com o professor', 'Plus, Premium ou Max'],
     tr: ['Öğretmenle daha çok sohbet', 'Plus, Premium veya Max'], pl: ['Więcej rozmów z nauczycielem', 'Plus, Premium lub Max'],
-    ru: ['Больше разговоров с учителем', 'Plus, Premium или Max'] },
+    ru: ['Больше разговоров с учителем', 'Plus, Premium или Max'],
+    de: ['Mehr Zeit mit dem KI-Lehrer', 'Plus, Premium oder Max'] },
 };
 
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
