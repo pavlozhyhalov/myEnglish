@@ -3750,5 +3750,13 @@
  [
   "^Пробний тиждень закінчується (.+?)$",
   "Deneme haftası $1 tarihinde bitiyor"
+ ],
+ [
+  "^до (.+?)$",
+  "bitiş $1"
+ ],
+ [
+  "^Тестові покупки \\(Sandbox\\) не враховано: (.+?)\\.$",
+  "Test satın alımları (Sandbox) sayılmadı: $1."
  ]
 ]

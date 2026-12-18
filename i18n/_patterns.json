@@ -1020,6 +1020,16 @@
   "file": "js/pages/admin.js"
  },
  {
+  "re": "^до (.+?)$",
+  "src": "до ${dShort(r.expires_at)}",
+  "file": "js/pages/admin.js"
+ },
+ {
+  "re": "^Тестові покупки \\(Sandbox\\) не враховано: (.+?)\\.$",
+  "src": "Тестові покупки (Sandbox) не враховано: ${sb.map(([k, v]) => `${t(TIER_LABEL[k] || k)} ${v}`).join(', ')}.",
+  "file": "js/pages/admin.js"
+ },
+ {
   "re": "^(.+?) КБ$",
   "src": "${Math.round(e.bytes / 1024)} КБ",
   "file": "js/pages/admin.js"

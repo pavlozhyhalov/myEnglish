@@ -3750,5 +3750,13 @@
  [
   "^Пробний тиждень закінчується (.+?)$",
   "Tu semana de prueba termina el $1"
+ ],
+ [
+  "^до (.+?)$",
+  "hasta $1"
+ ],
+ [
+  "^Тестові покупки \\(Sandbox\\) не враховано: (.+?)\\.$",
+  "Compras de prueba (Sandbox) no contadas: $1."
  ]
 ]
