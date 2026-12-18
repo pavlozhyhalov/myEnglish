@@ -1,16 +1,18 @@
 // Edge Function `account` (2026-11-26, App Store 5.1.1(v), GDPR ст. 15/17/20):
 //  - `delete` — видалити акаунт назавжди: файли користувача в бакетах (voice-clips/<uid>/…, chat-voice/<room>/<uid>/…, feedback/<uid>/…),
-//    потім auth.users — усі таблиці чистяться каскадом (FK on delete cascade / set null). Пароль клієнт перевіряє сам перед викликом.
+//    потім auth.users — усі таблиці чистяться каскадом (FK on delete cascade / set null). Пароль клієнт перевіряє сам перед викликом;
+//    вхід через Apple — свіжий appleCode, сервер відкликає токен Apple (_shared/applerevoke.ts).
 //  - `export` — серверна частина «Завантажити мої дані»: мої повідомлення в чатах, звернення, згоди, підписка (решта — з пристрою, вона синхронізована).
 import { handler, json, HttpError } from '../_shared/http.ts';
 import { authenticate } from '../_shared/auth.ts';
 import { deleteAccountCompletely } from '../_shared/accountdelete.ts';
+import { revokeAppleByCode } from '../_shared/applerevoke.ts';
 import { sendService } from '../mail/service.ts';
 
 Deno.serve(handler(async (req) => {
   const ctx = await authenticate(req);
   const uid = ctx.user.id;
-  const p = await req.json().catch(() => ({})) as { action?: string; confirm?: string };
+  const p = await req.json().catch(() => ({})) as { action?: string; confirm?: string; appleCode?: string };
 
   if (p.action === 'export') {
     const [msgs, fb, cons, subs] = await Promise.all([
@@ -29,6 +31,8 @@ Deno.serve(handler(async (req) => {
     const { data: prof } = await ctx.admin.from('profiles').select('data').eq('user_id', uid).maybeSingle();
     const pd = (prof?.data || {}) as { settings?: { lang?: string }; about?: { name?: string } };
     const email = ctx.user.email || '';
+    // вхід через Apple — спершу відкликати доступ застосунку до Apple ID (5.1.1(v), _shared/applerevoke.ts); збій не блокує видалення
+    if (p.appleCode) console.log('apple revoke', await revokeAppleByCode(String(p.appleCode)));
     try { await deleteAccountCompletely(ctx.admin, uid); } catch (e) { console.error('delete', (e as Error).message); throw new HttpError(503, 'server', 'Delete failed'); }
     if (email && ctx.user.email_confirmed_at) {
       await sendService(ctx.admin, { kind: 'account_deleted', ref: new Date().toISOString().slice(0, 10), email, lang: pd.settings?.lang || null,

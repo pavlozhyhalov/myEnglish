@@ -16,6 +16,7 @@ import { signupOpen } from '../guest.js';
 import { exportMyData, deleteAccount } from '../account.js';
 import { setAiConsent, AI_CONSENT_V } from '../aiconsent.js';
 import { logConsent, needsTransferConsent, XFER_V } from '../consent.js';
+import { appleAvailable, appleSignIn, appleCredential, appleName, appleOnly, usesApple, lastAppleCode } from '../appleauth.js';
 
 const MIN_LEN = 8;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -185,10 +186,73 @@ async function afterLogin(text) {
   go('/', { replace: true });
 }
 
+// ---------- Поля реєстрації: ім'я, дата народження, згоди — спільні для email і «Продовжити з Apple» (#/auth/finish) ----------
+// App Store / GDPR (2026-11-26): вік і згода з Умовами й Політикою — обов'язково при реєстрації (profiles.data.terms).
+// 2026-11-28 — лише 18+: умови Gemini API й Vertex AI забороняють сервіси, якими ймовірно користуються люди до 18 (власник: «ставимо необхідний вік»)
+// Реєстрація «максимально правильно» (2026-11-28, власник): ім'я, дата народження (нейтральна перевірка віку — поріг не підказується біля поля),
+// обов'язкова згода окремо від необов'язкових (AI-вчитель, листи) — GDPR ст. 7
+function signupFields({ name = '' } = {}) {
+  const nameInp = h('input.input', { type: 'text', id: 'reg-name', autocomplete: 'given-name', maxlength: 40, placeholder: 'Наприклад, Олена', value: name });
+  const nameF = h('div.field', h('label', { for: 'reg-name' }, 'Як до вас звертатися ', h('span.dim', '(необов\'язково)')), nameInp);
+  const today = new Date(); const iso = (d) => d.toISOString().slice(0, 10);
+  const dobInp = h('input.input', { type: 'date', id: 'reg-dob', autocomplete: 'bday', required: true, min: '1900-01-01', max: iso(today), 'aria-describedby': 'reg-dob-hint' });
+  const dobF = h('div.field', h('label', { for: 'reg-dob' }, 'Дата народження'), dobInp,
+    h('div.xs.dim', { id: 'reg-dob-hint' }, 'Лише для перевірки віку: не зберігається й нікому не показується.'));
+  const box = (id, req, ...txt) => {
+    const inp = h('input', { type: 'checkbox', id, ...(req ? { required: true } : {}) });
+    return { inp, el: h('label.row.auth-agree', { for: id, style: { gap: '10px', alignItems: 'flex-start' } }, inp, h('span.small', ...txt)) };
+  };
+  // обов'язкові — три окремі позначки (кожна записується в журнал згод, js/consent.js); «Позначити все» — для зручності
+  const termsB = box('auth-agree', true, 'Приймаю ', h('a', { href: '#/about/terms', target: '_blank' }, 'Умови користування'));
+  const privB = box('auth-priv', true, 'Ознайомився(-лась) з ', h('a', { href: '#/about/privacy', target: '_blank' }, 'Політикою приватності'), ' і згоден(-на) з обробкою даних, потрібних для роботи застосунку');
+  const ageB = box('auth-age', true, `Мені виповнилось ${MIN_AGE} років, і дата народження вказана правдиво`);
+  // поза Європою — окрема згода на передачу даних за кордон (ЄС і США), docs/legal/markets.md W2
+  const xferB = needsTransferConsent() ? box('auth-xfer', true, 'Згоден(-на), що мої дані зберігаються й обробляються за межами моєї країни — в ЄС і США, як описано в Політиці приватності') : null;
+  const aiB = box('auth-ai', false, 'Увімкнути AI-вчителя: мої повідомлення й мовлення в розмовах передаються Google Gemini (можна змінити в «Налаштуваннях»)');
+  const mailB = box('auth-mail', false, 'Надсилати на пошту поради й нагадування про заняття (можна відписатися будь-коли)');
+  const req = [termsB, privB, ageB, ...(xferB ? [xferB] : [])];
+  const all = h('button.linkbtn.xs', { type: 'button', onclick: () => { const on = !req.every(b => b.inp.checked); req.forEach(b => { b.inp.checked = on; }); } }, 'Позначити все');
+  const agree = h('div.stack.auth-consents',
+    h('fieldset.auth-consents', h('legend.xs.dim', h('span', 'Обов\'язково'), ' ', all), termsB.el, privB.el, ageB.el, xferB ? xferB.el : null),
+    h('fieldset.auth-consents', h('legend.xs.dim', 'За бажанням'), aiB.el, mailB.el));
+  return { nameInp, nameF, dobInp, dobF, termsB, privB, ageB, xferB, aiB, mailB, req, agree };
+}
+/** Перевірка віку за датою народження: '' — гаразд, інакше текст помилки (до 18 — блок повтору на добу) */
+function signupAgeError(dobInp) {
+  if (ageBlocked()) return `Застосунок лише для повнолітніх (${MIN_AGE}+). Спробувати знову з цього пристрою можна через добу.`;
+  const age = ageFrom(dobInp.value);
+  if (age == null || age > 120) return 'Вкажіть дату народження.';
+  if (age < MIN_AGE) {
+    try { localStorage.setItem(AGE_BLOCK, String(Date.now())); } catch { /* */ }
+    return `На жаль, застосунок лише для повнолітніх (${MIN_AGE}+): цього вимагають умови AI-сервісу Google, на якому працює вчитель.`;
+  }
+  return '';
+}
+function missingConsent({ req, ageB, privB, xferB }) {
+  const miss = req.find(b => !b.inp.checked);
+  if (!miss) return null;
+  return { box: miss, text: miss === ageB ? `Підтвердьте, що вам виповнилось ${MIN_AGE} років.` : miss === privB ? 'Підтвердьте, що ознайомились з Політикою приватності.' : miss === xferB ? 'Підтвердьте згоду на зберігання даних за межами вашої країни.' : 'Прийміть Умови користування.' };
+}
+/** Записати згоди нового акаунта: профіль (terms, листи, передача за кордон, ім'я) і журнал згод.
+ * Дата народження не зберігається — лише факт перевірки віку (мінімізація даних, GDPR ст. 5) */
+function saveSignup({ name, mail, ai, xfer, source }) {
+  const now = new Date().toISOString();
+  const nm = String(name || '').trim().slice(0, 40);
+  store.setProf({ terms: { v: DOCS_VERSION, at: now, age18: true, ageCheck: 'dob' },
+    emailConsent: { v: 1, at: now, on: !!mail },
+    ...(xfer ? { transferConsent: { v: XFER_V, at: now } } : {}),
+    ...(nm ? { about: { ...(store.prof().about || {}), name: nm } } : {}) });
+  if (ai) setAiConsent(true, source);
+  logConsent(['terms', 'privacy', 'age18'], true, DOCS_VERSION, source);
+  logConsent(['email'], !!mail, '1', source);
+  if (xfer) logConsent(['privacy'], true, XFER_V, source);   // окремий запис: згода на передачу за кордон
+}
+
 export default function auth(view, r = { parts: [], query: {} }) {
   const sub = r.parts?.[0] || '';
   if (sub === 'reset') return resetView(view);
   if (sub === 'forgot') return forgotView(view, r.query?.email || '');
+  if (sub === 'finish') return finishView(view);
   const u = user();
   if (u) return accountView(view, u);
   return loginView(view, r.query?.tab === 'up' ? 'up' : 'in');
@@ -208,16 +272,8 @@ function loginView(view, initial) {
   const forgot = h('a.small.auth-forgot', { href: '#/auth/forgot' }, 'Забули пароль?');
   forgot.addEventListener('click', (e) => { e.preventDefault(); go(`/auth/forgot${em.input.value.trim() ? `?email=${encodeURIComponent(em.input.value.trim())}` : ''}`); });
   const terms = h('p.xs.dim', { style: { margin: 0 } }, `Пароль — щонайменше ${MIN_LEN} символів. Краще — фраза з кількох слів або літери, цифри й знаки.`);
-  // App Store / GDPR (2026-11-26): вік і згода з Умовами й Політикою — обов'язково при реєстрації (profiles.data.terms).
-  // 2026-11-28 — лише 18+: умови Gemini API й Vertex AI забороняють сервіси, якими ймовірно користуються люди до 18 (власник: «ставимо необхідний вік»)
-  // Реєстрація «максимально правильно» (2026-11-28, власник): ім'я, дата народження (нейтральна перевірка віку — поріг не підказується біля поля),
-  // перелік вимог пароля наживо, підказка опечатки в email, обов'язкова згода окремо від необов'язкових (AI-вчитель, листи) — GDPR ст. 7
-  const nameInp = h('input.input', { type: 'text', id: 'reg-name', autocomplete: 'given-name', maxlength: 40, placeholder: 'Наприклад, Олена' });
-  const nameF = h('div.field', h('label', { for: 'reg-name' }, 'Як до вас звертатися ', h('span.dim', '(необов\'язково)')), nameInp);
-  const today = new Date(); const iso = (d) => d.toISOString().slice(0, 10);
-  const dobInp = h('input.input', { type: 'date', id: 'reg-dob', autocomplete: 'bday', required: true, min: '1900-01-01', max: iso(today), 'aria-describedby': 'reg-dob-hint' });
-  const dobF = h('div.field', h('label', { for: 'reg-dob' }, 'Дата народження'), dobInp,
-    h('div.xs.dim', { id: 'reg-dob-hint' }, 'Лише для перевірки віку: не зберігається й нікому не показується.'));
+  // ім'я, дата народження й згоди — signupFields(); тут — перелік вимог пароля наживо й підказка опечатки в email
+  const { nameInp, nameF, dobInp, dobF, privB, ageB, xferB, aiB, mailB, req, agree } = signupFields();
   const emailTip = h('div.xs.auth-tip', { hidden: true, 'aria-live': 'polite' });
   const showTip = () => {
     const sug = tab === 'up' ? emailSuggest(em.input.value) : '';
@@ -239,25 +295,6 @@ function loginView(view, initial) {
     set(rSame, p && p === pass2.input.value);
   };
   [pass.input, pass2.input, em.input].forEach(i => i.addEventListener('input', paintRules));
-  const box = (id, req, ...txt) => {
-    const inp = h('input', { type: 'checkbox', id, ...(req ? { required: true } : {}) });
-    return { inp, el: h('label.row.auth-agree', { for: id, style: { gap: '10px', alignItems: 'flex-start' } }, inp, h('span.small', ...txt)) };
-  };
-  // обов'язкові — три окремі позначки (кожна записується в журнал згод, js/consent.js); «Позначити все» — для зручності
-  const termsB = box('auth-agree', true, 'Приймаю ', h('a', { href: '#/about/terms', target: '_blank' }, 'Умови користування'));
-  const privB = box('auth-priv', true, 'Ознайомився(-лась) з ', h('a', { href: '#/about/privacy', target: '_blank' }, 'Політикою приватності'), ' і згоден(-на) з обробкою даних, потрібних для роботи застосунку');
-  const ageB = box('auth-age', true, `Мені виповнилось ${MIN_AGE} років, і дата народження вказана правдиво`);
-  // поза Європою — окрема згода на передачу даних за кордон (ЄС і США), docs/legal/markets.md W2
-  const xferB = needsTransferConsent() ? box('auth-xfer', true, 'Згоден(-на), що мої дані зберігаються й обробляються за межами моєї країни — в ЄС і США, як описано в Політиці приватності') : null;
-  const agreeB = termsB;
-  const aiB = box('auth-ai', false, 'Увімкнути AI-вчителя: мої повідомлення й мовлення в розмовах передаються Google Gemini (можна змінити в «Налаштуваннях»)');
-  const mailB = box('auth-mail', false, 'Надсилати на пошту поради й нагадування про заняття (можна відписатися будь-коли)');
-  const agreeInp = agreeB.inp;
-  const req = [termsB, privB, ageB, ...(xferB ? [xferB] : [])];
-  const all = h('button.linkbtn.xs', { type: 'button', onclick: () => { const on = !req.every(b => b.inp.checked); req.forEach(b => { b.inp.checked = on; }); } }, 'Позначити все');
-  const agree = h('div.stack.auth-consents',
-    h('fieldset.auth-consents', h('legend.xs.dim', h('span', 'Обов\'язково'), ' ', all), termsB.el, privB.el, ageB.el, xferB ? xferB.el : null),
-    h('fieldset.auth-consents', h('legend.xs.dim', 'За бажанням'), aiB.el, mailB.el));
   const perks = h('ul.auth-perks', ...[['seal-check', PREMIUM.enabled ? 'Пробний період безкоштовно' : 'Безкоштовно'], ['chalkboard-teacher', 'AI-вчитель текстом і голосом'], ['arrow-clockwise', 'Прогрес на всіх пристроях']]
     .map(([i, t]) => h('li', ic(i, { size: 16 }), h('span', t))));
 
@@ -317,18 +354,12 @@ function loginView(view, initial) {
     if (tab === 'up') {
       if (p1.length < MIN_LEN) { feedback(msg, 'no', `Пароль має містити щонайменше ${MIN_LEN} символів.`); pass.input.focus(); return; }
       if (!checkMatch() || !pass2.input.value) { feedback(msg, 'no', 'Паролі не збігаються — введіть однаковий пароль двічі.'); pass2.input.focus(); return; }
-      if (ageBlocked()) { feedback(msg, 'no', `Застосунок лише для повнолітніх (${MIN_AGE}+). Спробувати знову з цього пристрою можна через добу.`); return; }
-      const age = ageFrom(dobInp.value);
-      if (age == null || age > 120) { feedback(msg, 'no', 'Вкажіть дату народження.'); dobInp.focus(); return; }
-      if (age < MIN_AGE) {
-        try { localStorage.setItem(AGE_BLOCK, String(Date.now())); } catch { /* */ }
-        feedback(msg, 'no', `На жаль, застосунок лише для повнолітніх (${MIN_AGE}+): цього вимагають умови AI-сервісу Google, на якому працює вчитель.`);
-        return;
-      }
+      const ageErr = signupAgeError(dobInp);
+      if (ageErr) { feedback(msg, 'no', ageErr); dobInp.focus(); return; }
       const local = email.split('@')[0];
       if ((local.length >= 3 && p1.toLowerCase().includes(local)) || p1.toLowerCase() === email) { feedback(msg, 'no', 'Пароль схожий на email — оберіть інший.'); pass.input.focus(); return; }
-      const miss = req.find(b => !b.inp.checked);
-      if (miss) { feedback(msg, 'no', miss === ageB ? `Підтвердьте, що вам виповнилось ${MIN_AGE} років.` : miss === privB ? 'Підтвердьте, що ознайомились з Політикою приватності.' : miss === xferB ? 'Підтвердьте згоду на зберігання даних за межами вашої країни.' : 'Прийміть Умови користування.'); miss.inp.focus(); return; }
+      const miss = missingConsent({ req, ageB, privB, xferB });
+      if (miss) { feedback(msg, 'no', miss.text); miss.box.inp.focus(); return; }
     }
     feedback(msg, '', '');
     btn.run(async () => {
@@ -349,17 +380,7 @@ function loginView(view, initial) {
           // email підтверджується автоматично (тригер у БД) — одразу входимо
           if (!res.session) await signIn(email, p1);
           saveEmail(email);
-          // дата народження не зберігається — лише факт перевірки віку (мінімізація даних, GDPR ст. 5)
-          const now = new Date().toISOString();
-          const name = nameInp.value.trim().slice(0, 40);
-          store.setProf({ terms: { v: DOCS_VERSION, at: now, age18: true, ageCheck: 'dob' },
-            emailConsent: { v: 1, at: now, on: mailB.inp.checked },
-            ...(xferB ? { transferConsent: { v: XFER_V, at: now } } : {}),
-            ...(name ? { about: { ...(store.prof().about || {}), name } } : {}) });
-          if (aiB.inp.checked) setAiConsent(true, 'signup');
-          logConsent(['terms', 'privacy', 'age18'], true, DOCS_VERSION, 'signup');
-          logConsent(['email'], mailB.inp.checked, '1', 'signup');
-          if (xferB) logConsent(['privacy'], true, XFER_V, 'signup');   // окремий запис: згода на передачу за кордон
+          saveSignup({ name: nameInp.value, mail: mailB.inp.checked, ai: aiB.inp.checked, xfer: !!xferB, source: 'signup' });
           await afterLogin('Акаунт створено. Ласкаво просимо!');
         }
       } catch (err) {
@@ -374,11 +395,70 @@ function loginView(view, initial) {
 
   view.replaceChildren(h('div.stack-lg.auth',
     headTile('key', 'Speakavo', heading, lead),
-    h('section.card.stack.auth-card', tabs, form),
+    h('section.card.stack.auth-card', appleBlock(view), tabs, form),
     txRows([txRow({ icon: 'eye', cls: 'auth-note', label: 'Без акаунта — лише перегляд', sub: 'Розділи й приклад учня; заняття й прогрес — після входу', href: '#/home' }),
       txRow({ icon: 'question', label: 'Не вдається увійти? Підтримка', href: '#/support' })])));
   setTab(tab);
   (em.input.value ? pass.input : em.input).focus({ preventScroll: true });
+}
+
+// ---------- Продовжити з Apple (лише застосунок iPhone, js/appleauth.js) ----------
+// Apple HIG: чорна кнопка з логотипом Apple, вище за інші способи входу; новий акаунт → «Ще один крок» (#/auth/finish)
+function appleBlock(view) {
+  if (!appleAvailable()) return null;
+  const msg = h('div');
+  const b = h('button.btn.block.auth-apple', { type: 'button' }, ic('apple-logo', { size: 20, fill: true }), h('span', 'Продовжити з Apple'));
+  b.onclick = async () => {
+    if (b.disabled) return;
+    b.disabled = true; b.setAttribute('aria-busy', 'true');
+    feedback(msg, '', '');
+    try {
+      const { isNew } = await appleSignIn();
+      if (isNew) { finishView(view); return; }
+      const mfa = await import('../mfa.js');
+      if (await mfa.needsCode()) { mfaStep(view, mfa); return; }
+      await afterLogin('Вітаю! Синхронізую дані…');
+    } catch (err) {
+      if (String(err?.message) !== 'cancelled') feedback(msg, 'no', errText(err));
+    } finally { if (b.isConnected) { b.disabled = false; b.removeAttribute('aria-busy'); } }
+  };
+  return h('div.stack.auth-apple-box', b, msg, h('div.auth-or.xs.dim', h('span', 'або через email')));
+}
+
+// Новий акаунт через Apple: дата народження й ті самі згоди, що й у звичайній реєстрації; без них акаунт не лишається
+function finishView(view) {
+  setTitle('Новий акаунт');
+  const u = user();
+  if (!u) { loginView(view, 'in'); return; }
+  if (store.prof().terms) { go('/', { replace: true }); return; }
+  const F = signupFields({ name: appleName() || store.prof().about?.name || '' });
+  const msg = h('div');
+  const btn = busyBtn('Почати навчання');
+  const removeAccount = async (text) => {
+    try { await deleteAccount({ appleCode: lastAppleCode() }); } catch { try { await signOut(); } catch { /* */ } }
+    view.replaceChildren(h('div.stack-lg.auth', headTile('warning', 'Speakavo', 'Акаунт не створено', text, 'warn'),
+      txRows([txRow({ icon: 'house', label: 'На головну', href: '#/home' })])));
+  };
+  const form = h('form.stack', { novalidate: true, onsubmit: (e) => {
+    e.preventDefault();
+    const ageErr = signupAgeError(F.dobInp);
+    if (ageErr) {
+      if (ageBlocked()) { btn.run(() => removeAccount(ageErr), 'Зачекайте…'); return; }
+      feedback(msg, 'no', ageErr); F.dobInp.focus(); return;
+    }
+    const miss = missingConsent(F);
+    if (miss) { feedback(msg, 'no', miss.text); miss.box.inp.focus(); return; }
+    feedback(msg, '', '');
+    btn.run(async () => {
+      saveSignup({ name: F.nameInp.value, mail: F.mailB.inp.checked, ai: F.aiB.inp.checked, xfer: !!F.xferB, source: 'signup' });
+      try { sessionStorage.removeItem('me:apple-name'); } catch { /* */ }
+      await afterLogin('Акаунт створено. Ласкаво просимо!');
+    }, 'Створюємо акаунт…');
+  } }, F.nameF, F.dobF, F.agree, btn.el, msg);
+  const cancel = h('button.btn.ghost.block', { type: 'button', onclick: () => btn.run(() => removeAccount('Без згоди з Умовами акаунт не створюється. Повернутися можна будь-коли.'), 'Зачекайте…') }, 'Скасувати');
+  view.replaceChildren(h('div.stack-lg.auth',
+    headTile('user-plus', 'Speakavo', 'Ще один крок', 'Дата народження й згоди — як для кожного нового акаунта.'),
+    h('section.card.stack.auth-card', form, cancel)));
 }
 
 // ---------- Код двофакторного входу (після пароля, лише в кого ввімкнено 2FA) ----------
@@ -501,7 +581,7 @@ function accountView(view, u) {
       txRow({ icon: 'arrow-clockwise', label: pending ? 'Є несинхронізовані зміни' : 'Усе синхронізовано',
         sub: pending ? 'Надішлемо, щойно буде зв\'язок' : 'Дані однакові на всіх пристроях',
         pill: pending ? { text: `${pending}`, tone: 'warn' } : { text: 'OK', tone: 'good' } }),
-      changeBtn,
+      appleOnly(u) ? txRow({ icon: 'apple-logo', label: 'Вхід через Apple', sub: 'Без пароля — підтвердження Apple на iPhone', chevron: false }) : changeBtn,
       txRow({ icon: 'download-simple', label: 'Завантажити мої дані', sub: 'Файл JSON: профіль, навчання, розмови, повідомлення', onclick: async (e) => {
         const b = e.currentTarget; b.disabled = true;
         try { await exportMyData(); } catch { toast('Не вдалося підготувати файл', { kind: 'bad' }); }
@@ -519,32 +599,43 @@ function accountView(view, u) {
       txRow({ icon: 'trash', cls: 'ch-danger', label: 'Видалити акаунт', sub: 'Назавжди — усі дані й файли', onclick: () => deleteSheet(view, u) })]))));
 }
 
-// Видалення акаунта (App Store 5.1.1(v)): підтвердження паролем → функція account → вихід і очищення пристрою
+// Видалення акаунта (App Store 5.1.1(v)): підтвердження паролем або, для входу через Apple, вікном Apple
+// (свіжий код Apple → сервер відкликає токен) → функція account → вихід і очищення пристрою
 function deleteSheet(view, u) {
   import('../ui/sheet.js').then(({ sheet }) => {
-    const pass = passField({ id: 'del-pass', label: 'Пароль', autocomplete: 'current-password' });
+    const viaApple = usesApple(u) && (appleOnly(u) || appleAvailable());
+    const pass = viaApple ? null : passField({ id: 'del-pass', label: 'Пароль', autocomplete: 'current-password' });
     const msg = h('div');
-    const btn = h('button.btn.danger.block', { type: 'button' }, 'Видалити назавжди');
+    const label = viaApple ? 'Підтвердити через Apple і видалити' : 'Видалити назавжди';
+    const btn = h('button.btn.danger.block', { type: 'button' }, label);
     let s = null;
     btn.onclick = async () => {
-      if (!pass.input.value) { feedback(msg, 'no', 'Введіть пароль.'); pass.input.focus(); return; }
-      btn.disabled = true; btn.textContent = 'Видаляємо…';
+      let appleCode = '';
+      if (viaApple) {
+        if (!appleAvailable()) { feedback(msg, 'no', 'Видалити акаунт, створений через Apple, можна в застосунку Speakavo на iPhone або через підтримку: support@speakavo.com.'); return; }
+        btn.disabled = true; btn.textContent = 'Видаляємо…';
+        try { appleCode = (await appleCredential()).code; }
+        catch (err) { if (String(err?.message) !== 'cancelled') feedback(msg, 'no', errText(err)); btn.disabled = false; btn.textContent = label; return; }
+      } else {
+        if (!pass.input.value) { feedback(msg, 'no', 'Введіть пароль.'); pass.input.focus(); return; }
+        btn.disabled = true; btn.textContent = 'Видаляємо…';
+        try {
+          await signIn(u.email, pass.input.value);
+        } catch { feedback(msg, 'no', 'Неправильний пароль.'); btn.disabled = false; btn.textContent = label; return; }
+      }
       try {
-        await signIn(u.email, pass.input.value);
-      } catch { feedback(msg, 'no', 'Неправильний пароль.'); btn.disabled = false; btn.textContent = 'Видалити назавжди'; return; }
-      try {
-        await deleteAccount();
+        await deleteAccount({ appleCode });
         s.close();
         toast('Акаунт видалено');
         loginView(view, 'up');
-      } catch (err) { feedback(msg, 'no', errText(err)); btn.disabled = false; btn.textContent = 'Видалити назавжди'; }
+      } catch (err) { feedback(msg, 'no', errText(err)); btn.disabled = false; btn.textContent = label; }
     };
     s = sheet('Видалити акаунт?', h('div.stack',
       h('p', 'Буде видалено назавжди й без відновлення: профіль, картки й прогрес, розмови з вчителем, помилки, повідомлення в чатах, голосові записи й звернення. Друзі більше не бачитимуть вас.'),
       h('p.small.dim', 'Спершу можна завантажити копію даних — «Завантажити мої дані».'),
       // Apple 5.1.1(v): підписка App Store не скасовується разом з акаунтом — сказати прямо, і як скасувати
       PREMIUM.enabled ? h('p.small', 'Підписку App Store видалення акаунта не скасовує: Параметри iPhone → ваше ім\'я → Підписки → Speakavo.') : null,
-      pass.field, btn, msg));
-    setTimeout(() => pass.input.focus(), 300);
+      pass ? pass.field : null, btn, msg));
+    if (pass) setTimeout(() => pass.input.focus(), 300);
   });
 }

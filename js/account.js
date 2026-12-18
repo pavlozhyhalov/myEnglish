@@ -21,8 +21,9 @@ export async function exportMyData() {
 }
 
 /** Видалити акаунт назавжди: сервер → вихід → очищення пристрою */
-export async function deleteAccount() {
-  await ai('account', 'delete', { confirm: 'DELETE' }, { noConsent: true });
+export async function deleteAccount({ appleCode = '' } = {}) {
+  // appleCode — свіжий код входу через Apple: сервер відкликає токен Apple (App Store 5.1.1(v), js/appleauth.js)
+  await ai('account', 'delete', { confirm: 'DELETE', ...(appleCode ? { appleCode } : {}) }, { noConsent: true });
   try { await signOut(); } catch { /* сесії вже немає */ }
   await store.wipeLocal();
 }

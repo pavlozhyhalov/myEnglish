@@ -112,6 +112,10 @@ jobs:
         name: Залежності й копія сайту
         run: cd native && npm ci --no-audit --no-fund && cd .. && bash scripts/native-sync.sh
       - if: steps.keys.outputs.ok == '1'
+        name: App ID — Sign in with Apple
+        continue-on-error: true
+        run: pip3 install -q --break-system-packages 'pyjwt[crypto]' 2>/dev/null || pip3 install -q 'pyjwt[crypto]'; python3 scripts/asc-capability.py
+      - if: steps.keys.outputs.ok == '1'
         id: up
         name: Архів і завантаження в TestFlight
         working-directory: native/ios/App
@@ -149,6 +153,7 @@ jobs:
           rm -rf $RUNNER_TEMP/ipa && mkdir $RUNNER_TEMP/ipa && unzip -q "$IPA" -d $RUNNER_TEMP/ipa
           ENT=$(codesign -d --entitlements :- $RUNNER_TEMP/ipa/Payload/App.app 2>/dev/null); echo "$ENT"
           echo "$ENT" | grep -q 'aps-environment' || { echo "::error::У підписаному застосунку немає aps-environment — сповіщення не працюватимуть"; exit 1; }
+          echo "$ENT" | grep -q 'com.apple.developer.applesignin' || { echo "::error::У підписаному застосунку немає права Sign in with Apple — вхід через Apple не працюватиме"; exit 1; }
           xcrun altool --upload-app -f "$IPA" -t ios --apiKey $ASC_KEY_ID --apiIssuer $ASC_ISSUER_ID
 
   # Нова збірка → група «Public» сама (власник 2026-12-13: «Нову збірку вибирати кожного разу?») — на ubuntu, бо чекання обробки

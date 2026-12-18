@@ -189,3 +189,11 @@ body .sel-pop-more::after{inset:-2px}
 .adm-user > button.tx-row:active{transform:none;box-shadow:none}
 .adm-user:has(> button.tx-row:active){transform:scale(.985);box-shadow:var(--tile-shadow-press)}
 @media (prefers-reduced-motion:reduce){.adm-user{transition:none}.adm-user:has(> button.tx-row:active){transform:none}}
+/* Продовжити з Apple (2026-12-18): чорна кнопка за правилами Apple (у темній темі — біла), над вкладками email */
+.auth-apple{display:flex;align-items:center;justify-content:center;gap:10px;background:#000;color:#fff;border:0;min-height:50px;border-radius:14px;font-weight:600;font-size:1.02rem}
+.auth-apple .ico{margin-top:-3px}
+.auth-apple[aria-busy="true"]{opacity:.6}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .auth-apple{background:#fff;color:#000}}
+html[data-theme="dark"] .auth-apple{background:#fff;color:#000}
+.auth-or{display:flex;align-items:center;gap:10px;text-align:center}
+.auth-or::before,.auth-or::after{content:"";flex:1;height:1px;background:var(--line,rgba(127,127,127,.25))}

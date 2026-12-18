@@ -4,6 +4,7 @@
 // «Пізніше» — до кінця сеансу; з'являється знову при наступному відкритті. Не показується на сторінках входу й документів.
 import { h, ic } from './ui/dom.js';
 import * as store from './store.js';
+import { user } from './supa.js';
 import { DOCS_VERSION } from './pages/about.js';
 
 let shown = false;
@@ -12,6 +13,8 @@ export const termsCurrent = () => { const t = store.prof().terms; return !!t && 
 export function checkTerms(signedIn) {
   if (shown || !signedIn || document.hidden || termsCurrent()) return;
   if (/^#\/(auth|about|welcome)/.test(location.hash)) return;
+  // новий акаунт через Apple, що не дописав дату народження й згоди (закрили застосунок на «Ще один крок») — туди ж, не шторка
+  if (!store.prof().terms && (user()?.app_metadata?.providers || []).includes('apple')) { location.hash = '#/auth/finish'; return; }
   shown = true;
   import('./ui/sheet.js').then(({ sheet }) => {
     const inp = h('input', { type: 'checkbox', id: 'terms-renew' });

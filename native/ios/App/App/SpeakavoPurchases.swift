@@ -266,5 +266,6 @@ class AppViewController: CAPBridgeViewController {
     override func capacitorDidLoad() {
         bridge?.registerPluginInstance(SpeakavoPurchasesPlugin())
         bridge?.registerPluginInstance(SpeakavoBadgePlugin())
+        bridge?.registerPluginInstance(SpeakavoAppleSignInPlugin())   // вхід через Apple (SpeakavoAppleSignIn.swift)
     }
 }
