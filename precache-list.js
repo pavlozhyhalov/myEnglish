@@ -1,7 +1,7 @@
 // Згенеровано scripts/bump.sh — не редагувати вручну
 // шлях → хеш вмісту (sha256, 12 символів)
 self.PRECACHE = {
-  './': '21b54408683e', './index.html': '21b54408683e', './manifest.webmanifest': '0082024b6745',
+  './': '77feb46322bd', './index.html': '77feb46322bd', './manifest.webmanifest': '0082024b6745',
   './assets/icons/apple-touch-icon.png': '3c589cf0dd42',
   './assets/icons/badge-96.png': '01c5d0ea20fa',
   './assets/icons/icon-192.png': 'e978f40a2815',
@@ -311,9 +311,10 @@ self.PRECACHE = {
   './js/analysis.js': 'f7dc6f7e2f3c',
   './js/app.js': '508627c36ff0',
   './js/appleauth.js': 'd539dec74a04',
+  './js/apprating.js': '8acf94ccf6bd',
   './js/audiosession.js': '559af3ef813b',
   './js/chat.js': '3694624bb8fd',
-  './js/config.js': '42d5c5a0d068',
+  './js/config.js': '72a984b23b6d',
   './js/consent.js': 'c4b3f24bb231',
   './js/course.js': '5926fcc9bb52',
   './js/daily.js': '72958da960d9',
@@ -382,7 +383,7 @@ self.PRECACHE = {
   './js/pages/session.js': '49cdde7e1425',
   './js/pages/settings.js': '8ad35afa4f21',
   './js/pages/tests.js': '998baa493129',
-  './js/pages/today.js': '18eb81c8482b',
+  './js/pages/today.js': '4ffb6ba3f130',
   './js/pages/tutor.js': 'efd33f2725d1',
   './js/pages/vocab.js': '38c8ec6b9018',
   './js/pages/welcome.js': '8bf33315f6a0',
@@ -394,7 +395,7 @@ self.PRECACHE = {
   './js/premium.js': 'd1022cd9097e',
   './js/push.js': 'f8ed02ca0164',
   './js/redo.js': '69a76aae6f4e',
-  './js/review.js': '8acf94ccf6bd',
+  './js/review.js': '01f50eb56c6c',
   './js/router.js': '01e1d52a8b60',
   './js/rules.js': '5e5b6b4aa3c3',
   './js/speech.js': '60e178f18fd9',

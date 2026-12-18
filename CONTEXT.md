@@ -103,7 +103,7 @@
 
 ### А. Чекає власника — по черзі
 1. **Вхід через Apple** (`docs/owner/apple-signin.md`, ≈10 хв; поки не ввімкнено — кнопку застосунок ховає сам, помилки учні не побачать): Supabase → Providers → Apple (Client IDs `com.speakavo.app`); ключ Sign in with Apple → секрети `APPLE_SIWA_KEY_P8`, `APPLE_SIWA_KEY_ID`, `APPLE_TEAM_ID`; Email Communication (`speakavo.com`, `support@speakavo.com`).
-2. **TestFlight 1.0.1** — перевірити вхід через Apple і видалення акаунта → **подати 1.0.1**: тексти «What's New» 8 мовами й нові Keywords — `docs/owner/apple-signin.md`; збірка також просить оцінку в App Store (системне вікно, `js/review.js`); сторінка **de-DE** (`docs/appstore/listing.md`) і скріншоти `docs/appstore/screens/de-*.jpg` — готові; локалізації підписок + de (`docs/owner/appstore-subscriptions.html`).
+2. **TestFlight 1.0.1** — перевірити вхід через Apple і видалення акаунта → **подати 1.0.1**: тексти «What's New» 8 мовами й нові Keywords — `docs/owner/apple-signin.md`; збірка також просить оцінку в App Store (системне вікно, `js/apprating.js`); сторінка **de-DE** (`docs/appstore/listing.md`) і скріншоти `docs/appstore/screens/de-*.jpg` — готові; локалізації підписок + de (`docs/owner/appstore-subscriptions.html`).
 3. **Розсилки — перемкнути на «Справжні»** (`#/admin/mail`; зараз `dry_run` з 06.12). Поки пробний режим — не йдуть і службові листи («Акаунт видалено», «Розробник відповів»). Рішення власника.
 4. **Шаблони листів Supabase Auth з німецькою** — вставити в панель (Authentication → Email Templates; `docs/owner/email-templates/*.html`).
 5. **$300 Google** 🔴 — скрін console.cloud.google.com/billing → Credits: що за кредити, до якої дати, чи підходять для Gemini (на Google Ads — ні).
@@ -126,7 +126,7 @@
 
 ### Закрито нещодавно
 - 17.12: випуск 1.0; нічна перевірка (реєстрація й покупки — без косяків); німецька — 8-ма мова; бюджет-сповіщення Gemini $40 — власник поставив.
-- 19.12: сайт віддає JS/JSON/CSS зі стисненням br (`_headers`: no-transform лише для HTML) — перший запуск ~3 МБ → 1,16 МБ, LCP 3,6 → 2,4 с; запит оцінки в App Store (`js/review.js` + модуль `SpeakavoReview` у `SpeakavoPurchases.swift`: системне вікно Apple після зарахованого плану дня, ≥ 5 днів занять, серія ≥ 3, раз на 120 днів — у збірці 1.0.1); ASO — ключові слова (cefr → «вчити/learn/aprender…», PL + lektor, konwersacje); перемикачі профілю й перевірки тексту — зона дотику не обрізається; повний обхід 8 мов, тести, радники — чисто.
+- 19.12: сайт віддає JS/JSON/CSS зі стисненням br (`_headers`: no-transform лише для HTML) — перший запуск ~3 МБ → 1,16 МБ, LCP 3,6 → 2,4 с; запит оцінки в App Store (`js/apprating.js` + модуль `SpeakavoReview` у `SpeakavoPurchases.swift`: системне вікно Apple після зарахованого плану дня, ≥ 5 днів занять, серія ≥ 3, раз на 120 днів — у збірці 1.0.1); ASO — ключові слова (cefr → «вчити/learn/aprender…», PL + lektor, konwersacje); перемикачі профілю й перевірки тексту — зона дотику не обрізається; повний обхід 8 мов, тести, радники — чисто.
 - 18.12: вхід через Apple (код, сервер, Політика 8 мовами, збірка 1.0.1 у TestFlight; кнопка — лише коли Apple увімкнено в Supabase); SPF домену + Brevo; адмінка `#/admin/subs` «Підписки»; план маркетингу; workflow деплою функцій для приватного репо; німецькі скріншоти App Store; «What's New» 1.0.1 8 мовами; план запуску (PDF) оновлено; питання «хто публічно розробник» закрито; радник безпеки Supabase — без реальних проблем (службові функції самі перевіряють service_role).
 
 ## 7. Як почати нову сесію

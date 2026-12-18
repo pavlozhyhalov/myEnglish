@@ -261,7 +261,7 @@ public class SpeakavoBadgePlugin: CAPPlugin, CAPBridgedPlugin {
     }
 }
 
-/// Запит оцінки в App Store (2026-12-19). JS: window.Capacitor.Plugins.SpeakavoReview (js/review.js).
+/// Запит оцінки в App Store (2026-12-19). JS: window.Capacitor.Plugins.SpeakavoReview (js/apprating.js).
 /// Лише системне вікно Apple (правило 5.6.1): Apple сама вирішує, чи показати його (не частіше 3 разів на рік), результату не повертає.
 @objc(SpeakavoReviewPlugin)
 public class SpeakavoReviewPlugin: CAPPlugin, CAPBridgedPlugin {

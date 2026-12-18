@@ -8,7 +8,7 @@ import { buildPlan, markStarted } from '../daily.js';
 import { skel, skelLines } from '../ui/skeleton.js';
 import { setTitle } from '../ui/shell.js';
 import { loc } from '../i18n.js';
-import { maybeAskReview } from '../review.js';
+import { maybeAskReview } from '../apprating.js';
 
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -149,7 +149,7 @@ function render(view, plan) {
   view.replaceChildren(h('div.stack-lg.td', blocks));
   // свято — лише в момент, коли день щойно зараховано (не при кожному відкритті)
   if (plan.allDone && !wasDone && !reduced()) celebrate(view.querySelector('.td-summary'));
-  if (plan.allDone && !wasDone) maybeAskReview();   // оцінка в App Store — у позитивний момент (js/review.js)
+  if (plan.allDone && !wasDone) maybeAskReview();   // оцінка в App Store — у позитивний момент (js/apprating.js)
 }
 
 function streakText() { const k = streak(); return `стрік ${k} ${plural(k, 'день', 'дні', 'днів')}`; }
