@@ -2375,6 +2375,16 @@
   "file": "js/pages/friends.js"
  },
  {
+  "re": "^Premium у подарунок до (.+?)$",
+  "src": "Premium у подарунок до ${new Date(s.bonus_until).toLocaleDateString(loc(), { day: 'numeric', month: 'long' })}",
+  "file": "js/pages/friends.js"
+ },
+ {
+  "re": "^Друзів за вашим запрошенням: (.+?)$",
+  "src": "Друзів за вашим запрошенням: ${s.invited}",
+  "file": "js/pages/friends.js"
+ },
+ {
   "re": "^розгадано за (.+?) з 6$",
   "src": "розгадано за ${daily.rows.length} з 6",
   "file": "js/pages/games.js"
@@ -4473,6 +4483,16 @@
   "re": "^Правильно: (.+?) з (.+?)$",
   "src": "Правильно: ${ok} з ${total}",
   "file": "js/redo.js"
+ },
+ {
+  "re": "^Подарунок від друга: Premium до (.+?)$",
+  "src": "Подарунок від друга: Premium до ${day(r.until)}",
+  "file": "js/referral.js"
+ },
+ {
+  "re": "^Друг приєднався за вашим запрошенням — Premium до (.+?)$",
+  "src": "Друг приєднався за вашим запрошенням — Premium до ${day(s.bonus_until)}",
+  "file": "js/referral.js"
  },
  {
   "re": "^Урок рівня (.+?)$",

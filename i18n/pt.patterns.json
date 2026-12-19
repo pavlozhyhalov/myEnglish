@@ -3758,5 +3758,21 @@
  [
   "^Тестові покупки \\(Sandbox\\) не враховано: (.+?)\\.$",
   "Compras de teste (Sandbox) não contadas: $1."
+ ],
+ [
+  "^Premium у подарунок до (.+?)$",
+  "Premium de presente até $1"
+ ],
+ [
+  "^Друзів за вашим запрошенням: (.+?)$",
+  "Amigos que entraram pelo seu convite: $1"
+ ],
+ [
+  "^Подарунок від друга: Premium до (.+?)$",
+  "Presente de um amigo: Premium até $1"
+ ],
+ [
+  "^Друг приєднався за вашим запрошенням — Premium до (.+?)$",
+  "Um amigo entrou pelo seu convite — Premium até $1"
  ]
 ]

@@ -14,6 +14,7 @@ import { friendInvite, groupInvite, friendLink, shareLink } from '../invite.js';
 import { notifyPrompt } from '../ui/notifyprompt.js';
 import { go } from '../router.js';
 import { loc } from '../i18n.js';
+import { referralStats, claimReferral, noticeReward } from '../referral.js';
 
 const days = (n) => `${n} ${plural(n, 'день', 'дні', 'днів')}`;
 const mins = (sec) => `${Math.round((sec || 0) / 60)}\u00a0хв`;
@@ -83,9 +84,10 @@ function friendsPage(view, r) {
   const list = h('div.tx-rows.fr-list', h('div.tx-row', h('span.tx-s.fr-msg', 'Завантаження…')));
   let myCode = '';
   let allFriends = false;
+  const giftBox = h('div', { hidden: true });
 
   const shareUrl = () => friendLink(myCode);
-  const shareText = () => `Вчимо англійську разом у Speakavo! Додай мене в друзі — одним дотиком:`;
+  const shareText = () => `Вчимо англійську разом у Speakavo! Реєструйся за моїм посиланням — і нам обом тиждень Premium у подарунок:`;
 
   async function copy() {
     if (!myCode) return;
@@ -253,6 +255,7 @@ function friendsPage(view, r) {
       const res = Array.isArray(rows) ? rows[0] : rows;
       if (res?.status === 'ok') {
         toast(`${res.name} тепер у ваших друзях`);
+        claimReferral(code, { quiet: true }).then(() => loadGift());
         codeInp.value = '';
         await loadList();
       } else toast(ADD_ERR[res?.status] || 'Не вдалося додати друга', { kind: 'bad' });
@@ -362,13 +365,28 @@ function friendsPage(view, r) {
     unreadBox,
     notifyPrompt(),
     // головне — запросити посиланням: друг відкриє його й додасться одним дотиком (навіть якщо ще не зареєстрований)
-    txPrimary({ icon: 'share-network', label: 'Запросити друзів', sub: 'Посилання в Telegram, Viber чи SMS — друг додасться одним дотиком', onclick: share }),
+    txPrimary({ icon: 'share-network', label: 'Запроси друга — тиждень Premium обом', sub: 'Надішліть посилання: друг реєструється — і вам обом 7 днів Premium', onclick: share }),
+    giftBox,
     ginvBox,
     reqBox,
     txGroup('Знайти людей', [searchInp, peopleList, outBox]),
     txGroup('Друзі', list),
     // код — для тих, хто поруч (продиктувати) — згорнуто
     h('div.stack', codeRow, codeBox2, nameRow, nameBox, blockedBox)));
+
+  // подарунок від друга (js/referral.js, міграція 0073): до якої дати Premium, скільки друзів прийшло; новому акаунту — «Маю код друга»
+  async function loadGift() {
+    const s = await referralStats({ force: true });
+    if (!alive || !s) return;
+    const rows = [];
+    if (s.bonus_until) rows.push(txRow({ icon: 'star', label: `Premium у подарунок до ${new Date(s.bonus_until).toLocaleDateString(loc(), { day: 'numeric', month: 'long' })}`,
+      sub: s.invited > 0 ? `Друзів за вашим запрошенням: ${s.invited}` : null, chevron: false }));
+    else if (s.invited > 0) rows.push(txRow({ icon: 'users', label: `Друзів за вашим запрошенням: ${s.invited}`, chevron: false }));
+    if (s.can_claim) rows.push(txRow({ icon: 'key', label: 'Маю код від друга', sub: 'Введіть його нижче, у «Додати за кодом», — і обом тиждень Premium', onclick: () => { if (codeBox2.hidden) codeRow.click(); codeInp.focus(); } }));
+    giftBox.replaceChildren(...(rows.length ? [txRows(rows)] : []));
+    giftBox.hidden = !rows.length;
+  }
+  loadGift(); noticeReward();
 
   store.queueSync(0);   // свіжі хвилини — на сервер, щоб друзі бачили актуальне
   loadMe().then(loadList);

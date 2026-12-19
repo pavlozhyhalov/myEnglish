@@ -83,6 +83,12 @@ function header() {
     store.on(t => { if (t === 'synced') import('./move.js').then(m => m.autoMove()).catch(() => {}); });
   }
   // оновлені Умови й Політика (18+) — один раз шторка тим, хто ще не прийняв поточну редакцію (js/terms.js)
+  // «Запроси друга»: друг прийшов за посиланням — повідомити запрошувача (js/referral.js; не частіше разу на 6 год)
+  store.on(t => {
+    if (t !== 'synced' || !authUser()) return;
+    try { if (Date.now() - Number(localStorage.getItem('me:ref-check') || 0) < 6 * 3600e3) return; localStorage.setItem('me:ref-check', String(Date.now())); } catch { return; }
+    setTimeout(() => import('./referral.js').then(m => m.noticeReward()).catch(() => {}), 6000);
+  });
   store.on(t => { if (t === 'synced') setTimeout(() => import('./terms.js').then(m => m.checkTerms(!!authUser())).catch(() => {}), 2500); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(autoSum, 5000); });
   // «у мережі» для друзів: серцебиття, поки застосунок на екрані (не частіше раз на хвилину)

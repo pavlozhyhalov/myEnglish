@@ -91,6 +91,10 @@ export function planOfRow(row: SubRow | null | undefined, now = Date.now()): Pla
   if (active) return 'premium';   // founder_lifetime, internal_premium
   return row.lifetime ? 'premium' : 'free';
 }
+/** Тиждень Premium від друга (міграція 0073, bonus_premium): піднімає free / trial / plus до premium, вищий рівень не чіпає */
+export function withBonus(plan: Plan, bonusUntil: string | null | undefined, now = Date.now()): Plan {
+  return bonusUntil && Date.parse(bonusUntil) > now && (plan === 'free' || plan === 'trial' || plan === 'plus') ? 'premium' : plan;
+}
 /** Разові покупки: хвилини живої розмови до кінця місяця покупки */
 export const EXTRA_PRODUCTS: Record<string, number> = { 'com.speakavo.app.voice30': 30 };
 /** Підписки App Store (одна група: Max > Premium > Plus; Plus — лише помісячно) */

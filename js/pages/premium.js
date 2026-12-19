@@ -7,6 +7,7 @@ import { txGroup, txRow, txRows, txPrimary, txResult, txLogin, tx, txPill } from
 import { toast } from '../ui/toast.js';
 import { user } from '../supa.js';
 import { loc, t } from '../i18n.js';
+import { bonusUntil } from '../referral.js';
 import { PREMIUM, canBuy, isNative, storePrices, buy, restore, myPlan, mySubscription, tierOf, manageSubscriptions } from '../premium.js';
 import { checkAdmin } from './admin.js';
 
@@ -62,11 +63,15 @@ export default function premium(view) {
     }
     const [plan, prices] = await Promise.all([myPlan({ force: true }), storePrices()]);
     if (!alive) return;
-    if (plan === 'premium') return paintActive(await mySubscription(), prices);
+    if (plan === 'premium') { const [sub, gift] = await Promise.all([mySubscription(), bonusUntil()]); if (alive) paintActive(sub, prices, gift); return; }
     paintOffer(prices);
   })();
 
-  function paintActive(sub, prices) {
+  function paintActive(sub, prices, gift = null) {
+    // тиждень Premium від друга (js/referral.js, міграція 0073): лише коли він і дає рівень (без підписки, пробний чи Plus)
+    const subOn = sub && ['active', 'grace'].includes(sub.status) && (!sub.expires_at || Date.parse(sub.expires_at) > Date.now());
+    if (gift && subOn && !sub.trial && tierOf(sub.product_id) !== 'plus' || gift && sub?.lifetime) gift = null;
+    if (gift) sub = { product_id: 'gift', expires_at: gift };
     const until = sub?.expires_at ? new Date(sub.expires_at).toLocaleDateString(loc(), { day: 'numeric', month: 'long', year: 'numeric' }) : null;
     // перші учні (до запуску платних планів) — пожиттєвий Premium (власник 2026-11-30, міграція 0058)
     const founder = sub?.product_id === 'founder_lifetime';
@@ -75,10 +80,10 @@ export default function premium(view) {
     const higher = PREMIUM.tiers.filter(x => x.power > tier.power);
     // пробний тиждень (вступна пропозиція App Store) — сервер дає рівень trial з малими силами (_shared/config.ts):
     // не показувати «Premium активний» і шкалу Premium (аудит 13.12, App Review 3.1.2 — чесно, що людина отримує)
-    const trial = !!sub?.trial;
+    const trial = !!sub?.trial && !gift;
     view.replaceChildren(h('div.stack-lg.pm',
-      txResult({ icon: 'star', tone: 'good', label: tier.name, title: trial ? 'Пробний тиждень' : `${tier.name} ${t('активний')}`,
-        sub: founder ? 'Назавжди — дякуємо, що ви з нами від самого початку' : until ? `${t(trial ? 'Перша оплата' : 'Наступне поновлення')}: ${until}` : null }),
+      txResult({ icon: 'star', tone: 'good', label: tier.name, title: gift ? 'Premium у подарунок' : trial ? 'Пробний тиждень' : `${tier.name} ${t('активний')}`,
+        sub: founder ? 'Назавжди — дякуємо, що ви з нами від самого початку' : gift ? `${t('Від друга — до')} ${until}` : until ? `${t(trial ? 'Перша оплата' : 'Наступне поновлення')}: ${until}` : null }),
       txGroup('Сили вчителя', txRows([trial
         ? txRow({ icon: 'lightning', label: 'Пробний тиждень — сили обмежені', sub: 'Повні — з першої оплати', chevron: false, end: powerBar(1, 'Пробний тиждень — сили обмежені') })
         : txRow({ icon: 'lightning', label: tier.tag, chevron: false, end: powerBar(tier.power, tier.tag) })])),

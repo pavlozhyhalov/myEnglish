@@ -1,6 +1,6 @@
 import { createClient, type SupabaseClient, type User } from 'npm:@supabase/supabase-js@2.118.0';
 import { HttpError } from './http.ts';
-import { LIMITS, PLANS, planOfRow, type Plan } from './config.ts';
+import { LIMITS, PLANS, planOfRow, withBonus, type Plan } from './config.ts';
 import { setRequestUser, VOICE_MICROS_PER_SEC } from './meter.ts';
 
 export type Ctx = { user: User; db: SupabaseClient; admin: SupabaseClient };
@@ -62,14 +62,17 @@ export async function monthUsage(ctx: Ctx) {
   const voice = Number(d.voice_billed) || 0;
   return { usd: ((Number(d.cost_micros) || 0) + voice * VOICE_MICROS_PER_SEC) / 1e6, voiceMin: voice / 60 };
 }
-/** Рівень учня за підпискою (міграції 0056, 0058, 0059, 0060; правило — planOfRow, дзеркало SQL my_tier); один запит на виклик функції.
+/** Рівень учня за підпискою (міграції 0056, 0058, 0059, 0060; правило — planOfRow + withBonus, дзеркало SQL my_tier); один запит на виклик функції.
  *  Збій запиту — premium (зараз усі учні — перші, з пожиттєвим Premium; краще не замкнути людей через збій обліку) */
 export async function planOf(ctx: Ctx): Promise<Plan> {
   const c = ctx as Ctx & { __plan?: Plan };
   if (c.__plan) return c.__plan;
-  const { data, error } = await ctx.admin.from('subscriptions').select('product_id,status,expires_at,lifetime,trial').eq('user_id', ctx.user.id).maybeSingle();
+  const [{ data, error }, bonus] = await Promise.all([
+    ctx.admin.from('subscriptions').select('product_id,status,expires_at,lifetime,trial').eq('user_id', ctx.user.id).maybeSingle(),
+    ctx.admin.from('bonus_premium').select('until').eq('user_id', ctx.user.id).maybeSingle(),   // тиждень від друга (0073); збій — без бонусу
+  ]);
   if (error) { console.error('plan', error.message); return (c.__plan = 'premium'); }
-  return (c.__plan = planOfRow(data));
+  return (c.__plan = withBonus(planOfRow(data), bonus.data?.until));
 }
 /** Доплачені хвилини живої розмови цього місяця (разова покупка «+30 хв», таблиця ai_extra, міграція 0060). Збій — 0 */
 export async function extraMinutes(ctx: Ctx): Promise<number> {

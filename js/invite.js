@@ -9,6 +9,7 @@ import { go } from './router.js';
 import { toast } from './ui/toast.js';
 import { tx, txPrimary, txResult, txRow, txRows } from './ui/tiles.js';
 import { tLines } from './i18n.js';
+import { claimReferral } from './referral.js';
 
 const PENDING = 'me:pending-invite';
 const base = () => siteBase();
@@ -56,7 +57,7 @@ const errText = (e) => ERR[Object.keys(ERR).find(k => String(e?.message || e?.co
 function loginLanding(view, kind) {
   view.replaceChildren(h('div.stack-lg.inv',
     txResult({ icon: kind === 'group' ? 'users-three' : 'user-plus', tone: 'accent', label: 'Запрошення', title: kind === 'group' ? 'Вас запрошують у групу Speakavo' : 'Вас запрошують у друзі в Speakavo',
-      sub: 'Вчимо англійську разом: переписка англійською, спільні виклики й домашнє від вчителя' }),
+      sub: kind === 'group' ? 'Вчимо англійську разом: переписка англійською, спільні виклики й домашнє від вчителя' : 'Зареєструйтеся за цим запрошенням — і вам, і другу тиждень Premium у подарунок' }),
     txPrimary({ icon: 'user-plus', label: 'Зареєструватися й приєднатися', sub: 'Хвилина — і ви вже разом', onclick: () => { savePending(location.hash); go('/auth?tab=up'); } }),
     tx({ icon: 'key', wide: true, label: 'У мене вже є акаунт', onclick: () => { savePending(location.hash); go('/auth'); } })));
 }
@@ -83,12 +84,12 @@ export async function friendInvite(view, code, { onDone } = {}) {
       try { const id = await rpc('chat_open_dm', { p_friend: friendId }); go(`/friends/chat/${id}`); } catch { onDone?.(); }
     } }),
     skip));
-  if (p.status === 'friends') { toast(`${name} уже у ваших друзях`); return onDone?.(); }
+  if (p.status === 'friends') { toast(`${name} уже у ваших друзях`); claimReferral(code, { quiet: true }); return onDone?.(); }
   const btn = txPrimary({ icon: 'user-plus', label: 'Додати в друзі', sub: 'Одним дотиком — без кодів', onclick: async () => {
     btn.disabled = true;
     try {
       const r = (await rpc('add_friend', { p_code: code }))?.[0];
-      if (r?.status === 'ok') { toast(`${name} тепер у ваших друзях`); done(r.friend_id); }
+      if (r?.status === 'ok') { toast(`${name} тепер у ваших друзях`); done(r.friend_id); claimReferral(code, { quiet: true }); }
       else { toast(ERR[r?.status] || errText(r), { kind: 'bad' }); btn.disabled = false; }
     } catch (e) { toast(errText(e), { kind: 'bad' }); btn.disabled = false; }
   } });
